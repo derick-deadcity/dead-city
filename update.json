@@ -1,7 +1,7 @@
 {
-  "version": 32,
-  "versionName": "0.38-inventario-skins",
+  "version": 33,
+  "versionName": "0.39-terceira-pessoa",
   "url": "index.html",
-  "sha256": "a6e6b47fe1718981c7f73bc655ec3d5b0667040626f83a31e9bc9abe1212e79f",
-  "notes": "Loja só compra e Inventário monta/aprimora, reset nas Configurações, jogador novo com 1.000 moedas, skins novas das fotos (A Sobrevivente de Preto / O Sobrevivente de Óculos, 900 moedas) e sala de teste em terceira pessoa para ver o personagem."
+  "sha256": "c3c23b3e375d7a7839becc5321eae1764820a38704d194028b3e2c9ee07af031",
+  "notes": "Câmera nos mapas escolhida na tela Personagem: primeira pessoa (padrão) ou terceira pessoa vendo o personagem inteiro com a skin, com colisão de câmera nas paredes e objetos. Fases continuam em primeira pessoa e a sala de teste é sempre em terceira pessoa."
 }

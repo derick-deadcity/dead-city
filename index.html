@@ -362,13 +362,17 @@
   .gender-opt{flex:1;text-align:center;font-size:3.4vh;padding:1.5vh 1vw}
   .gender-opt.selected{border-color:#ffd21f;outline:3px solid rgba(255,210,31,.7);
     background:linear-gradient(180deg,rgba(122,22,22,.94),rgba(74,12,12,.96))}
-  .char-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1vw;height:44vh;min-height:0}
+  #character .cam-sub{margin:2vh 0 1vh}
+  .cam-row{margin-bottom:0}
+  .cam-opt{font-size:2.8vh;padding:1.2vh 1vw}
+  .char-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1vw;height:38vh;min-height:0}
   #character .backbtn{width:100%;text-align:center;margin-top:2.2vh}
   @media (orientation:portrait){
     #character h2{font-size:3.2vh}
     #character .char-sub{font-size:1.9vh}
     .gender-opt{font-size:2.4vh}
-    .char-grid{height:38vh}
+    .char-grid{height:33vh}
+    .cam-opt{font-size:2.1vh}
     .char-grid .card-item .nm{font-size:1.9vh}
     .char-grid .card-item .tp{font-size:1.5vh}
     .char-grid .card-item .price{font-size:2vh}
@@ -561,6 +565,7 @@
       <li>🛒 <b>Loja só no menu inicial, só para comprar:</b> vitrine com <b>DESTAQUES</b> e <b>ITENS DO DIA</b> em cartões coloridos por raridade, abas <b>LOJA, ARMAS, PERSONAGENS, PEÇAS e EXTRAS</b> e suas moedas no canto. Toque num cartão pra ver os detalhes embaixo; com o leitor do seu celular, deslize pra ouvir e toque duas vezes pra escolher. São 2 rifles, 2 metralhadoras e 3 pistolas, roupas <b>Sobrevivente, Militar e Motoqueiro</b>, peças <b>específicas</b> de cada roupa e <b>universais</b> (botas, luvas, joelheira), silenciadores, faca e lanterna — <b>tudo liberado pra testar</b> com preço aparecendo. Comprou, o item vai para o seu <b>🎒 Inventário</b>: é lá que você <b>monta o trio</b> (só 3 armas, uma de cada alcance), <b>equipa as peças</b> e <b>aprimora</b>. O carrossel é <b>infinito</b> em todos os modos: deslizando pra qualquer lado sempre tem arma, do rifle chega na pistola e da pistola volta.</li>
       <li>🎵 <b>Gemidos pra dar medo e música tensa</b> durante o jogo: a música acelera com zumbi perto e pesa com a vida baixa, sempre abaixando quando a voz fala, pra não cobrir voz nem sonar.</li>
       <li>🧪 <b>Testar personagem:</b> na tela <b>Personagem</b>, o botão <b>▶ Testar personagem</b> abre uma <b>sala vazia e segura</b> (sem zumbis, sem tempo, sem gastar munição, faca nem bateria) com um <b>alvo</b> para testar <b>avançar, voltar, girar, giro de 180°, chamar, gritar, atirar, facada, recarregar, trocar de arma e lanterna</b>. A voz confirma cada comando testado e a lista na tela ganha <b>✓</b>. Depois é só apertar <b>Voltar ao menu</b>.</li>
+      <li>📷 <b>Câmera nos mapas:</b> na tela <b>Personagem</b> dá para escolher <b>primeira pessoa</b> (pelos olhos do personagem, o padrão) ou <b>terceira pessoa</b> (câmera atrás, vendo o personagem inteiro com a skin). Vale nos <b>mapas de exploração</b>; nas fases continua em primeira pessoa e a sala de teste é sempre em terceira pessoa. Os comandos, a voz de ajuda e o sonar não mudam.</li>
       <li>🧑 No botão <b>Personagem</b> do menu: escolha <b>homem ou mulher</b> e a <b>skin</b> (Sobrevivente, Militar ou Motoqueiro), com as mesmas características e preços. Em <b>Configurações</b>: <b>voz de ajuda</b> liga/desliga (a voz que avisa os lados dentro do jogo) e <b>velocidade da fala</b>. Os menus quem lê é o <b>leitor de tela do seu celular</b>, se estiver ligado.</li>
     </ul>
     <button class="btn primary" data-act="back" aria-label="Voltar ao menu">Voltar</button>
@@ -608,6 +613,11 @@
       <button class="btn gender-opt" id="genderHomemBtn" data-act="gender-homem" aria-pressed="false">👨 Homem<small id="genderHomemSub"></small></button>
     </div>
     <div class="char-grid" id="charGrid" role="group" aria-label="Escolher a skin do personagem"></div>
+    <p class="char-sub cam-sub">📷 <b>Câmera nos mapas:</b> jogue <b>pelos olhos</b> do personagem ou <b>vendo ele inteiro</b>, com a câmera atrás. Vale só nos mapas de exploração; nas fases continua em primeira pessoa e a sala de teste é sempre em terceira pessoa.</p>
+    <div class="gender-row cam-row" role="group" aria-label="Câmera nos mapas: primeira pessoa ou terceira pessoa">
+      <button class="btn gender-opt cam-opt" id="camPrimeiraBtn" data-act="camera-primeira" aria-pressed="true">👁️ Primeira pessoa<small>pelos olhos do personagem</small></button>
+      <button class="btn gender-opt cam-opt" id="camTerceiraBtn" data-act="camera-terceira" aria-pressed="false">📷 Terceira pessoa<small>vendo o personagem inteiro</small></button>
+    </div>
     <button class="btn primary testbtn" data-act="test-character" aria-label="Testar personagem. Abre uma sala vazia e segura, sem zumbis e sem tempo, para testar os comandos: avançar, voltar, girar, giro de cento e oitenta graus, chamar, gritar, atirar, recarregar e trocar de arma. Não gasta munição, faca nem bateria.">▶ Testar personagem<small>Sala vazia • testar todos os comandos</small></button>
     <button class="btn primary backbtn" data-act="back" aria-label="Voltar ao menu">Voltar</button>
   </div>
@@ -732,7 +742,7 @@ let best=store.get("best",{wave:0,score:0});
 /* jogador novo começa sempre com 1.000 moedas (perfil novo e após reset);
    perfil já salvo mantém as moedas que tem */
 const PROFILE_DEFAULT={coins:1000,loadout:{rifle:"rifle",mg:"mg",pistol:"pistol"},
-  outfit:"sobrevivente",gender:"mulher",upgrades:{},dropUpgrades:{},pieces:{},owned:{},
+  outfit:"sobrevivente",gender:"mulher",camera:"primeira",upgrades:{},dropUpgrades:{},pieces:{},owned:{},
   pieceEquipped:{},
   weaponParts:{},clothParts:{},
   silencers:{},knives:0,knifeWear:12,flashlight:false,flashBattery:100,menuMusic:true};
@@ -743,6 +753,7 @@ profile.pieces=profile.pieces||{};profile.owned=profile.owned||{};
 profile.pieceEquipped=profile.pieceEquipped||{};
 profile.weaponParts=profile.weaponParts||{};profile.clothParts=profile.clothParts||{};
 if(profile.gender!=="homem")profile.gender="mulher"; /* escolha única: vale p/ todos os personagens */
+if(profile.camera!=="terceira")profile.camera="primeira"; /* câmera nos mapas (0.39): padrão 1ª pessoa */
 profile.silencers=profile.silencers||{};
 profile.knives=clamp(profile.knives|0,0,3);
 profile.knifeWear=clamp(profile.knifeWear==null?12:profile.knifeWear|0,1,12);
@@ -3260,13 +3271,19 @@ hemi.layers.enable(1);moonLight.layers.enable(1);fill.layers.enable(1);
 muzzleLight.layers.set(1);
 [weaponRig,knifeMesh].forEach(g=>g.traverse(o=>o.layers.set(1)));
 
-/* ===== PERSONAGEM EM TERCEIRA PESSOA (só sala de teste, 0.38) =====
-   Modelo procedural do jogador para o Gael ver a skin de corpo
-   inteiro andando/girando/atirando. Nos mapas continua 1ª pessoa. */
-let playerModel=null,playerParts=null;
+/* ===== PERSONAGEM EM TERCEIRA PESSOA (sala de teste 0.38; mapas 0.39) =====
+   Modelo procedural do jogador para ver a skin de corpo inteiro
+   andando/girando/atirando. Sala de teste: sempre 3ª pessoa.
+   Mapas: só se a pessoa escolher na tela Personagem (perfil).
+   Fases/ondas: sempre 1ª pessoa (personagem parado). */
+function isThirdPerson(){
+  return isTestRoom()||(G.gameMode==="mapa"&&!!G.map&&profile.camera==="terceira");
+}
+let playerModel=null,playerParts=null,playerModelKey="";
 function buildPlayerModel(){
   if(playerModel){scene.remove(playerModel);playerModel=null;}
   const fem=profile.gender==="mulher",key=profile.outfit;
+  playerModelKey=profile.gender+"|"+key;
   const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.9});
   const skinC=(key==="sobreviventes")?(fem?0xa9744f:0xb98a68):0xc98d64;
   const pal={sobrevivente:{top:0x6b5a3e,pants:0x4a4238,boot:0x2c241c,acc:0xb33a2e},
@@ -3375,14 +3392,16 @@ function buildPlayerModel(){
   return g;
 }
 function updatePlayerModel(dt){
-  const on=isTestRoom()&&G.mode==="game";
-  if(!playerModel&&on)buildPlayerModel();
+  const on=isThirdPerson()&&(G.mode==="game"||G.mode==="pause"||G.mode==="knifeswap");
+  if(on&&(!playerModel||playerModelKey!==profile.gender+"|"+profile.outfit))
+    buildPlayerModel();
   if(!playerModel)return;
   playerModel.visible=!!on;
   if(!on)return;
   const pp=playerPos(),m=G.map;
   playerModel.position.set(pp.x,0.05,pp.z);
   playerModel.rotation.y=G.yaw;
+  if(G.mode!=="game")return; /* pausa/troca da faca: boneco visível e parado */
   const moving=Math.abs(m.joyY)>0.08||Math.abs(m.joyX)>0.25;
   const sw=moving?Math.sin(G.time*(m.running?11:8))*0.55:0;
   const P=playerParts;
@@ -3911,7 +3930,7 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • ${outfitName(profile.outfit)}<br>Versão 0.38-inventario-skins`;
+    `🪙 ${profile.coins} moedas • ${outfitName(profile.outfit)}<br>Versão 0.39-terceira-pessoa`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -8322,6 +8341,16 @@ function renderCharacter(){
   hb.setAttribute("aria-label","Jogar com homem. "+cur.name+"."+
     (fem?" Toque duas vezes para escolher.":" Selecionado.")+
     " Vale para todos os personagens, com as mesmas características e preços.");
+  const third=profile.camera==="terceira";
+  const cp=$("camPrimeiraBtn"),ct=$("camTerceiraBtn");
+  cp.classList.toggle("selected",!third);ct.classList.toggle("selected",third);
+  cp.setAttribute("aria-pressed",third?"false":"true");
+  ct.setAttribute("aria-pressed",third?"true":"false");
+  cp.setAttribute("aria-label","Câmera nos mapas: primeira pessoa, pelos olhos do personagem."+
+    (third?" Toque duas vezes para escolher.":" Selecionado."));
+  ct.setAttribute("aria-label","Câmera nos mapas: terceira pessoa, câmera atrás vendo o personagem inteiro com a skin."+
+    (third?" Selecionado.":" Toque duas vezes para escolher.")+
+    " Vale só nos mapas de exploração; nas fases continua em primeira pessoa.");
   $("charGrid").innerHTML=Object.keys(OUTFITS).map(key=>{
     const o=OUTFITS[key],using=profile.outfit===key,own=isOwned("outfit",key);
     const price=o.price>0?o.price.toLocaleString("pt-BR")+" moedas, liberado no teste":"Grátis";
@@ -8362,6 +8391,16 @@ function setGender(g){
   updateSettingsUI();updateMenuRec();renderCharacter();
   const msg="Personagem: "+profile.gender+". "+outfitName(profile.outfit)+".";
   speakSetting(msg);toast(msg);
+}
+/* câmera nos mapas (0.39): escolha escondida na tela Personagem,
+   salva no perfil; confirmação só pelo leitor/toast, sem fala própria */
+function setCamera(mode){
+  if(profile.camera!==mode){profile.camera=mode;saveProfile();}
+  renderCharacter();
+  const msg=mode==="terceira"?
+    "Câmera nos mapas: terceira pessoa. Você vai ver o personagem inteiro, com a câmera atrás.":
+    "Câmera nos mapas: primeira pessoa, pelos olhos do personagem.";
+  speakSetting(msg);toast(msg,3600);
 }
 /* resetar tudo e recomeçar do início (0.38): apaga progresso, moedas,
    compras, pedaços, níveis e desbloqueios; volta a jogador novo com
@@ -8714,6 +8753,8 @@ function menuAction(act){
   else if(act==="inventory")openInventory();
   else if(act==="character"){G.mode="character";renderCharacter();showScreen("character");}
   else if(act==="test-character")startTestRoom();
+  else if(act==="camera-primeira")setCamera("primeira");
+  else if(act==="camera-terceira")setCamera("terceira");
   else if(act==="gender-mulher")setGender("mulher");
   else if(act==="gender-homem")setGender("homem");
   else if(act==="train")startTraining();
@@ -8817,7 +8858,7 @@ function animate(nowMs){
     weaponRig.visible=false;knifeMesh.visible=false;
     AudioSys.setListener(menuYaw,0,0);
   }else{
-    const third=isTestRoom(); /* sala de teste: 3ª pessoa p/ ver a skin */
+    const third=isThirdPerson(); /* teste sempre; mapas se escolhido no Personagem */
     weaponRig.visible=!third;knifeMesh.visible=!third&&(G.weapon==="faca");
     if(G.knifeAnim>0){G.knifeAnim-=dt;
       const kk=Math.sin(clamp(1-G.knifeAnim/0.28,0,1)*Math.PI);
@@ -8831,12 +8872,23 @@ function animate(nowMs){
     const pp=playerPos();
     const bob=(G.gameMode==="mapa"&&G.map&&(Math.abs(G.map.joyY)>0.1))?
       Math.sin(G.time*7)*0.035:0;
-    if(third){ /* atrás e um pouco acima, olhando o personagem inteiro */
-      const bx=clamp(pp.x+Math.sin(G.yaw)*4.4,-9.6,9.6);
-      const bz=clamp(pp.z+Math.cos(G.yaw)*4.4,-13.6,13.6);
-      camera.position.set(bx,2.7,bz);
+    if(third){ /* atrás e um pouco acima, olhando o personagem inteiro.
+       Colisão de câmera: amostra o caminho atrás do personagem e
+       aproxima a câmera antes de parede/objeto, sem atravessar. */
+      const backX=Math.sin(G.yaw),backZ=Math.cos(G.yaw);
+      let want=4.4;
+      if(G.map)for(let d=0.5;d<=4.4;d+=0.25){
+        if(mapPointBlocked(G.map.kind,pp.x+backX*d,pp.z+backZ*d)){
+          want=Math.max(0.5,d-0.45);break;
+        }
+      }
+      if(G.camDist==null)G.camDist=want;
+      /* aproxima rápido (não entra na parede), afasta devagar (sem pulo) */
+      G.camDist+=(want-G.camDist)*Math.min(1,dt*(want<G.camDist?16:3.5));
+      const dist=G.camDist;
+      camera.position.set(pp.x+backX*dist,2.0+(dist/4.4)*0.7,pp.z+backZ*dist);
       camera.lookAt(pp.x,1.25,pp.z);
-    }else camera.position.set(pp.x,1.65+bob,pp.z);
+    }else{G.camDist=null;camera.position.set(pp.x,1.65+bob,pp.z);}
     updatePlayerModel(dt);
     AudioSys.setListener(G.yaw,pp.x,pp.z);
     $("joyLbl").textContent=G.gameMode==="mapa"?"🕹️ ANDAR / VIRAR":"◀ VIRAR ▶";
