@@ -1,7 +1,7 @@
 {
-  "version": 30,
-  "versionName": "0.36-zumbis-dificeis",
+  "version": 32,
+  "versionName": "0.38-inventario-skins",
   "url": "index.html",
-  "sha256": "5e261948f3ecb66709ee17e57276fa6facd20be5c01acf36de5b8a4b50292929",
-  "notes": "Mapas ficam mais difíceis misturando aos poucos: Rua só zumbis normais, Floresta normais e corredores, grandão raro entra no Supermercado, Fábrica só corredores, Shopping só grandões, e Mina/Montanhas só grandões e corredores. A voz avisa o perigo ao entrar em cada mapa."
+  "sha256": "a6e6b47fe1718981c7f73bc655ec3d5b0667040626f83a31e9bc9abe1212e79f",
+  "notes": "Loja só compra e Inventário monta/aprimora, reset nas Configurações, jogador novo com 1.000 moedas, skins novas das fotos (A Sobrevivente de Preto / O Sobrevivente de Óculos, 900 moedas) e sala de teste em terceira pessoa para ver o personagem."
 }
