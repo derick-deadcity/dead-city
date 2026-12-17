@@ -1,7 +1,7 @@
 {
-  "version": 25,
-  "versionName": "0.31-testar-personagem",
+  "version": 28,
+  "versionName": "0.34-aprimorar-loja",
   "url": "index.html",
-  "sha256": "3cd64cf61a8cb28ce6b05830b958392cf1742a0681da04b3d29452e799de68b9",
-  "notes": "Botão Testar personagem na tela Personagem: sala vazia e segura, sem zumbis e sem tempo, com alvo para testar avançar, voltar, girar, giro de 180 graus, chamada baixa, grito alto, tiro, facada, recarga, troca de arma e lanterna. A voz confirma cada comando e a lista ganha check. Nada é gasto do perfil."
+  "sha256": "2d58d95e00b1d0175d1c14b23c1a7a3f71a5342f9af7bec4fc5c05d511b9449e",
+  "notes": "Armas e roupas não aprimoram mais sozinhas: pedaços de arma/roupa só acumulam (via saque, sobrevivendo). Aprimorar é na loja, no botão Aprimorar de cada arma/peça, gastando os pedaços daquele item e moedas de verdade, cada nível mais caro. Se faltar pedaço ou moeda, o botão mostra o que falta."
 }

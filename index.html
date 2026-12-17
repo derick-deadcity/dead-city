@@ -285,6 +285,7 @@
   .act-btn.up{background:linear-gradient(180deg,#1d7fd1,#0b4d91);color:#eaf6ff;
     font-size:2.15vh;padding:1.1vh 1vw}
   .act-btn.done{background:linear-gradient(180deg,#3a465e,#232c40);color:#ffd21f}
+  .act-btn:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.4)}
   .act-btn.focused{outline:3px solid #fff;outline-offset:1px}
   body.shop-open #toast{bottom:auto;top:10.6vh;font-size:2.6vh;padding:1vh 2.4vw}
   @media (orientation:portrait){
@@ -520,8 +521,10 @@
       <li>🔇 <b>Silenciadores (loja, aba EXTRAS):</b> cada arma tem o seu. O <b>comum custa 30 mil moedas</b> e <b>quebra depois de 60 tiros</b>; o <b>premium custa 60 mil</b> e <b>nunca quebra</b>. Com silenciador, o tiro faz o som abafado e <b>os zumbis não ouvem</b> — não atrai ninguém pelo barulho. A voz avisa quando o comum estiver acabando e quando quebrar.</li>
       <li>🔪 <b>Faca da loja e lanterna:</b> a faca custa <b>100 moedas</b> e é <b>acumulável até 3</b> na mochila — quem comprou já entra no mapa com ela, mas ela <b>quebra depois de 12 golpes</b>; quebraram todas, ache a faca escondida no mapa. A <b>lanterna custa 200 moedas</b> ou pode ser <b>encontrada em qualquer mapa</b>: os mapas são escuros e ela ilumina a frente, mas a <b>bateria acaba</b> — ache <b>baterias escondidas nos mapas</b> para recarregar e desligue no botão 🔦 para economizar.</li>
       <li>🗺️ <b>Mapas em cadeia:</b> Rua Fechada (1 chave) → Floresta (2) → Supermercado (3) → Hospital (4) → Fábrica (5) → Escola (6) → Shopping (7). Cada mapa pede <b>mais chaves</b> e dá <b>mais tempo</b>. Só desbloqueia o próximo <b>sobrevivendo o tempo todo com todas as chaves</b>.</li>
-      <li>🎁 <b>Drops no mapa:</b> zumbi morto pode deixar <b>melhoria de arma pra sempre</b>, <b>vida</b>, <b>moedas</b>, <b>peça de roupa</b> ou um <b>baú</b> raro. Cada um tem som chamando e a voz fala o lado. Vida, moedas, melhoria e peça pega <b>passando por cima</b>. O <b>baú</b> também pega <b>passando por cima</b>. No mapa, os <b>zumbis ficam parados</b> espalhados pela rua e <b>só atacam se você esbarrar neles</b> — ouça o sonar e a voz para achar cada um.</li>
-      <li>🛒 <b>Loja só no menu inicial:</b> vitrine com <b>DESTAQUES</b> e <b>ITENS DO DIA</b> em cartões coloridos por raridade, abas <b>LOJA, ARMAS, PERSONAGENS e PEÇAS</b> e suas moedas no canto. Toque num cartão pra ver os detalhes embaixo; com o leitor do seu celular, deslize pra ouvir e toque duas vezes pra escolher. você carrega <b>só 3 armas</b> — um rifle, uma metralhadora e uma pistola — escolhidas na loja entre opções melhores. São 2 rifles, 2 metralhadoras e 3 pistolas, <b>tudo liberado pra testar</b> com preço aparecendo. O carrossel é <b>infinito</b> em todos os modos: deslizando pra qualquer lado sempre tem arma, do rifle chega na pistola e da pistola volta. Na loja também aprimora dano, pente, recarga e cadência, escolhe a roupa — <b>Sobrevivente, Militar ou Motoqueiro</b> — e as peças: <b>específicas</b> de cada roupa e <b>universais</b> (botas, luvas, joelheira) que melhoram qualquer roupa.</li>
+      <li>🎒 <b>Morreu, perdeu o saque:</b> moedas, <b>pedaços de arma</b> e <b>pedaços de roupa</b> pegos na partida ficam no <b>saque</b> e <b>só são seus de verdade</b> se você <b>sobreviver o tempo todo do mapa</b> ou <b>passar de fase</b>. Nas <b>ondas infinitas</b>, o saque é depositado <b>a cada onda vencida</b>. <b>Se morrer, perde tudo que pegou naquela partida</b> — o que você já tinha antes continua seu.</li>
+      <li>🎁 <b>Drops no mapa:</b> zumbi morto pode deixar <b>pedaço de arma</b> (vai para o saque), <b>vida</b>, <b>moedas</b>, <b>pedaço de roupa</b> ou um <b>baú</b> raro. Cada um tem som chamando e a voz fala o lado. Vida, moedas e pedaços pega <b>passando por cima</b>. O <b>baú</b> também pega <b>passando por cima</b>. No mapa, os <b>zumbis ficam parados</b> espalhados pela rua e <b>só atacam se você esbarrar neles</b> — ouça o sonar e a voz para achar cada um.</li>
+      <li>🧩 <b>Aprimorar é na loja:</b> juntar pedaços <b>não sobe o nível sozinho</b> — os pedaços só ficam guardados. Para aprimorar uma arma ou peça de roupa, entre na <b>loja</b>, escolha o item e aperte <b>Aprimorar</b>: gasta os <b>pedaços daquela arma/peça</b> e <b>moedas</b>, cobrados de verdade, e <b>cada nível custa mais</b> que o anterior. Se faltar pedaço ou moeda, o botão mostra o que falta.</li>
+      <li>🛒 <b>Loja só no menu inicial:</b> vitrine com <b>DESTAQUES</b> e <b>ITENS DO DIA</b> em cartões coloridos por raridade, abas <b>LOJA, ARMAS, PERSONAGENS e PEÇAS</b> e suas moedas no canto. Toque num cartão pra ver os detalhes embaixo; com o leitor do seu celular, deslize pra ouvir e toque duas vezes pra escolher. você carrega <b>só 3 armas</b> — um rifle, uma metralhadora e uma pistola — escolhidas na loja entre opções melhores. São 2 rifles, 2 metralhadoras e 3 pistolas, <b>tudo liberado pra testar</b> com preço aparecendo. O carrossel é <b>infinito</b> em todos os modos: deslizando pra qualquer lado sempre tem arma, do rifle chega na pistola e da pistola volta. Na loja também aprimora dano, pente, recarga e cadência (gastando pedaços e moedas), escolhe a roupa — <b>Sobrevivente, Militar ou Motoqueiro</b> — e as peças: <b>específicas</b> de cada roupa e <b>universais</b> (botas, luvas, joelheira) que melhoram qualquer roupa.</li>
       <li>🎵 <b>Gemidos pra dar medo e música tensa</b> durante o jogo: a música acelera com zumbi perto e pesa com a vida baixa, sempre abaixando quando a voz fala, pra não cobrir voz nem sonar.</li>
       <li>🧪 <b>Testar personagem:</b> na tela <b>Personagem</b>, o botão <b>▶ Testar personagem</b> abre uma <b>sala vazia e segura</b> (sem zumbis, sem tempo, sem gastar munição, faca nem bateria) com um <b>alvo</b> para testar <b>avançar, voltar, girar, giro de 180°, chamar, gritar, atirar, facada, recarregar, trocar de arma e lanterna</b>. A voz confirma cada comando testado e a lista na tela ganha <b>✓</b>. Depois é só apertar <b>Voltar ao menu</b>.</li>
       <li>🧑 No botão <b>Personagem</b> do menu: escolha <b>homem ou mulher</b> e a <b>skin</b> (Sobrevivente, Militar ou Motoqueiro), com as mesmas características e preços. Em <b>Configurações</b>: <b>voz de ajuda</b> liga/desliga (a voz que avisa os lados dentro do jogo) e <b>velocidade da fala</b>. Os menus quem lê é o <b>leitor de tela do seu celular</b>, se estiver ligado.</li>
@@ -672,11 +675,13 @@ let best=store.get("best",{wave:0,score:0});
    Nesta versão de teste tudo está liberado na loja, com preço aparecendo. */
 const PROFILE_DEFAULT={coins:0,loadout:{rifle:"rifle",mg:"mg",pistol:"pistol"},
   outfit:"sobrevivente",gender:"mulher",upgrades:{},dropUpgrades:{},pieces:{},owned:{},
+  weaponParts:{},clothParts:{},
   silencers:{},knives:0,knifeWear:12,flashlight:false,flashBattery:100,menuMusic:true};
 let profile=Object.assign({},PROFILE_DEFAULT,store.get("profile",{}));
 profile.loadout=Object.assign({},PROFILE_DEFAULT.loadout,profile.loadout||{});
 profile.upgrades=profile.upgrades||{};profile.dropUpgrades=profile.dropUpgrades||{};
 profile.pieces=profile.pieces||{};profile.owned=profile.owned||{};
+profile.weaponParts=profile.weaponParts||{};profile.clothParts=profile.clothParts||{};
 if(profile.gender!=="homem")profile.gender="mulher"; /* escolha única: vale p/ todos os personagens */
 profile.silencers=profile.silencers||{};
 profile.knives=clamp(profile.knives|0,0,3);
@@ -3070,6 +3075,27 @@ function upgradeLevel(key,stat){
   const u=profile.upgrades[key]||{};return u[stat]||0;
 }
 function dropLevel(key){return profile.dropUpgrades[key]||0;}
+/* ===== APRIMORAR SÓ NA LOJA (0.34) =====
+   Juntar pedaços NÃO sobe nível sozinho: pedaço de arma/roupa só
+   acumula no perfil (via saque). Aprimorar é na loja, gastando os
+   pedaços daquela arma/peça + moedas, e cada nível custa mais.
+   Níveis já conquistados (inclusive dropUpgrades antigos) ficam. */
+function weaponParts(key){return Math.max(0,profile.weaponParts[key]|0);}
+function clothParts(key){return Math.max(0,profile.clothParts[key]|0);}
+/* custo para subir do nível atual (índice) para o próximo */
+const WEAPON_UPGRADE_COST=[{parts:2,coins:100},{parts:3,coins:200},
+  {parts:4,coins:350},{parts:5,coins:550},{parts:6,coins:800}];
+const PIECE_UPGRADE_COST=[{parts:2,coins:150},{parts:3,coins:300},
+  {parts:5,coins:600}];
+function weaponUpgradeCost(lv){return lv>=5?null:WEAPON_UPGRADE_COST[lv];}
+function pieceUpgradeCost(lv){return lv>=3?null:PIECE_UPGRADE_COST[lv];}
+function upgradeBlockReason(haveParts,cost){
+  if(!cost)return "Nível máximo";
+  if(haveParts<cost.parts){const f=cost.parts-haveParts;
+    return "Faltam "+f+(f===1?" pedaço":" pedaços");}
+  if(profile.coins<cost.coins)return "Faltam "+(cost.coins-profile.coins)+" moedas";
+  return "";
+}
 /* estatísticas efetivas: base + aprimoramentos da loja + melhorias de
    drop (pra sempre) + roupa/peças na recarga */
 function refreshWeaponStats(){
@@ -3136,7 +3162,7 @@ const G={
   alleys:ALLEY_SETS[3].slice(),alleyIdx:0,
   hp:100,score:0,wave:0,kills:0,
   weapon:"rifle",
-  ammo:{},reserve:{},coinsEarned:0,
+  ammo:{},reserve:{},coinsEarned:0,loot:{coins:0,items:[]},lootResult:null,
   reloading:0,lastShot:-9,switchAnim:0,pendingShotUntil:0,lastEmptyVoice:-9,
   pickups:[],pickupTimer:11,firstPickupDone:false,settingsReturn:"menu",
   zombies:[],toSpawn:0,spawnQueue:[],spawnTimer:0,waveState:"idle",waveTimer:0,
@@ -3145,6 +3171,44 @@ const G={
   train:{active:false,round:0,zombie:null}
 };
 function currentAlleyKey(){return G.alleys[G.alleyIdx];}
+/* ---------- saque da partida: morreu, perdeu ----------
+   Moedas, pedaços de arma/roupa e melhorias coletados na partida
+   ficam no SAQUE, separados do perfil. Só viram do jogador ao
+   sobreviver o tempo do mapa, passar de fase ou (ondas infinitas)
+   vencer uma onda. Morrer ou sair no meio descarta o saque.
+   Nada que a pessoa já tinha antes é apagado. */
+function resetLoot(){G.loot={coins:0,items:[]};G.coinsEarned=0;}
+function lootAddCoins(n){
+  if(isTestRoom())return;
+  G.loot.coins+=n;G.coinsEarned=G.loot.coins;
+}
+function lootPending(kind,key){
+  return G.loot.items.filter(i=>i.kind===kind&&i.key===key).length;
+}
+function lootText(){
+  const parts=[];
+  if(G.loot.coins>0)parts.push(G.loot.coins+" moedas");
+  G.loot.items.forEach(i=>parts.push(i.label));
+  return parts.join(", ");
+}
+function lootEmpty(){return G.loot.coins<=0&&!G.loot.items.length;}
+function depositLoot(){
+  if(isTestRoom()||lootEmpty()){resetLoot();return "";}
+  const txt=lootText();
+  profile.coins+=G.loot.coins;
+  G.loot.items.forEach(i=>{
+    /* pedaço só acumula: nível NÃO sobe sozinho, aprimorar é na loja */
+    if(i.kind==="piece")profile.clothParts[i.key]=clothParts(i.key)+1;
+    else if(i.kind==="improvement")
+      profile.weaponParts[i.key]=weaponParts(i.key)+1;
+  });
+  saveProfile();refreshWeaponStats();resetLoot();
+  return txt;
+}
+function discardLoot(){
+  if(isTestRoom()||lootEmpty()){resetLoot();return "";}
+  const txt=lootText();resetLoot();return txt;
+}
 /* ===== DIREÇÃO RELATIVA — só 4 princípios, sempre em relação ao jogador =====
    Na sua frente / atrás de você / na sua esquerda / na sua direita.
    Calculada do ângulo entre para onde o jogador está olhando e de onde
@@ -3329,7 +3393,7 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • ${outfitName(profile.outfit)}<br>Versão 0.31-testar-personagem`;
+    `🪙 ${profile.coins} moedas • ${outfitName(profile.outfit)}<br>Versão 0.34-aprimorar-loja`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -3411,7 +3475,7 @@ function updateHUD(){
     const def=MAP_DEFS[G.map.kind];
     $("hudWave").textContent=def.emoji+" "+def.name.toUpperCase()+
       " • "+Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
-    $("hudScore").textContent=G.score+" pontos • 🪙 "+profile.coins;
+    $("hudScore").textContent=G.score+" pontos • 🎒 saque 🪙 "+G.loot.coins;
     const left=G.zombies.filter(z=>z.state!=="dead").length;
     $("hudLeft").textContent="🧟 "+G.kills+" mortos"+(left?" • "+left+
       " no mapa":"")+
@@ -3420,7 +3484,7 @@ function updateHUD(){
       (profile.flashlight?" • 🔦 "+Math.round(profile.flashBattery)+"%":"");
   }else{
     $("hudWave").textContent=(G.gameMode==="fases"?"FASE • ONDA ":"ONDA ")+Math.max(1,G.wave);
-    $("hudScore").textContent=G.score+" pontos • 🪙 "+profile.coins;
+    $("hudScore").textContent=G.score+" pontos • 🎒 saque 🪙 "+G.loot.coins;
     const left=G.zombies.filter(z=>z.state!=="dead").length+G.toSpawn;
     $("hudLeft").textContent=left>0?("🧟 "+left+" zumbi"+(left>1?"s":"")+" restante"+(left>1?"s":"")):"";
   }
@@ -3763,7 +3827,7 @@ function killZombie(z){
   if(!isTestRoom()){G.kills++;G.score+=ZTYPES[z.type].score;}
   if(G.mode==="game"&&!isTestRoom()){
     const coins=z.type==="grandao"?45:z.type==="corredor"?18:12;
-    profile.coins+=coins;G.coinsEarned+=coins;saveProfile();
+    lootAddCoins(coins); /* moedas da morte vão pro saque */
     if(G.gameMode==="mapa")maybeDrop(z);
   }
   const d=zombieDist(z);
@@ -3834,7 +3898,10 @@ function startWave(w){
   banner("ONDA "+w,count>prevCount?"🆕 Eles vêm de mais lados!":
     (w===1?"← esquerda • direita → • ↑ na sua frente 🎧":""));
   if(w===1){
-    speakAlways("Onda 1. Eles vêm da sua esquerda, da sua direita ou da sua frente. Ouça o lado, vire para lá e atire.",3);
+    speakAlways("Onda 1. Eles vêm da sua esquerda, da sua direita ou da sua frente. Ouça o lado, vire para lá e atire. "+
+      (G.gameMode==="infinito"?
+        "As moedas vão para o saque e são depositadas a cada onda vencida. Se morrer, perde o saque da onda.":
+        "As moedas vão para o saque: só ficam suas se passar de fase. Se morrer, perde o saque."),3);
   }else if(count>prevCount&&count===4){
     speakAlways("Onda "+w+". Agora eles também vêm de trás de você!",3);
   }else if(count>prevCount&&count===5){
@@ -3865,8 +3932,12 @@ function updateWaves(dt){
       G.hp=clamp(G.hp+15,0,100);
       if(G.hp>40)G.lowHpWarned=false;
       G.score+=150;
-      banner("ONDA "+G.wave+" VENCIDA!","+15 de vida • pegue munição 🧰");
-      speakAlways("Onda "+G.wave+" vencida!",2);
+      /* ondas infinitas: venceu a onda, saque depositado */
+      const lootTxt=G.gameMode==="infinito"?depositLoot():"";
+      banner("ONDA "+G.wave+" VENCIDA!",
+        lootTxt?"🎒 Saque depositado: "+lootTxt:"+15 de vida • pegue munição 🧰");
+      speakAlways("Onda "+G.wave+" vencida!"+
+        (lootTxt?" Saque depositado: "+lootTxt+".":""),2);
       AudioSys.success();updateHUD();
     }
   }else if(G.waveState==="breather"){
@@ -3881,14 +3952,17 @@ function saveRecord(){
 function stageClear(){
   AudioSys.stopZombieSteps();AudioSys.stopPlayerSteps();
   G.mode="stageclear";G.score+=500;
+  const lootTxt=depositLoot(); /* passou de fase: saque é do jogador */
   const isRecord=saveRecord();
   AudioSys.success();vibrate([60,50,60,50,140]);
   $("scInfo").innerHTML=
     `Você venceu as <b>5 ondas</b>, com zumbis vindo de <b>todos os lados</b>!<br>`+
     `🧟 ${G.kills} zumbis mortos • <b>${G.score} pontos</b>`+
+    (lootTxt?`<br>🎒 <b>Você ficou com o saque: ${lootTxt}</b>`:"")+
     (isRecord?"<br>🏆 <b>Novo recorde!</b>":"");
   showScreen("stageclear");updateMenuRec();
   speakAlways("Fase vencida! Você sobreviveu às cinco ondas. "+
+    (lootTxt?"Você ficou com o saque: "+lootTxt+". ":"")+
     G.kills+" zumbis mortos. "+G.score+" pontos."+
     (isRecord?" Novo recorde!":"")+
     " Toque em continuar para ondas mais difíceis, ou volte ao menu.",3);
@@ -4120,7 +4194,8 @@ function repeatPosition(){
   if(!z&&G.gameMode==="mapa"){
     const dr=G.drops[0];
     let msg="Sem zumbi. Você está perto "+nearestLandmark().say+".";
-    if(G.map.knife)msg+=" Tem uma faca escondida "+relativeDirTo(G.map.knife.mesh.position.x,G.map.knife.mesh.position.z).say+", "+distanceWord(Math.hypot(G.map.knife.mesh.position.x-playerPos().x,G.map.knife.mesh.position.z-playerPos().z))+".";
+    const kd=nearestKnifeDrop();
+    if(kd)msg+=" Tem uma faca escondida "+relativeDirTo(kd.mesh.position.x,kd.mesh.position.z).say+", "+distanceWord(Math.hypot(kd.mesh.position.x-playerPos().x,kd.mesh.position.z-playerPos().z))+".";
     else if(G.map.hasKnife)msg+=" Você está com "+profile.knives+(profile.knives>1?" facas":" faca")+".";
     if(G.map.flashPickup)msg+=" Tem uma lanterna escondida "+
       relativeDirTo(G.map.flashPickup.mesh.position.x,G.map.flashPickup.mesh.position.z).say+".";
@@ -4162,7 +4237,14 @@ function repeatPosition(){
         ky.mesh.position.z-playerPos().z))+".";
     else if(G.map&&G.map.keysFound>=G.map.keysNeeded)
       msg+=" Você já tem todas as chaves.";
-    if(G.map&&G.map.knife)msg+=" Faca escondida "+relativeDirTo(G.map.knife.mesh.position.x,G.map.knife.mesh.position.z).say+".";
+    const kd2=nearestKnifeDrop();
+    if(kd2)msg+=" Faca escondida "+relativeDirTo(kd2.mesh.position.x,kd2.mesh.position.z).say+".";
+    if(profile.flashBattery<55&&G.map&&(G.map.batteries||[]).length){
+      const bb=G.map.batteries.slice().sort((a,b)=>
+        Math.hypot(a.mesh.position.x-playerPos().x,a.mesh.position.z-playerPos().z)-
+        Math.hypot(b.mesh.position.x-playerPos().x,b.mesh.position.z-playerPos().z))[0];
+      msg+=" Bateria mais perto "+relativeDirTo(bb.mesh.position.x,bb.mesh.position.z).say+".";
+    }
     else if(G.map&&G.map.hasKnife)msg+=" Você está com "+profile.knives+(profile.knives>1?" facas":" faca")+".";
     if(G.map&&G.map.flashPickup)msg+=" Lanterna escondida "+
       relativeDirTo(G.map.flashPickup.mesh.position.x,G.map.flashPickup.mesh.position.z).say+".";
@@ -4344,7 +4426,7 @@ function startGame(mode,mapKind){
   refreshWeaponStats();
   G.mode="game";G.gameMode=mode||"fases";G.map=null;hideMapGroups();
   setMapAmbience(null);AudioSys.stopPlayerSteps();
-  G.hp=100;G.score=0;G.kills=0;G.coinsEarned=0;G.yaw=0;G.yawTarget=0;
+  G.hp=100;G.score=0;G.kills=0;resetLoot();G.lootResult=null;G.yaw=0;G.yawTarget=0;
   G.weapon=carriedWeapons()[0];
   const os=outfitStats();G.ammo={};G.reserve={};
   Object.keys(WEAPONS).forEach(k=>{
@@ -4361,6 +4443,9 @@ function startGame(mode,mapKind){
   updateHUD();
 }
 function gameOver(){
+  const lostLoot=discardLoot(); /* morreu: perdeu o saque da partida */
+  G.lootResult=lostLoot?{html:"💀 <b>Você morreu e perdeu o saque: "+lostLoot+"</b>",
+    say:"Você morreu e perdeu o saque: "+lostLoot+"."}:null;
   AudioSys.stopZombieSteps();AudioSys.stopPlayerSteps();
   AudioSys.forestAmbience(false);
   AudioSys.defeatSound();
@@ -4379,13 +4464,18 @@ function gameOver(){
   $("goInfo").innerHTML=
     `Você sobreviveu até a <b>onda ${G.wave}</b><br>`+
     `🧟 ${G.kills} zumbis mortos • <b>${G.score} pontos</b>`+
+    (lostLoot?`<br>💀 <b>Você morreu e perdeu o saque: ${lostLoot}</b>`:"")+
     (isRecord?"<br>🏆 <b>Novo recorde!</b>":
       `<br>Recorde: onda ${best.wave} • ${best.score} pontos`);
   showScreen("gameover");updateMenuRec();
-  speakAlways("Você morreu na onda "+G.wave+". "+G.kills+" zumbis mortos. "+
+  speakAlways("Você morreu na onda "+G.wave+". "+
+    (lostLoot?"Você perdeu o saque: "+lostLoot+". ":"")+
+    G.kills+" zumbis mortos. "+
     G.score+" pontos."+(isRecord?" Novo recorde!":""),3);
 }
 function toMenu(){
+  const quitLoot=(G.mode==="game"||G.mode==="pause")&&!isTestRoom()?
+    discardLoot():""; /* sair no meio também perde o saque */
   clearZombies();clearPickups();clearDrops();clearMissionKeys();clearKnife();clearGroundWeapon();
   document.body.classList.remove("testroom");
   G.mode="menu";G.train.active=false;G.map=null;hideMapGroups();
@@ -4393,6 +4483,8 @@ function toMenu(){
   camera.position.set(0,1.65,0);
   setAlleys(3);
   showScreen("menu");updateMenuRec();
+  if(quitLoot){toast("💀 Você saiu e perdeu o saque: "+quitLoot,4200);
+    speakAlways("Você saiu da partida e perdeu o saque: "+quitLoot+".",3);}
 }
 function pauseGame(){
   if(G.mode!=="game")return;
@@ -4400,8 +4492,8 @@ function pauseGame(){
   AudioSys.stopZombieSteps();AudioSys.stopPlayerSteps();
   AudioSys.forestAmbience(false);
   $("pauseInfo").textContent=G.gameMode==="mapa"&&G.map?
-    `${mapDisplayName()} • ${Math.ceil(G.map.timeLeft)}s • ${G.score} pontos • Vida ${Math.ceil(G.hp)}`:
-    `Onda ${G.wave} • ${G.score} pontos • Vida ${Math.ceil(G.hp)}`;
+    `${mapDisplayName()} • ${Math.ceil(G.map.timeLeft)}s • ${G.score} pontos • Vida ${Math.ceil(G.hp)} • Saque: ${lootText()||"vazio"}`:
+    `Onda ${G.wave} • ${G.score} pontos • Vida ${Math.ceil(G.hp)} • Saque: ${lootText()||"vazio"}`;
   showScreen("pause");
   speakAlways("Jogo pausado.",3);
 }
@@ -5125,8 +5217,8 @@ function randomMapPos(kind,margin,minPlayerDist){
 const DROP_INFO={
   coins:{label:"🪙 MOEDAS",name:"Moedas",color:0xffd27a},
   life:{label:"💚 VIDA",name:"Vida",color:0x37d67a},
-  improvement:{label:"⬆️ MELHORIA",name:"Melhoria de arma",color:0x3cc8ff},
-  piece:{label:"👕 PEÇA",name:"Peça de roupa",color:0xb07aff},
+  improvement:{label:"🧩 PEDAÇO DE ARMA",name:"Pedaço de arma",color:0x3cc8ff},
+  piece:{label:"👕 PEDAÇO DE ROUPA",name:"Pedaço de roupa",color:0xb07aff},
   chest:{label:"🧰 BAÚ",name:"Baú",color:0xffb02a}
 };
 function dropLabel(type){return DROP_INFO[type]?DROP_INFO[type].label:"DROP";}
@@ -5221,32 +5313,42 @@ function removeDrop(dr){
 }
 function clearDrops(){while(G.drops.length)removeDrop(G.drops[0]);}
 function randomPieceKey(){
-  const keys=Object.keys(PIECES).filter(k=>pieceLevel(k)<3);
+  const keys=Object.keys(PIECES).filter(k=>pieceLevel(k)+lootPending("piece",k)<3);
   return keys.length?keys[Math.floor(Math.random()*keys.length)]:null;
 }
 function grantPiece(key,fromChest){
-  if(!key){profile.coins+=60;G.coinsEarned+=60;saveProfile();
-    return "60 moedas, porque suas peças já estão no máximo";}
-  profile.pieces[key]=pieceLevel(key)+1;saveProfile();refreshWeaponStats();
+  if(!key){lootAddCoins(60);
+    return "60 moedas no saque, porque suas peças já estão no máximo";}
   const pc=PIECES[key];
+  const total=clothParts(key)+lootPending("piece",key)+1;
+  G.loot.items.push({kind:"piece",key:key,
+    label:"1 pedaço de roupa "+pc.name});
   const scope=pc.outfit?("peça específica da roupa "+outfitName(pc.outfit))
     :"peça universal, melhora qualquer personagem";
-  return pc.name+", "+scope+", nível "+profile.pieces[key]+". "+pc.desc;
+  return "1 pedaço de "+pc.name+" ("+scope+") no saque. Sobreviva para "+
+    "ficar com ele. Juntando pedaços, você aprimora na loja pagando "+
+    "moedas — o nível não sobe sozinho. Com este, são "+total+
+    " pedaços. "+pc.desc;
 }
 function grantImprovement(){
   const order=carriedWeapons().filter(k=>k!=="faca");
   const key=order[Math.floor(Math.random()*order.length)];
-  profile.dropUpgrades[key]=dropLevel(key)+1;saveProfile();refreshWeaponStats();
-  return "Melhoria pra sempre no "+WEAPONS[key].name.toLowerCase()+
-    ", nível "+profile.dropUpgrades[key]+". Dano, pente, recarga e cadência melhores.";
+  const total=weaponParts(key)+lootPending("improvement",key)+1;
+  G.loot.items.push({kind:"improvement",key:key,
+    label:"1 pedaço de arma "+WEAPONS[key].name.toLowerCase()});
+  return "1 pedaço de arma: "+WEAPONS[key].name.toLowerCase()+
+    ", no saque. Sobreviva para ficar com ele. Juntando pedaços, "+
+    "você aprimora na loja pagando moedas — o nível não sobe "+
+    "sozinho. Com este, são "+total+" pedaços desta arma.";
 }
 function collectDrop(dr){
   const type=dr.type;removeDrop(dr);
   if(type==="coins"){
-    const n=Math.round(rand(18,38));profile.coins+=n;G.coinsEarned+=n;saveProfile();
+    const n=Math.round(rand(18,38));lootAddCoins(n);
     AudioSys.dropPickup("coins");vibrate(35);
-    speakAlways("Pegou "+n+" moedas. Total "+profile.coins+".",2);
-    toast("🪙 +"+n+" moedas — total "+profile.coins,2600);
+    speakAlways("Pegou "+n+" moedas no saque. Saque: "+G.loot.coins+
+      " moedas. Sobreviva para ficar com elas.",2);
+    toast("🎒 +"+n+" moedas no saque — saque "+G.loot.coins,2600);
   }else if(type==="life"){
     G.hp=clamp(G.hp+35,0,100);if(G.hp>40)G.lowHpWarned=false;
     AudioSys.dropPickup("life");vibrate([35,30,60]);
@@ -5255,11 +5357,11 @@ function collectDrop(dr){
   }else if(type==="improvement"){
     const msg=grantImprovement();
     AudioSys.dropPickup("improvement");vibrate([40,30,80]);
-    speakAlways(msg,3);toast("⬆️ "+msg,3400);
+    speakAlways("Pegou "+msg,3);toast("🧩 "+msg,3400);
   }else if(type==="piece"){
     const msg=grantPiece(randomPieceKey());
     AudioSys.dropPickup("piece");vibrate([40,30,80]);
-    speakAlways("Pegou peça de roupa: "+msg,3);toast("👕 "+msg,3600);
+    speakAlways("Pegou pedaço de roupa: "+msg,3);toast("👕 "+msg,3600);
   }
   updateHUD();refreshDirBanner(true);
 }
@@ -5272,15 +5374,15 @@ function openChest(dr){
   if(!dr||dr.type!=="chest")return false;
   removeDrop(dr);
   const coins=Math.round(rand(120,220));
-  profile.coins+=coins;G.coinsEarned+=coins;
+  lootAddCoins(coins);
   G.hp=clamp(G.hp+40,0,100);if(G.hp>40)G.lowHpWarned=false;
   carriedWeapons().forEach(k=>{G.reserve[k]+=PICKUP_AMMO[k]*2;});
   const extra=Math.random()<0.55?grantPiece(randomPieceKey(),true):grantImprovement();
   saveProfile();
   AudioSys.chestOpen();AudioSys.coinBag();vibrate([60,40,60,40,140]);
-  const msg="Baú aberto! "+coins+" moedas, vida e munição. "+extra;
+  const msg="Baú aberto! "+coins+" moedas no saque, vida e munição. "+extra;
   speakAlways(msg,3);toast("🧰 "+msg,4200);
-  banner("🧰 BAÚ ABERTO!","+"+coins+" moedas • vida • munição",2600);
+  banner("🧰 BAÚ ABERTO!","+"+coins+" moedas no saque • vida • munição",2600);
   updateHUD();refreshDirBanner(true);
   return true;
 }
@@ -5577,30 +5679,51 @@ function updateGroundWeapon(dt){
   if(gw.needLeave&&d>2.8)gw.needLeave=false;
   if(d<=1.6&&!gw.needLeave&&G.mode==="game")pickupGroundWeapon();
 }
-function spawnKnife(kind){
-  const m=G.map;m.knife=null;
-  /* faca GARANTIDA: uma escondida em todo mapa, sempre */
-  const pos=randomMapPos(kind,1.4,7);
+function nearestKnifeDrop(){
+  const drops=(G.map&&G.map.knifeDrops)||[];if(!drops.length)return null;
+  const pp=playerPos();
+  return drops.slice().sort((a,b)=>
+    Math.hypot(a.mesh.position.x-pp.x,a.mesh.position.z-pp.z)-
+    Math.hypot(b.mesh.position.x-pp.x,b.mesh.position.z-pp.z))[0];
+}
+function makeKnifeDrop(kind,rare){
+  const m=G.map;if(!m)return null;
+  if(!m.knifeDrops)m.knifeDrops=[];
+  const pos=randomMapPos(kind,1.4,rare?10:7);
   const mesh=buildKnifePickupMesh();mesh.position.set(pos.x,0,pos.z);scene.add(mesh);
   let audio=null;
   if(AudioSys.ctx){audio=AudioSys.makePanner();audio.setPos(pos.x,1,pos.z);}
-  m.knife={mesh:mesh,audio:audio,callT:rand(1.5,3),phase:rand(0,TAU),needLeave:false};
+  const drop={mesh:mesh,audio:audio,callT:rand(1.5,3),phase:rand(0,TAU),
+    needLeave:false,rare:!!rare};
+  m.knifeDrops.push(drop);return drop;
+}
+function spawnKnife(kind){
+  const m=G.map;m.knifeDrops=[];m.pendingKnife=null;
+  /* faca GARANTIDA: uma escondida em todo mapa, sempre.
+     Outras podem aparecer depois como drop raro (updateRareDrops). */
+  makeKnifeDrop(kind,false);
+}
+function removeKnifeDrop(drop){
+  const m=G.map;if(!m||!drop)return;
+  scene.remove(drop.mesh);
+  if(drop.audio)drop.audio.dispose();
+  m.knifeDrops=(m.knifeDrops||[]).filter(d=>d!==drop);
+  if(m.pendingKnife===drop)m.pendingKnife=null;
 }
 function clearKnife(){
-  if(!G.map||!G.map.knife)return;
-  scene.remove(G.map.knife.mesh);
-  if(G.map.knife.audio)G.map.knife.audio.dispose();
-  G.map.knife=null;
+  const m=G.map;if(!m)return;
+  (m.knifeDrops||[]).slice().forEach(removeKnifeDrop);
+  m.knifeDrops=[];m.pendingKnife=null;
 }
-function openKnifeSwap(){
-  const m=G.map;if(!m||!m.knife)return;
+function openKnifeSwap(drop){
+  const m=G.map;if(!m||!drop)return;
   if(m.hasKnife){ /* já tem faca na mochila: a do mapa repõe um uso */
     if(profile.knives>=3){
-      m.knife.needLeave=true;
+      drop.needLeave=true;
       speakAlways("Sua mochila já tem 3 facas, o máximo. A faca do mapa fica aí.",2);
       toast("🔪 Mochila cheia: 3 facas",3000);return;
     }
-    clearKnife();
+    removeKnifeDrop(drop);
     profile.knives++;profile.knifeWear=12;saveProfile();
     AudioSys.knife();vibrate([40,30,80]);
     banner("🔪 MAIS UMA FACA!","Agora você tem "+profile.knives+" na mochila",3000);
@@ -5608,6 +5731,7 @@ function openKnifeSwap(){
       (profile.knives>1?" facas":" faca")+" na mochila.",3);
     updateHUD();return;
   }
+  m.pendingKnife=drop;
   G.mode="knifeswap";
   AudioSys.stopPlayerSteps();AudioSys.stopZombieSteps();
   m.joyX=0;m.joyY=0;
@@ -5626,10 +5750,10 @@ function openKnifeSwap(){
 }
 function chooseKnife(slot){
   const m=G.map;
-  if(G.mode!=="knifeswap"||!m||!m.knife||!m.loadout[slot])return;
+  if(G.mode!=="knifeswap"||!m||!m.pendingKnife||!m.loadout[slot])return;
   const abandoned=m.loadout[slot];
-  const kp=m.knife.mesh.position;
-  clearKnife();
+  const kp=m.pendingKnife.mesh.position;
+  removeKnifeDrop(m.pendingKnife);
   m.loadout[slot]="faca";m.hasKnife=true;m.abandoned=abandoned;
   spawnGroundWeapon(abandoned,kp.x,kp.z,slot,true);
   profile.knives=Math.max(1,profile.knives);profile.knifeWear=12;saveProfile();
@@ -5647,7 +5771,8 @@ function chooseKnife(slot){
 function cancelKnife(){
   const m=G.map;
   if(G.mode!=="knifeswap"||!m)return;
-  if(m.knife)m.knife.needLeave=true; /* só pergunta de novo ao sair e voltar */
+  if(m.pendingKnife)m.pendingKnife.needLeave=true; /* só pergunta de novo ao sair e voltar */
+  m.pendingKnife=null;
   G.mode="game";showScreen("game");
   speakAlways("Você deixou a faca no chão. Ela continua aí se quiser voltar.",2);
   updateHUD();
@@ -5765,8 +5890,8 @@ function updateKnife(dt){
   const m=G.map;if(!m)return;
   updateGroundWeapon(dt);
   const pp=playerPos();
-  if(m.knife){
-    const ky=m.knife,p=ky.mesh.position;
+  for(const ky of (m.knifeDrops||[]).slice()){
+    const p=ky.mesh.position;
     ky.mesh.position.y=Math.sin(G.time*2.6+ky.phase)*0.09;
     ky.mesh.rotation.y+=dt*1.4;
     ky.callT-=dt;
@@ -5778,7 +5903,7 @@ function updateKnife(dt){
     }
     const d=Math.hypot(p.x-pp.x,p.z-pp.z);
     if(ky.needLeave&&d>2.8)ky.needLeave=false;
-    if(d<=1.6&&!ky.needLeave&&G.mode==="game")openKnifeSwap();
+    if(d<=1.6&&!ky.needLeave&&G.mode==="game"){openKnifeSwap(ky);break;}
   }
   if(m.hasKnife&&G.mode==="game"){
     const st=stealthTarget();
@@ -5834,23 +5959,29 @@ function buildFlashPickupMesh(kind){
   label.scale.set(3.1,0.78,1);label.position.y=2.2;grp.add(label);
   return grp;
 }
+function spawnBattery(kind,rare){
+  const m=G.map;if(!m)return null;
+  if(!m.batteries)m.batteries=[];
+  const bp=randomMapPos(kind,1.2,rare?10:7);
+  const bm=buildFlashPickupMesh("bateria");
+  bm.position.set(bp.x,0,bp.z);scene.add(bm);
+  let ba=null;
+  if(AudioSys.ctx){ba=AudioSys.makePanner();ba.setPos(bp.x,1,bp.z);}
+  const drop={mesh:bm,audio:ba,callT:rand(2,4.5),phase:rand(0,TAU),rare:!!rare};
+  m.batteries.push(drop);return drop;
+}
 function spawnFlashItems(kind){
   const m=G.map;m.flashPickup=null;m.batteries=[];
-  /* lanterna escondida + 3 baterias em TODOS os mapas (escuros) */
+  /* lanterna escondida + baterias em TODOS os mapas (escuros) */
   const pos=randomMapPos(kind,1.4,7);
   const mesh=buildFlashPickupMesh("lanterna");
   mesh.position.set(pos.x,0,pos.z);scene.add(mesh);
   let audio=null;
   if(AudioSys.ctx){audio=AudioSys.makePanner();audio.setPos(pos.x,1,pos.z);}
   m.flashPickup={mesh:mesh,audio:audio,callT:rand(1.5,3),phase:rand(0,TAU)};
-  for(let i=0;i<3;i++){
-    const bp=randomMapPos(kind,1.2,7);
-    const bm=buildFlashPickupMesh("bateria");
-    bm.position.set(bp.x,0,bp.z);scene.add(bm);
-    let ba=null;
-    if(AudioSys.ctx){ba=AudioSys.makePanner();ba.setPos(bp.x,1,bp.z);}
-    m.batteries.push({mesh:bm,audio:ba,callT:rand(2,4.5),phase:rand(0,TAU)});
-  }
+  /* 2 baterias no começo; outras aparecem espalhadas durante a
+     partida como drop raro (updateRareDrops), pra nunca ficar sem */
+  for(let i=0;i<2;i++)spawnBattery(kind,false);
 }
 function clearFlashItems(){
   const m=G.map;if(!m)return;
@@ -5950,6 +6081,42 @@ function updateFlashlight(dt){
     if(Math.floor(before)!==Math.floor(profile.flashBattery))saveProfile();
   }
 }
+/* ---------- drops raros durante a partida ----------
+   Faca extra: a cada 45-60s, 30% de chance (teto: 2 facas no chão).
+   Bateria extra: a cada 35-45s, 45% de chance (teto: 3 no chão).
+   Raro de verdade, espalhado pelo mapa e longe do jogador; o som
+   chamando e o deslize para baixo ajudam a achar pelo ouvido. */
+function announceRareDrop(label,pos){
+  const m=G.map,pp=playerPos();
+  const d=Math.hypot(pos.x-pp.x,pos.z-pp.z);
+  if(d>20||G.time-(m.rareDropSayAt||-9)<12)return;
+  m.rareDropSayAt=G.time;
+  banner(label==="faca"?"🔪 DROP RARO!":"🔋 DROP RARO!",
+    label==="faca"?"Uma faca apareceu no mapa":"Uma bateria apareceu no mapa",2800);
+  speakAlways((label==="faca"?"Uma faca apareceu no mapa, ":"Uma bateria apareceu no mapa, ")+
+    relativeDirTo(pos.x,pos.z).say+", "+distanceWord(d)+
+    ". Siga o som chamando.",2);
+}
+function updateRareDrops(dt){
+  const m=G.map;
+  if(!m||isTestRoom()||G.mode!=="game")return;
+  m.rareKnifeT-=dt;
+  if(m.rareKnifeT<=0){
+    m.rareKnifeT=rand(45,60);
+    if((m.knifeDrops||[]).length<2&&Math.random()<0.30){
+      const drop=makeKnifeDrop(m.kind,true);
+      if(drop)announceRareDrop("faca",drop.mesh.position);
+    }
+  }
+  m.rareBatteryT-=dt;
+  if(m.rareBatteryT<=0){
+    m.rareBatteryT=rand(35,45);
+    if((m.batteries||[]).length<3&&Math.random()<0.45){
+      const drop=spawnBattery(m.kind,true);
+      if(drop)announceRareDrop("bateria",drop.mesh.position);
+    }
+  }
+}
 /* giro rápido: empurrar pra frente e puxar pra trás de uma vez */
 function triggerQuickTurn(){
   const m=G.map;
@@ -5978,7 +6145,7 @@ function startMapGame(kind){
   clearZombies();clearPickups();clearDrops();SpeechQ.clear();
   refreshWeaponStats();
   G.mode="game";G.gameMode="mapa";
-  G.hp=100;G.score=0;G.kills=0;G.coinsEarned=0;G.wave=1;
+  G.hp=100;G.score=0;G.kills=0;resetLoot();G.lootResult=null;G.wave=1;
   G.yaw=0;G.yawTarget=0;
   clearMissionKeys();clearKnife();clearGroundWeapon();clearFlashItems();G.map=null;
   const loadout=carriedWeapons();
@@ -5991,7 +6158,9 @@ function startMapGame(kind){
     joyX:0,joyY:0,stepAcc:0,collideT:0,warned:{},lastTapAt:0,
     keysNeeded:def.keys,keysFound:0,keys:[],
     shotTimes:[],running:false,seeWarnAt:-9,noiseWarnAt:-9,
-    loadout:loadout,hasKnife:hasKnife,knife:null,abandoned:abandoned,
+    loadout:loadout,hasKnife:hasKnife,knifeDrops:[],pendingKnife:null,
+    rareKnifeT:rand(45,60),rareBatteryT:rand(35,45),rareDropSayAt:-9,
+    abandoned:abandoned,
     knifeHintAt:-9,stealthWarnAt:-9,stealthInside:false,groundWeapon:null,callAt:-9,
     flashPickup:null,batteries:[],flashOn:false,
     quickTurn:null,quickTurnAt:-9,turnLatch:false,obstacleWarnAt:-9,obstacleWarnLabel:""};
@@ -6031,19 +6200,21 @@ function startMapGame(kind){
     "Os zumbis ficam parados espalhados, mas se virem você ou ouvirem "+
     "barulho de tiro, vão atrás de você. "+
     "A chave faz um som chamando: siga o som e passe por cima pra pegar. "+
-    "Sempre tem uma faca escondida fazendo um som chamando. Com a faca, "+
+    "Sempre tem uma faca escondida fazendo um som chamando, e de vez em "+
+    "quando outra faca aparece como drop raro durante a partida. Com a faca, "+
     "chegue por trás do zumbi sem ser visto e ataque em silêncio. "+
     "Puxe o joystick para cima e para baixo rápido para virar de costas. "+
     "Dois toques rápidos no joystick chamam o zumbi da sua mira; dois toques e segurar gritam para o mais longe. "+
-    "Drop e baú também pegam passando por cima.";
+    "Drop e baú também pegam passando por cima. "+
+    "Moedas, pedaços de arma e de roupa vão para o saque: só ficam seus se sobreviver o tempo todo. Se morrer, perde o saque.";
   if(hasKnife)intro+=" Você entrou com "+profile.knives+
     (profile.knives>1?" facas":" faca")+" da mochila, no lugar da pistola. "+
     "A pistola ficou no chão aqui no início: volte para buscar quando precisar.";
   intro+=profile.flashlight?
     " O mapa está escuro: sua lanterna acende sozinha, a bateria acaba "+
-    "com o uso e tem baterias escondidas para recarregar.":
+    "com o uso e baterias aparecem espalhadas pelo mapa durante a partida, como drop raro, para recarregar.":
     " O mapa está escuro: tem uma lanterna escondida fazendo som "+
-    "chamando, e baterias para recarregar. Sem lanterna, guie-se pelos sons.";
+    "chamando, e baterias aparecem espalhadas durante a partida para recarregar. Sem lanterna, guie-se pelos sons.";
   speakAlways(intro,3);
   if(profile.flashlight&&profile.flashBattery>0)
     G.map.flashOn=true;
@@ -6104,7 +6275,7 @@ function startTestRoom(){
     silencers:JSON.parse(JSON.stringify(profile.silencers||{}))};
   const loadout=carriedWeapons().concat(["faca"]); /* 3 armas + faca */
   G.mode="game";G.gameMode="mapa";
-  G.hp=100;G.score=0;G.kills=0;G.coinsEarned=0;G.wave=1;
+  G.hp=100;G.score=0;G.kills=0;resetLoot();G.lootResult=null;G.wave=1;
   G.yaw=0;G.yawTarget=0;
   G.map={kind:"teste",x:0,z:10,timeLeft:999999,elapsed:0,spawnT:9999,
     endSide:1,joyX:0,joyY:0,stepAcc:0,collideT:0,warned:{},lastTapAt:0,
@@ -6164,13 +6335,15 @@ function mapSummary(title,sayTitle,extraHtml,extraSay){
     `<b>${title}</b><br>`+
     (extraHtml?`<span style="font-size:1.25em">${extraHtml}</span><br>`:"")+
     `🧟 ${G.kills} zumbis mortos • <b>${G.score} pontos</b><br>`+
-    `🪙 ${G.coinsEarned} moedas ganhas • total ${profile.coins}`+
+    (G.lootResult?G.lootResult.html+"<br>":
+      `🪙 ${G.coinsEarned} moedas ganhas • total ${profile.coins}<br>`)+
     (isRecord?"<br>🏆 <b>Novo recorde!</b>":"");
   document.querySelector("#stageclear h2").textContent=title;
   showScreen("stageclear");updateMenuRec();refreshMapSelect();
   speakAlways(sayTitle+(extraSay?" "+extraSay:"")+" "+G.kills+
     " zumbis mortos. "+G.score+" pontos. "+
-    G.coinsEarned+" moedas ganhas. Total "+profile.coins+" moedas."+
+    (G.lootResult?G.lootResult.say+" Total "+profile.coins+" moedas.":
+      G.coinsEarned+" moedas ganhas. Total "+profile.coins+" moedas.")+
     (isRecord?" Novo recorde!":""),3);
 }
 /* ponto bloqueado no mapa atual (mesma regra do movimento) */
@@ -6242,6 +6415,9 @@ function updateMap(dt){
       extraSay="Mas faltou chave: você achou "+m.keysFound+" de "+
         m.keysNeeded+". Não desbloqueou o próximo mapa.";
     }
+    const lootTxt=depositLoot(); /* sobreviveu: saque é do jogador */
+    G.lootResult=lootTxt?{html:"🎒 <b>Você sobreviveu e ficou com o saque: "+
+      lootTxt+"</b>",say:"Você sobreviveu e ficou com o saque: "+lootTxt+"."}:null;
     mapSummary("🏆 VOCÊ SOBREVIVEU!","Tempo acabado! Você sobreviveu no mapa "+
       def.name+".",extraHtml,extraSay);
     return;}
@@ -6380,6 +6556,7 @@ function updateMap(dt){
     if(fl)fl.scale.set(1+Math.sin(G.time*11)*0.12,1+Math.sin(G.time*13.7)*0.18,1);
   }
   updateMissionKeys(dt);
+  updateRareDrops(dt);
   updateKnife(dt);
   updateFlashlight(dt);
   updateDrops(dt);
@@ -6678,6 +6855,9 @@ function shopItemInfo(kind,key){
       equipped:carrying,badge:carrying?"NO TRIO":"",
       say:w.say+". "+w.desc+". Dano "+w.damage+", pente "+w.mag+
         ". Preço "+w.price+" moedas, liberado no teste. "+
+        "Você tem "+weaponParts(key)+" pedaços desta arma. "+
+        "Aprimorar dano, pente, recarga e cadência é aqui na loja, "+
+        "gastando pedaços e moedas, cada nível mais caro. "+
         (carrying?"Já está no seu trio.":"Toque duas vezes para carregar no trio.")};
   }
   if(kind==="outfit"){
@@ -6688,13 +6868,18 @@ function shopItemInfo(kind,key){
         " moedas, liberado no teste. "+
         (using?"Você está jogando com este personagem.":"Toque duas vezes para jogar com este personagem.")};
   }
-  const pc=PIECES[key],lv=pieceLevel(key);
+  const pc=PIECES[key],lv=pieceLevel(key),cost=pieceUpgradeCost(lv);
   const scope=pc.outfit?("Peça específica • "+outfitName(pc.outfit)):"Peça universal";
-  return {name:pc.name,type:scope+" • Nv "+lv+"/3",price:pc.price,art:pieceArt(key),
+  return {name:pc.name,type:scope+" • Nv "+lv+"/3 • 🧩 "+clothParts(key),
+    price:cost?cost.coins:pc.price,art:pieceArt(key),
     equipped:lv>0,badge:lv>0?("Nv "+lv+"/3"):"",
     say:"Peça "+pc.name+", "+scope.toLowerCase()+". "+pc.desc+
-      ". Nível "+lv+" de 3. Preço "+pc.price+" moedas, liberado no teste. "+
-      "Toque duas vezes para melhorar."};
+      ". Nível "+lv+" de 3. Você tem "+clothParts(key)+" pedaços dela. "+
+      (cost?"Para aprimorar ao nível "+(lv+1)+" precisa de "+cost.parts+
+        " pedaços e "+cost.coins+" moedas, cobrados de verdade. "+
+        (upgradeBlockReason(clothParts(key),cost)||"Você já pode aprimorar.")+". "
+        :"Já está no nível máximo. ")+
+      "Toque duas vezes para ver o botão Aprimorar."};
 }
 function shopCardHTML(kind,key){
   const it=shopItemInfo(kind,key);
@@ -6730,11 +6915,19 @@ function renderShopDetail(){
     dd=w.desc+" • "+w.rangeLabel+" alcance • Dano "+w.damage+" • Pente "+w.mag+
       " • Recarga "+w.reload.toFixed(1).replace(".",",")+"s<br>"+
       (carrying?"✓ No seu trio • ":"")+
-      w.price.toLocaleString("pt-BR")+" moedas • liberado no teste, nada é cobrado.";
+      w.price.toLocaleString("pt-BR")+" moedas • carregar liberado no teste.<br>"+
+      "🧩 Você tem <b>"+weaponParts(key)+" pedaços</b> desta arma e <b>"+
+      profile.coins.toLocaleString("pt-BR")+" moedas</b>. Aprimorar "+
+      "<b>cobra pedaços + moedas de verdade</b>, cada nível mais caro.";
     actions=`<button class="act-btn${carrying?" done":""}" data-shop="equip:${key}" aria-label="${carrying?w.name+" já está no seu trio.":"Carregar "+w.say+" no trio."}">${carrying?"✓ NO TRIO":"CARREGAR NO TRIO"}</button>`;
     [["damage","Dano"],["mag","Pente"],["reload","Recarga"],["rate","Cadência"]].forEach(st=>{
-      const lv=upgradeLevel(key,st[0]),price=150+lv*120;
-      actions+=`<button class="act-btn up" data-shop="upgrade:${key}:${st[0]}" aria-label="Aprimorar ${st[1].toLowerCase()} do ${w.name.toLowerCase()}, nível ${lv} de 5. Preço ${price} moedas, liberado no teste.">⬆ ${st[1]} Nv ${lv}/5 • ${price}</button>`;
+      const lv=upgradeLevel(key,st[0]),cost=weaponUpgradeCost(lv);
+      const have=weaponParts(key),reason=upgradeBlockReason(have,cost);
+      if(!cost){
+        actions+=`<button class="act-btn done" disabled aria-label="${st[1]} do ${w.name.toLowerCase()} já está no nível máximo, 5 de 5.">⬆ ${st[1]} Nv 5/5 • MÁXIMO</button>`;
+      }else{
+        actions+=`<button class="act-btn up" data-shop="upgrade:${key}:${st[0]}"${reason?" disabled":""} aria-label="Aprimorar ${st[1].toLowerCase()} do ${w.name.toLowerCase()}, do nível ${lv} para ${lv+1} de 5. Precisa de ${cost.parts} pedaços, você tem ${have}, e ${cost.coins} moedas, você tem ${profile.coins}.${reason?" "+reason+".":" Cobrado de verdade."}">⬆ Aprimorar ${st[1]} Nv ${lv}→${lv+1} • 🧩 ${have}/${cost.parts} • ${cost.coins} moedas${reason?" • "+reason:""}</button>`;
+      }
     });
   }else if(kind==="silencer"){
     const w=WEAPONS[key],sl=silencerOf(key);
@@ -6769,12 +6962,20 @@ function renderShopDetail(){
       " moedas — liberado no teste, nada é cobrado.";
     actions=`<button class="act-btn${using?" done":""}" data-shop="outfit:${key}" aria-label="${using?"Você já está jogando com "+outfitName(key)+".":"Jogar com "+outfitName(key)+"."}">${using?"✓ EQUIPADO":"JOGAR COM ESTE"}</button>`;
   }else{
-    const pc=PIECES[key],lv=pieceLevel(key);
+    const pc=PIECES[key],lv=pieceLevel(key),cost=pieceUpgradeCost(lv);
+    const have=clothParts(key),reason=upgradeBlockReason(have,cost);
     const scope=pc.outfit?("Específica de "+outfitName(pc.outfit)):"Universal: melhora qualquer personagem";
     dn=pc.name;
-    dd=scope+" • "+pc.desc+" • Nível "+lv+"/3<br>Preço "+
-      pc.price.toLocaleString("pt-BR")+" moedas — liberado no teste, nada é cobrado.";
-    actions=`<button class="act-btn${lv>=3?" done":""}" data-shop="piece:${key}" aria-label="${lv>=3?"Peça "+pc.name+" já está no nível máximo.":"Melhorar a peça "+pc.name+", nível "+lv+" de 3. Preço "+pc.price+" moedas, liberado no teste."}">${lv>=3?"NÍVEL MÁXIMO":"MELHORAR • Nv "+lv+"/3"}</button>`;
+    dd=scope+" • "+pc.desc+" • Nível "+lv+"/3<br>"+
+      "🧩 Você tem <b>"+have+" pedaços</b> desta peça e <b>"+
+      profile.coins.toLocaleString("pt-BR")+" moedas</b>."+
+      (cost?"<br>Aprimorar ao nível "+(lv+1)+" custa <b>"+cost.parts+
+        " pedaços + "+cost.coins+" moedas</b>, cobrados de verdade, "+
+        "cada nível mais caro."+(reason?" <b>"+reason+".</b>":"")
+        :"<br>Já está no <b>nível máximo</b>.");
+    actions=cost?
+      `<button class="act-btn up" data-shop="piece:${key}"${reason?" disabled":""} aria-label="Aprimorar a peça ${pc.name}, do nível ${lv} para ${lv+1} de 3. Precisa de ${cost.parts} pedaços, você tem ${have}, e ${cost.coins} moedas, você tem ${profile.coins}.${reason?" "+reason+".":" Cobrado de verdade."}">⬆ Aprimorar • Nv ${lv}→${lv+1} • 🧩 ${have}/${cost.parts} • ${cost.coins} moedas${reason?" • "+reason:""}</button>`
+      :`<button class="act-btn done" disabled aria-label="Peça ${pc.name} já está no nível máximo, 3 de 3.">NÍVEL MÁXIMO • Nv 3/3</button>`;
   }
   $("shopDetail").innerHTML=
     `<div class="detail-info"><div class="dn">${dn}</div><div class="dd">${dd}</div></div>
@@ -6865,12 +7066,22 @@ function shopAction(act){
     const key=parts[1],stat=parts[2];
     shopSel={kind:"weapon",key};
     profile.upgrades[key]=profile.upgrades[key]||{};
-    const lv=upgradeLevel(key,stat);
-    if(lv>=5){shopSay("Já está no nível máximo.");return;}
-    profile.upgrades[key][stat]=lv+1;saveProfile();refreshWeaponStats();
-    renderShop();refocusShopCard();
+    const lv=upgradeLevel(key,stat),cost=weaponUpgradeCost(lv);
     const names={damage:"dano",mag:"pente",reload:"recarga",rate:"cadência"};
-    shopSay(WEAPONS[key].name+": "+names[stat]+" aprimorado, nível "+(lv+1)+" de 5. Liberado no teste.");
+    if(!cost){shopSay("Já está no nível máximo.");return;}
+    const reason=upgradeBlockReason(weaponParts(key),cost);
+    if(reason){renderShop();refocusShopCard();
+      shopSay("Não dá para aprimorar o "+names[stat]+" do "+
+        WEAPONS[key].name.toLowerCase()+" ainda: "+reason.toLowerCase()+
+        ". Precisa de "+cost.parts+" pedaços e "+cost.coins+" moedas.");return;}
+    profile.weaponParts[key]=weaponParts(key)-cost.parts;
+    profile.coins-=cost.coins;
+    profile.upgrades[key][stat]=lv+1;saveProfile();refreshWeaponStats();
+    renderShop();refocusShopCard();updateMenuRec();
+    shopSay(WEAPONS[key].name+": "+names[stat]+" aprimorado para o nível "+
+      (lv+1)+" de 5. Gastou "+cost.parts+" pedaços e "+cost.coins+
+      " moedas. Restam "+weaponParts(key)+" pedaços e "+
+      profile.coins+" moedas.");
   }else if(parts[0]==="outfit"){
     shopSel={kind:"outfit",key:parts[1]};
     profile.outfit=parts[1];saveProfile();refreshWeaponStats();
@@ -6917,11 +7128,20 @@ function shopAction(act){
   }else if(parts[0]==="piece"){
     const key=parts[1];
     shopSel={kind:"piece",key};
-    if(pieceLevel(key)>=3){shopSay("Peça já está no nível máximo.");return;}
-    profile.pieces[key]=pieceLevel(key)+1;saveProfile();refreshWeaponStats();
-    renderShop();refocusShopCard();
-    const pc=PIECES[key];
-    shopSay("Peça "+pc.name+", nível "+profile.pieces[key]+". "+
+    const pc=PIECES[key],lv=pieceLevel(key),cost=pieceUpgradeCost(lv);
+    if(!cost){shopSay("Peça já está no nível máximo.");return;}
+    const reason=upgradeBlockReason(clothParts(key),cost);
+    if(reason){renderShop();refocusShopCard();
+      shopSay("Não dá para aprimorar a peça "+pc.name+" ainda: "+
+        reason.toLowerCase()+". Precisa de "+cost.parts+" pedaços e "+
+        cost.coins+" moedas.");return;}
+    profile.clothParts[key]=clothParts(key)-cost.parts;
+    profile.coins-=cost.coins;
+    profile.pieces[key]=lv+1;saveProfile();refreshWeaponStats();
+    renderShop();refocusShopCard();updateMenuRec();
+    shopSay("Peça "+pc.name+" aprimorada para o nível "+profile.pieces[key]+
+      " de 3. Gastou "+cost.parts+" pedaços e "+cost.coins+" moedas. "+
+      "Restam "+clothParts(key)+" pedaços e "+profile.coins+" moedas. "+
       (pc.outfit?"Específica de "+outfitName(pc.outfit)+".":"Universal, melhora qualquer personagem."));
   }
 }
@@ -7552,9 +7772,11 @@ window.__DC={
     coins:profile.coins,coinsEarned:G.coinsEarned,outfit:profile.outfit,
     loadout:Object.assign({},profile.loadout),carried:carriedWeapons(),
     pieces:Object.assign({},profile.pieces),
+    weaponParts:Object.assign({},profile.weaponParts),
+    clothParts:Object.assign({},profile.clothParts),
     upgrades:JSON.parse(JSON.stringify(profile.upgrades)),
     dropUpgrades:Object.assign({},profile.dropUpgrades),
-    map:G.map?{kind:G.map.kind,x:G.map.x,z:G.map.z,timeLeft:G.map.timeLeft,joyX:G.map.joyX,joyY:G.map.joyY,keysFound:G.map.keysFound,keysNeeded:G.map.keysNeeded,keys:(G.map.keys||[]).map(k=>({x:k.mesh.position.x,z:k.mesh.position.z})),loadout:(G.map.loadout||[]).slice(),hasKnife:!!G.map.hasKnife,knife:G.map.knife?{x:G.map.knife.mesh.position.x,z:G.map.knife.mesh.position.z}:null,quickTurn:!!G.map.quickTurn}:null,
+    map:G.map?{kind:G.map.kind,x:G.map.x,z:G.map.z,timeLeft:G.map.timeLeft,joyX:G.map.joyX,joyY:G.map.joyY,keysFound:G.map.keysFound,keysNeeded:G.map.keysNeeded,keys:(G.map.keys||[]).map(k=>({x:k.mesh.position.x,z:k.mesh.position.z})),loadout:(G.map.loadout||[]).slice(),hasKnife:!!G.map.hasKnife,knife:(()=>{const kd=nearestKnifeDrop();return kd?{x:kd.mesh.position.x,z:kd.mesh.position.z}:null;})(),knifeDrops:(G.map.knifeDrops||[]).length,batteries:(G.map.batteries||[]).length,quickTurn:!!G.map.quickTurn}:null,
     mapUnlock:Object.assign({},mapUnlock),forestNight:forestNight,
     drops:G.drops.map(dr=>({type:dr.type,x:dr.mesh.position.x,z:dr.mesh.position.z})),
     zombies:G.zombies.map(z=>({type:z.type,alley:z.alley,hp:z.hp,maxHp:z.maxHp,
