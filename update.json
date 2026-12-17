@@ -1,7 +1,7 @@
 {
-  "version": 10,
-  "versionName": "0.16.2-sons",
+  "version": 12,
+  "versionName": "0.18-floresta-zumbis",
   "url": "index.html",
-  "sha256": "da5bf02c66dc271efdf3ccb8a135a7177b146d472fca0fdbc53f1c371b31b58c",
-  "notes": "Som novo da pistola (finalzinho do video) e correcao do rifle."
+  "sha256": "5eb6df34501ed299a01d6269d1ff24f74af124865aa84cbd1561e27fdfdd0f77",
+  "notes": "Mapa novo Floresta e sons de zumbi: rosnado alternando, dano e chefao aparecendo."
 }
