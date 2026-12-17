@@ -1,7 +1,7 @@
 {
-  "version": 17,
-  "versionName": "0.23-personagem",
+  "version": 18,
+  "versionName": "0.24-passos",
   "url": "index.html",
-  "sha256": "1c83d090104977f5c98e99704023362f7c6b850cb10b01b7fb38775959b67998",
-  "notes": "Escolha de personagem homem ou mulher nas Configurações: vale para todos os personagens, mesmas características, com gemidos de dano conforme a escolha."
+  "sha256": "271bd87b4d8c6deca737a550f97812f465112cff6f5e2bb26d93fafca1e8bda2",
+  "notes": "Passos do personagem: som de terra/folhas andando na Floresta e som de asfalto andando na Rua Fechada (correndo acelera). Passos dos zumbis perseguindo nos mapas conferidos."
 }
