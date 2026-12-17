@@ -1,7 +1,7 @@
 {
-  "version": 13,
-  "versionName": "0.19-onda-passos",
+  "version": 14,
+  "versionName": "0.20-floresta-derrota",
   "url": "index.html",
-  "sha256": "cd34a764d51365ba67511eec8cdf0e6fa80716f7581a1e0a44a172ebe8b373c1",
-  "notes": "Som novo ao mudar de onda e passos do zumbi andando (corredor acelerado)."
+  "sha256": "242d8ea657ae59d5b3759deeefe339884611d8c005d5f3dad02281a944b71d96",
+  "notes": "Ambiente da floresta, som de derrota e passos novos do zumbi (comeco do audio, sem o finalzinho)."
 }
