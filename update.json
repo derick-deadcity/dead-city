@@ -1,7 +1,7 @@
 {
-  "version": 22,
-  "versionName": "0.28-giro-escuro",
+  "version": 23,
+  "versionName": "0.29-chamar-musica",
   "url": "index.html",
-  "sha256": "4f9c7efd4d23dc576035d2f844417e76130c03ed4bd64ea2521ff230ad5797bf",
-  "notes": "Giro rápido de 180 graus mais fácil (puxe para cima e para baixo rápido), todos os mapas escuros precisando de lanterna (escondida e baterias em todos os mapas), faca garantida em todos os mapas e navegação mais acessível: corredores largos, deslize suave e aviso antes de bater."
+  "sha256": "616d6986c9589509895022af7a945fdb63ca63da92c574d5650590a65bbdfc1a",
+  "notes": "Chamar zumbi no furtivo: dois toques rápidos no joystick chamam o zumbi da mira, dois toques e segurar gritam para o mais longe (áudios do Gael, homem/mulher). Música de fundo nos menus com liga/desliga nas Configurações. Arma abandonada pela faca fica no chão onde foi deixada e dá para voltar e pegar de volta."
 }
