@@ -1,7 +1,7 @@
 {
-  "version": 12,
-  "versionName": "0.18-floresta-zumbis",
+  "version": 13,
+  "versionName": "0.19-onda-passos",
   "url": "index.html",
-  "sha256": "5eb6df34501ed299a01d6269d1ff24f74af124865aa84cbd1561e27fdfdd0f77",
-  "notes": "Mapa novo Floresta e sons de zumbi: rosnado alternando, dano e chefao aparecendo."
+  "sha256": "cd34a764d51365ba67511eec8cdf0e6fa80716f7581a1e0a44a172ebe8b373c1",
+  "notes": "Som novo ao mudar de onda e passos do zumbi andando (corredor acelerado)."
 }
