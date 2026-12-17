@@ -21,9 +21,9 @@
   #menu h1 .red{color:#d92b2b}
   #menu .sub{margin-top:1.6vh;font-size:3.4vh;color:#b9c4d8;line-height:1.35}
   #menu .rec{margin-top:2.2vh;font-size:3vh;color:#ffd27a;font-weight:700}
-  #menu .right{display:flex;flex-direction:column;gap:1.05vh;width:38vw;max-width:400px}
-  #menu .btn{font-size:3.25vh;padding:1.25vh 2.2vw}
-  #menu .btn small{font-size:2.15vh}
+  #menu .right{display:flex;flex-direction:column;gap:.8vh;width:38vw;max-width:400px}
+  #menu .btn{font-size:2.85vh;padding:1vh 2.2vw}
+  #menu .btn small{font-size:1.9vh}
   .btn{appearance:none;border:2px solid rgba(255,255,255,.28);border-radius:14px;
     background:linear-gradient(180deg,rgba(28,34,52,.92),rgba(14,18,30,.94));
     color:#f2f4f8;font-size:3.9vh;font-weight:800;padding:1.9vh 2.6vw;text-align:left;
@@ -318,6 +318,27 @@
   #speedRange{width:30vh;max-width:34vw;height:5vh;accent-color:#d92b2b;cursor:pointer}
   #speedVal{font-size:4vh;font-weight:900;color:#ffd27a;min-width:11vh;text-align:center}
   #settings .backbtn{width:100%;text-align:center;margin-top:2.4vh}
+  /* ---------- PERSONAGEM (tela separada do menu) ---------- */
+  #character{align-items:center;justify-content:center;background:rgba(4,6,12,.8);padding:3vh 5vw;z-index:13}
+  #character .card{background:rgba(12,16,28,.97);border:2px solid rgba(255,255,255,.22);
+    border-radius:18px;padding:2.6vh 3.4vw;width:min(920px,96vw);max-height:94vh;overflow-y:auto}
+  #character h2{font-size:4.8vh;margin-bottom:.6vh}
+  #character .char-sub{font-size:2.5vh;color:#9fb0ca;line-height:1.35;margin-bottom:1.8vh}
+  .gender-row{display:flex;gap:1.2vw;margin-bottom:2vh}
+  .gender-opt{flex:1;text-align:center;font-size:3.4vh;padding:1.5vh 1vw}
+  .gender-opt.selected{border-color:#ffd21f;outline:3px solid rgba(255,210,31,.7);
+    background:linear-gradient(180deg,rgba(122,22,22,.94),rgba(74,12,12,.96))}
+  .char-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1vw;height:44vh;min-height:0}
+  #character .backbtn{width:100%;text-align:center;margin-top:2.2vh}
+  @media (orientation:portrait){
+    #character h2{font-size:3.2vh}
+    #character .char-sub{font-size:1.9vh}
+    .gender-opt{font-size:2.4vh}
+    .char-grid{height:38vh}
+    .char-grid .card-item .nm{font-size:1.9vh}
+    .char-grid .card-item .tp{font-size:1.5vh}
+    .char-grid .card-item .price{font-size:2vh}
+  }
   body.training #lifeTop,body.training #carousel,body.training #hudTL,
   body.training #pauseBtn{display:none}
   #rotateHint{display:none}
@@ -333,9 +354,9 @@
     #menu h1 br{display:none}
     #menu .sub{margin-top:.8vh;font-size:1.9vh}
     #menu .rec{margin-top:.8vh;font-size:1.8vh}
-    #menu .right{width:100%;max-width:420px;gap:.8vh}
-    #menu .btn{font-size:2.4vh;padding:.95vh 4vw}
-    #menu .btn small{font-size:1.7vh}
+    #menu .right{width:100%;max-width:420px;gap:.7vh}
+    #menu .btn{font-size:2.2vh;padding:.85vh 4vw}
+    #menu .btn small{font-size:1.6vh}
     .btn{font-size:2.5vh;padding:1.5vh 4vw}
     .btn small{font-size:1.8vh}
     #howto .card{overflow-y:auto}
@@ -425,9 +446,10 @@
     <button class="btn" data-act="infinito" aria-label="Ondas sem fim. Sobreviva o máximo e bata o recorde.">♾️ Ondas sem fim<small>Sobreviva e bata o recorde</small></button>
     <button class="btn primary" data-act="mapa" aria-label="Mapa. Missão das chaves: ache as chaves escondidas e sobreviva três minutos para desbloquear o próximo mapa. Os zumbis ficam parados, mas se virem você ou ouvirem barulho, vão atrás de você.">🗺️ Mapa<small>Missão das chaves • 3 minutos</small></button>
     <button class="btn" data-act="shop" aria-label="Loja. Só no menu inicial. Escolha o rifle, a metralhadora e a pistola que vai carregar, aprimore armas, escolha o personagem e as peças. Tudo liberado para testar, com os preços aparecendo.">🛒 Loja<small>Armas • roupas • peças • moedas</small></button>
+    <button class="btn" data-act="character" aria-label="Personagem. Escolha jogar com homem ou com mulher e a skin: Sobrevivente, Militar ou Motoqueiro. Mesmas características e preços.">🧑 Personagem<small>Homem ou mulher • skin</small></button>
     <button class="btn" data-act="train" aria-label="Treino de sons. Aprenda a virar para o lado que a voz falar: na sua esquerda, na sua direita, na sua frente ou atrás de você.">🎧 Treino de sons<small>Esquerda, direita, frente, atrás</small></button>
     <button class="btn" data-act="howto" aria-label="Como jogar. Controles e dicas.">❓ Como jogar<small>Controles e dicas</small></button>
-    <button class="btn" data-act="settings" aria-label="Configurações. Personagem homem ou mulher, voz de ajuda e velocidade da fala.">⚙️ Configurações<small>Personagem • voz de ajuda • fala</small></button>
+    <button class="btn" data-act="settings" aria-label="Configurações. Voz de ajuda e velocidade da fala. Personagem homem ou mulher e skin ficam no botão Personagem do menu.">⚙️ Configurações<small>Voz de ajuda • fala</small></button>
   </div>
 </div>
 
@@ -458,7 +480,7 @@
       <li>🎁 <b>Drops no mapa:</b> zumbi morto pode deixar <b>melhoria de arma pra sempre</b>, <b>vida</b>, <b>moedas</b>, <b>peça de roupa</b> ou um <b>baú</b> raro. Cada um tem som chamando e a voz fala o lado. Vida, moedas, melhoria e peça pega <b>passando por cima</b>. O <b>baú</b> também pega <b>passando por cima</b>. No mapa, os <b>zumbis ficam parados</b> espalhados pela rua e <b>só atacam se você esbarrar neles</b> — ouça o sonar e a voz para achar cada um.</li>
       <li>🛒 <b>Loja só no menu inicial:</b> vitrine com <b>DESTAQUES</b> e <b>ITENS DO DIA</b> em cartões coloridos por raridade, abas <b>LOJA, ARMAS, PERSONAGENS e PEÇAS</b> e suas moedas no canto. Toque num cartão pra ver os detalhes embaixo; com o leitor do seu celular, deslize pra ouvir e toque duas vezes pra escolher. você carrega <b>só 3 armas</b> — um rifle, uma metralhadora e uma pistola — escolhidas na loja entre opções melhores. São 2 rifles, 2 metralhadoras e 3 pistolas, <b>tudo liberado pra testar</b> com preço aparecendo. O carrossel é <b>infinito</b> em todos os modos: deslizando pra qualquer lado sempre tem arma, do rifle chega na pistola e da pistola volta. Na loja também aprimora dano, pente, recarga e cadência, escolhe a roupa — <b>Sobrevivente, Militar ou Motoqueiro</b> — e as peças: <b>específicas</b> de cada roupa e <b>universais</b> (botas, luvas, joelheira) que melhoram qualquer roupa.</li>
       <li>🎵 <b>Gemidos pra dar medo e música tensa</b> durante o jogo: a música acelera com zumbi perto e pesa com a vida baixa, sempre abaixando quando a voz fala, pra não cobrir voz nem sonar.</li>
-      <li>⚙️ Em <b>Configurações</b>: <b>personagem homem ou mulher</b> (vale para todos, mesmas características), <b>voz de ajuda</b> liga/desliga (a voz que avisa os lados dentro do jogo) e <b>velocidade da fala</b>. Os menus quem lê é o <b>leitor de tela do seu celular</b>, se estiver ligado.</li>
+      <li>🧑 No botão <b>Personagem</b> do menu: escolha <b>homem ou mulher</b> e a <b>skin</b> (Sobrevivente, Militar ou Motoqueiro), com as mesmas características e preços. Em <b>Configurações</b>: <b>voz de ajuda</b> liga/desliga (a voz que avisa os lados dentro do jogo) e <b>velocidade da fala</b>. Os menus quem lê é o <b>leitor de tela do seu celular</b>, se estiver ligado.</li>
     </ul>
     <button class="btn primary" data-act="back" aria-label="Voltar ao menu">Voltar</button>
   </div>
@@ -483,6 +505,19 @@
   <div class="shop-detail" id="shopDetail"></div>
 </div>
 
+<div id="character" class="screen">
+  <div class="card">
+    <h2>🧑 Personagem</h2>
+    <p class="char-sub">Escolha <b>homem ou mulher</b> e a <b>skin</b>. A escolha vale para todos os personagens, com as mesmas características e preços — muda o nome, a aparência e o gemido de dano.</p>
+    <div class="gender-row" role="group" aria-label="Jogar com homem ou com mulher">
+      <button class="btn gender-opt" id="genderMulherBtn" data-act="gender-mulher" aria-pressed="true">👩 Mulher<small id="genderMulherSub"></small></button>
+      <button class="btn gender-opt" id="genderHomemBtn" data-act="gender-homem" aria-pressed="false">👨 Homem<small id="genderHomemSub"></small></button>
+    </div>
+    <div class="char-grid" id="charGrid" role="group" aria-label="Escolher a skin do personagem"></div>
+    <button class="btn primary backbtn" data-act="back" aria-label="Voltar ao menu">Voltar</button>
+  </div>
+</div>
+
 <div id="settings" class="screen">
   <div class="card">
     <h2>⚙️ Configurações</h2>
@@ -493,7 +528,7 @@
     </div>
     <div class="setrow">
       <div class="info"><div class="name">🧑 Personagem</div>
-        <div class="desc">Jogar com homem ou com mulher. Vale para todos os personagens (sobrevivente, militar e motoqueiro), com as mesmas características, preços e o que você já comprou. Muda o nome, a aparência na loja e o gemido de dano.</div></div>
+        <div class="desc">Jogar com homem ou com mulher. Vale para todos os personagens, com as mesmas características e preços. A escolha completa, com a skin, fica no botão Personagem do menu principal — aqui é o mesmo ajuste.</div></div>
       <button class="btn toggle" data-act="gender" id="genderBtn">Personagem: <span class="state" id="genderState">mulher</span></button>
     </div>
     <div class="setrow">
@@ -3092,7 +3127,7 @@ function switchAlley(dir){
   updateAlleyHud();
 }
 function showScreen(id){
-  ["menu","howto","hud","train","pause","gameover","stageclear","settings","shop","mapselect","knifeswap"].forEach(s=>{
+  ["menu","howto","hud","train","pause","gameover","stageclear","settings","shop","mapselect","knifeswap","character"].forEach(s=>{
     $(s).classList.toggle("on",s===id);
   });
   if(id==="game"||id==="train")$("hud").classList.add("on");
@@ -5559,6 +5594,53 @@ function shopAction(act){
       (pc.outfit?"Específica de "+outfitName(pc.outfit)+".":"Universal, melhora qualquer personagem."));
   }
 }
+/* ---------- tela Personagem: homem/mulher + skin (separada das Configurações) ---------- */
+function renderCharacter(){
+  const fem=profile.gender==="mulher",cur=OUTFITS[profile.outfit]||OUTFITS.sobrevivente;
+  const mb=$("genderMulherBtn"),hb=$("genderHomemBtn");
+  mb.classList.toggle("selected",fem);hb.classList.toggle("selected",!fem);
+  mb.setAttribute("aria-pressed",fem?"true":"false");
+  hb.setAttribute("aria-pressed",fem?"false":"true");
+  $("genderMulherSub").textContent=cur.nameF;
+  $("genderHomemSub").textContent=cur.name;
+  mb.setAttribute("aria-label","Jogar com mulher. "+cur.nameF+"."+
+    (fem?" Selecionado.":" Toque duas vezes para escolher.")+
+    " Vale para todos os personagens, com as mesmas características e preços.");
+  hb.setAttribute("aria-label","Jogar com homem. "+cur.name+"."+
+    (fem?" Toque duas vezes para escolher.":" Selecionado.")+
+    " Vale para todos os personagens, com as mesmas características e preços.");
+  $("charGrid").innerHTML=Object.keys(OUTFITS).map(key=>{
+    const o=OUTFITS[key],using=profile.outfit===key;
+    const price=o.price>0?o.price.toLocaleString("pt-BR")+" moedas, liberado no teste":"Grátis";
+    return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${using?" equipped":""}" data-char="${key}" aria-label="Skin ${outfitName(key)}. ${o.desc}. ${price}.${using?" Você está jogando com este personagem.":" Toque duas vezes para jogar com este personagem."}">
+      ${using?'<span class="badge-eq">EQUIPADO</span>':""}
+      <span class="art">${outfitArt(key)}</span>
+      <span class="meta"><span class="nm">${outfitName(key)}</span><br><span class="tp">${o.desc}</span></span>
+      <span class="price">${coinSVG()}${o.price.toLocaleString("pt-BR")}</span>
+    </button>`;
+  }).join("");
+  document.querySelectorAll("#charGrid [data-char]").forEach(btn=>{
+    btn.addEventListener("pointerdown",unlockAudio);
+    btn.addEventListener("click",()=>{
+      AudioSys.init();AudioSys.uiClick();
+      const key=btn.dataset.char;
+      profile.outfit=key;saveProfile();refreshWeaponStats();
+      renderCharacter();updateMenuRec();updateSettingsUI();
+      const msg="Personagem escolhido: "+outfitName(key)+". "+OUTFITS[key].desc+".";
+      speakSetting(msg);toast(msg);
+      if(talkBackOn()){
+        const el=document.querySelector('#charGrid [data-char="'+key+'"]');
+        if(el)el.focus({preventScroll:true});
+      }
+    });
+  });
+}
+function setGender(g){
+  if(profile.gender!==g){profile.gender=g;saveProfile();}
+  updateSettingsUI();updateMenuRec();renderCharacter();
+  const msg="Personagem: "+profile.gender+". "+outfitName(profile.outfit)+".";
+  speakSetting(msg);toast(msg);
+}
 function openShop(){
   G.mode="shop";shopTab="loja";shopSel={kind:"outfit",key:profile.outfit};
   renderShop();showScreen("shop");
@@ -5846,6 +5928,9 @@ function menuAction(act){
     else startGame("mapa","floresta");
   }
   else if(act==="shop")openShop();
+  else if(act==="character"){G.mode="character";renderCharacter();showScreen("character");}
+  else if(act==="gender-mulher")setGender("mulher");
+  else if(act==="gender-homem")setGender("homem");
   else if(act==="train")startTraining();
   else if(act==="howto"){G.mode="howto";showScreen("howto");}
   else if(act==="settings"){
@@ -5866,7 +5951,7 @@ function menuAction(act){
   }
   else if(act==="gender"){
     profile.gender=profile.gender==="mulher"?"homem":"mulher";
-    saveProfile();updateSettingsUI();updateMenuRec();
+    saveProfile();updateSettingsUI();updateMenuRec();renderCharacter();
     const msg="Personagem: "+profile.gender+". "+outfitName(profile.outfit)+".";
     speakSetting(msg);toast(msg);
   }
@@ -5910,7 +5995,7 @@ function animate(nowMs){
   /* câmera: mira travada na horizontal, sem olhar para cima/baixo */
   camera.rotation.order="YXZ";
   camera.rotation.x=0;camera.rotation.z=0;
-  if(G.mode==="menu"||G.mode==="howto"||G.mode==="shop"||G.mode==="mapselect"||G.mode==="over"||G.mode==="stageclear"||
+  if(G.mode==="menu"||G.mode==="howto"||G.mode==="shop"||G.mode==="character"||G.mode==="mapselect"||G.mode==="over"||G.mode==="stageclear"||
      (G.mode==="settings"&&G.settingsReturn!=="pause")){
     menuYaw+=dt*0.055;
     camera.rotation.y=menuYaw;

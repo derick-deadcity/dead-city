@@ -1,7 +1,7 @@
 {
-  "version": 19,
-  "versionName": "0.25-faca-giro",
+  "version": 20,
+  "versionName": "0.26-personagem-menu",
   "url": "index.html",
-  "sha256": "0bcdafd08f95593d5633259c747119c8d8bc3079a9729e837bc5e29052a01d8b",
-  "notes": "Giro rápido no joystick dos mapas (frente e puxar pra trás gira para as costas). Faca furtiva escondida nos mapas: abandone uma arma para pegar, ataque silencioso por trás com as facadas do Gael alternando. Moedas com som de saquinho; zíper só para equipamento e roupa."
+  "sha256": "d4efd32de187fd5267e4982e0e48499ca6c23e2eba43c5187b55b3eafd59dcb8",
+  "notes": "Botão Personagem separado no menu principal: escolha homem ou mulher e a skin (Sobrevivente, Militar, Motoqueiro) numa tela própria, com as mesmas características e preços."
 }
