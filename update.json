@@ -1,7 +1,7 @@
 {
-  "version": 18,
-  "versionName": "0.24-passos",
+  "version": 19,
+  "versionName": "0.25-faca-giro",
   "url": "index.html",
-  "sha256": "271bd87b4d8c6deca737a550f97812f465112cff6f5e2bb26d93fafca1e8bda2",
-  "notes": "Passos do personagem: som de terra/folhas andando na Floresta e som de asfalto andando na Rua Fechada (correndo acelera). Passos dos zumbis perseguindo nos mapas conferidos."
+  "sha256": "0bcdafd08f95593d5633259c747119c8d8bc3079a9729e837bc5e29052a01d8b",
+  "notes": "Giro rápido no joystick dos mapas (frente e puxar pra trás gira para as costas). Faca furtiva escondida nos mapas: abandone uma arma para pegar, ataque silencioso por trás com as facadas do Gael alternando. Moedas com som de saquinho; zíper só para equipamento e roupa."
 }
