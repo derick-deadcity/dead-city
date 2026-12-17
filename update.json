@@ -1,7 +1,7 @@
 {
-  "version": 20,
-  "versionName": "0.26-personagem-menu",
+  "version": 21,
+  "versionName": "0.27-silenciador-faca-lanterna",
   "url": "index.html",
-  "sha256": "d4efd32de187fd5267e4982e0e48499ca6c23e2eba43c5187b55b3eafd59dcb8",
-  "notes": "Botão Personagem separado no menu principal: escolha homem ou mulher e a skin (Sobrevivente, Militar, Motoqueiro) numa tela própria, com as mesmas características e preços."
+  "sha256": "0ee3f203921fe8abb26842ab57b117ceeb54b29f856b776b2e1241f9acfd48a0",
+  "notes": "Silenciadores por arma na loja (comum 30 mil quebra em 60 tiros, premium 60 mil vitalício), faca acumulável até 3 que quebra em 12 golpes, lanterna com bateria na floresta e 5 mapas novos em cadeia: Supermercado, Hospital, Fábrica, Escola e Shopping, cada um pedindo mais chaves."
 }
