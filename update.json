@@ -1,7 +1,7 @@
 {
-  "version": 24,
-  "versionName": "0.30-correcoes",
+  "version": 25,
+  "versionName": "0.31-testar-personagem",
   "url": "index.html",
-  "sha256": "d8ebef352c936e576b661fc2e9102446fa775af8d5ed00825a285024dfb00f6e",
-  "notes": "Correções: giro de 180 e chamar zumbi mais fáceis de ativar, mapas bem mais escuros (lanterna necessária), faca e lanterna garantidas em todo mapa, música do menu mais audível e versão visível no menu."
+  "sha256": "3cd64cf61a8cb28ce6b05830b958392cf1742a0681da04b3d29452e799de68b9",
+  "notes": "Botão Testar personagem na tela Personagem: sala vazia e segura, sem zumbis e sem tempo, com alvo para testar avançar, voltar, girar, giro de 180 graus, chamada baixa, grito alto, tiro, facada, recarga, troca de arma e lanterna. A voz confirma cada comando e a lista ganha check. Nada é gasto do perfil."
 }

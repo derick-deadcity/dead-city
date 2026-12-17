@@ -349,6 +349,22 @@
   }
   body.training #lifeTop,body.training #carousel,body.training #hudTL,
   body.training #pauseBtn{display:none}
+  /* sala de teste do personagem: lista de comandos + voltar ao menu */
+  #testPanel{display:none;position:absolute;left:2vw;top:17vh;width:min(33vw,320px);
+    background:rgba(6,9,16,.62);border:1.5px solid rgba(255,210,122,.65);
+    border-radius:14px;padding:1.4vh 1.6vw;pointer-events:none;text-shadow:0 1px 3px #000}
+  body.testroom #testPanel{display:block}
+  body.testroom #pauseBtn,body.testroom #lifeTop{display:none}
+  #testPanel .tp-title{font-size:2.7vh;font-weight:900;color:#ffd27a}
+  #testList{list-style:none;margin-top:.6vh}
+  #testList li{font-size:2.3vh;font-weight:700;color:#cfd8e8;line-height:1.45}
+  #testList li.done{color:#7ed321}
+  #testBackBtn{display:none;position:absolute;right:2vw;top:calc(env(safe-area-inset-top,0px) + 1.4vh);
+    pointer-events:auto;padding:1.8vh 2.2vw;border-radius:14px;cursor:pointer;
+    background:rgba(20,60,30,.9);border:2.5px solid #7ed321;color:#eaffea;
+    font-size:3vh;font-weight:900;font-family:inherit;text-shadow:0 1px 4px #000}
+  body.testroom #testBackBtn{display:block}
+  #character .testbtn{width:100%;text-align:center;margin-top:2.2vh}
   #rotateHint{display:none}
   @media (orientation:portrait){
     #rotateHint{display:block;position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);
@@ -385,6 +401,10 @@
     #hudTL{top:calc(env(safe-area-inset-top,0px) + 21.5vh)}
     #hudTL .wave{font-size:2.4vh}#hudTL .score{font-size:2vh}#hudTL .left{font-size:1.9vh}
     #pauseBtn{width:6.5vh;height:6.5vh;font-size:2.8vh;top:calc(env(safe-area-inset-top,0px) + 6.2vh)}
+    #testPanel{top:32vh;width:46vw}
+    #testPanel .tp-title{font-size:2vh}
+    #testList li{font-size:1.8vh}
+    #testBackBtn{font-size:2.4vh;top:calc(env(safe-area-inset-top,0px) + 6.2vh)}
     #dirBanner{top:calc(env(safe-area-inset-top,0px) + 13.5vh)}
     #banner{font-size:11vw;white-space:normal;width:94vw}
     #banner small{font-size:4.6vw}
@@ -433,6 +453,11 @@
   <div id="banner" aria-hidden="true"></div>
   <button id="pauseBtn" aria-label="Pausar">❚❚</button>
   <button id="flashBtn" aria-label="Lanterna desligada. Toque para ligar.">🔦 Lanterna</button>
+  <div id="testPanel" aria-hidden="true">
+    <div class="tp-title">🧪 Testar comandos <span id="testCount"></span></div>
+    <ul id="testList"></ul>
+  </div>
+  <button id="testBackBtn" aria-label="Voltar ao menu. Sair da sala de teste sem gastar nada.">⬅ Voltar ao menu</button>
 </div>
 
 <div id="train" class="screen">
@@ -498,6 +523,7 @@
       <li>🎁 <b>Drops no mapa:</b> zumbi morto pode deixar <b>melhoria de arma pra sempre</b>, <b>vida</b>, <b>moedas</b>, <b>peça de roupa</b> ou um <b>baú</b> raro. Cada um tem som chamando e a voz fala o lado. Vida, moedas, melhoria e peça pega <b>passando por cima</b>. O <b>baú</b> também pega <b>passando por cima</b>. No mapa, os <b>zumbis ficam parados</b> espalhados pela rua e <b>só atacam se você esbarrar neles</b> — ouça o sonar e a voz para achar cada um.</li>
       <li>🛒 <b>Loja só no menu inicial:</b> vitrine com <b>DESTAQUES</b> e <b>ITENS DO DIA</b> em cartões coloridos por raridade, abas <b>LOJA, ARMAS, PERSONAGENS e PEÇAS</b> e suas moedas no canto. Toque num cartão pra ver os detalhes embaixo; com o leitor do seu celular, deslize pra ouvir e toque duas vezes pra escolher. você carrega <b>só 3 armas</b> — um rifle, uma metralhadora e uma pistola — escolhidas na loja entre opções melhores. São 2 rifles, 2 metralhadoras e 3 pistolas, <b>tudo liberado pra testar</b> com preço aparecendo. O carrossel é <b>infinito</b> em todos os modos: deslizando pra qualquer lado sempre tem arma, do rifle chega na pistola e da pistola volta. Na loja também aprimora dano, pente, recarga e cadência, escolhe a roupa — <b>Sobrevivente, Militar ou Motoqueiro</b> — e as peças: <b>específicas</b> de cada roupa e <b>universais</b> (botas, luvas, joelheira) que melhoram qualquer roupa.</li>
       <li>🎵 <b>Gemidos pra dar medo e música tensa</b> durante o jogo: a música acelera com zumbi perto e pesa com a vida baixa, sempre abaixando quando a voz fala, pra não cobrir voz nem sonar.</li>
+      <li>🧪 <b>Testar personagem:</b> na tela <b>Personagem</b>, o botão <b>▶ Testar personagem</b> abre uma <b>sala vazia e segura</b> (sem zumbis, sem tempo, sem gastar munição, faca nem bateria) com um <b>alvo</b> para testar <b>avançar, voltar, girar, giro de 180°, chamar, gritar, atirar, facada, recarregar, trocar de arma e lanterna</b>. A voz confirma cada comando testado e a lista na tela ganha <b>✓</b>. Depois é só apertar <b>Voltar ao menu</b>.</li>
       <li>🧑 No botão <b>Personagem</b> do menu: escolha <b>homem ou mulher</b> e a <b>skin</b> (Sobrevivente, Militar ou Motoqueiro), com as mesmas características e preços. Em <b>Configurações</b>: <b>voz de ajuda</b> liga/desliga (a voz que avisa os lados dentro do jogo) e <b>velocidade da fala</b>. Os menus quem lê é o <b>leitor de tela do seu celular</b>, se estiver ligado.</li>
     </ul>
     <button class="btn primary" data-act="back" aria-label="Voltar ao menu">Voltar</button>
@@ -532,6 +558,7 @@
       <button class="btn gender-opt" id="genderHomemBtn" data-act="gender-homem" aria-pressed="false">👨 Homem<small id="genderHomemSub"></small></button>
     </div>
     <div class="char-grid" id="charGrid" role="group" aria-label="Escolher a skin do personagem"></div>
+    <button class="btn primary testbtn" data-act="test-character" aria-label="Testar personagem. Abre uma sala vazia e segura, sem zumbis e sem tempo, para testar os comandos: avançar, voltar, girar, giro de cento e oitenta graus, chamar, gritar, atirar, recarregar e trocar de arma. Não gasta munição, faca nem bateria.">▶ Testar personagem<small>Sala vazia • testar todos os comandos</small></button>
     <button class="btn primary backbtn" data-act="back" aria-label="Voltar ao menu">Voltar</button>
   </div>
 </div>
@@ -3209,6 +3236,9 @@ function refreshDirBanner(force){
     text=rel.arrow+" "+ZNAMES[z.type].toUpperCase()+" "+rel.banner+
       " · "+band.label;
     urgent=band.id==="curto"||(rel.id!=="frente"&&d<11);
+  }else if(isTestRoom()){
+    const rel=relativeDirTo(0,-8);
+    text="🧪 SALA DE TESTE • 🎯 ALVO "+rel.banner;
   }else if(G.gameMode==="mapa"&&G.drops.length){
     const dr=G.drops[0],rel=relativeDirTo(dr.mesh.position.x,dr.mesh.position.z);
     text=rel.arrow+" "+dropLabel(dr.type)+" "+rel.banner;
@@ -3278,9 +3308,12 @@ function switchAlley(dir){
   updateAlleyHud();
 }
 setInterval(()=>{if(AudioSys._menuWanted&&AudioSys.ctx&&!AudioSys._menuSrc)AudioSys.menuMusic(true);},1500);
+function isTestRoom(){return !!(G.map&&G.map.kind==="teste");}
 function refreshMenuMusic(screenId){
   const menus=["menu","howto","shop","character","mapselect","gameover","stageclear"];
-  const on=profile.menuMusic&&(menus.indexOf(screenId)>=0||
+  /* na sala de teste a música do menu CONTINUA (ambiente calmo de
+     treino, sem a música tensa da partida) */
+  const on=profile.menuMusic&&(menus.indexOf(screenId)>=0||isTestRoom()||
     (screenId==="settings"&&G.settingsReturn!=="pause"));
   AudioSys.menuMusic(on);
 }
@@ -3296,7 +3329,7 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • ${outfitName(profile.outfit)}<br>Versão 0.30-correcoes`;
+    `🪙 ${profile.coins} moedas • ${outfitName(profile.outfit)}<br>Versão 0.31-testar-personagem`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -3332,8 +3365,14 @@ function banner(main,sub,ms){
   banner._t=setTimeout(()=>b.style.opacity=0,ms||2400);
 }
 function updateCarousel(){
-  const order=carriedWeapons();
-  const sel=Math.max(0,order.indexOf(G.weapon));
+  const all=carriedWeapons();
+  /* sala de teste: 4 itens (3 armas + faca) numa janela de 3 bolinhas
+     centrada na arma em uso; nos outros modos são sempre 3 */
+  const selAll=Math.max(0,all.indexOf(G.weapon));
+  const order=all.length>3?
+    [all[(selAll+all.length-1)%all.length],all[selAll],
+     all[(selAll+1)%all.length]]:all;
+  const sel=all.length>3?1:selAll;
   document.querySelectorAll("#carousel .wslot").forEach((el,slotIdx)=>{
     const key=order[slotIdx],w=WEAPONS[key];
     el.dataset.weapon=key;
@@ -3362,7 +3401,12 @@ function cycleWeapon(dir){
   return true;
 }
 function updateHUD(){
-  if(G.gameMode==="mapa"&&G.map){
+  if(isTestRoom()){
+    const done=Object.keys(G.map.testDone||{}).length;
+    $("hudWave").textContent="🧪 SALA DE TESTE";
+    $("hudScore").textContent=outfitName(profile.outfit)+" • sem zumbis, sem tempo";
+    $("hudLeft").textContent="✓ "+done+" de "+TEST_COMMANDS.length+" comandos testados";
+  }else if(G.gameMode==="mapa"&&G.map){
     const t=Math.max(0,Math.ceil(G.map.timeLeft));
     const def=MAP_DEFS[G.map.kind];
     $("hudWave").textContent=def.emoji+" "+def.name.toUpperCase()+
@@ -3383,23 +3427,30 @@ function updateHUD(){
   const w=WEAPONS[G.weapon];
   const am=$("hudAmmo"),rv=$("hudReserve");
   if(G.weapon==="faca"){
-    $("hudWeapon").textContent="🔪 FURTIVO • FACA ×"+profile.knives;
-    am.textContent=profile.knifeWear;am.classList.toggle("low",profile.knifeWear<=3);
-    rv.textContent="golpes nesta faca";rv.classList.remove("empty");
+    if(isTestRoom()){
+      $("hudWeapon").textContent="🔪 FURTIVO • FACA (teste)";
+      am.textContent="∞";am.classList.remove("low");
+      rv.textContent="não quebra na sala de teste";rv.classList.remove("empty");
+    }else{
+      $("hudWeapon").textContent="🔪 FURTIVO • FACA ×"+profile.knives;
+      am.textContent=profile.knifeWear;am.classList.toggle("low",profile.knifeWear<=3);
+      rv.textContent="golpes nesta faca";rv.classList.remove("empty");
+    }
   }else{
     $("hudWeapon").textContent=w.rangeLabel+" • "+w.name+
       (silencerActive(G.weapon)?" 🔇":"")+(G.reloading>0?" • recarregando":"");
     am.textContent=G.ammo[G.weapon];
     am.classList.toggle("low",G.ammo[G.weapon]<=2);
-    rv.textContent="reserva "+G.reserve[G.weapon];
-    rv.classList.toggle("empty",G.reserve[G.weapon]<=0);
+    rv.textContent=isTestRoom()?"reserva ∞ (teste)":"reserva "+G.reserve[G.weapon];
+    rv.classList.toggle("empty",!isTestRoom()&&G.reserve[G.weapon]<=0);
   }
   const fb=$("flashBtn");
   if(fb){
-    const show=G.gameMode==="mapa"&&!!G.map&&profile.flashlight;
+    const show=G.gameMode==="mapa"&&!!G.map&&(profile.flashlight||isTestRoom());
     fb.style.display=show?"block":"none";
     if(show){
-      const on=!!G.map.flashOn,pct=Math.round(profile.flashBattery);
+      const on=!!G.map.flashOn,
+        pct=isTestRoom()?100:Math.round(profile.flashBattery);
       fb.textContent="🔦 "+pct+"%";
       fb.classList.toggle("on",on);
       fb.setAttribute("aria-label","Lanterna "+(on?"ligada":"desligada")+
@@ -3510,6 +3561,11 @@ function callZombie(alto){
   if(G.time-(m.callAt||-9)<1.8)return false;
   m.callAt=G.time;
   AudioSys.callZombieSound(alto);vibrate(alto?[40,30,70]:[30,25,30]);
+  if(isTestRoom()){ /* sem zumbis: só testa o som e o gesto */
+    showDirection(alto?"📣 GRITO ALTO (teste)":"📣 CHAMADA BAIXA (teste)",false,2200);
+    testMark(alto?"chamarAlto":"chamarBaixo");
+    return true;
+  }
   const radius=alto?28:14,cone=alto?0.8:0.65;
   const cands=aliveZombies().filter(z=>!z.aware&&
     zombieDist(z)<=radius&&angleToZombie(z)<=cone);
@@ -3594,7 +3650,12 @@ function updateZombies(dt){
       if(G.gameMode==="mapa"){
         const kind=G.map?G.map.kind:"rua";
         const bounds=MAP_DEFS[kind].bounds;
-        if(kind==="floresta"){
+        if(kind==="teste"){ /* sala clara para enxergar e testar */
+    scene.background=new THREE.Color(0xbfd4e6);
+    scene.fog.color.setHex(0xc8d8e4);scene.fog.density=0.008;
+    moonLight.color.setHex(0xfff2da);
+    hemi.color.setHex(0xe8f2ff);hemi.groundColor.setHex(0x9aa88e);
+  }else if(kind==="floresta"){
           for(const tr of FOREST_TREES){
             const dtr=Math.hypot(p.x-tr.x,p.z-tr.z),min=tr.r+0.42;
             if(dtr<min&&dtr>0.01){p.x=tr.x+(p.x-tr.x)/dtr*min;
@@ -3688,7 +3749,7 @@ function updateZombies(dt){
   AudioSys.zombieSteps(stepCands);
 }
 function hurtPlayer(dmg,z){
-  if(G.mode!=="game")return;
+  if(G.mode!=="game"||isTestRoom())return; /* sala de teste: sem dano */
   G.hp-=dmg*outfitStats().resist;G.hurtFlash=1;
   AudioSys.playerHurt();vibrate([70,40,90]);
   if(G.hp<=32&&!G.lowHpWarned){G.lowHpWarned=true;
@@ -3698,9 +3759,9 @@ function hurtPlayer(dmg,z){
 }
 function killZombie(z){
   if(z.state==="dead")return; /* gemido de morte uma vez só */
-  z.state="dead";z.deadT=0;G.kills++;
-  G.score+=ZTYPES[z.type].score;
-  if(G.mode==="game"){
+  z.state="dead";z.deadT=0;
+  if(!isTestRoom()){G.kills++;G.score+=ZTYPES[z.type].score;}
+  if(G.mode==="game"&&!isTestRoom()){
     const coins=z.type==="grandao"?45:z.type==="corredor"?18:12;
     profile.coins+=coins;G.coinsEarned+=coins;saveProfile();
     if(G.gameMode==="mapa")maybeDrop(z);
@@ -3863,6 +3924,7 @@ function silencerLabel(key){
   return "silenciador comum, "+sl.shots+" tiros restantes"+(sl.equipped?", equipado":", guardado");
 }
 function wearSilencer(key){
+  if(isTestRoom())return; /* sala de teste não gasta nada do perfil */
   const sl=silencerOf(key);
   if(!sl||sl.type!=="comum")return;
   sl.shots--;
@@ -3917,6 +3979,7 @@ function shoot(buffered){
   }
   G.pendingShotUntil=0;
   G.lastShot=now;G.ammo[G.weapon]--;
+  if(isTestRoom())testMark("atirar");
   const silenced=silencerActive(G.weapon);
   AudioSys.gunshot(w.sound,silenced);
   if(silenced)wearSilencer(G.weapon); /* comum gasta; premium nunca */
@@ -3937,7 +4000,14 @@ function shoot(buffered){
   spawnMuzzleSmoke(w.mesh);spawnShell(w.mesh);
   const inAlley=alleyZombies();
   const targets=inAlley.filter(z=>inRange(z,w));
-  if(targets.length){
+  if(isTestRoom()&&testTargetHit(w)){
+    AudioSys.hitTick(false);AudioSys.hitFlesh();vibrate(20);
+    const hm=$("hitmark");hm.style.opacity=1;
+    clearTimeout(shoot._ht);shoot._ht=setTimeout(()=>hm.style.opacity=0,130);
+    banner("🎯 ACERTOU O ALVO!","",1400);
+    if(now-(G.map.testTargetSayAt||-9)>4){G.map.testTargetSayAt=now;
+      speakAlways("Acertou o alvo!",1);}
+  }else if(targets.length){
     const maxHits=1;
     targets.slice(0,maxHits).forEach((z,idx)=>{
       const d=zombieDist(z);
@@ -3967,6 +4037,10 @@ function shoot(buffered){
       /* carrossel infinito: dos dois lados sempre tem arma */
       speakAlways(msg,2);toast("⚠️ "+msg,2200);
     }
+  }else if(isTestRoom()){
+    AudioSys.whiff();
+    if(now-G.lastEmptyWarn>3.5){G.lastEmptyWarn=now;
+      toast("🎯 Mire no alvo à frente para acertar",2200);}
   }else{
     AudioSys.whiff();
     if(now-G.lastEmptyWarn>3.5){
@@ -3987,7 +4061,9 @@ function startReload(manual){
   if(G.weapon==="faca")return false; /* faca não recarrega */
   if(G.mode!=="game"||G.reloading>0)return false;
   if(G.ammo[G.weapon]>=w.mag){
-    if(manual)speakAlways("Pente cheio.",1);
+    if(manual)speakAlways(isTestRoom()?
+      "Pente cheio. Atire primeiro e depois recarregue para testar.":
+      "Pente cheio.",1);
     return false;
   }
   if(G.reserve[G.weapon]<=0){
@@ -3998,6 +4074,7 @@ function startReload(manual){
   }
   G.reloading=w.reload;G.lowAmmoWarned=false;
   AudioSys.reloadSounds(w.sound,w.reload);
+  if(isTestRoom())testMark("recarregar");
   if(G.gameMode==="mapa")attractByNoise(7,false); /* recarregar faz barulho */
   updateHUD();
   return true;
@@ -4005,13 +4082,17 @@ function startReload(manual){
 function selectWeapon(key){
   if(G.mode!=="game"||!WEAPONS[key])return;
   const sayWeapon=()=>key==="faca"?
-    WEAPONS[key].say+". "+profile.knives+(profile.knives>1?" facas":" faca")+
+    WEAPONS[key].say+(isTestRoom()?
+      ". Na sala de teste ela não quebra: chegue perto do alvo e toque para dar a facada.":
+      ". "+profile.knives+(profile.knives>1?" facas":" faca")+
       " na mochila, "+profile.knifeWear+" golpes nesta. "+
-      "Chegue por trás de um zumbi sem ser visto e toque para atacar em silêncio.":
-    WEAPONS[key].say+". "+G.ammo[key]+" balas, reserva "+G.reserve[key]+
+      "Chegue por trás de um zumbi sem ser visto e toque para atacar em silêncio."):
+    WEAPONS[key].say+". "+G.ammo[key]+" balas, reserva "+
+      (isTestRoom()?"infinita":G.reserve[key])+
       (silencerActive(key)?". Com silenciador: os zumbis não ouvem o tiro.":"")+".";
   if(key===G.weapon){speakAlways(sayWeapon(),2);return;}
   G.weapon=key;G.switchAnim=0.34;G.reloading=0;G.pendingShotUntil=0;
+  if(isTestRoom())testMark("trocar");
   AudioSys.click(1100,0.2,0.05,0);AudioSys.click(1600,0.2,0.05,0.09);
   speakAlways(sayWeapon(),2);
   updateHUD();
@@ -4024,6 +4105,17 @@ function distanceWord(d){
 }
 function repeatPosition(){
   if(G.mode!=="game")return;
+  if(isTestRoom()){
+    const rel=relativeDirTo(0,-8),pp=playerPos();
+    const d=Math.round(Math.hypot(pp.x,pp.z+8));
+    const faltam=TEST_COMMANDS.filter(c=>!G.map.testDone[c.id])
+      .map(c=>c.label.toLowerCase());
+    speakAlways("Sala de teste. Alvo "+rel.say+", a "+d+" metros. "+
+      (faltam.length?"Falta testar: "+faltam.join(", ")+".":
+        "Você já testou todos os comandos."),3);
+    showDirection(rel.arrow+" 🎯 ALVO "+rel.banner,false,3200);
+    return;
+  }
   const z=mostThreatening();
   if(!z&&G.gameMode==="mapa"){
     const dr=G.drops[0];
@@ -4248,6 +4340,7 @@ function updatePickups(dt){
 function startGame(mode,mapKind){
   if(mode==="mapa"){startMapGame(mapKind||G.lastMapKind||"rua");return;}
   clearZombies();clearPickups();clearDrops();clearMissionKeys();clearKnife();clearGroundWeapon();SpeechQ.clear();
+  document.body.classList.remove("testroom");
   refreshWeaponStats();
   G.mode="game";G.gameMode=mode||"fases";G.map=null;hideMapGroups();
   setMapAmbience(null);AudioSys.stopPlayerSteps();
@@ -4294,6 +4387,7 @@ function gameOver(){
 }
 function toMenu(){
   clearZombies();clearPickups();clearDrops();clearMissionKeys();clearKnife();clearGroundWeapon();
+  document.body.classList.remove("testroom");
   G.mode="menu";G.train.active=false;G.map=null;hideMapGroups();
   setMapAmbience(null);AudioSys.stopPlayerSteps();
   camera.position.set(0,1.65,0);
@@ -4761,11 +4855,15 @@ const MAP_DEFS={
     landmarks:indoorLandmarks(
       {id:"rio",name:"fonte",say:"da fonte, na praça central do shopping",x:0,z:-2,every:4.6},
       {id:"musica",name:"lojas",say:"das lojas com musiquinha ambiente",x:-10,z:-11,every:6.2},
-      {id:"gerador",name:"escada rolante",say:"da escada rolante com motor falhando",x:10,z:9,every:7.2})}
+      {id:"gerador",name:"escada rolante",say:"da escada rolante com motor falhando",x:10,z:9,every:7.2})},
+  /* sala de teste do personagem: fora da cadeia de desbloqueio */
+  teste:{name:"Sala de teste",emoji:"🧪",keys:0,time:999999,
+    bounds:{x:10,z:14},landmarks:[],next:null,
+    desc:"Sala vazia e segura para testar os comandos, com um alvo à frente."}
 };
 const MAP_ORDER=["rua","floresta","supermercado","hospital","fabrica","escola","shopping"];
 function mapUnlocked(kind){
-  if(kind==="rua")return true;
+  if(kind==="rua"||kind==="teste")return true;
   return !!mapUnlock[kind];
 }
 function mapPrevName(kind){
@@ -4908,8 +5006,51 @@ function buildIndoorMap(kind){
   return grp;
 }
 ["supermercado","hospital","fabrica","escola","shopping"].forEach(buildIndoorMap);
+/* sala de teste: ambiente simples e CLARO, alvo parado à frente */
+const testGroup=new THREE.Group();testGroup.visible=false;scene.add(testGroup);
+(function buildTestRoom(){
+  const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.9});
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(24,32),mat(0xb8c4cc));
+  floor.rotation.x=-Math.PI/2;floor.position.y=0.05;testGroup.add(floor);
+  const grid=new THREE.GridHelper(20,20,0x5a7a8a,0x8aa2b2);
+  grid.position.y=0.07;grid.scale.set(1,1,1.4);testGroup.add(grid);
+  const wallMat=mat(0xd8e2ea),accMat=mat(0x2e8b57);
+  const wall=(x,z,w,d,h,m)=>{const b=new THREE.Mesh(
+    new THREE.BoxGeometry(w,h||3.4,d),m||wallMat);
+    b.position.set(x,(h||3.4)/2,z);testGroup.add(b);return b;};
+  wall(0,-14.8,22.4,0.8);wall(0,14.8,22.4,0.8);
+  wall(-10.8,0,0.8,30.4);wall(10.8,0,0.8,30.4);
+  wall(0,-14.35,22.4,0.12,0.7,accMat); /* faixa verde ao fundo */
+  const sign=signSprite("🧪 SALA DE TESTE","#7ed321");
+  sign.scale.set(9,2,1);sign.position.set(0,4.3,-14.2);testGroup.add(sign);
+  /* luminárias de teto (só visual; a luz vem do ambiente claro) */
+  [[-6,-8],[6,-8],[-6,2],[6,2],[-6,11],[6,11]].forEach(pt=>{
+    const lamp=new THREE.Mesh(new THREE.BoxGeometry(2.2,0.14,0.6),
+      new THREE.MeshBasicMaterial({color:0xfff6da}));
+    lamp.position.set(pt[0],4.6,pt[1]);testGroup.add(lamp);});
+  /* alvo parado em (0,-8): poste, corpo, cabeça e anéis */
+  const post=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.13,1.5,10),
+    mat(0x4a4238));
+  post.position.set(0,0.75,-8);testGroup.add(post);
+  const torso=new THREE.Mesh(new THREE.CapsuleGeometry(0.42,0.7,6,14),
+    mat(0x8a94a2));
+  torso.position.set(0,1.45,-8);testGroup.add(torso);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(0.3,16,12),mat(0xc8b498));
+  head.position.set(0,2.35,-8);testGroup.add(head);
+  [[0.58,0xc22e2e],[0.4,0xf2f2f2],[0.22,0xc22e2e]].forEach((r,i)=>{
+    const ring=new THREE.Mesh(new THREE.CircleGeometry(r[0],28),
+      new THREE.MeshBasicMaterial({color:r[1]}));
+    ring.position.set(0,1.5,-8+0.44+i*0.012);testGroup.add(ring);});
+  const tSign=signSprite("🎯 ALVO","#ffd21f");
+  tSign.scale.set(3.4,0.75,1);tSign.position.set(0,3.15,-8);testGroup.add(tSign);
+  /* cones nos cantos, só referência visual */
+  [[-8,-12],[8,-12],[-8,12],[8,12]].forEach(pt=>{
+    const cone=new THREE.Mesh(new THREE.ConeGeometry(0.32,0.85,12),
+      mat(0xe8641c));
+    cone.position.set(pt[0],0.43,pt[1]);testGroup.add(cone);});
+})();
 function hideMapGroups(){
-  mapGroup.visible=false;forestGroup.visible=false;
+  mapGroup.visible=false;forestGroup.visible=false;testGroup.visible=false;
   Object.keys(indoorGroups).forEach(k=>indoorGroups[k].visible=false);
 }
 /* ambiente por mapa: floresta de noite sem cidade; internos sem
@@ -4917,9 +5058,10 @@ function hideMapGroups(){
 function setMapAmbience(kind){
   AudioSys.forestAmbience(kind==="floresta");
   forestNight=kind==="floresta";
-  mapDark=!!kind; /* TODOS os mapas escuros: precisa de lanterna.
-     Fases/ondas e menu (kind null) mantêm a luz de sempre. */
-  const hideCity=kind==="floresta"||(kind&&MAP_DEFS[kind]&&MAP_DEFS[kind].indoor);
+  mapDark=!!kind&&kind!=="teste"; /* TODOS os mapas escuros: precisa de
+     lanterna. Sala de teste é CLARA; fases/menu mantêm a luz de sempre. */
+  const hideCity=kind==="floresta"||kind==="teste"||
+    (kind&&MAP_DEFS[kind]&&MAP_DEFS[kind].indoor);
   cityBaseObjects.forEach(e=>{e.o.visible=hideCity?false:e.visible;});
   if(kind==="floresta"){
     scene.background=new THREE.Color(0x060d14);
@@ -5528,6 +5670,24 @@ function stealthTarget(){
 }
 function knifeAttack(){
   const now=G.time,w=WEAPONS.faca;
+  if(isTestRoom()){
+    if(now-G.lastShot<w.rate)return false;
+    G.lastShot=now;G.pendingShotUntil=0;G.knifeAnim=0.28;
+    AudioSys.knifeHit();vibrate(30);
+    const pp=playerPos(),d=Math.hypot(pp.x,pp.z+8);
+    const ang=Math.abs(angDiff(Math.atan2(0-pp.x,-8-pp.z),G.yaw+Math.PI));
+    if(d<=2.6&&ang<0.7){
+      AudioSys.hitFlesh();vibrate(20);
+      const hm=$("hitmark");hm.style.opacity=1;
+      clearTimeout(shoot._ht);shoot._ht=setTimeout(()=>hm.style.opacity=0,130);
+      banner("🔪🎯 FACADA NO ALVO!","",1400);
+      testMark("facada");
+    }else if(now-(G.map.knifeHintAt||-9)>5){
+      G.map.knifeHintAt=now;
+      speakAlways("Chegue perto do alvo, bem na frente dele, e toque para dar a facada.",2);
+    }
+    return true;
+  }
   if(profile.knives<=0){ /* faca quebrou: buscar a arma deixada no chão */
     if(now-G.lastShot<0.6)return true;
     G.lastShot=now;AudioSys.emptyClick();vibrate(25);
@@ -5574,6 +5734,7 @@ function knifeAttack(){
   return true;
 }
 function wearKnife(){
+  if(isTestRoom())return; /* sala de teste não gasta a faca do perfil */
   profile.knifeWear--;
   if(profile.knifeWear>0){saveProfile();return;}
   profile.knives=Math.max(0,profile.knives-1);
@@ -5701,6 +5862,12 @@ function clearFlashItems(){
 }
 function setFlashlight(on,announce){
   const m=G.map;if(!m)return;
+  if(isTestRoom()){ /* lanterna de teste: sempre disponível, bateria infinita */
+    m.flashOn=!!on;
+    AudioSys.click(on?1900:1200,0.22,0.05,0);vibrate(25);
+    if(announce)speakAlways(on?"Lanterna ligada.":"Lanterna desligada.",2);
+    testMark("lanterna");updateHUD();return;
+  }
   if(on&&!profile.flashlight){
     if(announce)speakAlways("Você ainda não tem lanterna. Ache uma escondida no mapa ou compre na loja por 200 moedas.",2);
     return;
@@ -5716,7 +5883,7 @@ function setFlashlight(on,announce){
   updateHUD();
 }
 function updateFlashlight(dt){
-  const m=G.map;if(!m)return;
+  const m=G.map;if(!m||isTestRoom())return; /* sem gasto de bateria no teste */
   const pp=playerPos();
   /* item lanterna chamando e pegando por cima */
   if(m.flashPickup){
@@ -5792,7 +5959,8 @@ function triggerQuickTurn(){
   m.quickTurn={t:0,from:G.yaw};
   m.turnLatch=true; /* segurando pra trás não anda até voltar ao centro */
   AudioSys.turnSound(1);vibrate([30,20,30]);
-  if(G.time-(m.quickTurnSayAt||-9)>4){m.quickTurnSayAt=G.time;
+  if(isTestRoom())testMark("giro180");
+  else if(G.time-(m.quickTurnSayAt||-9)>4){m.quickTurnSayAt=G.time;
     speakAlways("Você virou de costas.",1);}
   return true;
 }
@@ -5882,6 +6050,110 @@ function startMapGame(kind){
   AudioSys.waveSting(2.4); /* som de onda ao entrar no mapa */
   updateHUD();refreshDirBanner(true);
 }
+/* ---------- sala de teste do personagem ----------
+   Sala vazia e segura (sem zumbis, sem tempo, sem dano) para testar
+   todos os comandos antes da partida. Reusa a máquina dos mapas com
+   kind "teste"; nada é gasto do perfil (munição/faca/bateria/silenciador
+   têm guardas isTestRoom) e o perfil é restaurado ao sair. */
+const TEST_COMMANDS=[
+  {id:"avancar",label:"Avançar",say:"Você avançou"},
+  {id:"voltar",label:"Voltar (ré)",say:"Você voltou"},
+  {id:"girar",label:"Girar",say:"Você girou"},
+  {id:"giro180",label:"Giro de 180°",say:"Giro de cento e oitenta graus"},
+  {id:"chamarBaixo",label:"Chamada baixa (2 toques)",say:"Chamada baixa"},
+  {id:"chamarAlto",label:"Grito alto (2 toques e segurar)",say:"Grito alto"},
+  {id:"atirar",label:"Atirar",say:"Tiro"},
+  {id:"facada",label:"Facada no alvo",say:"Facada no alvo"},
+  {id:"recarregar",label:"Recarregar",say:"Recarregou"},
+  {id:"trocar",label:"Trocar de arma",say:"Trocou de arma"},
+  {id:"lanterna",label:"Lanterna liga/desliga",say:"Lanterna"}
+];
+function renderTestList(){
+  const done=(G.map&&G.map.testDone)||{};
+  $("testList").innerHTML=TEST_COMMANDS.map(c=>
+    `<li class="${done[c.id]?"done":""}">${done[c.id]?"✓":"○"} ${c.label}</li>`
+  ).join("");
+  $("testCount").textContent="("+Object.keys(done).length+"/"+
+    TEST_COMMANDS.length+")";
+}
+function testMark(id){
+  if(!isTestRoom()||G.map.testDone[id])return;
+  G.map.testDone[id]=true;renderTestList();updateHUD();
+  const cmd=TEST_COMMANDS.find(c=>c.id===id);
+  AudioSys.success();vibrate(30);
+  if(Object.keys(G.map.testDone).length>=TEST_COMMANDS.length&&
+     !G.map.testAllSaid){
+    G.map.testAllSaid=true;
+    banner("🧪✓ TODOS OS COMANDOS!","Aperte Voltar ao menu quando quiser",4200);
+    speakAlways((cmd?cmd.say+". ":"")+
+      "Você testou todos os comandos. Aperte voltar ao menu quando quiser.",3);
+  }else if(cmd)speakAlways(cmd.say+" ✓",2);
+}
+function testTargetHit(w){
+  const pp=playerPos(),d=Math.hypot(pp.x,pp.z+8);
+  const ang=Math.abs(angDiff(Math.atan2(0-pp.x,-8-pp.z),G.yaw+Math.PI));
+  return ang<0.24&&d>=w.rangeMin&&d<=w.rangeMax;
+}
+function startTestRoom(){
+  clearZombies();clearPickups();clearDrops();clearMissionKeys();
+  clearKnife();clearGroundWeapon();clearFlashItems();SpeechQ.clear();
+  refreshWeaponStats();
+  const snapshot={knives:profile.knives,knifeWear:profile.knifeWear,
+    flashlight:profile.flashlight,flashBattery:profile.flashBattery,
+    coins:profile.coins,
+    silencers:JSON.parse(JSON.stringify(profile.silencers||{}))};
+  const loadout=carriedWeapons().concat(["faca"]); /* 3 armas + faca */
+  G.mode="game";G.gameMode="mapa";
+  G.hp=100;G.score=0;G.kills=0;G.coinsEarned=0;G.wave=1;
+  G.yaw=0;G.yawTarget=0;
+  G.map={kind:"teste",x:0,z:10,timeLeft:999999,elapsed:0,spawnT:9999,
+    endSide:1,joyX:0,joyY:0,stepAcc:0,collideT:0,warned:{},lastTapAt:0,
+    keysNeeded:0,keysFound:0,keys:[],shotTimes:[],running:false,
+    seeWarnAt:-9,noiseWarnAt:-9,loadout:loadout,hasKnife:true,knife:null,
+    abandoned:null,knifeHintAt:-9,stealthWarnAt:-9,stealthInside:false,
+    groundWeapon:null,callAt:-9,flashPickup:null,batteries:[],
+    flashOn:false,quickTurn:null,quickTurnAt:-9,turnLatch:false,
+    obstacleWarnAt:-9,obstacleWarnLabel:"",
+    testDone:{},testAllSaid:false,testTargetSayAt:-9,
+    testSnapshot:snapshot};
+  G.weapon=loadout[0];
+  G.ammo={};G.reserve={};
+  Object.keys(WEAPONS).forEach(k=>{
+    G.ammo[k]=WEAPONS[k].mag;G.reserve[k]=9999; /* munição infinita */
+  });
+  G.reloading=0;G.switchAnim=0;G.pendingShotUntil=0;G.lastShot=-9;
+  G.lowHpWarned=false;G.lowAmmoWarned=false;G.hurtFlash=0;
+  G.alleys=ALLEY_SETS[3].slice();G.alleyIdx=0;
+  hideMapGroups();testGroup.visible=true;
+  setMapAmbience("teste");setAlleyGates([]);
+  document.body.classList.add("testroom");
+  renderTestList();
+  showWeaponMesh(G.weapon);
+  showScreen("game");
+  AudioSys.menuMusic(profile.menuMusic); /* música do menu continua */
+  banner("🧪 SALA DE TESTE","Sem zumbis • sem tempo • nada é gasto",3600);
+  speakAlways("Sala de teste. Teste os comandos: avance, volte, gire, "+
+    "vire de costas puxando o joystick para cima e para baixo rápido, "+
+    "chame com dois toques no joystick, grite com dois toques e segurar, "+
+    "atire no alvo à sua frente, dê a facada chegando perto dele, "+
+    "recarregue, troque de arma e ligue a lanterna. "+
+    "Sem zumbis, sem tempo e sem gastar nada. "+
+    "A voz confirma cada comando testado. "+
+    "Aperte voltar ao menu quando quiser.",3);
+  updateHUD();refreshDirBanner(true);
+}
+function exitTestRoom(){
+  const snap=G.map&&G.map.testSnapshot;
+  if(snap){ /* restaura o perfil exatamente como estava ao entrar */
+    profile.knives=snap.knives;profile.knifeWear=snap.knifeWear;
+    profile.flashlight=snap.flashlight;profile.flashBattery=snap.flashBattery;
+    profile.coins=snap.coins;profile.silencers=snap.silencers;
+    saveProfile();
+  }
+  AudioSys.stopPlayerSteps();SpeechQ.clear();
+  toMenu();
+  speakAlways("Sala de teste encerrada. Menu principal.",3);
+}
 function mapSummary(title,sayTitle,extraHtml,extraSay){
   clearGroundWeapon();
   AudioSys.stopPlayerSteps();
@@ -5905,6 +6177,7 @@ function mapSummary(title,sayTitle,extraHtml,extraSay){
 function mapPointBlocked(kind,x,z){
   const bounds=MAP_DEFS[kind].bounds;
   if(Math.abs(x)>bounds.x||Math.abs(z)>bounds.z)return "parede";
+  if(kind==="teste"&&Math.hypot(x,z+8)<1.1)return "alvo";
   if(kind==="floresta"){
     for(const t of FOREST_TREES)
       if(Math.hypot(x-t.x,z-t.z)<t.r+0.34)
@@ -5941,7 +6214,8 @@ function warnObstacleAhead(m,fx,fz){
 }
 function updateMap(dt){
   if(G.mode!=="game"||G.gameMode!=="mapa"||!G.map)return;
-  const m=G.map;m.elapsed+=dt;m.timeLeft-=dt;
+  const m=G.map;m.elapsed+=dt;
+  if(!isTestRoom())m.timeLeft-=dt; /* sala de teste: sem tempo */
   [120,60,30,10].forEach(sec=>{
     if(m.timeLeft<=sec&&!m.warned[sec]){m.warned[sec]=true;
       speakAlways(sec===120?"Faltam dois minutos!":sec===60?"Falta um minuto!":
@@ -5984,6 +6258,7 @@ function updateMap(dt){
     const turn=m.joyX*1.95;
     if(Math.abs(turn)>0.02){
       G.yaw-=turn*dt;G.yawTarget=G.yaw;
+      if(isTestRoom()&&Math.abs(m.joyX)>0.35)testMark("girar");
     }
   }
   if(m.turnLatch){ /* depois do giro, só anda ao voltar o joystick ao centro */
@@ -6006,6 +6281,8 @@ function updateMap(dt){
           if(Math.hypot(tx-t.x,tz-t.z)<t.r+0.34)return false;
       }else if(m.kind==="rua"){
         if(Math.hypot(tx,tz)<2.3)return false; /* carro virado no meio */
+      }else if(m.kind==="teste"){
+        if(Math.hypot(tx,tz+8)<0.95)return false; /* alvo não atravessa */
       }else{
         /* objetos grandes do mapa interno não atravessam */
         for(const o of (MAP_OBSTACLES[m.kind]||[]))
@@ -6023,6 +6300,10 @@ function updateMap(dt){
        enquanto anda de verdade; encostado sem sair do lugar, para.
        Sem sample decodificado, o passo sintetizado antigo. */
     const movedDist=Math.hypot(m.x-ox,m.z-oz);
+    if(isTestRoom()&&movedDist>0.0005){
+      if(fwd>0.25)testMark("avancar");
+      else if(fwd<-0.25)testMark("voltar");
+    }
     if(movedDist>0.0005){
       const stepRate=Math.abs(fwd)>0.75?1.35:(fwd<0?0.8:1);
       if(AudioSys.playerSteps(m.kind,stepRate))m.stepAcc=0;
@@ -6042,6 +6323,9 @@ function updateMap(dt){
       }else if(m.kind==="rua"){
         what=Math.hypot(m.x,m.z)<3.4?"Carro virado na sua frente.":
          Math.abs(m.z)>25?"Barricada fechando a rua.":"Parede da rua.";
+      }else if(m.kind==="teste"){
+        what=Math.hypot(m.x,m.z+8)<2?"Alvo na sua frente.":
+          "Parede da sala de teste na sua frente.";
       }else{
         const near=(MAP_OBSTACLES[m.kind]||[]).slice().sort((a,b)=>
           Math.hypot(a.x-m.x,a.z-m.z)-Math.hypot(b.x-m.x,b.z-m.z))[0];
@@ -6054,7 +6338,13 @@ function updateMap(dt){
     }
     if(fwd>0.25)warnObstacleAhead(m,fx,fz);
   }else AudioSys.playerSteps(null,0);
-  /* zumbis parados, espalhados em lugares aleatórios do mapa */
+  /* zumbis parados, espalhados em lugares aleatórios do mapa
+     (na sala de teste não nasce zumbi nenhum) */
+  if(isTestRoom()){
+    if(Math.floor(G.time*2)!==updateMap._tick){
+      updateMap._tick=Math.floor(G.time*2);updateHUD();}
+    return;
+  }
   m.spawnT-=dt;
   const maxAlive=Math.min(6,3+Math.floor(m.elapsed/45));
   if(m.spawnT<=0&&aliveZombies().length<maxAlive){
@@ -6097,7 +6387,7 @@ function updateMap(dt){
 }
 /* música tensa + coro distante, em todos os modos de jogo */
 function updateMusic(dt){
-  if(G.mode!=="game")return;
+  if(G.mode!=="game"||isTestRoom())return; /* na sala fica a música do menu */
   const z=mostThreatening();
   const d=z?zombieDist(z):40;
   let intensity=clamp(1.15-d/34,0.08,1);
@@ -6966,8 +7256,10 @@ document.addEventListener("keydown",e=>{
   if(e.key===" "){e.preventDefault();if(G.mode==="game")shoot(true);
     else if(G.mode==="train")trainConfirm();}
   if(G.gameMode==="mapa"&&G.map&&G.mode==="game"){
-    if(e.key==="ArrowLeft"){G.yaw+=0.35;G.yawTarget=G.yaw;AudioSys.turnSound(-1);}
-    if(e.key==="ArrowRight"){G.yaw-=0.35;G.yawTarget=G.yaw;AudioSys.turnSound(1);}
+    if(e.key==="ArrowLeft"){G.yaw+=0.35;G.yawTarget=G.yaw;AudioSys.turnSound(-1);
+      if(isTestRoom())testMark("girar");}
+    if(e.key==="ArrowRight"){G.yaw-=0.35;G.yawTarget=G.yaw;AudioSys.turnSound(1);
+      if(isTestRoom())testMark("girar");}
     if(e.key==="ArrowUp"){G.map.joyY=-1;kbFwdAt=performance.now();}
     if(e.key==="ArrowDown"){G.map.joyY=1;
       if(performance.now()-kbFwdAt<650&&triggerQuickTurn())G.map.joyY=0;}
@@ -7008,6 +7300,7 @@ function menuAction(act){
   }
   else if(act==="shop")openShop();
   else if(act==="character"){G.mode="character";renderCharacter();showScreen("character");}
+  else if(act==="test-character")startTestRoom();
   else if(act==="gender-mulher")setGender("mulher");
   else if(act==="gender-homem")setGender("homem");
   else if(act==="train")startTraining();
@@ -7074,6 +7367,7 @@ $("flashBtn").addEventListener("click",()=>{
     setFlashlight(!G.map.flashOn,true);
 });
 $("exitTrain").addEventListener("click",()=>{unlockAudio();exitTraining();});
+$("testBackBtn").addEventListener("click",()=>{unlockAudio();exitTestRoom();});
 
 /* ================= LOOP PRINCIPAL ================= */
 let lastT=performance.now(),menuYaw=0;
@@ -7182,8 +7476,8 @@ function animate(nowMs){
   fill.intensity=mapDark?0.22:2.6; /* luzinha da câmera não substitui a lanterna */
   /* lanterna do personagem: foco à frente, enfraquece com bateria baixa */
   if(G.mode==="game"&&G.gameMode==="mapa"&&G.map&&G.map.flashOn&&
-     profile.flashlight&&profile.flashBattery>0){
-    const bat=profile.flashBattery;
+     (isTestRoom()||(profile.flashlight&&profile.flashBattery>0))){
+    const bat=isTestRoom()?100:profile.flashBattery;
     let inten=115*clamp(bat/22,0.25,1);
     if(bat<12&&Math.random()<0.25)inten*=0.35; /* piscando no fim */
     flash.intensity=inten;
@@ -7241,7 +7535,7 @@ window.__DC={
   killZombie,trainSoundDemo,knifeAttack,stealthTarget,chooseKnife,cancelKnife,triggerQuickTurn,callZombie,pickupGroundWeapon,refreshMenuMusic,
   spawnPickup,clearPickups,collectPickup,menuAction,setSpeechRate,
   profile,saveProfile,carriedWeapons,OUTFITS,PIECES,outfitStats,refreshWeaponStats,
-  startMapGame,spawnDrop,clearDrops,collectDrop,openChest,nearChest,updateMap,
+  startMapGame,startTestRoom,exitTestRoom,testMark,TEST_COMMANDS,spawnDrop,clearDrops,collectDrop,openChest,nearChest,updateMap,
   mapUnlock,refreshMapSelect,nearestMissionKey,attractByNoise,MAP_DEFS,MAP_ORDER,mapUnlocked,indoorGroups,silencerActive,setFlashlight,wearKnife,
   renderShop,shopAction,openShop,selectShop,shopState(){return{tab:shopTab,sel:Object.assign({},shopSel)};},nearestLandmark,relativeDirTo,playerPos,mapGroup,forestGroup,FOREST_TREES,mapDisplayName,
   spawnIntervalForWave,maxAliveForWave,zombieSpeedMul,
