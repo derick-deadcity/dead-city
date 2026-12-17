@@ -1,7 +1,7 @@
 {
-  "version": 5,
-  "versionName": "0.14-original",
+  "version": 8,
+  "versionName": "0.16-sons-mapa",
   "url": "index.html",
-  "sha256": "67bed2e60ebe9b7416661bd31fb2f59c934055e37cd684193e74c963348d86e8",
-  "notes": "Jogo original do Derick, com atualizacao automatica."
+  "sha256": "afccb37bf8ab46a5a6dfdf61becadd7af29d8d1368a375f02a280f9f79963902",
+  "notes": "Sons novos de armas e drop, mapa aberto com zumbis parados, bau ao passar por cima, menus lidos pelo leitor da pessoa."
 }

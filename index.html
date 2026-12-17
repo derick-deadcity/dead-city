@@ -165,6 +165,8 @@
   #hudAmmo.low{color:#ff5a4e}
   #hudReserve{font-size:2.7vh;font-weight:800;color:#ffd27a}
   #hudReserve.empty{color:#ff5a4e}
+  #srLive{position:absolute;width:1px;height:1px;overflow:hidden;
+    clip:rect(0 0 0 0);white-space:nowrap}
   #toast{position:fixed;left:50%;bottom:34vh;transform:translateX(-50%);z-index:20;
     background:rgba(6,9,16,.85);border:1px solid rgba(255,210,122,.6);color:#ffe9bb;
     font-size:3.2vh;font-weight:700;padding:1.6vh 3vw;border-radius:12px;opacity:0;
@@ -357,19 +359,19 @@
 </style>
 </head>
 <body>
-<canvas id="gl"></canvas>
+<canvas id="gl" aria-hidden="true"></canvas>
 <div id="rotateHint">📱 Deite o celular pra jogar melhor</div>
-<div id="lowhp"></div>
-<div id="dmg"></div>
+<div id="lowhp" aria-hidden="true"></div>
+<div id="dmg" aria-hidden="true"></div>
 
 <div id="hud" class="screen">
-  <div id="cross"><div class="dot"></div></div>
-  <div id="hitmark"></div>
-  <div id="lifeTop">
+  <div id="cross" aria-hidden="true"><div class="dot"></div></div>
+  <div id="hitmark" aria-hidden="true"></div>
+  <div id="lifeTop" role="status" aria-live="off" aria-label="Vida 100">
     <div class="lbl">VIDA <span id="hpNum">100</span></div>
     <div id="hpbar"><div id="hpfill"></div></div>
   </div>
-  <div id="dirBanner" class="calm">
+  <div id="dirBanner" class="calm" aria-hidden="true">
     <div id="dirText">✓ SEM ZUMBI AGORA</div>
     <div id="alleyHud"><span id="alleyDots"></span></div>
   </div>
@@ -378,7 +380,7 @@
     <div class="score" id="hudScore">0 pontos</div>
     <div class="left" id="hudLeft"></div>
   </div>
-  <div id="joy" aria-label="Joystick: empurre para a esquerda ou direita para virar para esse lado">
+  <div id="joy" role="img" aria-label="Joystick: empurre para a esquerda ou direita para virar para esse lado">
     <div id="joyDead"></div>
     <div id="joyKnob"></div>
     <div id="joyLbl">◀ VIRAR ▶</div>
@@ -392,7 +394,7 @@
     <button class="wslot" data-weapon="mg" aria-label="Metralhadora de médio alcance"><svg viewBox="0 0 100 40"><path d="M4 16h30l3-8h16l3 8h28l12-4v7l-12 3v3H66l1 10H55l-2-10H38l-2 8h-8l3-8H16l-3 7H5l3-8H4z"/></svg><span class="rng">MÉDIO</span><span class="nm">Metralhadora</span></button>
     <button class="wslot" data-weapon="pistol" aria-label="Pistola de curto alcance"><svg viewBox="0 0 100 40"><path d="M18 10h58l8 3v7H52l-2 6 4 12H40l-4-13-6-2-3 6h-9l5-11H18z"/></svg><span class="rng">CURTO</span><span class="nm">Pistola</span></button>
   </div>
-  <div id="banner"></div>
+  <div id="banner" aria-hidden="true"></div>
   <button id="pauseBtn" aria-label="Pausar">❚❚</button>
 </div>
 
@@ -412,13 +414,13 @@
     <div class="rec" id="menuRec"></div>
   </div>
   <div class="right" id="menuBtns">
-    <button class="btn primary" data-act="fases" data-say="Fases. Cinco ondas. Os zumbis vêm de mais lados a cada onda. Vença a fase.">▶ Fases<small>5 ondas • zumbis de todos os lados</small></button>
-    <button class="btn" data-act="infinito" data-say="Ondas sem fim. Sobreviva o máximo e bata o recorde.">♾️ Ondas sem fim<small>Sobreviva e bata o recorde</small></button>
-    <button class="btn primary" data-act="mapa" data-say="Mapa Rua Fechada. Ande pela rua por três minutos, mate zumbis, pegue drops e abra baús com dois toques do lado esquerdo.">🗺️ Mapa: Rua Fechada<small>3 minutos • andar, drops e baús</small></button>
-    <button class="btn" data-act="shop" data-say="Loja. Só no menu inicial. Escolha o rifle, a metralhadora e a pistola que vai carregar, aprimore armas, escolha a roupa e as peças. Tudo liberado para testar, com os preços aparecendo.">🛒 Loja<small>Armas • roupas • peças • moedas</small></button>
-    <button class="btn" data-act="train" data-say="Treino de sons. Aprenda a virar para o lado que a voz falar: na sua esquerda, na sua direita, na sua frente ou atrás de você.">🎧 Treino de sons<small>Esquerda, direita, frente, atrás</small></button>
-    <button class="btn" data-act="howto" data-say="Como jogar. Controles e dicas.">❓ Como jogar<small>Controles e dicas</small></button>
-    <button class="btn" data-act="settings" data-say="Configurações. Leitor de tela, avisos por voz e velocidade da fala.">⚙️ Configurações<small>Leitor • voz • velocidade da fala</small></button>
+    <button class="btn primary" data-act="fases" aria-label="Fases. Cinco ondas. Os zumbis vêm de mais lados a cada onda. Vença a fase.">▶ Fases<small>5 ondas • zumbis de todos os lados</small></button>
+    <button class="btn" data-act="infinito" aria-label="Ondas sem fim. Sobreviva o máximo e bata o recorde.">♾️ Ondas sem fim<small>Sobreviva e bata o recorde</small></button>
+    <button class="btn primary" data-act="mapa" aria-label="Mapa Rua Fechada. Ande pela rua por três minutos. Os zumbis ficam parados espalhados pela rua e só atacam se você esbarrar neles. Pegue drops e baús passando por cima.">🗺️ Mapa: Rua Fechada<small>3 minutos • andar, drops e baús</small></button>
+    <button class="btn" data-act="shop" aria-label="Loja. Só no menu inicial. Escolha o rifle, a metralhadora e a pistola que vai carregar, aprimore armas, escolha a roupa e as peças. Tudo liberado para testar, com os preços aparecendo.">🛒 Loja<small>Armas • roupas • peças • moedas</small></button>
+    <button class="btn" data-act="train" aria-label="Treino de sons. Aprenda a virar para o lado que a voz falar: na sua esquerda, na sua direita, na sua frente ou atrás de você.">🎧 Treino de sons<small>Esquerda, direita, frente, atrás</small></button>
+    <button class="btn" data-act="howto" aria-label="Como jogar. Controles e dicas.">❓ Como jogar<small>Controles e dicas</small></button>
+    <button class="btn" data-act="settings" aria-label="Configurações. Voz de ajuda e velocidade da fala.">⚙️ Configurações<small>Voz de ajuda • velocidade da fala</small></button>
   </div>
 </div>
 
@@ -426,7 +428,7 @@
   <div class="card">
     <h2>Como jogar 🧟</h2>
     <ul>
-      <li>🎧 <b>Use fone de ouvido</b>, celular <b>deitado</b>. Você está no meio de uma <b>rua destruída</b> e os zumbis vêm <b>bem no meio da tela</b>. A <b>vida fica no topo</b>. Assim que um zumbi aparece, o jogo <b>fala e escreve com seta grande</b> onde ele está <b>em relação a você</b>: <b>← na sua esquerda</b>, <b>→ na sua direita</b>, <b>↑ na sua frente</b> ou <b>↓ atrás de você</b> — não importa para onde você esteja olhando, é sempre assim. Dá pra jogar sem o leitor de tela, só lendo o aviso.</li>
+      <li>🎧 <b>Use fone de ouvido</b>, celular <b>deitado</b>. Você está no meio de uma <b>rua destruída</b> e os zumbis vêm <b>bem no meio da tela</b>. A <b>vida fica no topo</b>. Assim que um zumbi aparece, o jogo <b>fala e escreve com seta grande</b> onde ele está <b>em relação a você</b>: <b>← na sua esquerda</b>, <b>→ na sua direita</b>, <b>↑ na sua frente</b> ou <b>↓ atrás de você</b> — não importa para onde você esteja olhando, é sempre assim. Os menus são lidos pelo leitor de tela do seu celular, se estiver ligado.</li>
       <li>🕹️ <b>Joystick no canto esquerdo:</b> ouviu <b>“na sua esquerda”</b>, <b>puxe firme</b> o polegar para a <b>esquerda</b>; ouviu <b>“na sua direita”</b>, puxe firme para a <b>direita</b>. <b>Um puxão = um passo</b>: para virar de novo, volte o polegar ao centro e puxe outra vez (ou levante e puxe de novo). Ele é <b>firme</b>: tremidinha não vira, e segurar na borda não fica virando sozinho. <b>Cada virada tem som</b>: o corpo girando, a roupa roçando e a bota arrastando, <b>varrendo para o lado que você virou</b> — virou para a esquerda, o som termina no ouvido esquerdo; para a direita, no direito. Quando o zumbi ficar bem na sua frente, você ouve o <b>tique da mira</b> e a voz confirma <b>“Na sua frente!”</b> — aí é atirar. Se ouvir <b>“atrás de você”</b>, puxe para qualquer lado, volte ao centro e puxe de novo até ouvir “Na sua frente!”. Nas primeiras ondas eles vêm de 3 lados, depois de 4 e de 5.</li>
       <li>🔫 <b>Carrossel de armas (3 bolinhas, canto direito):</b> a bolinha do <b>meio, maior</b>, é a arma em uso. Da esquerda pra direita: <b>LONGO</b> rifle, <b>MÉDIO</b> metralhadora, <b>CURTO</b> pistola. <b>Deslize o dedo para a direita</b> no lado direito para ir à arma de menor alcance (rifle → metralhadora → pistola); <b>deslize para a esquerda</b> para voltar à de maior alcance. A voz fala a arma.</li>
       <li>➡️ <b>Lado direito:</b> <b>toque do lado direito atira na hora</b> — encostou o dedo, atirou, sem esperar soltar e sem toque duplo. <b>Segure</b> para continuar atirando (a metralhadora é automática). Deslize para <b>cima</b> para <b>recarregar</b> e para <b>baixo</b> para repetir <b>por voz e por escrito</b> de que lado o zumbi mais perigoso está e se está perto ou longe — deslize não gasta bala.</li>
@@ -434,18 +436,18 @@
       <li>🧰 <b>A munição acaba!</b> Pente e <b>reserva</b> aparecem junto das bolinhas. <b>Caixas de munição</b> 🟠 e <b>vida</b> 💚 aparecem de lados diferentes e a voz avisa do mesmo jeito: <b>“Munição na sua direita!”</b>, <b>“Vida atrás de você!”</b>. Vire para esse lado e fique olhando um instante para pegar.</li>
       <li>🧟 Eles vêm <b>um de cada vez, com pausa</b>, e aceleram aos poucos. <b>Corredor</b> é rápido. <b>Grandão</b> tem passos pesados e aguenta muito tiro. <b>Quando um zumbi morre</b>, toca a <b>🏅 medalhinha</b> — um <b>ding-ding</b> brilhante, bem alto — junto com o <b>gemido final dele desabando</b> e o <b>baque do corpo caindo no chão</b>, do lado onde ele estava. Ouviu a medalhinha, <b>morreu!</b> Nas ondas mais adiantadas, o <b>comum e o corredor ficam mais duros</b> e gastam mais bala; o grandão continua o tanque.</li>
       <li>🗺️ <b>Mapa Rua Fechada (3 minutos):</b> rua curta e larga, fechada dos dois lados por barricadas. No meio, um <b>carro virado com alarme</b> é a referência principal; de um lado, uma <b>loja destruída com gerador falhando</b>; do outro, um <b>beco com vento forte</b>. <b>Joystick esquerdo:</b> pra <b>cima anda pra frente</b>, pros <b>lados vira o boneco</b>, pra <b>baixo anda de ré</b> — quanto mais empurrar, mais rápido. Encostou em barricada ou no carro: <b>som de batida e vibração</b>. Os zumbis nascem nas pontas da rua e vêm até você; a voz, o aviso escrito e o sonar continuam relativos a você. Deslize pra baixo no lado direito pra repetir o zumbi mais perigoso e perto de qual ponto você está.</li>
-      <li>🎁 <b>Drops no mapa:</b> zumbi morto pode deixar <b>melhoria de arma pra sempre</b>, <b>vida</b>, <b>moedas</b>, <b>peça de roupa</b> ou um <b>baú</b> raro. Cada um tem som chamando e a voz fala o lado. Vida, moedas, melhoria e peça pega <b>passando por cima</b>. O <b>baú</b> é diferente: chegue perto, ouça <b>“baú perto, dois toques pra abrir”</b> e dê <b>dois toques rápidos do lado esquerdo</b> da tela.</li>
-      <li>🛒 <b>Loja só no menu inicial:</b> vitrine com <b>DESTAQUES</b> e <b>ITENS DO DIA</b> em cartões coloridos por raridade, abas <b>LOJA, ARMAS, ROUPAS e PEÇAS</b> e suas moedas no canto. Toque num cartão pra ver os detalhes embaixo; com o leitor, arraste pra ouvir e toque duas vezes pra escolher. você carrega <b>só 3 armas</b> — um rifle, uma metralhadora e uma pistola — escolhidas na loja entre opções melhores. São 2 rifles, 2 metralhadoras e 3 pistolas, <b>tudo liberado pra testar</b> com preço aparecendo. O carrossel é <b>infinito</b> em todos os modos: deslizando pra qualquer lado sempre tem arma, do rifle chega na pistola e da pistola volta. Na loja também aprimora dano, pente, recarga e cadência, escolhe a roupa — <b>Sobrevivente, Militar ou Motoqueiro</b> — e as peças: <b>específicas</b> de cada roupa e <b>universais</b> (botas, luvas, joelheira) que melhoram qualquer roupa.</li>
+      <li>🎁 <b>Drops no mapa:</b> zumbi morto pode deixar <b>melhoria de arma pra sempre</b>, <b>vida</b>, <b>moedas</b>, <b>peça de roupa</b> ou um <b>baú</b> raro. Cada um tem som chamando e a voz fala o lado. Vida, moedas, melhoria e peça pega <b>passando por cima</b>. O <b>baú</b> também pega <b>passando por cima</b>. No mapa, os <b>zumbis ficam parados</b> espalhados pela rua e <b>só atacam se você esbarrar neles</b> — ouça o sonar e a voz para achar cada um.</li>
+      <li>🛒 <b>Loja só no menu inicial:</b> vitrine com <b>DESTAQUES</b> e <b>ITENS DO DIA</b> em cartões coloridos por raridade, abas <b>LOJA, ARMAS, ROUPAS e PEÇAS</b> e suas moedas no canto. Toque num cartão pra ver os detalhes embaixo; com o leitor do seu celular, deslize pra ouvir e toque duas vezes pra escolher. você carrega <b>só 3 armas</b> — um rifle, uma metralhadora e uma pistola — escolhidas na loja entre opções melhores. São 2 rifles, 2 metralhadoras e 3 pistolas, <b>tudo liberado pra testar</b> com preço aparecendo. O carrossel é <b>infinito</b> em todos os modos: deslizando pra qualquer lado sempre tem arma, do rifle chega na pistola e da pistola volta. Na loja também aprimora dano, pente, recarga e cadência, escolhe a roupa — <b>Sobrevivente, Militar ou Motoqueiro</b> — e as peças: <b>específicas</b> de cada roupa e <b>universais</b> (botas, luvas, joelheira) que melhoram qualquer roupa.</li>
       <li>🎵 <b>Gemidos pra dar medo e música tensa</b> durante o jogo: a música acelera com zumbi perto e pesa com a vida baixa, sempre abaixando quando a voz fala, pra não cobrir voz nem sonar.</li>
-      <li>⚙️ Em <b>Configurações</b>: <b>leitor de tela</b> liga/desliga (desligado = toque normal), <b>avisos por voz</b> liga/desliga e <b>velocidade da fala</b>.</li>
+      <li>⚙️ Em <b>Configurações</b>: <b>voz de ajuda</b> liga/desliga (a voz que avisa os lados dentro do jogo) e <b>velocidade da fala</b>. Os menus quem lê é o <b>leitor de tela do seu celular</b>, se estiver ligado.</li>
     </ul>
-    <button class="btn primary" data-act="back" data-say="Voltar ao menu">Voltar</button>
+    <button class="btn primary" data-act="back" aria-label="Voltar ao menu">Voltar</button>
   </div>
 </div>
 
 <div id="shop" class="screen">
   <div class="shop-top">
-    <button class="btn shop-back" data-act="back" data-say="Voltar ao menu principal">◀ VOLTAR</button>
+    <button class="btn shop-back" data-act="back" aria-label="Voltar ao menu principal">◀ VOLTAR</button>
     <nav class="shop-tabs" id="shopTabs" aria-label="Abas da loja"></nav>
     <div class="shop-coins" id="shopCoins" aria-label="Suas moedas"></div>
   </div>
@@ -466,18 +468,13 @@
   <div class="card">
     <h2>⚙️ Configurações</h2>
     <div class="setrow">
-      <div class="info"><div class="name">🔊 Leitor de tela</div>
-        <div class="desc">Ligado: arraste para ouvir as opções, toque duas vezes para escolher. Desligado: toque normal, jogue sem leitor.</div></div>
-      <button class="btn toggle" data-act="reader" id="readerBtn" data-say="">Leitor: <span class="state" id="readerState">ligado</span></button>
-    </div>
-    <div class="setrow">
-      <div class="info"><div class="name">🗣️ Avisos por voz</div>
-        <div class="desc">A voz que avisa de que lado o zumbi, a munição e a vida apareceram: na sua esquerda, na sua direita, na sua frente ou atrás de você.</div></div>
-      <button class="btn toggle" data-act="voice" id="voiceBtn" data-say="">Voz: <span class="state" id="voiceState">ligada</span></button>
+      <div class="info"><div class="name">🗣️ Voz de ajuda</div>
+        <div class="desc">A voz que avisa de que lado o zumbi, a munição e a vida apareceram: na sua esquerda, na sua direita, na sua frente ou atrás de você. Desligada: nenhum aviso falado dentro do jogo. Os menus são lidos pelo leitor de tela do seu celular, se estiver ligado.</div></div>
+      <button class="btn toggle" data-act="voice" id="voiceBtn" aria-pressed="true">Voz de ajuda: <span class="state" id="voiceState">ligada</span></button>
     </div>
     <div class="setrow">
       <div class="info"><div class="name">⏩ Velocidade da fala</div>
-        <div class="desc">Vale para o leitor e para os avisos de direção.</div></div>
+        <div class="desc">Vale para a voz de ajuda dentro do jogo.</div></div>
       <div class="speedctl">
         <button class="step" id="speedDown" aria-label="Diminuir velocidade da fala">−</button>
         <input type="range" id="speedRange" min="0.7" max="2" step="0.1" value="1.1"
@@ -486,7 +483,7 @@
         <div id="speedVal">1,1x</div>
       </div>
     </div>
-    <button class="btn primary backbtn" data-act="back" data-say="Voltar">Voltar</button>
+    <button class="btn primary backbtn" data-act="back" aria-label="Voltar">Voltar</button>
   </div>
 </div>
 
@@ -494,9 +491,9 @@
   <div class="card">
     <h2>Pausado</h2>
     <p id="pauseInfo"></p>
-    <button class="btn primary" data-act="resume" data-say="Continuar jogando">▶ Continuar</button>
-    <button class="btn" data-act="settings" data-say="Configurações. Leitor de tela, avisos por voz e velocidade da fala.">⚙️ Configurações</button>
-    <button class="btn" data-act="quit" data-say="Sair para o menu">Sair para o menu</button>
+    <button class="btn primary" data-act="resume" aria-label="Continuar jogando">▶ Continuar</button>
+    <button class="btn" data-act="settings" aria-label="Configurações. Voz de ajuda e velocidade da fala.">⚙️ Configurações</button>
+    <button class="btn" data-act="quit" aria-label="Sair para o menu">Sair para o menu</button>
   </div>
 </div>
 
@@ -504,8 +501,8 @@
   <div class="card">
     <h2 class="red">VOCÊ MORREU</h2>
     <p id="goInfo"></p>
-    <button class="btn primary" data-act="again" data-say="Jogar de novo">↻ Jogar de novo</button>
-    <button class="btn" data-act="quit" data-say="Voltar ao menu">Menu</button>
+    <button class="btn primary" data-act="again" aria-label="Jogar de novo">↻ Jogar de novo</button>
+    <button class="btn" data-act="quit" aria-label="Voltar ao menu">Menu</button>
   </div>
 </div>
 
@@ -513,12 +510,13 @@
   <div class="card">
     <h2>🏆 FASE VENCIDA!</h2>
     <p id="scInfo"></p>
-    <button class="btn primary" data-act="continue" data-say="Continuar jogando ondas mais difíceis">▶ Continuar</button>
-    <button class="btn" data-act="quit" data-say="Voltar ao menu">Menu</button>
+    <button class="btn primary" data-act="continue" aria-label="Continuar jogando ondas mais difíceis">▶ Continuar</button>
+    <button class="btn" data-act="quit" aria-label="Voltar ao menu">Menu</button>
   </div>
 </div>
 
-<div id="toast"></div>
+<div id="toast" aria-hidden="true"></div>
+<div id="srLive" role="alert" aria-live="assertive"></div>
 <script>
 console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
@@ -547,7 +545,6 @@ const store={
   get(k,d){try{const v=localStorage.getItem("deadcity_"+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
   set(k,v){try{localStorage.setItem("deadcity_"+k,JSON.stringify(v));}catch(e){}}
 };
-let readerOn=store.get("reader",true);
 let voiceOn=store.get("voice",true);
 let speechRate=clamp(parseFloat(store.get("rate",1.1))||1.1,0.7,2);
 let best=store.get("best",{wave:0,score:0});
@@ -622,25 +619,41 @@ const SpeechQ={queue:[],speaking:false,current:null,log:[],seq:0,
   },
   clear(){this.queue.length=0;this.cancelCurrent();}
 };
-/* leitor de tela (menus) — só fala com o leitor ligado */
-function speak(text,interrupt){
-  if(!readerOn)return;
-  SpeechQ.push(text,interrupt?3:2);
+/* Sem leitor de tela próprio: os menus quem lê é o leitor da pessoa
+   (TalkBack etc.), pelos rótulos dos botões. Só continua a voz de
+   ajuda dentro do jogo, com liga/desliga nas Configurações. */
+function talkBackOn(){
+  try{
+    if(window.DeadCityA11y&&DeadCityA11y.isTalkBackOn)
+      return !!DeadCityA11y.isTalkBackOn();
+  }catch(e){}
+  return window.__DC_TALKBACK===true;
 }
-/* avisos do jogo (direção, munição...) — controlados pelo liga/desliga da voz */
+/* aviso para o leitor da pessoa ler (região viva), sem voz do jogo */
+function announceLive(text){
+  const el=$("srLive");if(!el)return;
+  el.textContent="";
+  setTimeout(()=>{el.textContent=text;},30);
+}
+/* voz de ajuda (direção, munição...) — liga/desliga nas Configurações.
+   Com o leitor da pessoa ligado, o aviso vai para ele ler, para não
+   ter duas vozes brigando; desligada, nenhum aviso falado. */
 function speakAlways(text,prio){
   if(!voiceOn)return;
+  if(talkBackOn()){announceLive(text);return;}
   SpeechQ.push(text,prio==null?2:prio);
 }
-/* confirmação nas configurações: fala se o leitor ou a voz estiverem ligados */
+/* confirmação nas configurações: SÓ pelo leitor da pessoa (aria-live).
+   Sem leitor ligado, silêncio — o jogo não lê menu nenhum por conta
+   própria. A voz de ajuda é só dentro do jogo (speakAlways). */
 function speakSetting(text){
-  if(!readerOn&&!voiceOn)return;
-  SpeechQ.push(text,3);
+  if(talkBackOn())announceLive(text);
 }
 
 /* ================= ÁUDIO (tudo procedural) ================= */
 const AudioSys={
   ctx:null,master:null,noiseBuf:null,started:false,ambientGain:null,
+  samples:{},samplesLoading:false,
   init(){
     if(this.ctx){if(this.ctx.state==="suspended")this.ctx.resume();return;}
     const AC=window.AudioContext||window.webkitAudioContext;
@@ -653,10 +666,52 @@ const AudioSys={
     let last=0;
     for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+0.02*w)/1.02;d[i]=w*0.55+last*1.4;}
     this.noiseBuf=buf;
+    this.loadSamples();
     this.startAmbient();
     this.started=true;
   },
   now(){return this.ctx?this.ctx.currentTime:0;},
+  /* sons reais escolhidos pelo Derick, embutidos em base64 (sem internet).
+     Se a decodificação falhar, cada uso cai no som sintetizado antigo. */
+  sampleData:{
+    pistol:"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",
+    mg:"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",
+    rifle:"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",
+    reload:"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2W20VH9pTaicVTV1VP6l4oAw+8+PwZBiR20uoQWzst86LlON3tGNTmGUz3OkKyTFCi+QxXHh//tyxMIAj30pQIYk2sIAJCe4xJtYIfKEGGtK5PqhHL57uMPMaROOtRzjVKsLrOunq3earVygKjrEyy04azRcqdWv1adT1nFCeNNcvQWrOXSupb8L3HgNWoOSQkXXxqt3NZv6pJL9iRKG9OSJBLeCR/nSlu+faeui77/+37JZHqeqBsdAAGCC1jQOPPU05nTdYLi9SCWA/dp2PB29pLBe0bYsNW1ZDKYmZzeNi+rWVujZXjSMUW5jaIyJVpcZJS4XysFQjHStYhKiUJQjFZBPSqIx8fIYHXUJeIq5+YC0lBEi2YPvx8uuNCUtWxWwSYqrdOldcpG0uutPTFT9I4mQVFra0uRlaNa1A/FlrNVhMVvS1rN69b61duenuIgAIpUAAhzItGIUxMzUolK/pHbjqj4gxRU3iopQimD/+3DE1oDPzUE4h6TawdMoZtD2Gfic0LtISUs/0mcDSSwmWBJJ5YmFQakiKvUNHD5Cw1LqwajirpQIibomln1/5bU2arVc6uWIWvDrqsuyvFCzJWCJmtlqHJK3bkxSSrNFWiF38a2yJoOuSGyx4kDREEnyqgaaVu7FkHs3Jc7/1QAAAAGGAACN6JgLI1CSCAUq1CpoYYawzq0vMMJvsrmIZlFeq/9zbnoJobf6JNebDbqcz63acqQdRuU3F5GAwj+4c/43Fqa9Sdf6ai0Ruw7+FJh//K36i1FUlnwVZdqA3ag18v7uxz+4fFInNv3KqSIUGbAXyZVHmJNVf50X4ww/vefvPDlifvy+kpKKZssaMkmsxiBn2k7+xGEuE3ZANnn/933PP///86APqVv1keC2hfA5pTXpkw3H//tyxO6AE1lFJQw9i8IkpKLmnpAAkZeBMAciYXAZxapcqfhnREAKYWE1purqJooK/v//////9/z////////3UfvWFTm+Z/nrCxvuff//////hNyHpLTSmURmpflV+lq2a3K1eEIf///+HOrc53//+01NblE63cbGzYc53///Lflrfc51Q5ztpqaulE1bTjY2bDnOd/uc65RNTW2mpq3SNjZsJHnXLWu5a2viW/Dr66glDuPEkCEAEfh5Aegik1hsbGzac5znOdw5zpRHaO09JqamrYNjYkFHf8I7EFbBXBQyEN8FTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+3DE7wAg8i8bGJwAAgIxn4OCsAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+    drop:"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"
+  },
+  loadSamples(){
+    if(this.samplesLoading||!this.ctx)return;this.samplesLoading=true;
+    const ctx=this.ctx;
+    Object.keys(this.sampleData).forEach(name=>{
+      try{
+        const bin=atob(this.sampleData[name]);
+        const bytes=new Uint8Array(bin.length);
+        for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+        const done=buf=>{if(buf)this.samples[name]=buf;};
+        const p=ctx.decodeAudioData(bytes.buffer,done,()=>{});
+        if(p&&p.then)p.then(done).catch(()=>{});
+      }catch(e){}
+    });
+  },
+  playSample(name,vol,rate,when){
+    const buf=this.samples[name];
+    if(!buf||!this.ctx)return false;
+    try{
+      const ctx=this.ctx,src=ctx.createBufferSource(),g=ctx.createGain();
+      src.buffer=buf;src.playbackRate.value=rate||1;
+      g.gain.value=vol==null?0.85:vol;
+      src.connect(g);g.connect(this.master);
+      src.start(ctx.currentTime+(when||0));
+      return true;
+    }catch(e){return false;}
+  },
+  /* pegar drop do chão: zíper escolhido pelo Derick; fallback antigo */
+  dropPickup(type){
+    if(this.playSample("drop",0.85,1))return;
+    if(type==="coins")this.coinSound(0);
+    else this.collectSound(type==="life"?"life":"ammo");
+  },
   noiseSrc(loop){const s=this.ctx.createBufferSource();s.buffer=this.noiseBuf;s.loop=!!loop;
     s.playbackRate.value=rand(0.85,1.15);return s;},
   startAmbient(){
@@ -921,6 +976,16 @@ const AudioSys={
              pistolRapida:{crack:0.7,body:0.45,sub:210,dec:0.16,echo:0.18,mech:0.05}}[kind]||{};
     P.crack=P.crack||0.85;P.body=P.body||0.7;P.sub=P.sub||150;P.dec=P.dec||0.3;
     P.echo=P.echo||0.3;P.mech=P.mech||0.09;
+    /* som real da arma (Derick): pistola/metralhadora/rifle, com
+       pitch/volume levemente diferentes por arma da mesma categoria */
+    const SMP={pistol:["pistol",0.9,1],magnum:["pistol",0.98,0.8],
+      pistolRapida:["pistol",0.78,1.14],mg:["mg",0.82,1],
+      mgPesada:["mg",0.95,0.84],rifle:["rifle",0.95,1],
+      riflePrecisao:["rifle",1.0,0.84]}[kind];
+    if(SMP&&this.playSample(SMP[0],SMP[1],SMP[2])){
+      this.shellCasing(0.3+Math.random()*0.25);
+      return;
+    }
     /* 1) estalo seco do disparo */
     const n=this.noiseSrc(false),f=ctx.createBiquadFilter(),g=ctx.createGain();
     f.type="highpass";f.frequency.value=(kind==="pistol"||kind==="pistolRapida")?1100:800;
@@ -1050,6 +1115,8 @@ const AudioSys={
     this.lastReloadStages=stages.map(st=>({stage:st[0],
       at:Math.round(st[1]*D*1000)/1000}));
     if(!this.ctx)return;
+    this.playSample("reload",0.55,1,0.03);
+    this.playSample("reload",0.45,1.06,D*0.8);
     const P={rifle:{base:1450,vol:1.0,thump:115},riflePrecisao:{base:1150,vol:1.1,thump:95},
              mg:{base:920,vol:1.2,thump:88},mgPesada:{base:700,vol:1.4,thump:70},
              pistol:{base:2050,vol:0.85,thump:150},magnum:{base:1600,vol:1.05,thump:125},
@@ -2587,12 +2654,11 @@ function updateMenuRec(){
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
-  $("readerState").textContent=readerOn?"ligado":"desligado";
-  $("readerBtn").dataset.say="Leitor de tela: "+(readerOn?"ligado":"desligado")+
-    ". Toque duas vezes para "+(readerOn?"desligar e jogar com toque normal":"ligar")+".";
   $("voiceState").textContent=voiceOn?"ligada":"desligada";
-  $("voiceBtn").dataset.say="Avisos por voz: "+(voiceOn?"ligados":"desligados")+
-    ". Toque duas vezes para "+(voiceOn?"desligar":"ligar")+".";
+  $("voiceBtn").setAttribute("aria-pressed",voiceOn?"true":"false");
+  $("voiceBtn").setAttribute("aria-label","Voz de ajuda: "+
+    (voiceOn?"ligada":"desligada")+". Toque duas vezes para "+
+    (voiceOn?"desligar":"ligar")+".");
   $("speedRange").value=speechRate;
   $("speedVal").textContent=speedLabel(speechRate);
 }
@@ -2661,6 +2727,7 @@ function updateHUD(){
   rv.textContent="reserva "+G.reserve[G.weapon];
   rv.classList.toggle("empty",G.reserve[G.weapon]<=0);
   $("hpNum").textContent=Math.max(0,Math.ceil(G.hp));
+  $("lifeTop").setAttribute("aria-label","Vida "+Math.max(0,Math.ceil(G.hp)));
   const fill=$("hpfill");fill.style.width=clamp(G.hp,0,100)+"%";
   fill.classList.toggle("low",G.hp<=32);
   $("lowhp").style.opacity=G.hp<=32&&G.mode==="game"?0.75:0;
@@ -2725,7 +2792,8 @@ function updateZombies(dt){
     }
     z.animT+=dt*(z.type==="corredor"?2.1:1);
     const attacking=dist<1.75;
-    if(!attacking&&G.mode==="game"){
+    /* mapa aberto: zumbi fica PARADO onde nasceu, só ataca no esbarrão */
+    if(!attacking&&G.mode==="game"&&G.gameMode!=="mapa"){
       const dir=Math.atan2(p.x-pp.x,p.z-pp.z);
       p.x-=Math.sin(dir)*z.speed*dt;p.z-=Math.cos(dir)*z.speed*dt;
       if(G.gameMode==="mapa"){ /* não atravessa o carro do meio */
@@ -2735,7 +2803,7 @@ function updateZombies(dt){
     }
     z.mesh.lookAt(pp.x,0,pp.z);
     const sw=Math.sin(z.animT*(z.type==="corredor"?7.5:4.6));
-    const amp=attacking?0.12:0.55;
+    const amp=attacking?0.12:(G.gameMode==="mapa"?0.08:0.55);
     z.parts.legL.rotation.x=sw*amp;z.parts.legR.rotation.x=-sw*amp;
     if(z.parts.kneeL){z.parts.kneeL.rotation.x=Math.max(0,-sw)*amp*1.1;
       z.parts.kneeR.rotation.x=Math.max(0,sw)*amp*1.1;}
@@ -2761,7 +2829,7 @@ function updateZombies(dt){
         if(z.type==="corredor")AudioSys.breath(z.audio.panner);
         z.groanT=rand(t.groanEvery[0],t.groanEvery[1]);
       }
-      if(z.stepT<=0&&!attacking&&G.mode==="game"){
+      if(z.stepT<=0&&!attacking&&G.mode==="game"&&G.gameMode!=="mapa"){
         AudioSys.step(z.audio.panner,z.type);
         z.stepT=t.stepEvery*rand(0.9,1.1);
       }
@@ -3005,7 +3073,7 @@ function shoot(buffered){
       z.hp-=dmg;z.flashT=0.14;
       const p=z.mesh.position,pp=playerPos(),dd=Math.max(d,0.8);
       const push=w.cat==="rifle"?0.32:w.cat==="mg"?0.13:0.2;
-      p.x+=(p.x-pp.x)/dd*push;p.z+=(p.z-pp.z)/dd*push;
+      if(G.gameMode!=="mapa"){p.x+=(p.x-pp.x)/dd*push;p.z+=(p.z-pp.z)/dd*push;}
       if(z.audio)AudioSys.hurtGrunt(z.audio.panner,z.type);
       if(z.hp<=0)killZombie(z);
     });
@@ -3211,7 +3279,7 @@ function clearPickups(){while(G.pickups.length)removePickup(G.pickups[0]);}
 function collectPickup(pk){
   if(pk.type==="ammo"){
     Object.keys(PICKUP_AMMO).forEach(k=>G.reserve[k]+=PICKUP_AMMO[k]);
-    AudioSys.collectSound("ammo");vibrate([35,30,60]);
+    AudioSys.dropPickup("ammo");vibrate([35,30,60]);
     speakAlways("Munição pega! Reserva da "+WEAPONS[G.weapon].name.toLowerCase()+
       ": "+G.reserve[G.weapon]+".",2);
     toast("🧰 Munição pega para as 3 armas carregadas!",3000);
@@ -3219,7 +3287,7 @@ function collectPickup(pk){
   }else{
     G.hp=clamp(G.hp+PICKUP_HEAL,0,100);
     if(G.hp>40)G.lowHpWarned=false;
-    AudioSys.collectSound("life");vibrate([35,30,60]);
+    AudioSys.dropPickup("life");vibrate([35,30,60]);
     speakAlways("Vida pega! Vida "+Math.ceil(G.hp)+".",2);
     toast("💚 Vida +"+PICKUP_HEAL+" — vida "+Math.ceil(G.hp),2800);
   }
@@ -3398,7 +3466,7 @@ function trainSoundDemo(){
     {sound:()=>{AudioSys.musicBeat(0.35,false);
       setTimeout(()=>AudioSys.musicBeat(0.85,false),650);},wait:1600},
     {say:"No mapa Rua Fechada: joystick pra cima anda pra frente, pros lados vira o boneco, "+
-      "pra baixo anda de ré. Baú perto: dois toques do lado esquerdo pra abrir. "+
+      "pra baixo anda de ré. Os zumbis ficam parados espalhados pela rua e só atacam se você esbarrar neles. Baú pega passando por cima. "+
       "O carrossel de armas é infinito: deslizando pra qualquer lado sempre tem arma."},
     {say:"Agora é com você: puxe o joystick firme para o lado que a voz "+
       "falar, volte ao centro e puxe de novo até ouvir: na sua frente. "+
@@ -3407,7 +3475,7 @@ function trainSoundDemo(){
   $("trainMsg").textContent="👂 Ouça os sons: virando para os lados, "+
     "a 🏅 medalhinha, o 📡 sonar (LONGE rifle • MÉDIO metralhadora • CURTO pistola), "+
     "o 🧟 gemido de medo e a 🎵 música tensa. Mapa: joystick anda/vira/ré, "+
-    "baú = dois toques do lado esquerdo, carrossel infinito…";
+    "zumbis parados, baú passando por cima, carrossel infinito…";
   let delay=150;
   steps.forEach(st=>{
     const at=delay;
@@ -3631,7 +3699,7 @@ function spawnDrop(type,x,z,quiet){
     const rel=relativeDirTo(x,z);
     AudioSys.dropCall(audio?audio.panner:null,type);
     speakAlways(dropName(type)+" "+rel.say+"!"+
-      (type==="chest"?" Chegue perto e dê dois toques do lado esquerdo pra abrir.":""),2);
+      (type==="chest"?" Passe por cima pra abrir.":""),2);
     showDirection(rel.arrow+" "+dropLabel(type)+" "+rel.banner,false,3800);
   }
   return dr;
@@ -3677,21 +3745,21 @@ function collectDrop(dr){
   const type=dr.type;removeDrop(dr);
   if(type==="coins"){
     const n=Math.round(rand(18,38));profile.coins+=n;G.coinsEarned+=n;saveProfile();
-    AudioSys.coinSound(0);vibrate(35);
+    AudioSys.dropPickup("coins");vibrate(35);
     speakAlways("Pegou "+n+" moedas. Total "+profile.coins+".",2);
     toast("🪙 +"+n+" moedas — total "+profile.coins,2600);
   }else if(type==="life"){
     G.hp=clamp(G.hp+35,0,100);if(G.hp>40)G.lowHpWarned=false;
-    AudioSys.collectSound("life");vibrate([35,30,60]);
+    AudioSys.dropPickup("life");vibrate([35,30,60]);
     speakAlways("Vida pega! Vida "+Math.ceil(G.hp)+".",2);
     toast("💚 Vida +35 — vida "+Math.ceil(G.hp),2600);
   }else if(type==="improvement"){
     const msg=grantImprovement();
-    AudioSys.collectSound("ammo");vibrate([40,30,80]);
+    AudioSys.dropPickup("improvement");vibrate([40,30,80]);
     speakAlways(msg,3);toast("⬆️ "+msg,3400);
   }else if(type==="piece"){
     const msg=grantPiece(randomPieceKey());
-    AudioSys.collectSound("life");vibrate([40,30,80]);
+    AudioSys.dropPickup("piece");vibrate([40,30,80]);
     speakAlways("Pegou peça de roupa: "+msg,3);toast("👕 "+msg,3600);
   }
   updateHUD();refreshDirBanner(true);
@@ -3734,12 +3802,13 @@ function updateDrops(dt){
     }
     if(dr.age>50){removeDrop(dr);continue;}
     if(dr.type==="chest"){
-      if(d<=3.4&&!dr.prompted){
+      if(d<=1.7){openChest(dr);continue;}   /* baú: só passar por cima */
+      if(d<=4&&!dr.prompted){
         dr.prompted=true;
-        speakAlways("Baú perto, dois toques pra abrir!",3);
-        showDirection("🧰 BAÚ PERTO — DOIS TOQUES DO LADO ESQUERDO",false,4200);
+        speakAlways("Baú perto, passe por cima pra abrir!",3);
+        showDirection("🧰 BAÚ PERTO — PASSE POR CIMA PRA ABRIR",false,4200);
         vibrate([35,30,35]);
-      }else if(d>4.6)dr.prompted=false;
+      }else if(d>5)dr.prompted=false;
     }else if(d<=1.55){
       collectDrop(dr);
     }
@@ -3772,8 +3841,10 @@ function startMapGame(){
   speakAlways("Mapa Rua Fechada. Três minutos. Joystick esquerdo: pra cima anda pra frente, "+
     "pros lados vira o boneco, pra baixo anda de ré. O carro com alarme fica no meio da rua. "+
     "De um lado a loja com gerador, do outro o beco com vento. "+
+    "Os zumbis ficam parados espalhados pela rua e só atacam se você esbarrar neles. "+
+    "Ouça o sonar e a minha voz para achar cada um. "+
     "Zumbi morto pode deixar melhoria pra sempre, vida, moedas, peça de roupa e baú. "+
-    "Baú abre com dois toques do lado esquerdo quando estiver perto.",3);
+    "Drop e baú pegam passando por cima.",3);
   updateHUD();refreshDirBanner(true);
 }
 function mapSummary(title,sayTitle){
@@ -3831,16 +3902,23 @@ function updateMap(dt){
       if(Math.random()<0.5)speakAlways(what,2);
     }
   }
-  /* zumbis nascem nas pontas da rua */
+  /* zumbis parados, espalhados em lugares aleatórios da rua */
   m.spawnT-=dt;
   const maxAlive=Math.min(6,3+Math.floor(m.elapsed/45));
   if(m.spawnT<=0&&aliveZombies().length<maxAlive){
-    m.endSide*=-1;
-    const end=Math.random()<0.72?m.endSide:(Math.random()<0.5?-1:1);
     const r=Math.random();let type="comum";
     if(m.elapsed>55&&r<0.13)type="grandao";
     else if(m.elapsed>25&&r<0.42)type="corredor";
-    const z=spawnZombie(type,null,null,{x:rand(-4.6,4.6),z:end*27});
+    let sx=0,sz=20;
+    for(let tries=0;tries<24;tries++){
+      sx=rand(-5.4,5.4);sz=rand(-26,26);
+      if(Math.hypot(sx-m.x,sz-m.z)<9)continue;      /* longe do jogador */
+      if(Math.hypot(sx,sz)<3.6)continue;            /* fora do carro */
+      if(aliveZombies().some(o=>Math.hypot(o.mesh.position.x-sx,
+        o.mesh.position.z-sz)<2.2))continue;        /* sem empilhar */
+      break;
+    }
+    const z=spawnZombie(type,null,null,{x:sx,z:sz});
     announceSpawn(z);
     m.spawnT=Math.max(2.5,5.4-m.elapsed/42)*rand(0.85,1.2);
     updateHUD();
@@ -3877,7 +3955,7 @@ function updateMusic(dt){
 }
 
 /* ---------- loja (só no menu inicial) — vitrine de cartões ---------- */
-function shopSay(text){speak(text,true);toast(text,3400);}
+function shopSay(text){if(talkBackOn())announceLive(text);toast(text,3400);}
 let shopTab="loja";
 let shopSel={kind:"outfit",key:profile.outfit};
 let shopClock=null;
@@ -4118,7 +4196,7 @@ function shopItemInfo(kind,key){
 function shopCardHTML(kind,key){
   const it=shopItemInfo(kind,key);
   const sel=shopSel.kind===kind&&shopSel.key===key;
-  return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${it.equipped?" equipped":""}${sel?" selected":""}" data-shop="card:${kind}:${key}" data-say="${it.say}" aria-label="${it.name}, ${it.type}, ${it.price} moedas${it.equipped?", equipado":""}">
+  return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${it.equipped?" equipped":""}${sel?" selected":""}" data-shop="card:${kind}:${key}" aria-label="${it.name}, ${it.type}, ${it.price} moedas${it.equipped?", equipado":""}">
     ${SHOP_NOVO[key]?'<span class="tag-new">NOVO!</span>':""}
     ${it.badge?`<span class="badge-eq">${it.badge}</span>`:""}
     <span class="art">${it.art}</span>
@@ -4147,24 +4225,24 @@ function renderShopDetail(){
       " • Recarga "+w.reload.toFixed(1).replace(".",",")+"s<br>"+
       (carrying?"✓ No seu trio • ":"")+
       w.price.toLocaleString("pt-BR")+" moedas • liberado no teste, nada é cobrado.";
-    actions=`<button class="act-btn${carrying?" done":""}" data-shop="equip:${key}" data-say="${carrying?w.name+" já está no seu trio.":"Carregar "+w.say+" no trio."}">${carrying?"✓ NO TRIO":"CARREGAR NO TRIO"}</button>`;
+    actions=`<button class="act-btn${carrying?" done":""}" data-shop="equip:${key}" aria-label="${carrying?w.name+" já está no seu trio.":"Carregar "+w.say+" no trio."}">${carrying?"✓ NO TRIO":"CARREGAR NO TRIO"}</button>`;
     [["damage","Dano"],["mag","Pente"],["reload","Recarga"],["rate","Cadência"]].forEach(st=>{
       const lv=upgradeLevel(key,st[0]),price=150+lv*120;
-      actions+=`<button class="act-btn up" data-shop="upgrade:${key}:${st[0]}" data-say="Aprimorar ${st[1].toLowerCase()} do ${w.name.toLowerCase()}, nível ${lv} de 5. Preço ${price} moedas, liberado no teste.">⬆ ${st[1]} Nv ${lv}/5 • ${price}</button>`;
+      actions+=`<button class="act-btn up" data-shop="upgrade:${key}:${st[0]}" aria-label="Aprimorar ${st[1].toLowerCase()} do ${w.name.toLowerCase()}, nível ${lv} de 5. Preço ${price} moedas, liberado no teste.">⬆ ${st[1]} Nv ${lv}/5 • ${price}</button>`;
     });
   }else if(kind==="outfit"){
     const o=OUTFITS[key],using=profile.outfit===key;
     dn=o.name;
     dd=o.desc+"<br>Preço "+o.price.toLocaleString("pt-BR")+
       " moedas — liberado no teste, nada é cobrado.";
-    actions=`<button class="act-btn${using?" done":""}" data-shop="outfit:${key}" data-say="${using?"Você já está usando a roupa "+o.name+".":"Usar a roupa "+o.name+"."}">${using?"✓ EQUIPADO":"USAR ROUPA"}</button>`;
+    actions=`<button class="act-btn${using?" done":""}" data-shop="outfit:${key}" aria-label="${using?"Você já está usando a roupa "+o.name+".":"Usar a roupa "+o.name+"."}">${using?"✓ EQUIPADO":"USAR ROUPA"}</button>`;
   }else{
     const pc=PIECES[key],lv=pieceLevel(key);
     const scope=pc.outfit?("Específica da roupa "+OUTFITS[pc.outfit].name):"Universal: melhora qualquer roupa";
     dn=pc.name;
     dd=scope+" • "+pc.desc+" • Nível "+lv+"/3<br>Preço "+
       pc.price.toLocaleString("pt-BR")+" moedas — liberado no teste, nada é cobrado.";
-    actions=`<button class="act-btn${lv>=3?" done":""}" data-shop="piece:${key}" data-say="${lv>=3?"Peça "+pc.name+" já está no nível máximo.":"Melhorar a peça "+pc.name+", nível "+lv+" de 3. Preço "+pc.price+" moedas, liberado no teste."}">${lv>=3?"NÍVEL MÁXIMO":"MELHORAR • Nv "+lv+"/3"}</button>`;
+    actions=`<button class="act-btn${lv>=3?" done":""}" data-shop="piece:${key}" aria-label="${lv>=3?"Peça "+pc.name+" já está no nível máximo.":"Melhorar a peça "+pc.name+", nível "+lv+" de 3. Preço "+pc.price+" moedas, liberado no teste."}">${lv>=3?"NÍVEL MÁXIMO":"MELHORAR • Nv "+lv+"/3"}</button>`;
   }
   $("shopDetail").innerHTML=
     `<div class="detail-info"><div class="dn">${dn}</div><div class="dd">${dd}</div></div>
@@ -4179,50 +4257,18 @@ function selectShop(kind,key){
   renderShopDetail();
 }
 function bindShopBtn(btn){
-  btn.addEventListener("pointerdown",e=>{
-    unlockAudio();
-    if(readerOn){
-      e.preventDefault();
-      const now=performance.now();
-      const parts=btn.dataset.shop.split(":");
-      if(focusedBtn===btn&&now-lastBtnTap.t<750&&lastBtnTap.btn===btn){
-        lastBtnTap={btn:null,t:0};shopPrimary(btn);
-      }else{
-        focusBtn(btn,true);
-        if(parts[0]==="card")selectShop(parts[1],parts[2]);
-        lastBtnTap={btn,t:now};
-      }
-    }
-  });
-  btn.addEventListener("pointerenter",e=>{
-    if(readerOn&&e.pointerType==="touch"&&e.buttons>0){
-      focusBtn(btn,true);
-      const parts=btn.dataset.shop.split(":");
-      if(parts[0]==="card")selectShop(parts[1],parts[2]);
-    }
-  });
+  btn.addEventListener("pointerdown",unlockAudio);
   btn.addEventListener("click",()=>{
-    if(readerOn)return;
     const parts=btn.dataset.shop.split(":");
     if(parts[0]==="card"){AudioSys.init();AudioSys.uiClick();selectShop(parts[1],parts[2]);}
     else shopAction(btn.dataset.shop);
   });
 }
-function shopPrimary(btn){
-  const parts=btn.dataset.shop.split(":");
-  if(parts[0]==="card"){
-    const kind=parts[1],key=parts[2];
-    if(kind==="weapon")shopAction("equip:"+key);
-    else if(kind==="outfit")shopAction("outfit:"+key);
-    else shopAction("piece:"+key);
-  }else shopAction(btn.dataset.shop);
-}
 function refocusShopCard(){
-  if(!readerOn)return;
+  if(!talkBackOn())return;
   const el=document.querySelector(
     '#shop .card-item[data-shop="card:'+shopSel.kind+':'+shopSel.key+'"]');
-  if(el){if(focusedBtn)focusedBtn.classList.remove("focused");
-    focusedBtn=el;el.classList.add("focused");}
+  if(el)el.focus({preventScroll:true});
 }
 function tickShopClock(){
   if(G.mode!=="shop"){
@@ -4245,7 +4291,7 @@ function renderShop(){
     ["roupas","ROUPAS","Aba Roupas. Destaques com as três roupas e itens do dia com as peças específicas."],
     ["pecas","PEÇAS","Aba Peças. Destaques com as peças universais e itens do dia com as peças específicas."]];
   $("shopTabs").innerHTML=tabs.map(t=>
-    `<button class="shop-tab${shopTab===t[0]?" active":""}" data-shop="tab:${t[0]}" data-say="${t[2]}">${t[1]}</button>`).join("");
+    `<button class="shop-tab${shopTab===t[0]?" active":""}" data-shop="tab:${t[0]}" aria-label="${t[2]}">${t[1]}</button>`).join("");
   const sec=shopSections();
   $("shopFeat").innerHTML=sec.feat.map(it=>shopCardHTML(it[0],it[1])).join("");
   const daily=$("shopDaily");
@@ -4267,10 +4313,9 @@ function shopAction(act){
       roupas:"Roupas. Destaques: Sobrevivente, Militar e Motoqueiro. Itens do dia: peças específicas.",
       pecas:"Peças. Destaques: botas, luvas e joelheira, que servem em qualquer roupa."};
     shopSay(names[shopTab]||"Loja.");
-    if(readerOn){
+    if(talkBackOn()){
       const el=document.querySelector('#shopTabs [data-shop="tab:'+shopTab+'"]');
-      if(el){if(focusedBtn)focusedBtn.classList.remove("focused");
-        focusedBtn=el;el.classList.add("focused");}
+      if(el)el.focus({preventScroll:true});
     }
   }else if(parts[0]==="equip"){
     const key=parts[1],w=WEAPONS[key];
@@ -4313,12 +4358,6 @@ function openShop(){
   renderShop();showScreen("shop");
   if(!shopClock)shopClock=setInterval(tickShopClock,1000);
   tickShopClock();
-  speak("Loja. Só no menu inicial. Você tem "+profile.coins+" moedas. "+
-    "Nos destaques, as três roupas: Sobrevivente, Militar e Motoqueiro. "+
-    "Nos itens do dia, as sete armas. Nas abas de cima tem Armas, Roupas e Peças. "+
-    "Tudo liberado para testar, com os preços aparecendo. "+
-    "Você carrega só três armas: um rifle, uma metralhadora e uma pistola. "+
-    "Arraste para ouvir os cartões e toque duas vezes para escolher.",true);
 }
 
 
@@ -4328,11 +4367,6 @@ function unlockAudio(){
   AudioSys.init();
   if(!audioUnlocked){
     audioUnlocked=true;
-    if(G.mode==="menu"&&readerOn){
-      speak("Dead City. Menu principal. Arraste o dedo sobre as opções para ouvir, "+
-        "e toque duas vezes para escolher. Opções: Fases, Ondas sem fim, "+
-        "Mapa Rua Fechada, Loja, Treino de sons, Como jogar e Configurações.",true);
-    }
   }
 }
 const pointers=new Map();
@@ -4508,18 +4542,6 @@ function endPointer(e,cancelled){
   if(!p)return;
   if(p.role==="joy"){
     if(![...pointers.values()].some(q=>q.role==="joy"))joyRelease();
-    /* baú: dois toques rápidos do lado esquerdo, sem arrastar,
-       só abre quando está perto — não conflita com o joystick */
-    if(!cancelled&&G.mode==="game"&&G.gameMode==="mapa"&&G.map&&
-       performance.now()-p.t<320&&(p.maxMove||0)<22){
-      const now=performance.now();
-      if(now-(G.map.lastTapAt||0)<480){
-        G.map.lastTapAt=0;
-        const chest=nearChest();
-        if(chest)openChest(chest);
-        else speakAlways("Nenhum baú perto.",2);
-      }else G.map.lastTapAt=now;
-    }
     return;
   }
   if(cancelled){
@@ -4594,14 +4616,7 @@ document.addEventListener("keydown",e=>{
 document.addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false;
   if(G.map&&(e.key==="ArrowUp"||e.key==="ArrowDown"))G.map.joyY=0;});
 
-/* ---------- menus com leitor estilo TalkBack ---------- */
-let focusedBtn=null,lastBtnTap={btn:null,t:0};
-function focusBtn(btn,sayIt){
-  if(focusedBtn)focusedBtn.classList.remove("focused");
-  focusedBtn=btn;
-  if(btn){btn.classList.add("focused");
-    if(sayIt&&readerOn)speak(btn.dataset.say||btn.textContent.trim(),true);}
-}
+/* ---------- menus: toque normal; quem lê é o leitor da pessoa ---------- */
 function menuAction(act){
   AudioSys.init();AudioSys.uiClick();
   if(act==="fases")startGame("fases");
@@ -4609,71 +4624,22 @@ function menuAction(act){
   else if(act==="mapa")startGame("mapa");
   else if(act==="shop")openShop();
   else if(act==="train")startTraining();
-  else if(act==="howto"){G.mode="howto";showScreen("howto");
-    speak("Como jogar. Use fone de ouvido e celular deitado. Assim que um "+
-      "zumbi aparece, o jogo fala e escreve com seta grande onde ele está em "+
-      "relação a você: na sua esquerda, na sua direita, na sua frente ou "+
-      "atrás de você. Não importa para onde você esteja olhando, é sempre "+
-      "assim. A vida fica no topo da tela. No canto esquerdo tem um "+
-      "joystick firme: ouviu na sua esquerda, puxe firme para a esquerda; "+
-      "ouviu na sua direita, puxe firme para a direita. Um puxão vira um "+
-      "passo só: para virar de novo, volte o polegar ao centro e puxe outra "+
-      "vez. Tremidinha não vira e segurar na borda não fica virando sozinho. "+
-      "Cada virada tem um som do corpo girando que varre para o lado que você "+
-      "virou: esquerda no ouvido esquerdo, direita no direito. "+
-      "Quando ele ficar bem na sua frente, você ouve o tique da mira e a voz "+
-      "confirma: na sua frente. Aí é atirar. Se ouvir atrás de você, puxe "+
-      "para qualquer lado, volte ao centro e puxe de novo até ouvir na sua frente. "+
-      "No canto direito ficam três bolinhas de arma: a do meio é a arma em uso. "+
-      "Da esquerda para a direita: rifle de longo alcance, metralhadora de médio alcance "+
-      "e pistola de curto alcance. Deslize o dedo para a direita no lado direito para ir "+
-      "à arma de menor alcance, e para a esquerda para voltar à de maior alcance. "+
-      "Toque do lado direito atira na hora: encostou o dedo, atirou, sem "+
-      "esperar soltar e sem toque duplo. Segure para continuar atirando, a "+
-      "metralhadora é automática. "+
-      "Deslize para cima para recarregar e para baixo para repetir de que lado "+
-      "o zumbi mais perigoso está e se está perto ou longe. Deslize não gasta bala. "+
-      "Quando um zumbi morre, você ouve o gemido final dele e o baque do "+
-      "corpo caindo no chão, do lado onde ele estava. "+
-      "A munição acaba: caixas de munição e vida aparecem de lados diferentes "+
-      "e a voz avisa do mesmo jeito, por exemplo: munição na sua direita. "+
-      "No Mapa Rua Fechada, de três minutos, o joystick esquerdo anda: pra cima pra frente, "+
-      "pros lados vira o boneco, pra baixo de ré. O carro com alarme no meio é a referência, "+
-      "com a loja de gerador de um lado e o beco com vento do outro. "+
-      "Zumbi morto pode deixar melhoria de arma pra sempre, vida, moedas, peça de roupa e baú. "+
-      "O baú abre com dois toques do lado esquerdo quando você estiver perto. "+
-      "Na loja, só no menu inicial, você escolhe as três armas que carrega, uma de cada alcance, "+
-      "aprimora as armas e escolhe a roupa e as peças. O carrossel de armas é infinito em todos os modos. "+
-      "Vire para esse lado e fique olhando para pegar. Em Configurações você desliga "+
-      "o leitor de tela, desliga os avisos por voz e muda a velocidade da fala.",true);}
+  else if(act==="howto"){G.mode="howto";showScreen("howto");}
   else if(act==="settings"){
     G.settingsReturn=(G.mode==="pause")?"pause":"menu";
     G.mode="settings";updateSettingsUI();showScreen("settings");
-    speak("Configurações. Leitor de tela "+(readerOn?"ligado":"desligado")+
-      ". Avisos por voz "+(voiceOn?"ligados":"desligados")+
-      ". Velocidade da fala "+speedLabel(speechRate)+".",true);
   }
   else if(act==="back"){
     if(G.settingsReturn==="pause"&&G.mode==="settings"){
       G.mode="pause";showScreen("pause");
-      speak("Jogo pausado.",true);
     }else{
       G.mode="menu";showScreen("menu");updateMenuRec();
-      speak("Menu principal. Fases, Ondas sem fim, Mapa Rua Fechada, Loja, Treino de sons, Como jogar, Configurações.",true);
     }
-  }
-  else if(act==="reader"){
-    readerOn=!readerOn;store.set("reader",readerOn);updateSettingsUI();
-    if(readerOn)speakSetting("Leitor de tela ligado. Arraste para ouvir, toque duas vezes para escolher.");
-    else{SpeechQ.clear();
-      toast("Leitor de tela desligado — toque normal nos botões, jogue sem leitor");}
-    focusBtn($("readerBtn"),false);
   }
   else if(act==="voice"){
     voiceOn=!voiceOn;store.set("voice",voiceOn);updateSettingsUI();
-    if(voiceOn)speakSetting("Avisos por voz ligados.");
-    else toast("Avisos por voz desligados");
-    focusBtn($("voiceBtn"),false);
+    if(voiceOn){speakSetting("Voz de ajuda ligada.");toast("Voz de ajuda ligada");}
+    else{SpeechQ.clear();toast("Voz de ajuda desligada");}
   }
   else if(act==="resume")resumeGame();
   else if(act==="again")startGame(G.gameMode);
@@ -4686,26 +4652,8 @@ function menuAction(act){
   else if(act==="quit")toMenu();
 }
 document.querySelectorAll(".btn[data-act]").forEach(btn=>{
-  btn.addEventListener("pointerdown",e=>{
-    unlockAudio();
-    if(readerOn){
-      e.preventDefault();
-      const now=performance.now();
-      if(focusedBtn===btn&&now-lastBtnTap.t<750&&lastBtnTap.btn===btn){
-        lastBtnTap={btn:null,t:0};
-        menuAction(btn.dataset.act);
-      }else{
-        focusBtn(btn,true);
-        lastBtnTap={btn,t:now};
-      }
-    }
-  });
-  btn.addEventListener("pointerenter",e=>{
-    if(readerOn&&e.pointerType==="touch"&&e.buttons>0)focusBtn(btn,true);
-  });
-  btn.addEventListener("click",e=>{
-    if(!readerOn)menuAction(btn.dataset.act);
-  });
+  btn.addEventListener("pointerdown",unlockAudio);
+  btn.addEventListener("click",()=>menuAction(btn.dataset.act));
 });
 $("speedRange").addEventListener("input",e=>{
   unlockAudio();setSpeechRate(parseFloat(e.target.value),false);
@@ -4713,11 +4661,7 @@ $("speedRange").addEventListener("input",e=>{
 $("speedRange").addEventListener("change",e=>{
   setSpeechRate(parseFloat(e.target.value),true);
 });
-$("speedRange").addEventListener("pointerdown",()=>{
-  unlockAudio();
-  if(readerOn)speak("Velocidade da fala: "+speedLabel(speechRate)+
-    ". Arraste o controle ou use os botões de menos e mais.",true);
-});
+$("speedRange").addEventListener("pointerdown",unlockAudio);
 $("speedDown").addEventListener("click",()=>{unlockAudio();setSpeechRate(speechRate-0.1,true);});
 $("speedUp").addEventListener("click",()=>{unlockAudio();setSpeechRate(speechRate+0.1,true);});
 $("pauseBtn").addEventListener("click",()=>{unlockAudio();pauseGame();});
@@ -4877,12 +4821,12 @@ window.__DC={
   renderShop,shopAction,openShop,selectShop,shopState(){return{tab:shopTab,sel:Object.assign({},shopSel)};},nearestLandmark,relativeDirTo,playerPos,mapGroup,
   spawnIntervalForWave,maxAliveForWave,zombieSpeedMul,
   SONAR_BANDS,sonarBandForDist,zombieHpForWave,zombieHpMul,updateSonar,
-  settings(){return{readerOn,voiceOn,speechRate};},
+  settings(){return{voiceOn,speechRate};},
   state(){return{mode:G.mode,gameMode:G.gameMode,wave:G.wave,hp:G.hp,score:G.score,
     weapon:G.weapon,ammo:Object.assign({},G.ammo),
     reserve:Object.assign({},G.reserve),reloading:G.reloading,
     alleys:G.alleys.slice(),alley:currentAlleyKey(),yaw:G.yaw,yawTarget:G.yawTarget,
-    pitch:camera.rotation.x,readerOn,voiceOn,speechRate,
+    pitch:camera.rotation.x,voiceOn,speechRate,
     spawnTimer:G.spawnTimer,toSpawn:G.toSpawn,
     speechLog:SpeechQ.log.map(x=>x.text),dirText:$('dirText').textContent,
     pickups:G.pickups.map(pk=>({type:pk.type,alley:pk.alley,age:pk.age})),
