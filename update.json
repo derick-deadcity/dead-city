@@ -1,7 +1,7 @@
 {
-  "version": 23,
-  "versionName": "0.29-chamar-musica",
+  "version": 24,
+  "versionName": "0.30-correcoes",
   "url": "index.html",
-  "sha256": "616d6986c9589509895022af7a945fdb63ca63da92c574d5650590a65bbdfc1a",
-  "notes": "Chamar zumbi no furtivo: dois toques rápidos no joystick chamam o zumbi da mira, dois toques e segurar gritam para o mais longe (áudios do Gael, homem/mulher). Música de fundo nos menus com liga/desliga nas Configurações. Arma abandonada pela faca fica no chão onde foi deixada e dá para voltar e pegar de volta."
+  "sha256": "d8ebef352c936e576b661fc2e9102446fa775af8d5ed00825a285024dfb00f6e",
+  "notes": "Correções: giro de 180 e chamar zumbi mais fáceis de ativar, mapas bem mais escuros (lanterna necessária), faca e lanterna garantidas em todo mapa, música do menu mais audível e versão visível no menu."
 }

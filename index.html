@@ -1823,7 +1823,7 @@ const AudioSys={
         src.buffer=buf;src.loop=true;
         src.loopStart=0;src.loopEnd=buf.duration;
         g.gain.setValueAtTime(0.0001,now);
-        g.gain.exponentialRampToValueAtTime(0.15,now+1.2);
+        g.gain.exponentialRampToValueAtTime(0.24,now+1.2);
         src.connect(g);g.connect(this.master);
         src.start(now,0);
         this._menuSrc=src;this._menuGain=g;
@@ -3277,6 +3277,7 @@ function switchAlley(dir){
   }
   updateAlleyHud();
 }
+setInterval(()=>{if(AudioSys._menuWanted&&AudioSys.ctx&&!AudioSys._menuSrc)AudioSys.menuMusic(true);},1500);
 function refreshMenuMusic(screenId){
   const menus=["menu","howto","shop","character","mapselect","gameover","stageclear"];
   const on=profile.menuMusic&&(menus.indexOf(screenId)>=0||
@@ -3295,7 +3296,7 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • ${outfitName(profile.outfit)}`;
+    `🪙 ${profile.coins} moedas • ${outfitName(profile.outfit)}<br>Versão 0.30-correcoes`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -5437,7 +5438,7 @@ function updateGroundWeapon(dt){
 function spawnKnife(kind){
   const m=G.map;m.knife=null;
   /* faca GARANTIDA: uma escondida em todo mapa, sempre */
-  const pos=randomMapPos(kind,1.4,10);
+  const pos=randomMapPos(kind,1.4,7);
   const mesh=buildKnifePickupMesh();mesh.position.set(pos.x,0,pos.z);scene.add(mesh);
   let audio=null;
   if(AudioSys.ctx){audio=AudioSys.makePanner();audio.setPos(pos.x,1,pos.z);}
@@ -5675,7 +5676,7 @@ function buildFlashPickupMesh(kind){
 function spawnFlashItems(kind){
   const m=G.map;m.flashPickup=null;m.batteries=[];
   /* lanterna escondida + 3 baterias em TODOS os mapas (escuros) */
-  const pos=randomMapPos(kind,1.4,10);
+  const pos=randomMapPos(kind,1.4,7);
   const mesh=buildFlashPickupMesh("lanterna");
   mesh.position.set(pos.x,0,pos.z);scene.add(mesh);
   let audio=null;
@@ -6761,9 +6762,9 @@ function joyMove(clientX,clientY){
     const dyRate=joyState.qtPrevAt?
       (dy-joyState.qtPrevDy)/Math.max(1,nowMs-joyState.qtPrevAt)*1000:0;
     joyState.qtPrevDy=dy;joyState.qtPrevAt=nowMs;
-    if(dy<=-36&&Math.abs(dy)>Math.abs(dx)*0.8)joyState.fwdStrongAt=nowMs;
-    else if(dy>=36&&Math.abs(dy)>Math.abs(dx)*0.8&&joyState.fwdStrongAt&&
-      nowMs-joyState.fwdStrongAt<650&&dyRate>200){
+    if(dy<=-28&&Math.abs(dy)>Math.abs(dx)*0.6)joyState.fwdStrongAt=nowMs;
+    else if(dy>=28&&Math.abs(dy)>Math.abs(dx)*0.6&&joyState.fwdStrongAt&&
+      nowMs-joyState.fwdStrongAt<850&&dyRate>110){
       joyState.fwdStrongAt=0;
       if(triggerQuickTurn()){G.map.joyY=0;}
     }
@@ -6834,7 +6835,7 @@ document.addEventListener("pointerdown",e=>{
     if(joyState.active)return; /* um polegar só comanda o joystick */
     const nowMs=performance.now();
     const isSecond=G.mode==="game"&&G.gameMode==="mapa"&&
-      callTap.firstUpAt&&nowMs-callTap.firstUpAt<=500;
+      callTap.firstUpAt&&nowMs-callTap.firstUpAt<=750;
     pointers.set(e.pointerId,{role:"joy",sx:e.clientX,sy:e.clientY,
       t:nowMs,maxMove:0,secondTap:!!isSecond});
     joyState.maxMove=0;
@@ -6845,11 +6846,11 @@ document.addEventListener("pointerdown",e=>{
       callTap.holdTimer=setTimeout(()=>{
         const p=pointers.get(e.pointerId);
         if(p&&p.role==="joy"&&p.secondTap&&!callTap.consumed&&
-           (p.maxMove||0)<=28&&G.mode==="game"&&G.gameMode==="mapa"){
+           (p.maxMove||0)<=42&&G.mode==="game"&&G.gameMode==="mapa"){
           callTap.consumed=true;callTap.firstUpAt=0;
           callZombie(true); /* segurou: grito para o mais longe */
         }
-      },480);
+      },420);
     }
     return;
   }
@@ -6906,7 +6907,7 @@ function endPointer(e,cancelled){
     clearTimeout(callTap.holdTimer);
     if(!cancelled&&G.mode==="game"&&G.gameMode==="mapa"){
       const dur=performance.now()-p.t;
-      const tap=dur<=300&&(p.maxMove||0)<=24;
+      const tap=dur<=420&&(p.maxMove||0)<=38;
       if(p.secondTap&&callTap.consumed){callTap.firstUpAt=0;callTap.consumed=false;}
       else if(tap&&p.secondTap){callTap.firstUpAt=0;callZombie(false);}
       else if(tap)callTap.firstUpAt=performance.now();
@@ -7161,7 +7162,7 @@ function animate(nowMs){
   flickerLamps.forEach(L=>{
     const n=Math.sin(G.time*37+L.seed)*Math.sin(G.time*13.7+L.seed*2);
     const on=n>-0.55?1:0.12;
-    if(L.light)L.light.intensity=(mapDark?1.5:6)*on;
+    if(L.light)L.light.intensity=(mapDark?0.7:6)*on;
     L.glow.material.opacity=0.22*on;
     L.head.material.emissiveIntensity=0.5*on;
   });
@@ -7174,11 +7175,11 @@ function animate(nowMs){
   if(lightningT>0){
     lightningT-=dt;
     const f=Math.max(0,lightningT)*1.6*(Math.random()<0.6?1:0.3);
-    hemi.intensity=(mapDark?0.16:1.05)+f*0.3;
-    moonLight.intensity=(mapDark?0.28:2.7)+f*0.4;
-  }else{hemi.intensity=mapDark?0.16:1.05;
-    moonLight.intensity=mapDark?0.28:2.7;}
-  fill.intensity=mapDark?0.5:2.6; /* luzinha da câmera não substitui a lanterna */
+    hemi.intensity=(mapDark?0.07:1.05)+f*0.3;
+    moonLight.intensity=(mapDark?0.14:2.7)+f*0.4;
+  }else{hemi.intensity=mapDark?0.07:1.05;
+    moonLight.intensity=mapDark?0.14:2.7;}
+  fill.intensity=mapDark?0.22:2.6; /* luzinha da câmera não substitui a lanterna */
   /* lanterna do personagem: foco à frente, enfraquece com bateria baixa */
   if(G.mode==="game"&&G.gameMode==="mapa"&&G.map&&G.map.flashOn&&
      profile.flashlight&&profile.flashBattery>0){
