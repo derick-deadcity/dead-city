@@ -1,7 +1,7 @@
 {
-  "version": 28,
-  "versionName": "0.34-aprimorar-loja",
+  "version": 30,
+  "versionName": "0.36-zumbis-dificeis",
   "url": "index.html",
-  "sha256": "2d58d95e00b1d0175d1c14b23c1a7a3f71a5342f9af7bec4fc5c05d511b9449e",
-  "notes": "Armas e roupas não aprimoram mais sozinhas: pedaços de arma/roupa só acumulam (via saque, sobrevivendo). Aprimorar é na loja, no botão Aprimorar de cada arma/peça, gastando os pedaços daquele item e moedas de verdade, cada nível mais caro. Se faltar pedaço ou moeda, o botão mostra o que falta."
+  "sha256": "5e261948f3ecb66709ee17e57276fa6facd20be5c01acf36de5b8a4b50292929",
+  "notes": "Mapas ficam mais difíceis misturando aos poucos: Rua só zumbis normais, Floresta normais e corredores, grandão raro entra no Supermercado, Fábrica só corredores, Shopping só grandões, e Mina/Montanhas só grandões e corredores. A voz avisa o perigo ao entrar em cada mapa."
 }
