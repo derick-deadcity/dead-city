@@ -1,7 +1,7 @@
 {
-  "version": 9,
-  "versionName": "0.16.1-rifle",
+  "version": 10,
+  "versionName": "0.16.2-sons",
   "url": "index.html",
-  "sha256": "fc0153de810103c1951531c69a6b98e81926d94198979e12701942af7bc33da0",
-  "notes": "Correcao do som do rifle: so o tiro inteiro, sem recarga junto."
+  "sha256": "da5bf02c66dc271efdf3ccb8a135a7177b146d472fca0fdbc53f1c371b31b58c",
+  "notes": "Som novo da pistola (finalzinho do video) e correcao do rifle."
 }
