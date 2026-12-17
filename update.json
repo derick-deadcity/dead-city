@@ -1,7 +1,7 @@
 {
-  "version": 21,
-  "versionName": "0.27-silenciador-faca-lanterna",
+  "version": 22,
+  "versionName": "0.28-giro-escuro",
   "url": "index.html",
-  "sha256": "0ee3f203921fe8abb26842ab57b117ceeb54b29f856b776b2e1241f9acfd48a0",
-  "notes": "Silenciadores por arma na loja (comum 30 mil quebra em 60 tiros, premium 60 mil vitalício), faca acumulável até 3 que quebra em 12 golpes, lanterna com bateria na floresta e 5 mapas novos em cadeia: Supermercado, Hospital, Fábrica, Escola e Shopping, cada um pedindo mais chaves."
+  "sha256": "4f9c7efd4d23dc576035d2f844417e76130c03ed4bd64ea2521ff230ad5797bf",
+  "notes": "Giro rápido de 180 graus mais fácil (puxe para cima e para baixo rápido), todos os mapas escuros precisando de lanterna (escondida e baterias em todos os mapas), faca garantida em todos os mapas e navegação mais acessível: corredores largos, deslize suave e aviso antes de bater."
 }
