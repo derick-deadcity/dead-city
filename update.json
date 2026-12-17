@@ -1,7 +1,7 @@
 {
-  "version": 8,
-  "versionName": "0.16-sons-mapa",
+  "version": 9,
+  "versionName": "0.16.1-rifle",
   "url": "index.html",
-  "sha256": "afccb37bf8ab46a5a6dfdf61becadd7af29d8d1368a375f02a280f9f79963902",
-  "notes": "Sons novos de armas e drop, mapa aberto com zumbis parados, bau ao passar por cima, menus lidos pelo leitor da pessoa."
+  "sha256": "fc0153de810103c1951531c69a6b98e81926d94198979e12701942af7bc33da0",
+  "notes": "Correcao do som do rifle: so o tiro inteiro, sem recarga junto."
 }
