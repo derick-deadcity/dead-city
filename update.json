@@ -1,7 +1,7 @@
 {
-  "version": 15,
-  "versionName": "0.21-missao-chaves",
+  "version": 17,
+  "versionName": "0.23-personagem",
   "url": "index.html",
-  "sha256": "023af7d8a94bcf0288502f7e871f24959f68296616367391be2e94064a193a80",
-  "notes": "Floresta de noite sem predios, missao das chaves, zumbis que veem e ouvem, som de onda no inicio e gemido de morte sem sonzinho de moeda."
+  "sha256": "1c83d090104977f5c98e99704023362f7c6b850cb10b01b7fb38775959b67998",
+  "notes": "Escolha de personagem homem ou mulher nas Configurações: vale para todos os personagens, mesmas características, com gemidos de dano conforme a escolha."
 }
