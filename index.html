@@ -10,12 +10,6 @@
     font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#e8ecf4;
     touch-action:none;user-select:none;-webkit-user-select:none}
   #gl{position:fixed;inset:0;display:block}
-  /* acabamento cinematográfico leve: vinheta + contraste nas bordas,
-     sem escurecer o centro nem atrapalhar a mira/HUD */
-  #grade{position:fixed;inset:0;z-index:5;pointer-events:none;
-    background:
-      radial-gradient(ellipse at center,transparent 52%,rgba(2,5,12,.34) 100%),
-      linear-gradient(180deg,rgba(20,34,58,.10),transparent 28%,transparent 72%,rgba(0,0,0,.16))}
   .screen{position:fixed;inset:0;display:none;z-index:10}
   .screen.on{display:flex}
   /* ---------- MENU ---------- */
@@ -315,11 +309,6 @@
   #speedRange{width:30vh;max-width:34vw;height:5vh;accent-color:#d92b2b;cursor:pointer}
   #speedVal{font-size:4vh;font-weight:900;color:#ffd27a;min-width:11vh;text-align:center}
   #settings .backbtn{width:100%;text-align:center;margin-top:2.4vh}
-  .updatectl{flex:none;display:flex;flex-direction:column;gap:1vh;width:min(42vw,430px)}
-  #updateUrl{width:100%;padding:1.4vh 1.2vw;border-radius:12px;font-size:2.5vh;
-    border:2px solid rgba(255,255,255,.3);background:rgba(6,9,16,.9);color:#fff}
-  #updateBtn{text-align:center;font-size:3vh;padding:1.4vh 1vw}
-  #updateState{font-size:2.4vh;color:#ffd27a;text-align:center;min-height:3vh}
   body.training #lifeTop,body.training #carousel,body.training #hudTL,
   body.training #pauseBtn{display:none}
   #rotateHint{display:none}
@@ -369,7 +358,6 @@
 </head>
 <body>
 <canvas id="gl"></canvas>
-<div id="grade"></div>
 <div id="rotateHint">📱 Deite o celular pra jogar melhor</div>
 <div id="lowhp"></div>
 <div id="dmg"></div>
@@ -496,18 +484,6 @@
           aria-label="Velocidade da fala">
         <button class="step" id="speedUp" aria-label="Aumentar velocidade da fala">+</button>
         <div id="speedVal">1,1x</div>
-      </div>
-    </div>
-    <div class="setrow">
-      <div class="info"><div class="name">🔄 Atualizações do jogo</div>
-        <div class="desc">Cole o endereço do arquivo update.json. Ao abrir o jogo, ele procura uma versão nova e atualiza sozinho, sem apagar seu progresso.</div></div>
-      <div class="updatectl">
-        <input id="updateUrl" type="url" inputmode="url" autocomplete="off"
-          placeholder="https://seu-usuario.github.io/dead-city/update.json"
-          aria-label="Endereço das atualizações">
-        <button class="btn" id="updateBtn"
-          data-say="Salvar endereço e procurar atualização agora">Procurar atualização</button>
-        <div id="updateState" aria-live="polite"></div>
       </div>
     </div>
     <button class="btn primary backbtn" data-act="back" data-say="Voltar">Voltar</button>
@@ -671,27 +647,8 @@ const AudioSys={
     if(!AC)return;
     const ctx=this.ctx=new AC();
     const comp=ctx.createDynamicsCompressor();
-    comp.threshold.value=-15;comp.knee.value=18;comp.ratio.value=7;
-    comp.attack.value=0.003;comp.release.value=0.22;comp.connect(ctx.destination);
+    comp.threshold.value=-16;comp.ratio.value=8;comp.connect(ctx.destination);
     this.master=ctx.createGain();this.master.gain.value=0.9;this.master.connect(comp);
-    /* reverberação curta de rua cercada por prédios: dá profundidade a
-       tiros, gemidos e ambiente sem transformar tudo em eco de caverna.
-       O sinal seco continua dominante para preservar direção/distância. */
-    try{
-      const verb=ctx.createConvolver(),vlen=Math.floor(ctx.sampleRate*1.15);
-      const vbuf=ctx.createBuffer(2,vlen,ctx.sampleRate);
-      for(let ch=0;ch<2;ch++){const vd=vbuf.getChannelData(ch);
-        for(let i=0;i<vlen;i++){
-          const decay=Math.pow(1-i/vlen,2.7);
-          vd[i]=(Math.random()*2-1)*decay;
-        }}
-      verb.buffer=vbuf;
-      const vFilter=ctx.createBiquadFilter();
-      vFilter.type="lowpass";vFilter.frequency.value=2600;
-      const vGain=ctx.createGain();vGain.gain.value=0.11;
-      this.master.connect(verb);verb.connect(vFilter);vFilter.connect(vGain);
-      vGain.connect(comp);this.reverbGain=vGain;
-    }catch(e){this.reverbGain=null;}
     const len=ctx.sampleRate*2,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
     let last=0;
     for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+0.02*w)/1.02;d[i]=w*0.55+last*1.4;}
@@ -723,46 +680,6 @@ const AudioSys={
     drone.type="sawtooth";drone.frequency.value=41;df.type="lowpass";df.frequency.value=110;
     dg.gain.value=0.012;drone.connect(df);df.connect(dg);dg.connect(g);drone.start();
     this.scheduleThunder();
-    this.scheduleCityDetails();
-  },
-  /* detalhes vivos da cidade, baixinhos e espaçados: goteira, metal
-     rangendo ao vento e um estalo distante. Não competem com a voz. */
-  scheduleCityDetails(){
-    setTimeout(()=>{
-      if(this.ctx&&G.mode!=="settings")this.cityDetail();
-      this.scheduleCityDetails();
-    },rand(7000,16000));
-  },
-  cityDetail(){
-    if(!this.ctx)return;const ctx=this.ctx,t=ctx.currentTime;
-    const kind=Math.random();
-    let dest=this.master;
-    if(ctx.createStereoPanner){const pn=ctx.createStereoPanner();
-      pn.pan.value=rand(-0.85,0.85);pn.connect(this.master);dest=pn;}
-    if(kind<0.45){ /* goteira em poça/lata */
-      [0,0.34].forEach((off,i)=>{
-        const o=ctx.createOscillator(),g=ctx.createGain();
-        o.type="sine";o.frequency.setValueAtTime(i?1180:1450,t+off);
-        o.frequency.exponentialRampToValueAtTime(i?760:920,t+off+0.09);
-        this.env(g,t+off,0.004,i?0.035:0.055,0.13);
-        o.connect(g);g.connect(dest);o.start(t+off);o.stop(t+off+0.16);
-      });
-    }else if(kind<0.8){ /* placa/estrutura metálica rangendo */
-      const o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
-      o.type="sawtooth";o.frequency.setValueAtTime(rand(95,135),t);
-      o.frequency.linearRampToValueAtTime(rand(70,95),t+0.8);
-      f.type="bandpass";f.frequency.value=620;f.Q.value=7;
-      g.gain.setValueAtTime(0.0001,t);
-      g.gain.exponentialRampToValueAtTime(0.035,t+0.25);
-      g.gain.exponentialRampToValueAtTime(0.0001,t+0.9);
-      o.connect(f);f.connect(g);g.connect(dest);o.start(t);o.stop(t+0.95);
-    }else{ /* estalo distante, como madeira/metal cedendo */
-      const n=this.noiseSrc(false),f=ctx.createBiquadFilter(),g=ctx.createGain();
-      f.type="lowpass";f.frequency.value=900;
-      this.env(g,t,0.003,0.09,0.16);
-      n.connect(f);f.connect(g);g.connect(dest);n.start(t);n.stop(t+0.2);
-      this.metalClack(0.05,0.035,760,0);
-    }
   },
   scheduleThunder(){
     setTimeout(()=>{
@@ -1465,14 +1382,10 @@ const AudioSys={
 /* ================= CENA 3D — cidade abandonada ================= */
 const canvas=$("gl");
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
-/* Qualidade adaptativa: começa mais nítido que a versão anterior e
-   reduz/aumenta a resolução interna conforme o FPS real do aparelho. */
-let renderScale=Math.min(window.devicePixelRatio||1,1.5);
-const maxRenderScale=Math.min(window.devicePixelRatio||1,1.75);
-renderer.setPixelRatio(renderScale);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.16;
+renderer.toneMappingExposure=1.12;
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0xc3cfd8);
 scene.fog=new THREE.FogExp2(0xc9b498,0.0115);
@@ -1505,7 +1418,7 @@ function canvasTex(w,h,draw,rx,ry){
   const t=new THREE.CanvasTexture(c);
   t.encoding=THREE.sRGBEncoding;
   if(rx){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry||rx);}
-  t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return t;
+  t.anisotropy=4;return t;
 }
 const asphaltTex=canvasTex(512,512,(g,w,h)=>{
   g.fillStyle="#4a463f";g.fillRect(0,0,w,h);
@@ -1574,11 +1487,11 @@ const facadeMats=[["#b3a58e",0.05],["#9c8468",0.04],["#a89a90",0.06],["#8f7a66",
       emissiveMap:tex,emissiveIntensity:0.16,roughness:0.95});});
 const roofMat=new THREE.MeshStandardMaterial({color:0x5a5148,roughness:1});
 const darkMetal=new THREE.MeshStandardMaterial({color:0x2a2e35,roughness:0.55,metalness:0.65});
-const concreteMat=new THREE.MeshStandardMaterial({map:sidewalkTex,roughness:0.72,metalness:0.03});
+const concreteMat=new THREE.MeshStandardMaterial({map:sidewalkTex,roughness:0.95});
 
 /* chão / ruas */
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(190,190),
-  new THREE.MeshStandardMaterial({map:asphaltTex,color:0xd9cdb6,roughness:0.58,metalness:0.08}));
+  new THREE.MeshStandardMaterial({map:asphaltTex,color:0xd9cdb6,roughness:0.94,metalness:0.02}));
 ground.rotation.x=-Math.PI/2;scene.add(ground);
 /* faixas da rua (cruzamento) */
 const lineMat=new THREE.MeshBasicMaterial({color:0xc8b25a,transparent:true,opacity:0.5});
@@ -1601,8 +1514,8 @@ for(let sx=-1;sx<=1;sx+=2)for(let sz=-1;sz<=1;sz+=2){
   sw.position.set(sx*13.6,0.11,sz*13.6);scene.add(sw);
 }
 /* poças brilhantes */
-const puddleMat=new THREE.MeshStandardMaterial({color:0x1b2d4d,roughness:0.03,metalness:0.9,
-  emissive:0x0a1626,emissiveIntensity:0.35,transparent:true,opacity:0.88});
+const puddleMat=new THREE.MeshStandardMaterial({color:0x16233c,roughness:0.05,metalness:0.85,
+  transparent:true,opacity:0.85});
 [[3.2,-4.5,2.6],[-4.8,2.8,3.2],[6.5,5.5,2.2],[-7,-6,2.8],[0.5,9,3.6],[10,-2,2.4]].forEach(p=>{
   const m=new THREE.Mesh(new THREE.CircleGeometry(p[2],22),puddleMat);
   m.rotation.x=-Math.PI/2;m.position.set(p[0],0.02,p[1]);m.scale.y=0.62;scene.add(m);
@@ -1902,23 +1815,22 @@ moon.material.color=new THREE.Color(0xffe3b0);moon.scale.set(34,34,1);moon.posit
 })();
 
 /* chuva */
-const RAIN_N=1100,rainPos=new Float32Array(RAIN_N*3),rainVel=new Float32Array(RAIN_N);
+const RAIN_N=850,rainPos=new Float32Array(RAIN_N*3),rainVel=new Float32Array(RAIN_N);
 for(let i=0;i<RAIN_N;i++){
   rainPos[i*3]=rand(-26,26);rainPos[i*3+1]=rand(0,22);rainPos[i*3+2]=rand(-26,26);
-  rainVel[i]=rand(9,15);
+  rainVel[i]=rand(0.35,1.1);
 }
 const rainGeo=new THREE.BufferGeometry();
 rainGeo.setAttribute("position",new THREE.BufferAttribute(rainPos,3));
-const rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0xe8d9b8,size:0.055,
+const rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0xe8d9b8,size:0.07,
   transparent:true,opacity:0.5}));
 scene.add(rain);
 function updateRain(dt){
   for(let i=0;i<RAIN_N;i++){
     rainPos[i*3+1]-=rainVel[i]*dt;
     rainPos[i*3]+=dt*0.9;rainPos[i*3+2]+=dt*0.35;
-    if(rainPos[i*3+1]<0){rainPos[i*3+1]=rand(9,17);
-      rainPos[i*3]=camera.position.x+rand(-26,26);
-      rainPos[i*3+2]=camera.position.z+rand(-26,26);}
+    if(rainPos[i*3+1]<0){rainPos[i*3+1]=rand(6,14);
+      rainPos[i*3]=rand(-26,26);rainPos[i*3+2]=rand(-26,26);}
   }
   rainGeo.attributes.position.needsUpdate=true;
 }
@@ -2682,15 +2594,6 @@ function updateSettingsUI(){
   $("voiceBtn").dataset.say="Avisos por voz: "+(voiceOn?"ligados":"desligados")+
     ". Toque duas vezes para "+(voiceOn?"desligar":"ligar")+".";
   $("speedRange").value=speechRate;
-  if(window.DeadCityUpdater){
-    try{
-      $("updateUrl").value=DeadCityUpdater.getUpdateUrl()||"";
-      const vn=DeadCityUpdater.getInstalledVersionName();
-      $("updateState").textContent="Versão do jogo: "+(vn||DeadCityUpdater.getInstalledVersion());
-    }catch(e){}
-  }else{
-    $("updateState").textContent="Atualizador disponível no APK novo.";
-  }
   $("speedVal").textContent=speedLabel(speechRate);
 }
 function setSpeechRate(v,announce){
@@ -4817,29 +4720,6 @@ $("speedRange").addEventListener("pointerdown",()=>{
 });
 $("speedDown").addEventListener("click",()=>{unlockAudio();setSpeechRate(speechRate-0.1,true);});
 $("speedUp").addEventListener("click",()=>{unlockAudio();setSpeechRate(speechRate+0.1,true);});
-$("updateBtn").addEventListener("click",()=>{
-  unlockAudio();
-  const url=$("updateUrl").value.trim();
-  if(!window.DeadCityUpdater){toast("Instale o APK com atualizador para usar isso.");return;}
-  if(url&&!url.startsWith("https://")){
-    $("updateState").textContent="O endereço precisa começar com https://";
-    speakSetting("O endereço precisa começar com https.");return;
-  }
-  DeadCityUpdater.setUpdateUrl(url);
-  if(!url){$("updateState").textContent="Atualizações desligadas.";
-    speakSetting("Atualizações desligadas.");return;}
-  $("updateState").textContent="Procurando atualização…";
-  speakSetting("Procurando atualização.");
-  DeadCityUpdater.checkNow();
-});
-window.addEventListener("deadcity-update",e=>{
-  const r=e.detail&&e.detail.result;
-  const msg=r==="atualizado"?"Jogo atualizado!":
-    r==="atual"?"Você já está na versão mais nova.":
-    "Não consegui atualizar agora. O jogo continua na versão atual.";
-  const el=$("updateState");if(el)el.textContent=msg;
-  toast(msg);speakSetting(msg);
-});
 $("pauseBtn").addEventListener("click",()=>{unlockAudio();pauseGame();});
 $("exitTrain").addEventListener("click",()=>{unlockAudio();exitTraining();});
 
@@ -4972,20 +4852,6 @@ function animate(nowMs){
   if(G.hurtFlash>0){
     G.hurtFlash=Math.max(0,G.hurtFlash-dt*1.7);
     $("dmg").style.opacity=G.hurtFlash*0.95;
-  }
-  /* ajusta a nitidez a cada ~2s: sobe se sobrar desempenho e desce
-     antes de o jogo ficar travando em aparelhos mais fracos */
-  animate._qFrames=(animate._qFrames||0)+1;
-  animate._qTime=(animate._qTime||0)+dt;
-  if(animate._qTime>=2){
-    const fps=animate._qFrames/animate._qTime;
-    let next=renderScale;
-    if(fps<45)next=Math.max(1,renderScale-0.18);
-    else if(fps>57)next=Math.min(maxRenderScale,renderScale+0.12);
-    if(Math.abs(next-renderScale)>0.01){
-      renderScale=next;renderer.setPixelRatio(renderScale);resize();
-    }
-    animate._qFrames=0;animate._qTime=0;
   }
   renderer.render(scene,camera);
 }
