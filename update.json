@@ -1,7 +1,7 @@
 {
-  "version": 14,
-  "versionName": "0.20-floresta-derrota",
+  "version": 15,
+  "versionName": "0.21-missao-chaves",
   "url": "index.html",
-  "sha256": "242d8ea657ae59d5b3759deeefe339884611d8c005d5f3dad02281a944b71d96",
-  "notes": "Ambiente da floresta, som de derrota e passos novos do zumbi (comeco do audio, sem o finalzinho)."
+  "sha256": "023af7d8a94bcf0288502f7e871f24959f68296616367391be2e94064a193a80",
+  "notes": "Floresta de noite sem predios, missao das chaves, zumbis que veem e ouvem, som de onda no inicio e gemido de morte sem sonzinho de moeda."
 }

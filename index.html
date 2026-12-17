@@ -88,6 +88,7 @@
   #mapselect h2{font-size:6vh;font-weight:900}
   #mapselect p{font-size:3.4vh;color:#d5dcea;margin:1.2vh 0;line-height:1.4}
   #mapselect .btn{width:100%;text-align:center;margin-top:2vh}
+#mapselect .btn.locked{opacity:.55;border-style:dashed}
   /* vida no topo da tela */
   #lifeTop{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 1.2vh);
     transform:translateX(-50%);width:min(50vw,560px);text-align:center;pointer-events:none}
@@ -422,7 +423,7 @@
   <div class="right" id="menuBtns">
     <button class="btn primary" data-act="fases" aria-label="Fases. Cinco ondas. Os zumbis vêm de mais lados a cada onda. Vença a fase.">▶ Fases<small>5 ondas • zumbis de todos os lados</small></button>
     <button class="btn" data-act="infinito" aria-label="Ondas sem fim. Sobreviva o máximo e bata o recorde.">♾️ Ondas sem fim<small>Sobreviva e bata o recorde</small></button>
-    <button class="btn primary" data-act="mapa" aria-label="Mapa. Escolha entre Rua Fechada e Floresta. Ande pelo mapa por três minutos. Os zumbis ficam parados espalhados e só atacam se você esbarrar neles. Pegue drops e baús passando por cima.">🗺️ Mapa<small>Rua Fechada ou Floresta • 3 minutos</small></button>
+    <button class="btn primary" data-act="mapa" aria-label="Mapa. Missão das chaves: ache as chaves escondidas e sobreviva três minutos para desbloquear o próximo mapa. Os zumbis ficam parados, mas se virem você ou ouvirem barulho, vão atrás de você.">🗺️ Mapa<small>Missão das chaves • 3 minutos</small></button>
     <button class="btn" data-act="shop" aria-label="Loja. Só no menu inicial. Escolha o rifle, a metralhadora e a pistola que vai carregar, aprimore armas, escolha a roupa e as peças. Tudo liberado para testar, com os preços aparecendo.">🛒 Loja<small>Armas • roupas • peças • moedas</small></button>
     <button class="btn" data-act="train" aria-label="Treino de sons. Aprenda a virar para o lado que a voz falar: na sua esquerda, na sua direita, na sua frente ou atrás de você.">🎧 Treino de sons<small>Esquerda, direita, frente, atrás</small></button>
     <button class="btn" data-act="howto" aria-label="Como jogar. Controles e dicas.">❓ Como jogar<small>Controles e dicas</small></button>
@@ -433,9 +434,9 @@
 <div id="mapselect" class="screen">
   <div class="card">
     <h2>Escolha o mapa 🗺️</h2>
-    <p>Três minutos andando pelo mapa. Os zumbis ficam parados e só atacam se você esbarrar neles.</p>
-    <button class="btn primary" data-act="mapa-rua" aria-label="Rua Fechada. Rua curta e larga fechada por barricadas, com carro virado com alarme no meio, loja com gerador de um lado e beco com vento do outro.">🛣️ Rua Fechada<small>Carro com alarme • loja • beco com vento</small></button>
-    <button class="btn primary" data-act="mapa-floresta" aria-label="Floresta. Chão de terra e grama, muitas árvores, pedras e arbustos, neblina entre as árvores. Fogueira no meio, riozinho de um lado e cabana do outro.">🌲 Floresta<small>Árvores • fogueira • riozinho • cabana</small></button>
+    <p>Missão: ache as chaves escondidas 🔑 e sobreviva 3 minutos para desbloquear o próximo mapa. Os zumbis ficam parados, mas se virem você ou ouvirem barulho, vão atrás de você!</p>
+    <button class="btn primary" id="mapRuaBtn" data-act="mapa-rua" aria-label="Rua Fechada. Missão: encontre 1 chave escondida e sobreviva três minutos para desbloquear a Floresta. Carro com alarme no meio, loja com gerador de um lado e beco com vento do outro.">🛣️ Rua Fechada<small>🔑 Ache 1 chave • desbloqueia a Floresta</small></button>
+    <button class="btn primary" id="mapFlorestaBtn" data-act="mapa-floresta" aria-label="Floresta. Missão: encontre 2 chaves escondidas e sobreviva três minutos para desbloquear o próximo mapa. Floresta de noite, fogueira no meio, riozinho de um lado e cabana do outro.">🌲 Floresta<small>🔑 Ache 2 chaves • desbloqueia o próximo mapa</small></button>
     <button class="btn" data-act="back" aria-label="Voltar ao menu">Voltar</button>
   </div>
 </div>
@@ -450,7 +451,7 @@
       <li>➡️ <b>Lado direito:</b> <b>toque do lado direito atira na hora</b> — encostou o dedo, atirou, sem esperar soltar e sem toque duplo. <b>Segure</b> para continuar atirando (a metralhadora é automática). Deslize para <b>cima</b> para <b>recarregar</b> e para <b>baixo</b> para repetir <b>por voz e por escrito</b> de que lado o zumbi mais perigoso está e se está perto ou longe — deslize não gasta bala.</li>
       <li>📡 <b>Sonar da distância:</b> um apito vindo do lado do zumbi diz o alcance dele. <b>Grave e devagar = LONGE</b>, use o <b>rifle</b>. <b>Apito médio = MÉDIO</b>, use a <b>metralhadora</b>. <b>Agudo e rápido = CURTO, perto</b>, use a <b>pistola</b>. Quando ele cruza de faixa, o apito muda na hora — e o aviso escrito mostra junto: <b>“← ZUMBI NA SUA ESQUERDA · LONGE”</b>. Cada arma acerta no alcance dela; fora do alcance, o jogo avisa pra trocar. No alcance, você ouve o <b>tique da mira</b>.</li>
       <li>🧰 <b>A munição acaba!</b> Pente e <b>reserva</b> aparecem junto das bolinhas. <b>Caixas de munição</b> 🟠 e <b>vida</b> 💚 aparecem de lados diferentes e a voz avisa do mesmo jeito: <b>“Munição na sua direita!”</b>, <b>“Vida atrás de você!”</b>. Vire para esse lado e fique olhando um instante para pegar.</li>
-      <li>🧟 Eles vêm <b>um de cada vez, com pausa</b>, e aceleram aos poucos. <b>Corredor</b> é rápido. <b>Grandão</b> tem passos pesados e aguenta muito tiro. <b>Quando um zumbi morre</b>, toca a <b>🏅 medalhinha</b> — um <b>ding-ding</b> brilhante, bem alto — junto com o <b>gemido final dele desabando</b> e o <b>baque do corpo caindo no chão</b>, do lado onde ele estava. Ouviu a medalhinha, <b>morreu!</b> Nas ondas mais adiantadas, o <b>comum e o corredor ficam mais duros</b> e gastam mais bala; o grandão continua o tanque.</li>
+      <li>🧟 Eles vêm <b>um de cada vez, com pausa</b>, e aceleram aos poucos. <b>Corredor</b> é rápido. <b>Grandão</b> tem passos pesados e aguenta muito tiro. <b>Quando um zumbi morre</b>, toca o <b>gemido dele bem alto</b> e o <b>baque do corpo caindo no chão</b>, do lado onde ele estava. Ouviu a medalhinha, <b>morreu!</b> Nas ondas mais adiantadas, o <b>comum e o corredor ficam mais duros</b> e gastam mais bala; o grandão continua o tanque.</li>
       <li>🗺️ <b>Mapa Rua Fechada (3 minutos):</b> rua curta e larga, fechada dos dois lados por barricadas. No meio, um <b>carro virado com alarme</b> é a referência principal; de um lado, uma <b>loja destruída com gerador falhando</b>; do outro, um <b>beco com vento forte</b>. <b>Joystick esquerdo:</b> pra <b>cima anda pra frente</b>, pros <b>lados vira o boneco</b>, pra <b>baixo anda de ré</b> — quanto mais empurrar, mais rápido. Encostou em barricada ou no carro: <b>som de batida e vibração</b>. Os zumbis nascem nas pontas da rua e vêm até você; a voz, o aviso escrito e o sonar continuam relativos a você. Deslize pra baixo no lado direito pra repetir o zumbi mais perigoso e perto de qual ponto você está.</li>
       <li>🌲 <b>Mapa Floresta (3 minutos):</b> chão de terra e grama, <b>muitas árvores</b>, pedras, arbustos e <b>neblina</b> entre as árvores. No meio, uma <b>fogueira acesa</b> é a referência principal; de um lado, um <b>riozinho</b>; do outro, uma <b>cabana</b>. Mesmas regras da rua: zumbis parados espalhados entre as árvores, só atacam se você esbarrar neles; tronco de árvore <b>não atravessa</b> — encostou, som de batida e vibração. Drops e baú pegam passando por cima.</li>
       <li>🎁 <b>Drops no mapa:</b> zumbi morto pode deixar <b>melhoria de arma pra sempre</b>, <b>vida</b>, <b>moedas</b>, <b>peça de roupa</b> ou um <b>baú</b> raro. Cada um tem som chamando e a voz fala o lado. Vida, moedas, melhoria e peça pega <b>passando por cima</b>. O <b>baú</b> também pega <b>passando por cima</b>. No mapa, os <b>zumbis ficam parados</b> espalhados pela rua e <b>só atacam se você esbarrar neles</b> — ouça o sonar e a voz para achar cada um.</li>
@@ -574,6 +575,9 @@ profile.loadout=Object.assign({},PROFILE_DEFAULT.loadout,profile.loadout||{});
 profile.upgrades=profile.upgrades||{};profile.dropUpgrades=profile.dropUpgrades||{};
 profile.pieces=profile.pieces||{};profile.owned=profile.owned||{};
 function saveProfile(){store.set("profile",profile);}
+/* missão das chaves: progresso de desbloqueio dos mapas (save próprio) */
+let mapUnlock=Object.assign({floresta:false,proximo:false},store.get("map_unlock",{}));
+function saveMapUnlock(){store.set("map_unlock",mapUnlock);}
 
 /* ---------- voz (pt-BR) com fila e prioridades ---------- */
 /* Prioridades: 3 = crítico (interrompe tudo), 2 = importante (troca de beco/arma,
@@ -1079,6 +1083,34 @@ const AudioSys={
       thud:Math.min(1.5,P0.thud*boost)});
     this.lastDeath.vol=P.vol;this.lastDeath.thud=P.thud;
     this.lastDeath.dur=P.dur;
+    /* pedido do Gael: na morte toca o som de gemido/dano dele
+       (dano.mp3) INTEIRO e mais alto, espacializado no zumbi —
+       sem o sonzinho de moeda/medalhinha. O baque do corpo fica. */
+    if(this.samples.zombieHurt){
+      const rate=type==="grandao"?0.8:type==="corredor"?1.1:0.95;
+      const vol=(type==="grandao"?1.55:1.3)*clamp(boost,1,2.2);
+      const played=this.playSampleTo("zombieHurt",vol,rate,dest,
+        {fadeIn:0.02,fadeOut:0.5});
+      if(played){
+        this.lastDeath.sampleVol=vol;
+        const tt2=t+0.55;
+        const thud2=(when,v)=>{
+          const bo=ctx.createOscillator(),bg=ctx.createGain();
+          bo.type="sine";bo.frequency.setValueAtTime(P.thudF*1.6,when);
+          bo.frequency.exponentialRampToValueAtTime(Math.max(24,P.thudF*0.55),when+0.28);
+          this.env(bg,when,0.008,v,type==="grandao"?0.55:0.36);
+          bo.connect(bg);bg.connect(dest);bo.start(when);bo.stop(when+0.6);
+          const bn=this.noiseSrc(false),bf=ctx.createBiquadFilter(),bng=ctx.createGain();
+          bf.type="lowpass";bf.frequency.value=type==="grandao"?150:220;
+          this.env(bng,when,0.006,v*0.85,0.27);
+          bn.connect(bf);bf.connect(bng);bng.connect(dest);
+          bn.start(when);bn.stop(when+0.32);
+        };
+        thud2(tt2,P.thud);
+        if(type==="grandao")thud2(tt2+0.24,P.thud*0.45);
+        return;
+      }
+    }
     const f0=P.f0*rand(0.92,1.1),dur=P.dur;
     const o=ctx.createOscillator(),o2=ctx.createOscillator();
     o.type="sawtooth";o2.type="square";
@@ -1488,10 +1520,15 @@ const AudioSys={
   /* mudança de onda: som real escolhido pelo Gael, começando um
      instante depois do anúncio da voz e em volume moderado pra não
      cobrir o "Onda N". Sem sample decodificado, o sting sintetizado. */
-  waveSting(){
+  waveSting(delay,tries){
     if(!this.ctx)return;
     if(this.playSampleTo("waveChange",0.42,1,this.master,
-      {when:0.55,fadeIn:0.25,fadeOut:0.7}))return;
+      {when:delay==null?0.55:delay,fadeIn:0.25,fadeOut:0.7}))return;
+    /* início da partida: se o sample ainda está decodificando, espera
+       um instante e tenta de novo, pra tocar o som real do Gael */
+    if(this.sampleData.waveChange&&(tries||0)<6){
+      setTimeout(()=>this.waveSting(0.1,(tries||0)+1),400);return;
+    }
     const ctx=this.ctx,t=ctx.currentTime;
     [55,58.3,110].forEach(fr=>{
       const o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
@@ -2984,7 +3021,8 @@ function updateHUD(){
     $("hudScore").textContent=G.score+" pontos • 🪙 "+profile.coins;
     const left=G.zombies.filter(z=>z.state!=="dead").length;
     $("hudLeft").textContent="🧟 "+G.kills+" mortos"+(left?" • "+left+
-      (G.map.kind==="floresta"?" na floresta":" na rua"):"");
+      (G.map.kind==="floresta"?" na floresta":" na rua"):"")+
+      " • 🔑 "+(G.map.keysFound||0)+"/"+(G.map.keysNeeded||0);
   }else{
     $("hudWave").textContent=(G.gameMode==="fases"?"FASE • ONDA ":"ONDA ")+Math.max(1,G.wave);
     $("hudScore").textContent=G.score+" pontos • 🪙 "+profile.coins;
@@ -3027,7 +3065,8 @@ function spawnZombie(type,alleyKey,dist,mapPos){
     speed:t.speed*zombieSpeedMul(G.gameMode==="mapa"?mapWaveEquivalent():G.wave)*
       rand(0.88,1.12),state:"walk",animT:rand(0,10),
     groanT:rand(0.2,1.6),stepT:rand(0,0.4),attackT:0,deadT:0,flashT:0,
-    wobble:rand(0,TAU),audio,warnedClose:false};
+    wobble:rand(0,TAU),audio,warnedClose:false,
+    aware:false,seeT:0,loseT:0,faceA:rand(0,TAU)};
   G.zombies.push(z);
   /* zumbi maior aparecendo: som do chefão escolhido pelo Gael */
   if(type==="grandao"&&G.mode==="game"&&audio)
@@ -3054,8 +3093,65 @@ function zombieDist(z){const p=z.mesh.position,pp=playerPos();
   return Math.hypot(p.x-pp.x,p.z-pp.z);}
 function aliveZombies(){return G.zombies.filter(z=>z.state!=="dead");}
 
+/* ---------- percepção dos zumbis nos mapas ----------
+   Parados onde nascem, até verem o jogador (perto e na frente deles
+   por um instante), ouvirem barulho (tiro atrai de longe, tiros
+   seguidos atraem mais; recarregar e correr atraem de perto) ou
+   levarem tiro/esbarrão. Perseguindo, andam até o jogador; se
+   perderem ele de vista por alguns segundos, param onde estão. */
+let mapPerceptT=0;
+function zombiePerceive(z,how){
+  if(z.aware||z.state==="dead")return false;
+  z.aware=true;z.loseT=0;z.seeT=0;
+  if(z.audio)AudioSys.groan(z.audio.panner,z.type,1);
+  const m=G.map;
+  if(m&&how==="visao"&&G.time-(m.seeWarnAt||-9)>7){
+    m.seeWarnAt=G.time;speakAlways("Um zumbi te viu!",2);
+    showDirection("🧟 UM ZUMBI TE VIU!",true,2600);
+  }
+  return true;
+}
+function attractByNoise(radius,announce){
+  if(G.gameMode!=="mapa"||G.mode!=="game")return;
+  let novos=0;
+  aliveZombies().forEach(z=>{
+    if(zombieDist(z)<=radius&&zombiePerceive(z,"barulho"))novos++;
+    else if(z.aware)z.loseT=0;
+  });
+  const m=G.map;
+  if(announce&&novos>0&&m&&G.time-(m.noiseWarnAt||-9)>7){
+    m.noiseWarnAt=G.time;speakAlways("O barulho atraiu zumbis!",2);
+    showDirection("🔊 O BARULHO ATRAIU ZUMBIS!",true,2600);
+  }
+}
+function updateZombiePerception(step){
+  const pp=playerPos(),m=G.map;
+  aliveZombies().forEach(z=>{
+    const p=z.mesh.position,dist=Math.hypot(p.x-pp.x,p.z-pp.z);
+    if(z.aware){
+      if(dist<=15)z.loseT=0;
+      else{z.loseT+=step;
+        if(z.loseT>4){z.aware=false;z.seeT=0;
+          z.faceA=Math.atan2(pp.x-p.x,pp.z-p.z);}}
+      return;
+    }
+    let vendo=false;
+    if(dist<2.7)vendo=true; /* esbarrou / sentiu de pertinho */
+    else if(dist<10.5){
+      const toPlayer=Math.atan2(pp.x-p.x,pp.z-p.z);
+      if(Math.abs(angDiff(toPlayer,z.faceA))<1.05)vendo=true;
+    }
+    if(m&&m.running&&dist<6.2)vendo=true; /* correndo faz barulho */
+    if(vendo){z.seeT+=step;if(z.seeT>=0.5)zombiePerceive(z,"visao");}
+    else z.seeT=Math.max(0,z.seeT-step*2);
+  });
+}
 function updateZombies(dt){
   const stepCands=[];
+  if(G.mode==="game"&&G.gameMode==="mapa"){
+    mapPerceptT+=dt;
+    if(mapPerceptT>=0.15){updateZombiePerception(mapPerceptT);mapPerceptT=0;}
+  }
   for(let i=G.zombies.length-1;i>=0;i--){
     const z=G.zombies[i],t=ZTYPES[z.type],p=z.mesh.position;
     const pp=playerPos(),dist=Math.hypot(p.x-pp.x,p.z-pp.z);
@@ -3069,18 +3165,38 @@ function updateZombies(dt){
     }
     z.animT+=dt*(z.type==="corredor"?2.1:1);
     const attacking=dist<1.75;
-    /* mapa aberto: zumbi fica PARADO onde nasceu, só ataca no esbarrão */
-    if(!attacking&&G.mode==="game"&&G.gameMode!=="mapa"){
+    /* fases: vem até o jogador. Mapa: parado até perceber; depois
+       persegue em velocidade moderada (mais lento que o jogador) */
+    const chasing=G.gameMode==="mapa"&&z.aware;
+    if(!attacking&&G.mode==="game"&&(G.gameMode!=="mapa"||chasing)){
       const dir=Math.atan2(p.x-pp.x,p.z-pp.z);
-      p.x-=Math.sin(dir)*z.speed*dt;p.z-=Math.cos(dir)*z.speed*dt;
-      if(G.gameMode==="mapa"){ /* não atravessa o carro do meio */
-        const dc=Math.hypot(p.x,p.z);
-        if(dc<2.6&&dc>0.01){p.x=p.x/dc*2.6;p.z=p.z/dc*2.6;}
+      const cap=z.type==="corredor"?2.45:z.type==="grandao"?0.85:1.5;
+      const spd=G.gameMode==="mapa"?Math.min(z.speed*1.35,cap):z.speed;
+      p.x-=Math.sin(dir)*spd*dt;p.z-=Math.cos(dir)*spd*dt;
+      if(G.gameMode==="mapa"){
+        const kind=G.map?G.map.kind:"rua";
+        if(kind==="floresta"){
+          for(const tr of FOREST_TREES){
+            const dtr=Math.hypot(p.x-tr.x,p.z-tr.z),min=tr.r+0.55;
+            if(dtr<min&&dtr>0.01){p.x=tr.x+(p.x-tr.x)/dtr*min;
+              p.z=tr.z+(p.z-tr.z)/dtr*min;}
+          }
+          p.x=clamp(p.x,-FOREST_BOUNDS.x,FOREST_BOUNDS.x);
+          p.z=clamp(p.z,-FOREST_BOUNDS.z,FOREST_BOUNDS.z);
+        }else{
+          const dc=Math.hypot(p.x,p.z); /* não atravessa o carro */
+          if(dc<2.6&&dc>0.01){p.x=p.x/dc*2.6;p.z=p.z/dc*2.6;}
+          p.x=clamp(p.x,-MAP_BOUNDS.x,MAP_BOUNDS.x);
+          p.z=clamp(p.z,-MAP_BOUNDS.z,MAP_BOUNDS.z);
+        }
       }
     }
-    z.mesh.lookAt(pp.x,0,pp.z);
+    if(G.gameMode==="mapa"&&!z.aware&&!attacking){
+      /* parado, olhando para um lado fixo (cone de visão) */
+      z.mesh.rotation.set(0,z.faceA,0);
+    }else z.mesh.lookAt(pp.x,0,pp.z);
     const sw=Math.sin(z.animT*(z.type==="corredor"?7.5:4.6));
-    const amp=attacking?0.12:(G.gameMode==="mapa"?0.08:0.55);
+    const amp=attacking?0.12:(G.gameMode==="mapa"?(z.aware?0.5:0.08):0.55);
     z.parts.legL.rotation.x=sw*amp;z.parts.legR.rotation.x=-sw*amp;
     if(z.parts.kneeL){z.parts.kneeL.rotation.x=Math.max(0,-sw)*amp*1.1;
       z.parts.kneeR.rotation.x=Math.max(0,sw)*amp*1.1;}
@@ -3106,7 +3222,7 @@ function updateZombies(dt){
         if(z.type==="corredor")AudioSys.breath(z.audio.panner);
         z.groanT=rand(t.groanEvery[0],t.groanEvery[1]);
       }
-      if(!attacking&&G.mode==="game"&&G.gameMode!=="mapa"){
+      if(!attacking&&G.mode==="game"&&(G.gameMode!=="mapa"||z.aware)){
         if(AudioSys.samples.zombieSteps){
           /* loop de passos reais (corredor acelerado a 1,6x) */
           stepCands.push({z:z,dist:dist,
@@ -3145,7 +3261,7 @@ function hurtPlayer(dmg,z){
   updateHUD();
 }
 function killZombie(z){
-  if(z.state==="dead")return; /* medalhinha + gemido uma vez só */
+  if(z.state==="dead")return; /* gemido de morte uma vez só */
   z.state="dead";z.deadT=0;G.kills++;
   G.score+=ZTYPES[z.type].score;
   if(G.mode==="game"){
@@ -3155,12 +3271,9 @@ function killZombie(z){
   }
   const d=zombieDist(z);
   if(z.audio)AudioSys.deathGroan(z.audio.panner,z.type,d);
-  /* medalhinha: confirmação clara de que morreu, com pan pro lado dele */
-  const pan=G.gameMode==="mapa"?
-    -Math.sin(angDiff(Math.atan2(z.mesh.position.x-playerPos().x,
-      z.mesh.position.z-playerPos().z),G.yaw+Math.PI)):
-    -Math.sin(angDiff(ALLEY_DEFS[z.alley].a,ALLEY_DEFS[currentAlleyKey()].a));
-  AudioSys.medalChime(pan,z.type);
+  /* sem sonzinho de moeda na morte (pedido do Gael): quem confirma
+     que morreu é o gemido de dano inteiro e mais alto, no deathGroan.
+     As moedas da morte continuam sendo ganhas normalmente. */
   updateHUD();
   refreshDirBanner(true); /* aviso já passa pro próximo zumbi/faixa */
 }
@@ -3336,6 +3449,11 @@ function shoot(buffered){
   G.pendingShotUntil=0;
   G.lastShot=now;G.ammo[G.weapon]--;
   AudioSys.gunshot(w.sound);
+  if(G.gameMode==="mapa"&&G.map){ /* tiro atrai: seguidos, mais longe */
+    const st=G.map.shotTimes=G.map.shotTimes||[];
+    st.push(now);while(st.length&&now-st[0]>4)st.shift();
+    attractByNoise(16+Math.min(10,(st.length-1)*1.6),true);
+  }
   vibrate(w.cat==="rifle"?38:w.cat==="mg"?14:22);
   weaponRig.position.z=RIG_BASE.z+w.kick*0.85;
   G.recoil=Math.min(1,(G.recoil||0)+w.kick*6);
@@ -3356,11 +3474,11 @@ function shoot(buffered){
       if(w.cat==="pistol")dmg*=clamp(1.25-d/18,0.55,1.25);
       if(w.cat==="mg")dmg*=clamp(1.1-d/40,0.65,1.1);
       if(idx>0)dmg*=0.55;
-      z.hp-=dmg;z.flashT=0.14;
+      z.hp-=dmg;z.flashT=0.14;z.aware=true;z.loseT=0;
       const p=z.mesh.position,pp=playerPos(),dd=Math.max(d,0.8);
       const push=w.cat==="rifle"?0.32:w.cat==="mg"?0.13:0.2;
       if(G.gameMode!=="mapa"){p.x+=(p.x-pp.x)/dd*push;p.z+=(p.z-pp.z)/dd*push;}
-      if(z.hp<=0)killZombie(z); /* morte: deathGroan + medalhinha */
+      if(z.hp<=0)killZombie(z); /* morte: gemido de dano inteiro, mais alto */
       else if(z.audio)AudioSys.hurtGrunt(z.audio.panner,z.type);
     });
     AudioSys.hitTick(false);AudioSys.hitFlesh();
@@ -3408,6 +3526,7 @@ function startReload(manual){
   }
   G.reloading=w.reload;G.lowAmmoWarned=false;
   AudioSys.reloadSounds(w.sound,w.reload);
+  if(G.gameMode==="mapa")attractByNoise(7,false); /* recarregar faz barulho */
   updateHUD();
   return true;
 }
@@ -3457,7 +3576,15 @@ function repeatPosition(){
   const rel=relDirZombie(z),d=zombieDist(z),band=sonarBandForDist(d);
   let msg=ZNAMES[z.type]+" "+rel.say+", "+band.say+
     ". Use a "+band.weaponSay+"!";
-  if(G.gameMode==="mapa")msg+=" Você está perto "+nearestLandmark().say+".";
+  if(G.gameMode==="mapa"){
+    msg+=" Você está perto "+nearestLandmark().say+".";
+    const ky=nearestMissionKey();
+    if(ky)msg+=" Chave "+relativeDirTo(ky.mesh.position.x,ky.mesh.position.z).say+
+      ", "+distanceWord(Math.hypot(ky.mesh.position.x-playerPos().x,
+        ky.mesh.position.z-playerPos().z))+".";
+    else if(G.map&&G.map.keysFound>=G.map.keysNeeded)
+      msg+=" Você já tem todas as chaves.";
+  }
   if(band.id==="longe")msg=ZNAMES[z.type]+" "+rel.say+", longe. Use o rifle!";
   const others=aliveZombies().length-1;
   if(others>0)msg+=" Mais "+others+".";
@@ -3630,7 +3757,7 @@ function updatePickups(dt){
 /* ---------- fluxo ---------- */
 function startGame(mode,mapKind){
   if(mode==="mapa"){startMapGame(mapKind||G.lastMapKind||"rua");return;}
-  clearZombies();clearPickups();clearDrops();SpeechQ.clear();
+  clearZombies();clearPickups();clearDrops();clearMissionKeys();SpeechQ.clear();
   refreshWeaponStats();
   G.mode="game";G.gameMode=mode||"fases";G.map=null;mapGroup.visible=false;
   forestGroup.visible=false;setForestAmbience(false);
@@ -3656,8 +3783,12 @@ function gameOver(){
   AudioSys.defeatSound();
   vibrate([160,70,220]);
   if(G.gameMode==="mapa"){
+    const mk=G.map||{keysFound:0,keysNeeded:1};
     mapSummary(G.map&&G.map.kind==="floresta"?"💀 VOCÊ MORREU NA FLORESTA":"💀 VOCÊ MORREU NA RUA",
-      "Você morreu "+(G.map&&G.map.kind==="floresta"?"na Floresta.":"na Rua Fechada."));
+      "Você morreu "+(G.map&&G.map.kind==="floresta"?"na Floresta.":"na Rua Fechada."),
+      "🔑 Chaves: "+mk.keysFound+" de "+mk.keysNeeded+" — não desbloqueou.",
+      "Você achou "+mk.keysFound+" de "+mk.keysNeeded+
+        (mk.keysNeeded>1?" chaves":" chave")+". Não desbloqueou o próximo mapa.");
     return;
   }
   G.mode="over";
@@ -3672,7 +3803,7 @@ function gameOver(){
     G.score+" pontos."+(isRecord?" Novo recorde!":""),3);
 }
 function toMenu(){
-  clearZombies();clearPickups();clearDrops();
+  clearZombies();clearPickups();clearDrops();clearMissionKeys();
   G.mode="menu";G.train.active=false;G.map=null;mapGroup.visible=false;
   forestGroup.visible=false;setForestAmbience(false);
   camera.position.set(0,1.65,0);
@@ -3702,7 +3833,7 @@ function resumeGame(){
 
 /* ---------- treino de sons (becos) ---------- */
 function startTraining(){
-  clearZombies();clearDrops();G.map=null;mapGroup.visible=false;
+  clearZombies();clearDrops();clearMissionKeys();G.map=null;mapGroup.visible=false;
   forestGroup.visible=false;setForestAmbience(false);
   camera.position.set(0,1.65,0);SpeechQ.clear();
   G.mode="train";G.yaw=0;G.yawTarget=0;G.train.active=true;G.train.round=0;
@@ -3711,7 +3842,7 @@ function startTraining(){
   trainSoundDemo();
 }
 /* demonstração dos sons antes da primeira rodada: virando para a
-   esquerda/direita, a medalhinha + gemido de quando o zumbi morre e
+   esquerda/direita, o gemido de quando o zumbi morre e
    as três faixas do sonar (longe/médio/curto), cada som anunciado
    pela voz e tocado logo depois da frase */
 function trainSoundDemo(){
@@ -3735,9 +3866,8 @@ function trainSoundDemo(){
     {sound:()=>AudioSys.turnSound(-1),wait:750},
     {say:"Virando para a direita."},
     {sound:()=>AudioSys.turnSound(1),wait:750},
-    {say:"Quando o zumbi morre, toca a medalhinha e o gemido dele. Ouça:"},
+    {say:"Quando o zumbi morre, toca o gemido dele bem alto. Ouça:"},
     {sound:()=>{
-      AudioSys.medalChime(0,"comum");
       if(!AudioSys.ctx)return;
       const p=AudioSys.makePanner();p.setPos(0,1.4,-6);
       AudioSys.deathGroan(p.panner,"comum",6);
@@ -3762,14 +3892,14 @@ function trainSoundDemo(){
     {sound:()=>{AudioSys.musicBeat(0.35,false);
       setTimeout(()=>AudioSys.musicBeat(0.85,false),650);},wait:1600},
     {say:"Nos mapas Rua Fechada e Floresta: joystick pra cima anda pra frente, pros lados vira o boneco, "+
-      "pra baixo anda de ré. Os zumbis ficam parados espalhados pelo mapa e só atacam se você esbarrar neles. Baú pega passando por cima. "+
+      "pra baixo anda de ré. Nos mapas tem missão de chaves escondidas, e os zumbis parados vão atrás de você se virem você ou ouvirem barulho. Baú e chave pegam passando por cima. "+
       "O carrossel de armas é infinito: deslizando pra qualquer lado sempre tem arma."},
     {say:"Agora é com você: puxe o joystick firme para o lado que a voz "+
       "falar, volte ao centro e puxe de novo até ouvir: na sua frente. "+
       "Depois toque no lado direito para confirmar."}
   ];
   $("trainMsg").textContent="👂 Ouça os sons: virando para os lados, "+
-    "a 🏅 medalhinha, o 📡 sonar (LONGE rifle • MÉDIO metralhadora • CURTO pistola), "+
+    "o 🧟 gemido de morte, o 📡 sonar (LONGE rifle • MÉDIO metralhadora • CURTO pistola), "+
     "o 🧟 gemido de medo e a 🎵 música tensa. Mapa: joystick anda/vira/ré, "+
     "zumbis parados, baú passando por cima, carrossel infinito…";
   let delay=150;
@@ -3933,14 +4063,28 @@ const mapGroup=new THREE.Group();mapGroup.visible=false;scene.add(mapGroup);
 /* ---------- mapa "Floresta": árvores, pedras, arbustos, neblina ---------- */
 const forestGroup=new THREE.Group();forestGroup.visible=false;scene.add(forestGroup);
 const FOREST_TREES=[]; /* {x,z,r} troncos com colisão */
+/* cenário base da cidade (prédios, postes, carros, becos, chão):
+   some por completo na Floresta — lá é só floresta, de noite.
+   Lua, estrelas e chuva ficam. Restaurado ao sair da floresta. */
+const cityBaseObjects=scene.children.filter(o=>
+  o!==camera&&o!==mapGroup&&o!==forestGroup&&!o.isLight&&
+  o.type!=="Points"&&!(o.type==="Sprite"&&o.scale.x>20))
+  .map(o=>({o:o,visible:o.visible}));
+let forestNight=false;
 function setForestAmbience(on){
   AudioSys.forestAmbience(on);
+  forestNight=!!on;
+  cityBaseObjects.forEach(e=>{e.o.visible=on?false:e.visible;});
   if(on){
-    scene.background=new THREE.Color(0x9db8a4);
-    scene.fog.color.setHex(0xa8bfa8);scene.fog.density=0.026;
+    scene.background=new THREE.Color(0x0a1420);
+    scene.fog.color.setHex(0x0d1a16);scene.fog.density=0.03;
+    moonLight.color.setHex(0x9db8e8);
+    hemi.color.setHex(0x39506e);hemi.groundColor.setHex(0x1c2416);
   }else{
     scene.background=new THREE.Color(0xc3cfd8);
     scene.fog.color.setHex(0xc9b498);scene.fog.density=0.0115;
+    moonLight.color.setHex(0xffd9a3);
+    hemi.color.setHex(0xcfe0f2);hemi.groundColor.setHex(0x8a7358);
   }
 }
 (function buildForest(){
@@ -4059,6 +4203,8 @@ function setForestAmbience(on){
     blending:THREE.AdditiveBlending}));
   fireGlow.scale.set(5.2,5.2,1);fireGlow.position.set(0,1.5,0);forestGroup.add(fireGlow);
   forestGroup.userData.fireGlow=fireGlow;
+  const fireLight=new THREE.PointLight(0xff8a3a,14,17,1.6);
+  fireLight.position.set(0,1.6,0);forestGroup.add(fireLight);
   forestGroup.userData.flame=flame;
   /* riozinho de um lado */
   const river=new THREE.Mesh(new THREE.PlaneGeometry(3.4,26),
@@ -4279,17 +4425,138 @@ function updateDrops(dt){
   }
 }
 
+/* ---------- missão das chaves + desbloqueio ---------- */
+function refreshMapSelect(){
+  const b=$("mapFlorestaBtn");if(!b)return;
+  if(mapUnlock.floresta){
+    b.classList.remove("locked");
+    b.innerHTML="🌲 Floresta<small>🔑 Ache 2 chaves • desbloqueia o próximo mapa</small>";
+    b.setAttribute("aria-label","Floresta desbloqueada. Missão: encontre 2 chaves escondidas e sobreviva três minutos para desbloquear o próximo mapa. Floresta de noite, fogueira no meio, riozinho de um lado e cabana do outro.");
+  }else{
+    b.classList.add("locked");
+    b.innerHTML="🔒 Floresta<small>Bloqueada • complete a Rua Fechada achando a chave</small>";
+    b.setAttribute("aria-label","Floresta bloqueada. Complete a Rua Fechada achando a chave escondida e sobrevivendo três minutos para desbloquear.");
+  }
+}
+function buildKeyMesh(){
+  const grp=new THREE.Group();
+  const gold=new THREE.MeshStandardMaterial({color:0xffd21f,metalness:0.85,
+    roughness:0.25,emissive:0xffb02a,emissiveIntensity:0.9});
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(0.34,0.1,10,24),gold);
+  ring.position.y=1.15;grp.add(ring);
+  const stem=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.85,0.16),gold);
+  stem.position.y=0.55;grp.add(stem);
+  const tooth1=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.14,0.14),gold);
+  tooth1.position.set(0.2,0.32,0);grp.add(tooth1);
+  const tooth2=new THREE.Mesh(new THREE.BoxGeometry(0.28,0.14,0.14),gold);
+  tooth2.position.set(0.17,0.55,0);grp.add(tooth2);
+  const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:lampGlowTex,
+    color:0xffd21f,transparent:true,opacity:0.85,depthWrite:false,
+    blending:THREE.AdditiveBlending}));
+  glow.scale.set(3.2,3.2,1);glow.position.y=1;grp.add(glow);
+  const label=new THREE.Sprite(new THREE.SpriteMaterial({
+    map:canvasTex(384,112,(g,w,h)=>{
+      g.fillStyle="rgba(8,10,16,.92)";
+      if(g.roundRect){g.beginPath();g.roundRect(6,6,w-12,h-12,30);g.fill();}
+      else g.fillRect(6,6,w-12,h-12);
+      g.strokeStyle="#ffd21f";g.lineWidth=7;
+      if(g.roundRect){g.beginPath();g.roundRect(10,10,w-20,h-20,26);g.stroke();}
+      g.fillStyle="#fff";g.font="900 46px Arial";g.textAlign="center";
+      g.textBaseline="middle";g.fillText("CHAVE",w/2,h/2+2);}),
+    transparent:true,depthWrite:false}));
+  label.scale.set(2.7,0.79,1);label.position.y=2.2;grp.add(label);
+  grp.userData={glow:glow};
+  return grp;
+}
+function spawnMissionKeys(kind){
+  const m=G.map,need=kind==="floresta"?2:1;
+  m.keysNeeded=need;m.keysFound=0;m.keys=[];
+  for(let k=0;k<need;k++){
+    let kx=0,kz=-20;
+    for(let tries=0;tries<80;tries++){
+      if(kind==="floresta"){kx=rand(-12.4,12.4);kz=rand(-25.5,25.5);}
+      else{kx=rand(-5.2,5.2);kz=rand(-25.5,25.5);}
+      if(Math.hypot(kx-m.x,kz-m.z)<12)continue;   /* longe do início */
+      if(Math.hypot(kx,kz)<3.6)continue;          /* fora do carro/fogueira */
+      if(kind==="floresta"){
+        if(FOREST_TREES.some(t=>Math.hypot(t.x-kx,t.z-kz)<t.r+1.6))continue;
+        if(Math.hypot(kx-11.8,kz-9)<4.2)continue; /* fora da cabana */
+      }
+      if(m.keys.some(o=>Math.hypot(o.mesh.position.x-kx,
+        o.mesh.position.z-kz)<16))continue;       /* longe uma da outra */
+      break;
+    }
+    const mesh=buildKeyMesh();mesh.position.set(kx,0,kz);scene.add(mesh);
+    let audio=null;
+    if(AudioSys.ctx){audio=AudioSys.makePanner();audio.setPos(kx,1,kz);}
+    m.keys.push({mesh:mesh,audio:audio,callT:rand(1,2.5),phase:rand(0,TAU)});
+  }
+}
+function clearMissionKeys(){
+  if(!G.map||!G.map.keys)return;
+  G.map.keys.forEach(ky=>{scene.remove(ky.mesh);
+    if(ky.audio)ky.audio.dispose();});
+  G.map.keys=[];
+}
+function nearestMissionKey(){
+  if(!G.map||!G.map.keys||!G.map.keys.length)return null;
+  const pp=playerPos();
+  return G.map.keys.slice().sort((a,b)=>
+    Math.hypot(a.mesh.position.x-pp.x,a.mesh.position.z-pp.z)-
+    Math.hypot(b.mesh.position.x-pp.x,b.mesh.position.z-pp.z))[0];
+}
+function updateMissionKeys(dt){
+  const m=G.map;if(!m||!m.keys)return;
+  const pp=playerPos();
+  for(let i=m.keys.length-1;i>=0;i--){
+    const ky=m.keys[i],p=ky.mesh.position;
+    ky.mesh.position.y=Math.sin(G.time*2.6+ky.phase)*0.09;
+    ky.mesh.rotation.y+=dt*1.6;
+    ky.callT-=dt;
+    if(ky.callT<=0){ /* som chamando, pra achar a chave pelo ouvido */
+      if(!ky.audio&&AudioSys.ctx){ky.audio=AudioSys.makePanner();
+        ky.audio.setPos(p.x,1,p.z);}
+      AudioSys.dropCall(ky.audio?ky.audio.panner:null,"chest");
+      ky.callT=3.4;
+    }
+    if(Math.hypot(p.x-pp.x,p.z-pp.z)<=1.6){
+      scene.remove(ky.mesh);if(ky.audio)ky.audio.dispose();
+      m.keys.splice(i,1);m.keysFound++;
+      AudioSys.success();AudioSys.dropPickup("coins");vibrate([50,40,90]);
+      const falta=m.keysNeeded-m.keysFound;
+      if(falta>0){
+        speakAlways("Você achou uma chave! Faltam "+falta+".",3);
+        banner("🔑 CHAVE ACHADA!","Faltam "+falta,2600);
+        toast("🔑 Chave achada! Faltam "+falta,3000);
+      }else{
+        speakAlways("Você achou todas as chaves! Sobreviva até o fim!",3);
+        banner("🔑 TODAS AS CHAVES!","Sobreviva até o fim!",3000);
+        toast("🔑 Todas as chaves! Sobreviva até o fim!",3400);
+      }
+      updateHUD();
+    }
+  }
+}
+
 /* ---------- modo mapa ---------- */
 function startMapGame(kind){
   kind=kind==="floresta"?"floresta":"rua";
+  if(kind==="floresta"&&!mapUnlock.floresta){
+    toast("🔒 Floresta bloqueada — complete a Rua Fechada achando a chave e sobrevivendo 3 minutos.",3800);
+    G.mode="mapselect";refreshMapSelect();showScreen("mapselect");return;
+  }
   G.lastMapKind=kind;
   clearZombies();clearPickups();clearDrops();SpeechQ.clear();
   refreshWeaponStats();
   G.mode="game";G.gameMode="mapa";
   G.hp=100;G.score=0;G.kills=0;G.coinsEarned=0;G.wave=1;
   G.yaw=0;G.yawTarget=0;
+  clearMissionKeys();
   G.map={kind:kind,x:0,z:12,timeLeft:180,elapsed:0,spawnT:2.2,endSide:1,
-    joyX:0,joyY:0,stepAcc:0,collideT:0,warned:{},lastTapAt:0};
+    joyX:0,joyY:0,stepAcc:0,collideT:0,warned:{},lastTapAt:0,
+    keysNeeded:kind==="floresta"?2:1,keysFound:0,keys:[],
+    shotTimes:[],running:false,seeWarnAt:-9,noiseWarnAt:-9};
+  spawnMissionKeys(kind);
   G.weapon=carriedWeapons()[0];
   const os=outfitStats();
   G.ammo={};G.reserve={};
@@ -4307,38 +4574,45 @@ function startMapGame(kind){
   showWeaponMesh(G.weapon);
   showScreen("game");
   if(kind==="floresta"){
-    banner("🌲 FLORESTA","3 minutos • sobreviva e junte moedas",3000);
-    speakAlways("Mapa Floresta. Três minutos. Joystick esquerdo: pra cima anda pra frente, "+
-      "pros lados vira o boneco, pra baixo anda de ré. A fogueira acesa fica no meio da floresta. "+
+    banner("🌲 FLORESTA","🔑 Ache 2 chaves e sobreviva 3 minutos",3200);
+    speakAlways("Mapa Floresta, de noite. Missão: encontre 2 chaves escondidas "+
+      "e sobreviva três minutos para desbloquear o próximo mapa. "+
+      "Joystick esquerdo: pra cima anda pra frente, pros lados vira o boneco, "+
+      "pra baixo anda de ré. A fogueira acesa fica no meio da floresta. "+
       "De um lado o riozinho, do outro a cabana. "+
-      "Os zumbis ficam parados espalhados entre as árvores e só atacam se você esbarrar neles. "+
-      "Tronco de árvore não atravessa. "+
-      "Ouça o sonar e a minha voz para achar cada um. "+
-      "Zumbi morto pode deixar melhoria pra sempre, vida, moedas, peça de roupa e baú. "+
-      "Drop e baú pegam passando por cima.",3);
+      "Os zumbis ficam parados entre as árvores, mas se virem você ou ouvirem "+
+      "barulho de tiro, vão atrás de você. Tronco de árvore não atravessa. "+
+      "A chave faz um som chamando: siga o som e passe por cima pra pegar. "+
+      "Drop e baú também pegam passando por cima.",3);
   }else{
-    banner("🗺️ RUA FECHADA","3 minutos • sobreviva e junte moedas",3000);
-    speakAlways("Mapa Rua Fechada. Três minutos. Joystick esquerdo: pra cima anda pra frente, "+
-      "pros lados vira o boneco, pra baixo anda de ré. O carro com alarme fica no meio da rua. "+
+    banner("🗺️ RUA FECHADA","🔑 Ache 1 chave e sobreviva 3 minutos",3200);
+    speakAlways("Mapa Rua Fechada. Missão: encontre 1 chave escondida "+
+      "e sobreviva três minutos para desbloquear a Floresta. "+
+      "Joystick esquerdo: pra cima anda pra frente, pros lados vira o boneco, "+
+      "pra baixo anda de ré. O carro com alarme fica no meio da rua. "+
       "De um lado a loja com gerador, do outro o beco com vento. "+
-      "Os zumbis ficam parados espalhados pela rua e só atacam se você esbarrar neles. "+
-      "Ouça o sonar e a minha voz para achar cada um. "+
-      "Zumbi morto pode deixar melhoria pra sempre, vida, moedas, peça de roupa e baú. "+
-      "Drop e baú pegam passando por cima.",3);
+      "Os zumbis ficam parados espalhados pela rua, mas se virem você ou "+
+      "ouvirem barulho de tiro, vão atrás de você. "+
+      "A chave faz um som chamando: siga o som e passe por cima pra pegar. "+
+      "Drop e baú também pegam passando por cima.",3);
   }
+  AudioSys.waveSting(2.4); /* som de onda ao entrar no mapa */
   updateHUD();refreshDirBanner(true);
 }
-function mapSummary(title,sayTitle){
+function mapSummary(title,sayTitle,extraHtml,extraSay){
   AudioSys.forestAmbience(false);
   const isRecord=saveRecord();
   G.mode="over";
   $("scInfo").innerHTML=
-    `<b>${title}</b><br>🧟 ${G.kills} zumbis mortos • <b>${G.score} pontos</b><br>`+
+    `<b>${title}</b><br>`+
+    (extraHtml?`<span style="font-size:1.25em">${extraHtml}</span><br>`:"")+
+    `🧟 ${G.kills} zumbis mortos • <b>${G.score} pontos</b><br>`+
     `🪙 ${G.coinsEarned} moedas ganhas • total ${profile.coins}`+
     (isRecord?"<br>🏆 <b>Novo recorde!</b>":"");
   document.querySelector("#stageclear h2").textContent=title;
-  showScreen("stageclear");updateMenuRec();
-  speakAlways(sayTitle+" "+G.kills+" zumbis mortos. "+G.score+" pontos. "+
+  showScreen("stageclear");updateMenuRec();refreshMapSelect();
+  speakAlways(sayTitle+(extraSay?" "+extraSay:"")+" "+G.kills+
+    " zumbis mortos. "+G.score+" pontos. "+
     G.coinsEarned+" moedas ganhas. Total "+profile.coins+" moedas."+
     (isRecord?" Novo recorde!":""),3);
 }
@@ -4351,8 +4625,26 @@ function updateMap(dt){
       banner("⏱️ "+(sec===60?"1 MINUTO":sec+" SEGUNDOS"),"",1800);}
   });
   if(m.timeLeft<=0){m.timeLeft=0;updateHUD();
+    let extraHtml,extraSay;
+    if(m.keysFound>=m.keysNeeded){
+      if(m.kind==="rua"){
+        if(!mapUnlock.floresta){mapUnlock.floresta=true;saveMapUnlock();}
+        extraHtml="🔓 <b>Você desbloqueou a Floresta!</b>";
+        extraSay="Você desbloqueou a Floresta!";
+      }else{
+        if(!mapUnlock.proximo){mapUnlock.proximo=true;saveMapUnlock();}
+        extraHtml="🔓 <b>Você desbloqueou o próximo mapa!</b> Em breve!";
+        extraSay="Você desbloqueou o próximo mapa, em breve!";
+      }
+      AudioSys.success();vibrate([80,50,80,50,180]);
+    }else{
+      extraHtml="🔒 Faltou chave: você achou "+m.keysFound+" de "+
+        m.keysNeeded+". <b>Não desbloqueou</b> o próximo mapa.";
+      extraSay="Mas faltou chave: você achou "+m.keysFound+" de "+
+        m.keysNeeded+". Não desbloqueou o próximo mapa.";
+    }
     mapSummary("🏆 VOCÊ SOBREVIVEU!","Tempo acabado! Você sobreviveu "+
-      (m.kind==="floresta"?"na Floresta.":"na Rua Fechada."));
+      (m.kind==="floresta"?"na Floresta.":"na Rua Fechada."),extraHtml,extraSay);
     return;}
   /* movimento proporcional pelo joystick esquerdo */
   const os=outfitStats();
@@ -4361,6 +4653,7 @@ function updateMap(dt){
     G.yaw-=turn*dt;G.yawTarget=G.yaw;
   }
   const fwd=-m.joyY;
+  m.running=Math.abs(fwd)>0.75;
   if(Math.abs(fwd)>0.06){
     const speed=3.45*os.walk*(fwd>0?1:0.62);
     const fx=-Math.sin(G.yaw),fz=-Math.cos(G.yaw);
@@ -4436,6 +4729,7 @@ function updateMap(dt){
     const fl=forestGroup.userData.flame;
     if(fl)fl.scale.set(1+Math.sin(G.time*11)*0.12,1+Math.sin(G.time*13.7)*0.18,1);
   }
+  updateMissionKeys(dt);
   updateDrops(dt);
   if(Math.floor(G.time*2)!==updateMap._tick){updateMap._tick=Math.floor(G.time*2);updateHUD();}
 }
@@ -5123,9 +5417,13 @@ function menuAction(act){
   AudioSys.init();AudioSys.uiClick();
   if(act==="fases")startGame("fases");
   else if(act==="infinito")startGame("infinito");
-  else if(act==="mapa"){G.mode="mapselect";showScreen("mapselect");}
+  else if(act==="mapa"){G.mode="mapselect";refreshMapSelect();showScreen("mapselect");}
   else if(act==="mapa-rua")startGame("mapa","rua");
-  else if(act==="mapa-floresta")startGame("mapa","floresta");
+  else if(act==="mapa-floresta"){
+    if(!mapUnlock.floresta)
+      toast("🔒 Floresta bloqueada — complete a Rua Fechada achando a chave e sobrevivendo 3 minutos.",3800);
+    else startGame("mapa","floresta");
+  }
   else if(act==="shop")openShop();
   else if(act==="train")startTraining();
   else if(act==="howto"){G.mode="howto";showScreen("howto");}
@@ -5266,8 +5564,10 @@ function animate(nowMs){
   if(lightningT>0){
     lightningT-=dt;
     const f=Math.max(0,lightningT)*1.6*(Math.random()<0.6?1:0.3);
-    hemi.intensity=1.05+f*0.3;moonLight.intensity=2.7+f*0.4;
-  }else{hemi.intensity=1.05;moonLight.intensity=2.7;}
+    hemi.intensity=(forestNight?0.38:1.05)+f*0.3;
+    moonLight.intensity=(forestNight?0.6:2.7)+f*0.4;
+  }else{hemi.intensity=forestNight?0.38:1.05;
+    moonLight.intensity=forestNight?0.6:2.7;}
   flash.intensity=0;
   smokeSprites.forEach(o=>{
     o.sm.position.y=o.baseY+Math.sin(G.time*0.14+o.phase)*1.3;
@@ -5306,6 +5606,7 @@ function animate(nowMs){
 setAlleys(3);
 updateCarousel();
 updateMenuRec();
+refreshMapSelect();
 updateSettingsUI();
 showScreen("menu");
 requestAnimationFrame(animate);
@@ -5322,6 +5623,7 @@ window.__DC={
   spawnPickup,clearPickups,collectPickup,menuAction,setSpeechRate,
   profile,saveProfile,carriedWeapons,OUTFITS,PIECES,outfitStats,refreshWeaponStats,
   startMapGame,spawnDrop,clearDrops,collectDrop,openChest,nearChest,updateMap,
+  mapUnlock,refreshMapSelect,nearestMissionKey,attractByNoise,
   renderShop,shopAction,openShop,selectShop,shopState(){return{tab:shopTab,sel:Object.assign({},shopSel)};},nearestLandmark,relativeDirTo,playerPos,mapGroup,forestGroup,FOREST_TREES,mapDisplayName,
   spawnIntervalForWave,maxAliveForWave,zombieSpeedMul,
   SONAR_BANDS,sonarBandForDist,zombieHpForWave,zombieHpMul,updateSonar,
@@ -5339,10 +5641,11 @@ window.__DC={
     pieces:Object.assign({},profile.pieces),
     upgrades:JSON.parse(JSON.stringify(profile.upgrades)),
     dropUpgrades:Object.assign({},profile.dropUpgrades),
-    map:G.map?{kind:G.map.kind,x:G.map.x,z:G.map.z,timeLeft:G.map.timeLeft,joyX:G.map.joyX,joyY:G.map.joyY}:null,
+    map:G.map?{kind:G.map.kind,x:G.map.x,z:G.map.z,timeLeft:G.map.timeLeft,joyX:G.map.joyX,joyY:G.map.joyY,keysFound:G.map.keysFound,keysNeeded:G.map.keysNeeded,keys:(G.map.keys||[]).map(k=>({x:k.mesh.position.x,z:k.mesh.position.z}))}:null,
+    mapUnlock:Object.assign({},mapUnlock),forestNight:forestNight,
     drops:G.drops.map(dr=>({type:dr.type,x:dr.mesh.position.x,z:dr.mesh.position.z})),
     zombies:G.zombies.map(z=>({type:z.type,alley:z.alley,hp:z.hp,maxHp:z.maxHp,
-      speed:z.speed,dist:Math.round(zombieDist(z)*10)/10,state:z.state,
+      speed:z.speed,dist:Math.round(zombieDist(z)*10)/10,state:z.state,aware:!!z.aware,
       band:sonarBandForDist(zombieDist(z)).id}))};}
 };
 
