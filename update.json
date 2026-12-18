@@ -1,7 +1,7 @@
 {
-    "notes": "Correção da LANTERNA: se a lanterna já é sua (comprada na loja ou achada no mapa) e a bateria acabou, ao pegar uma bateria nova no mapa ela REACENDE SOZINHA na hora, com aviso na tela e voz \"Lanterna reacendeu!\". Vale para bateria escondida, drop raro e sala de treino. Quem ainda não tem lanterna continua guardando a carga para quando achar uma.",
-    "sha256": "2aaf7fada18cfb27c3fab45b193dab908f32b5afed45a24009714d13ae70db31",
+    "notes": "Dois aprimoramentos novos na loja, aba Extras, mesmo esquema da balestra: cada nível fica mais caro de 500 em 500 (500, 1.000, 1.500, 2.000 e 2.500 moedas), cobrados de verdade, com som de compra e de sem dinheiro. Aprimoramento da lanterna: até 5 níveis, cada um +20% de duração da bateria (90s para 108, 126, 144, 162 e 180s ligada). Aprimoramento da faca: até 5 níveis, cada um +6 golpes antes de quebrar (12 para 18, 24, 30, 36 e 42 golpes), vale para a faca comprada e a achada no mapa, e a faca atual ganha os golpes novos na hora. Nível atual aparece nos cartões da loja e da Mochila, com voz ao comprar; fica salvo no perfil e o reset volta ao padrão.",
+    "sha256": "59dc61894a177c79fd38a312b105febe4795c9c4bd7272ad1a5e22c5979c138d",
     "url": "index.html",
-    "version": 53,
-    "versionName": "0.59-lanterna"
+    "version": 55,
+    "versionName": "0.61-aprimoramentos"
 }
