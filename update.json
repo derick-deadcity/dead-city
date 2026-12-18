@@ -1,7 +1,7 @@
 {
-    "notes": "Pop-up direto ao tocar no cartao da loja/aprimoramentos, sem botao amarelo embaixo. Arma e silenciador escolhem a opcao no proprio pop-up e depois Sim/Nao. Toque curto ativa ao soltar o dedo. Sim aplica o aprimoramento de verdade e salva.",
-    "sha256": "92cd60fd4bb1c4be1d71d268f45f0629a95f07be35a7109da151fe302e6c9708",
+    "notes": "Correcao do pop-up da aba Aprimoramentos: ele abria no pointerup e o click sintetizado do mesmo toque caia no fundo do pop-up e fechava na hora. Agora delegacao de eventos na loja, trava contra o click sintetizado, retorno imediato ao tocar, pop-up sempre abre (mesmo sem moedas/pedacos, explicando) e Sim aplica e salva.",
+    "sha256": "a0b1d55707f1521840ecab412fd5188d3279c576f351eb9851e32fa742ee3429",
     "url": "index.html",
-    "version": 73,
-    "versionName": "0.79-popup-faca"
+    "version": 74,
+    "versionName": "0.80-aprimoramentos"
 }

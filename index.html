@@ -310,6 +310,7 @@
   .card-item.equipped{border-color:#ffe600;
     box-shadow:0 0 0 2px #ffe600,0 0 20px rgba(255,230,0,.55)}
   .card-item.selected{outline:3px solid rgba(255,255,255,.92);outline-offset:-8px}
+  .card-item.tapped{outline:5px solid #ffd21f;outline-offset:-5px;filter:brightness(1.35)}
   .card-item.focused{border-color:#fff;z-index:3;
     box-shadow:0 0 0 3px #fff,0 0 24px rgba(255,255,255,.75)}
   .shop-detail{flex:none;min-height:17.5vh;max-height:42vh;overflow-y:auto;margin:0 1.6vw 1.6vh;
@@ -4949,7 +4950,7 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 0.79-popup-faca`;
+    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 0.80-aprimoramentos`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -11403,7 +11404,8 @@ function renderShopDetail(){
   $("shopDetail").innerHTML=
     `<div class="detail-info"><div class="dn">${dn}</div><div class="dd">${dd}`+
     `<br><b>Toque no cartão do item</b> para comprar ou aprimorar: `+
-    `o pop-up de confirmação abre direto.</div></div>`;
+    `o pop-up de confirmação abre direto.`+
+    `<br>Versão 0.80-aprimoramentos</div></div>`;
 }
 function focusGearBuyBtn(){
   /* 0.79: não há mais botão no detalhe; o foco volta ao cartão */
@@ -11419,37 +11421,101 @@ function selectShop(kind,key){
   renderShopDetail();
   /* 0.65: sem voz guiando na loja. Quem lê é o leitor da pessoa. */
 }
-function bindShopBtn(btn){
-  /* 0.79 (bug do Gael): o clique do cartão nem sempre chegava no
-     WebView (toque na lista que rola vira rolagem e o "click" é
-     cancelado; com leitor, um toque só foca). Agora o toque curto
-     no cartão ativa ao SOLTAR o dedo (pointerup com pouco
-     movimento), e o "click" continua valendo para leitor/teclado,
-     com trava para não ativar duas vezes pelo mesmo toque. */
-  let downAt=0,downX=0,downY=0,lastFire=0;
-  const fire=()=>{
-    const now=performance.now();
-    if(now-lastFire<700)return;
-    lastFire=now;
-    const parts=btn.dataset.shop.split(":");
-    if(parts[0]==="card"){AudioSys.init();AudioSys.uiClick();
-      selectShop(parts[1],parts[2]);
-      const act=shopCardAction(parts[1],parts[2]);
-      if(act)shopAction(act,false,true);}
-    else shopAction(btn.dataset.shop);
-  };
-  btn.addEventListener("pointerdown",e=>{
-    unlockAudio();downAt=performance.now();downX=e.clientX;downY=e.clientY;});
-  btn.addEventListener("pointerup",e=>{
-    if(!downAt)return;
-    const moved=Math.hypot(e.clientX-downX,e.clientY-downY);
-    const dur=performance.now()-downAt;
-    downAt=0;
-    if(moved<28&&dur<900)fire();
-  });
-  btn.addEventListener("pointercancel",()=>{downAt=0;});
-  btn.addEventListener("click",fire);
+/* 0.80 (bug do Gael: pop-up nem abria na aba Aprimoramentos):
+   A 0.79 abria o pop-up no pointerup, e o "click" sintetizado logo
+   depois do toque pode cair no fundo do pop-up recém-aberto (ou no
+   botão Não embaixo do dedo) e FECHAR o pop-up no mesmo toque: ele
+   abria e fechava sem a pessoa ver. Correções:
+   1) delegação de eventos na loja inteira (sobrevive a re-render e
+      a cartão recriado sem handler; vale para todas as abas);
+   2) toque curto (pointerup/touchend, sem limite de duração e com
+      folga de movimento) E click (TalkBack/toque duplo/teclado)
+      ativam, com trava global para o mesmo toque não ativar 2x;
+   3) o click sintetizado logo após abrir o pop-up é engolido em
+      captura, e Sim/Não/fundo ignoram ativação nos primeiros
+      700ms do pop-up;
+   4) áudio/seleção/detalhe em try/catch: erro de som nunca impede
+      o pop-up de abrir nem o Sim de aplicar;
+   5) retorno imediato ao encostar: contorno amarelo, vibração leve
+      e aviso curto, para a pessoa perceber que o toque registrou. */
+["init","uiClick","shopBuy","noMoney"].forEach(function(m){
+  if(AudioSys[m]&&!AudioSys[m]._safe){
+    var orig=AudioSys[m].bind(AudioSys);
+    AudioSys[m]=function(){try{return orig();}catch(e){}};
+    AudioSys[m]._safe=true;
+  }
+});
+let shopTapDown=null,lastShopFireAt=0,lastShopFireKey="",buyConfirmOpenedAt=0;
+function shopElFromEvent(e){
+  var t=e.target;
+  if(!t||!t.closest)return null;
+  var el=t.closest("#shop [data-shop]");
+  return el||null;
 }
+function shopFire(el){
+  if(!el)return;
+  var key=el.dataset.shop,now=Date.now();
+  if(key===lastShopFireKey&&now-lastShopFireAt<800)return;
+  lastShopFireKey=key;lastShopFireAt=now;
+  try{vibrate(25);}catch(e){}
+  var parts=key.split(":");
+  if(parts[0]==="card"){
+    try{selectShop(parts[1],parts[2]);}catch(e){}
+    var act=null;
+    try{act=shopCardAction(parts[1],parts[2]);}catch(e){}
+    if(act){shopAction(act,false,true);return;}
+    toast("Toque registrado.",1800);
+  }else{
+    shopAction(key);
+  }
+}
+function shopTapStart(e){
+  var el=shopElFromEvent(e);
+  if(!el)return;
+  var pt=(e.touches&&e.touches[0])||e;
+  shopTapDown={el:el,x:pt.clientX||0,y:pt.clientY||0,at:Date.now()};
+  if(el.classList&&el.classList.contains("card-item")){
+    el.classList.add("tapped");
+    try{vibrate(15);}catch(err){}
+    var nm=(el.getAttribute("aria-label")||"item").split(",")[0];
+    toast("Abrindo: "+nm,1600);
+    if(talkBackOn())announceLive("Abrindo "+nm);
+  }
+}
+function shopTapEnd(e){
+  var el=shopElFromEvent(e);
+  var down=shopTapDown;shopTapDown=null;
+  document.querySelectorAll("#shop .card-item.tapped")
+    .forEach(function(x){x.classList.remove("tapped");});
+  if(!el||!down||down.el!==el)return;
+  var pt=(e.changedTouches&&e.changedTouches[0])||e;
+  var moved=Math.hypot((pt.clientX||0)-down.x,(pt.clientY||0)-down.y);
+  if(moved<64)shopFire(el);
+}
+function bindShopBtn(btn){/* 0.80: handlers por delegação, ver abaixo */ }
+(function(){
+  var shop=$("shop");
+  if(!shop||shop._delegated)return;
+  shop._delegated=true;
+  shop.addEventListener("pointerdown",shopTapStart,true);
+  shop.addEventListener("touchstart",shopTapStart,{capture:true,passive:true});
+  shop.addEventListener("pointerup",shopTapEnd,true);
+  shop.addEventListener("touchend",shopTapEnd,{capture:true,passive:true});
+  shop.addEventListener("pointercancel",function(){shopTapDown=null;},true);
+  shop.addEventListener("touchcancel",function(){shopTapDown=null;},true);
+  shop.addEventListener("click",function(e){
+    var el=shopElFromEvent(e);
+    if(el)shopFire(el);
+  },true);
+  /* engole o click sintetizado do mesmo toque que abriu o pop-up,
+     para ele não cair no fundo/Sim/Não e fechar na hora */
+  document.addEventListener("click",function(e){
+    if(buyConfirmOpenedAt&&Date.now()-buyConfirmOpenedAt<700&&
+       e.target&&e.target.closest&&e.target.closest("#buyConfirm")){
+      e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    }
+  },true);
+})();
 function refocusShopCard(){
   if(!talkBackOn())return;
   const el=document.querySelector(
@@ -11500,10 +11566,27 @@ function renderShop(){
    o fluxo original avisa com som de sem dinheiro e quanto falta. */
 let pendingBuyConfirm=null;
 function fmtCoins(n){return n.toLocaleString("pt-BR")+" moedas";}
+function buyConfirmVisible(){
+  var el=$("buyConfirm");
+  return el.classList.contains("on")&&
+    window.getComputedStyle(el).display!=="none";
+}
+function showBuyConfirm(){
+  var el=$("buyConfirm");
+  el.classList.add("on");
+  el.style.display="flex";el.style.zIndex="999";
+  el.style.visibility="visible";el.style.pointerEvents="auto";
+  buyConfirmOpenedAt=Date.now();
+}
+function hideBuyConfirm(){
+  var el=$("buyConfirm");
+  el.classList.remove("on");
+  el.style.display="none";
+}
 function askBuyConfirm(info,run){
-  /* 0.79: se um pop-up antigo ficou pendurado sem estar na tela,
-     ele não pode travar os próximos em silêncio */
-  if(pendingBuyConfirm&&$("buyConfirm").classList.contains("on"))return;
+  /* 0.80: pop-up antigo pendurado/invisível não trava os próximos */
+  if(pendingBuyConfirm&&buyConfirmVisible())return;
+  pendingBuyConfirm=null;
   pendingBuyConfirm={run:run,returnFocus:document.activeElement};
   $("buyConfirmTitle").textContent=info.title;
   $("buyConfirmPrice").textContent=info.price;
@@ -11515,17 +11598,22 @@ function askBuyConfirm(info,run){
     "Sim, comprar "+info.title+" por "+info.price+".");
   $("buyConfirmNo").textContent="❌ Não";
   const ch=$("buyConfirmChoices");ch.innerHTML="";ch.classList.remove("on");
-  $("buyConfirm").classList.add("on");
-  /* 0.65: sem voz de ajuda no pop-up; o leitor da pessoa lê o
-     diálogo pelos rótulos. Só um aviso visual curto. */
+  showBuyConfirm();
+  try{vibrate(30);}catch(e){}
   toast(info.title+" • "+info.price,3400);
-  $("buyConfirmNo").focus({preventScroll:true});
+  if(talkBackOn())announceLive(info.title+". "+info.price+
+    ". Você tem certeza? Toque em Sim ou Não.");
+  try{$("buyConfirmNo").focus({preventScroll:true});}catch(e){
+    try{$("buyConfirmNo").focus();}catch(e2){}}
+  setTimeout(function(){try{
+    if(buyConfirmVisible())$("buyConfirmNo").focus({preventScroll:true});
+  }catch(e){}},60);
 }
 function closeBuyConfirm(confirmed){
   if(!pendingBuyConfirm)return;
   const pending=pendingBuyConfirm;
   pendingBuyConfirm=null;
-  $("buyConfirm").classList.remove("on");
+  hideBuyConfirm();
   const ch=$("buyConfirmChoices");ch.innerHTML="";ch.classList.remove("on");
   $("buyConfirmYes").style.display="";
   if(confirmed){pending.run();return;}
@@ -11539,7 +11627,8 @@ function closeBuyConfirm(confirmed){
    as opções; escolher uma leva ao pop-up Sim/Não daquela opção.
    Sem botão amarelo lá embaixo. */
 function askChoiceConfirm(info){
-  if(pendingBuyConfirm&&$("buyConfirm").classList.contains("on"))return;
+  if(pendingBuyConfirm&&buyConfirmVisible())return;
+  pendingBuyConfirm=null;
   pendingBuyConfirm={run:null,returnFocus:document.activeElement};
   $("buyConfirmTitle").textContent=info.title;
   $("buyConfirmPrice").textContent=info.price||"";
@@ -11554,10 +11643,10 @@ function askChoiceConfirm(info){
     b.setAttribute("aria-label",opt.aria||opt.label);
     b.addEventListener("pointerdown",unlockAudio);
     b.addEventListener("click",()=>{
-      AudioSys.init();AudioSys.uiClick();
+      if(Date.now()-buyConfirmOpenedAt<700)return;
       const pending=pendingBuyConfirm;
       pendingBuyConfirm=null;
-      $("buyConfirm").classList.remove("on");
+      hideBuyConfirm();
       ch.innerHTML="";ch.classList.remove("on");
       $("buyConfirmYes").style.display="";
       if(pending&&pending.returnFocus&&document.contains(pending.returnFocus))
@@ -11567,18 +11656,27 @@ function askChoiceConfirm(info){
     ch.appendChild(b);
   });
   ch.classList.add("on");
-  $("buyConfirm").classList.add("on");
+  showBuyConfirm();
+  try{vibrate(30);}catch(e){}
   toast(info.title,3000);
+  if(talkBackOn())announceLive(info.title+". Escolha uma opção.");
   const first=ch.querySelector("button");
-  if(first)first.focus({preventScroll:true});
+  if(first){try{first.focus({preventScroll:true});}catch(e){
+    try{first.focus();}catch(e2){}}
+    setTimeout(function(){try{
+      if(buyConfirmVisible())first.focus({preventScroll:true});
+    }catch(e){}},60);}
 }
 $("buyConfirmYes").addEventListener("pointerdown",unlockAudio);
 $("buyConfirmNo").addEventListener("pointerdown",unlockAudio);
 $("buyConfirmYes").addEventListener("click",()=>{
-  AudioSys.init();AudioSys.uiClick();closeBuyConfirm(true);});
+  if(Date.now()-buyConfirmOpenedAt<700)return;
+  closeBuyConfirm(true);});
 $("buyConfirmNo").addEventListener("click",()=>{
-  AudioSys.init();AudioSys.uiClick();closeBuyConfirm(false);});
+  if(Date.now()-buyConfirmOpenedAt<700)return;
+  closeBuyConfirm(false);});
 $("buyConfirm").addEventListener("click",e=>{
+  if(Date.now()-buyConfirmOpenedAt<900)return;
   if(e.target===$("buyConfirm"))closeBuyConfirm(false);});
 $("buyConfirm").addEventListener("keydown",e=>{
   if(e.key==="Escape"){e.preventDefault();closeBuyConfirm(false);}
@@ -11695,11 +11793,60 @@ function invBuyConfirmInfo(act){
   }
   return null;
 }
+function shopBlockedPopup(act){
+  /* 0.80: tocou no cartão, o pop-up abre SEMPRE — mesmo quando não
+     dá para aprimorar/comprar ainda, explicando o que falta. */
+  const parts=act.split(":");
+  let title=null,detail=null;
+  if(parts[0]==="buy-flash-upgrade"||parts[0]==="buy-knife-upgrade"){
+    const isFlash=parts[0]==="buy-flash-upgrade";
+    const lv=isFlash?flashUpgradeLevel():knifeUpgradeLevel();
+    const cost=gearUpgradeCost(lv);
+    title="Aprimorar "+(isFlash?"lanterna":"faca");
+    detail=!cost?"Já está no nível máximo, 5 de 5.":
+      "Faltam "+(cost-profile.coins)+" moedas. Custa "+cost+
+      " e você tem "+profile.coins+".";
+  }else if(parts[0]==="buy-bag-upgrade"){
+    title="Upgrade de mochila";
+    detail="Sua mochila já está no máximo: "+bagCapacity()+" espaços.";
+  }else if(parts[0]==="shop-upgrade"){
+    const key=parts[1],stat=parts[2];
+    const lv=upgradeLevel(key,stat),cost=weaponUpgradeCostFor(key,lv);
+    title="Aprimorar "+WEAPONS[key].name;
+    detail=!cost?"Já está no nível máximo, 5 de 5.":
+      "Falta: "+(upgradeBlockReason(weaponParts(key),cost)||"")+
+      ". Precisa de "+cost.parts+" pedaços (você tem "+
+      weaponParts(key)+") e "+cost.coins+" moedas (você tem "+
+      profile.coins+").";
+  }else if(parts[0]==="shop-piece-upgrade"){
+    const key=parts[1],lv=pieceLevel(key),cost=pieceUpgradeCost(lv);
+    title="Aprimorar peça "+PIECES[key].name;
+    detail=!cost?"Já está no nível máximo, 3 de 3.":
+      "Falta: "+(upgradeBlockReason(clothParts(key),cost)||"")+
+      ". Precisa de "+cost.parts+" pedaços (você tem "+
+      clothParts(key)+") e "+cost.coins+" moedas (você tem "+
+      profile.coins+").";
+  }else if(parts[0]==="buy-knife"){
+    title="Faca";detail="Mochila cheia: 3 facas, o máximo.";
+  }else if(parts[0]==="silencer-repair"){
+    title="Reparar silenciador";
+    detail="Faltam "+Math.max(0,SILENCER_REPAIR_PRICE-profile.coins)+
+      " moedas. O reparo custa 700 e você tem "+profile.coins+".";
+  }
+  if(!title)return false;
+  try{AudioSys.noMoney();}catch(e){}
+  askChoiceConfirm({title:title,price:"Ainda não dá",
+    detail:detail,
+    options:[{label:"Entendi",aria:"Entendi. Fechar o pop-up.",
+      run:function(){}}]});
+  return true;
+}
 function shopAction(act,confirmed,fromCard){
-  AudioSys.init();AudioSys.uiClick();
   if(!confirmed){
-    const info=shopBuyConfirmInfo(act);
+    let info=null;
+    try{info=shopBuyConfirmInfo(act);}catch(e){}
     if(info){askBuyConfirm(info,()=>shopAction(act,true,fromCard));return;}
+    if(shopBlockedPopup(act))return;
   }
   const parts=act.split(":");
   if(parts[0]==="tab"){
