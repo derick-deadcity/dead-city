@@ -5492,7 +5492,7 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 1.02-palhaco-parque`;
+    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 1.03-vida-cachorro`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -9616,10 +9616,19 @@ function maybeDrop(z){
     return type;
   }
   let type=null;
+  /* 1.03 (Mabolinho): no Estacionamento os cachorros nao estavam
+     dropando vida. Causa: a vida so caia na faixa de 15%
+     (r 0.67-0.82) E so com o jogador abaixo de 85% de vida;
+     acima disso virava moedas, entao no comeco da fase nunca
+     aparecia. So nesse mapa: faixa de vida 15% -> 25%
+     (r 0.67-0.92) e limiar 85% -> 95% de vida. Outros mapas
+     continuam exatamente como estavam. */
+  const dogMap=!!(G.map&&G.map.kind==="estacionamento");
   if(r<0.62)type="chest";
   else if(r<0.67)type="piece";
-  else if(r<0.82)type=G.hp<maxPlayerHp()*0.85?"life":"coins";
-  else if(r<0.95)type="coins";
+  else if(r<(dogMap?0.92:0.82))
+    type=G.hp<maxPlayerHp()*(dogMap?0.95:0.85)?"life":"coins";
+  else if(r<(dogMap?0.98:0.95))type="coins";
   if(type)spawnDrop(type,z.mesh.position.x,z.mesh.position.z,false,z.floor||0);
   return type;
 }
@@ -12458,7 +12467,7 @@ function renderShopDetail(){
     `<div class="detail-info"><div class="dn">${dn}</div><div class="dd">${dd}`+
     `<br><b>Toque no cartão do item</b> para comprar ou aprimorar: `+
     `o pop-up de confirmação abre direto.`+
-    `<br>Versão 1.02-palhaco-parque</div></div>`;
+    `<br>Versão 1.03-vida-cachorro</div></div>`;
 }
 function focusGearBuyBtn(){
   /* 0.79: não há mais botão no detalhe; o foco volta ao cartão */
