@@ -1,7 +1,7 @@
 {
-    "notes": "Arma e peça só dá para aprimorar na aba Aprimoramentos se você tiver ela na mochila. Se ainda não tiver, o cartão avisa que precisa comprar primeiro e leva para a categoria Armas ou Roupa, sem abrir pop-up de aprimoramento. Ter só pedaços guardados não conta como ter a arma ou a peça. Quem já tem na mochila aprimora normalmente, com o pop-up direto.",
-    "sha256": "c4b31ac577e720c4cb30f891e90fe44b94d2b23509182c94fe905ce75a1e1737",
+    "notes": "Silenciador comum: 1.000 moedas, comprou e seu (fica na mochila mesmo quebrado), gasta em 60 tiros e repara na loja por 700. Premium desce para 20.000, vitalicio. Silenciador nao muda o dano.",
+    "sha256": "51bc40dc8bfe0b8700d8281cd5bfac1410d6b4dfe30b01df9db8d671cf626e7f",
     "url": "index.html",
-    "version": 60,
-    "versionName": "0.66-aprimorar-mochila"
+    "version": 72,
+    "versionName": "0.78-reparo"
 }
