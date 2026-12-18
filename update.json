@@ -1,7 +1,7 @@
 {
-    "notes": "Chaves dos mapas uma de cada vez: pegou uma, espaco bem curto (2,5s) e outra aparece em outro lugar, ate completar o total; som das chaves balancando so na chave ativa. Depois de pegar todas as chaves, ficar mais de 90 segundos parado sem se mexer faz o zumbi mais proximo acordar e vir ate o jogador (continuou parado, vem outro depois de mais 90s; andar ou girar zera a contagem).",
-    "sha256": "04a349211b9b1a2fc94cb6eda9f3d119c60d79e7f1d107de7d93e72afafa5aaf",
+    "notes": "Mapa Montanhas de Neve com som de pisando na neve escolhido pelo Gael: toca nos passos do jogador principal andando e correndo e tambem nos pes dos zumbis andando na neve, vindo da direcao deles. Treino de sons anuncia e toca os passos na neve. Ambiente de nevasca ainda pendente: o link enviado foi bloqueado no download, entao o ambiente atual foi mantido.",
+    "sha256": "c0d9a6a7dc40e1436ffe7099bdc75c01720ea7b28aca4a553e4042c144b8f201",
     "url": "index.html",
-    "version": 76,
-    "versionName": "0.82-parado"
+    "version": 77,
+    "versionName": "0.83-neve"
 }
