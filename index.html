@@ -956,6 +956,23 @@ if(!profile.stageMig51){
     profile.stageCleared=Math.max(profile.stageCleared|0,2);
   profile.stageMig51=true;
 }
+/* CORRECAO 0.53: o Gael relatou que a fase 1 ainda nao era o
+   casarao para ele. Esta normalizacao roda uma vez para todo
+   mundo (inclusive perfil ja migrado na 0.50/0.51 e com
+   stageUnlocked gravado errado) e so AUMENTA o desbloqueio:
+   quem ja jogava fica com casarao (1) + rua (2) liberados, e
+   recorde de onda 5+ libera tambem a fase 3. Nada e apagado. */
+if(!profile.stageMig53){
+  const hadProgress53=!!rawProfile&&(profile.tutorialSeen||
+    profile.charCreated||profile.createFull||best.score>0||
+    best.wave>0||Object.keys(profile.owned||{}).length>0||
+    Object.keys(mapUnlock).some(k=>mapUnlock[k]));
+  const mig53=best.wave>=5?3:(hadProgress53?2:1);
+  profile.stageUnlocked=Math.max(profile.stageUnlocked|0,mig53);
+  if(best.wave>=5)
+    profile.stageCleared=Math.max(profile.stageCleared|0,2);
+  profile.stageMig51=true;profile.stageMig53=true;
+}
 profile.stageUnlocked=Math.max(1,profile.stageUnlocked|0);
 profile.stageCleared=Math.max(0,profile.stageCleared|0);
 profile.houseCleared=!!profile.houseCleared;
@@ -4618,7 +4635,7 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 0.52-roupas-imagens`;
+    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 0.53-correcoes`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -5272,7 +5289,10 @@ function effWave(){
 }
 function refreshStageSelect(){
   const grid=$("stageGrid");if(!grid)return;
-  const top=Math.max(profile.stageUnlocked,1);
+  /* fase 1 e SEMPRE o casarao, em primeiro e jogavel, para
+     qualquer perfil (0.53); a lista nao depende de migracao */
+  profile.stageUnlocked=Math.max(1,profile.stageUnlocked|0);
+  const top=profile.stageUnlocked;
   let html="";
   for(let n=1;n<=top+1;n++){
     const locked=n>profile.stageUnlocked;
@@ -10261,15 +10281,16 @@ function weaponArt(k){
     <path d="M76 84h28M80 98h28M84 112h26" stroke="#35b6ff" stroke-width="4"/>
     <path d="M102 67q22 4 16 22" stroke="${dk}" stroke-width="6" fill="none"/></g></svg>`;
 }
-/* prévia do personagem VESTINDO a roupa: na skin das fotos, a imagem
-   aprovada do personagem com aquela roupa (0.52); na Clássica, o
-   desenho de sempre, rosto/cabelo da skin e corpo com a roupa. */
-function clothingArt(k,gender,skinKey){
+/* prévia do personagem VESTINDO a roupa: a imagem aprovada do
+   personagem com aquela roupa, para TODO MUNDO, qualquer skin
+   (0.53, pedido do Gael: nada de boneco desenhado nos cartões da
+   loja/Mochila, na tela Personagem e no HUD). O desenho abaixo
+   só aparece na tela de criação, para diferenciar a skin
+   Clássica da skin das fotos, e como reserva se faltar imagem. */
+function clothingArt(k,gender,skinKey,drawnOnly){
   gender=gender||profile.gender;skinKey=skinKey||profile.skin;
   const photo=skinKey==="sobreviventes";
-  /* skin das fotos: mostra a imagem bonitona do personagem com a
-     roupa escolhida (0.52); a Clássica continua desenhada abaixo */
-  if(photo&&OUTFIT_ART[gender]&&OUTFIT_ART[gender][k])
+  if(!drawnOnly&&OUTFIT_ART[gender]&&OUTFIT_ART[gender][k])
     return `<img src="${OUTFIT_ART[gender][k]}" alt="" aria-hidden="true" draggable="false">`;
   const skin=photo?(gender==="mulher"?"#a9744f":"#b98a68"):"#c98d64";
   const hairC=photo?"#0d0d10":"#3a2417";
@@ -10340,11 +10361,12 @@ function clothingArt(k,gender,skinKey){
   </svg>`;
 }
 const outfitArt=clothingArt;
-/* retrato da skin (rosto): imagem da roupa atual ou desenho clássico */
-function skinArt(skinKey,gender,clothing){
+/* retrato (rosto): imagem da roupa atual, para qualquer skin;
+   drawnOnly só na criação, para diferenciar as skins */
+function skinArt(skinKey,gender,clothing,drawnOnly){
   gender=gender||profile.gender;
   /* retrato conforme a roupa vestida (HUD recorta o rosto no topo) */
-  return clothingArt(clothing||profile.clothing,gender,skinKey);
+  return clothingArt(clothing||profile.clothing,gender,skinKey,drawnOnly);
 }
 function pieceArt(k){
   const dk="#1d2129";
@@ -11231,7 +11253,7 @@ function renderCreate(){
       const sel=st.skin===key;
       return `<button class="card-item rar-${key==="sobreviventes"?"dourado":"azul"}${sel?" equipped selected":""}" data-create="${key}" aria-pressed="${sel}" aria-label="Skin ${skinName(key,st.gender)}. ${skinDesc(key,st.gender)}.${sel?" Selecionada.":" Toque duas vezes para escolher."} A escolha da skin é definitiva; as roupas você veste e troca na Mochila.">
         ${sel?'<span class="badge-eq">ESCOLHIDA</span>':""}
-        <span class="art">${skinArt(key,st.gender,"sobrevivente")}</span>
+        <span class="art">${skinArt(key,st.gender,"sobrevivente",key==="classica")}</span>
         <span class="meta"><span class="nm">${skinName(key,st.gender)}</span><br><span class="tp">${skinDesc(key,st.gender)}</span></span>
       </button>`;
     }).join("");
@@ -11332,7 +11354,7 @@ function resetAllProgress(){
   const keepMusic=profile.menuMusic;
   profile=JSON.parse(JSON.stringify(PROFILE_DEFAULT));
   profile.menuMusic=keepMusic;
-  profile.stageUnlocked=1;profile.stageCleared=0;profile.stageMig51=true;
+  profile.stageUnlocked=1;profile.stageCleared=0;profile.stageMig51=true;profile.stageMig53=true;
   profile.houseCleared=false;profile.houseSeen=false;
   saveProfile();
   mapUnlock={floresta:false,supermercado:false,hospital:false,fabrica:false,
@@ -11681,7 +11703,7 @@ document.addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false;
 function menuAction(act){
   AudioSys.init();AudioSys.uiClick();
   if(act==="modes"){G.mode="modes";showScreen("modes");}
-  else if(act==="waves"){G.mode="waves";refreshStageSelect();showScreen("waves");}
+  else if(act==="waves"){G.mode="waves";showScreen("waves");refreshStageSelect();}
   else if(act==="back-modes"){G.mode="modes";showScreen("modes");}
   else if(act.indexOf("fase-")===0){
     const n=parseInt(act.slice(5),10)||1;
@@ -11972,6 +11994,7 @@ function animate(nowMs){
 setAlleys(3);
 updateCarousel();
 updateMenuRec();
+refreshStageSelect();
 refreshMapSelect();
 updateSettingsUI();
 /* primeiro acesso: criação de personagem antes do menu (0.44) */

@@ -1,7 +1,7 @@
 {
-  "version": 46,
-  "versionName": "0.52-roupas-imagens",
+  "version": 47,
+  "versionName": "0.53-correcoes",
   "url": "index.html",
-  "sha256": "0f0cd47bab90f10758c425ac6aaff0189bbf10af06a69a843609b0d83706a305",
-  "notes": "As roupas agora mostram a imagem do personagem com a roupa escolhida: Sobrevivente (roupa preta), Motoqueiro e Militar, homem e mulher, nos cartões da loja e da Mochila, na tela Personagem e no retrato da vida durante a partida. Vale para a skin das fotos; a skin Clássica continua desenhada como antes. Também inclui a correção da fase 1 ser o Casarão para todo mundo."
+  "sha256": "661f5ea26049e4e14e1fc3a172fcfd7ffdf900291a97ebc8ebde755ed5e812b2",
+  "notes": "Correções: a fase 1 é o Casarão para todo mundo, em primeiro na lista de fases e jogável, com a rua como fase 2, sem apagar progresso. E as imagens do personagem com cada roupa (Sobrevivente, Motoqueiro e Militar, homem e mulher) agora aparecem para todo mundo, qualquer skin, nos cartões da loja e da Mochila, na tela Personagem e no retrato da vida — nada de boneco desenhado nesses lugares."
 }
