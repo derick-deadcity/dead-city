@@ -292,7 +292,7 @@
   .card-item.selected{outline:3px solid rgba(255,255,255,.92);outline-offset:-8px}
   .card-item.focused{border-color:#fff;z-index:3;
     box-shadow:0 0 0 3px #fff,0 0 24px rgba(255,255,255,.75)}
-  .shop-detail{flex:none;height:17.5vh;margin:0 1.6vw 1.6vh;
+  .shop-detail{flex:none;min-height:17.5vh;max-height:42vh;overflow-y:auto;margin:0 1.6vw 1.6vh;
     background:linear-gradient(180deg,rgba(17,30,58,.97),rgba(7,13,28,.98));
     border:2px solid rgba(120,180,255,.45);
     display:flex;align-items:center;gap:1.4vw;padding:1.2vh 1.5vw}
@@ -4849,7 +4849,7 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 0.61-aprimoramentos`;
+    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 0.62-comprar-aprimoramentos`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -10984,7 +10984,17 @@ function shopItemInfo(kind,key){
 function shopCardHTML(kind,key,feat){
   const it=shopItemInfo(kind,key);
   const sel=shopSel.kind===kind&&shopSel.key===key;
-  return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${feat?" feat-item":""}${it.equipped?" equipped":""}${sel?" selected":""}" data-shop="card:${kind}:${key}" aria-label="${it.name}, ${it.type}, ${it.price} moedas${it.equipped?", equipado":""}">
+  /* 0.62: cartão dos aprimoramentos diz o próximo passo e o saldo,
+     para não parecer que tocar no cartão já compra */
+  let ariaExtra="";
+  if(kind==="extra"&&(key==="aprimorarLanterna"||key==="aprimorarFaca")){
+    const lv=key==="aprimorarLanterna"?flashUpgradeLevel():knifeUpgradeLevel();
+    const cost=gearUpgradeCost(lv);
+    ariaExtra=cost?`. Toque para abrir e depois toque no botão Comprar aprimoramento, logo abaixo. Você tem ${profile.coins} moedas`+
+      (profile.coins<cost?`, faltam ${cost-profile.coins} moedas para o nível ${lv+1}`:"")
+      :". Já está no nível máximo, 5 de 5";
+  }
+  return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${feat?" feat-item":""}${it.equipped?" equipped":""}${sel?" selected":""}" data-shop="card:${kind}:${key}" aria-label="${it.name}, ${it.type}, ${it.price} moedas${it.equipped?", equipado":""}${ariaExtra}">
     ${SHOP_NOVO[key]?'<span class="tag-new">NOVO!</span>':""}
     ${it.badge?`<span class="badge-eq">${it.badge}</span>`:""}
     <span class="art">${it.art}</span>
@@ -11103,10 +11113,12 @@ function renderShopDetail(){
         Math.round(90*(1+0.2*(lv+1)))+" segundos</b>.")+
       "<br>Cada nível fica mais caro de 500 em 500: <b>500, 1.000, 1.500, "+
       "2.000 e 2.500 moedas</b>, <b>cobradas de verdade</b>. Você tem <b>"+
-      profile.coins.toLocaleString("pt-BR")+" moedas</b>.";
+      profile.coins.toLocaleString("pt-BR")+" moedas</b>"+
+      (!max&&profile.coins<cost?" — <b>faltam "+(cost-profile.coins).toLocaleString("pt-BR")+
+        " moedas</b> para o nível "+(lv+1):"")+".";
     actions=max?
       `<button class="act-btn done" disabled aria-label="Lanterna no máximo, nível 5 de 5, bateria dura uns 180 segundos ligada.">🔦 LANTERNA MÁXIMA • Nv 5/5</button>`
-      :`<button class="act-btn" data-shop="buy-flash-upgrade" aria-label="Aprimorar a lanterna do nível ${lv} para ${lv+1} de 5 por ${cost} moedas, cobradas de verdade. Você tem ${profile.coins} moedas. A bateria passa a durar uns ${Math.round(90*(1+0.2*(lv+1)))} segundos ligada.">⬆ APRIMORAR LANTERNA • ${cost.toLocaleString("pt-BR")} • Nv ${lv}/5</button>`;
+      :`<button class="act-btn" data-shop="buy-flash-upgrade" aria-label="Comprar aprimoramento da lanterna, do nível ${lv} para ${lv+1} de 5, por ${cost} moedas, cobradas de verdade. Você tem ${profile.coins} moedas${profile.coins<cost?", faltam "+(cost-profile.coins)+" moedas":""}. A bateria passa a durar uns ${Math.round(90*(1+0.2*(lv+1)))} segundos ligada.">🛒 COMPRAR APRIMORAMENTO • ${cost.toLocaleString("pt-BR")} • Nv ${lv}→${lv+1}/5</button>`;
   }else if(kind==="extra"&&key==="aprimorarFaca"){
     const lv=knifeUpgradeLevel(),cost=gearUpgradeCost(lv),max=!cost;
     dn="🔪⬆ Aprimorar faca";
@@ -11119,10 +11131,12 @@ function renderShopDetail(){
       "<br>Vale para a faca <b>comprada</b> e para a <b>achada no mapa</b>."+
       "<br>Cada nível fica mais caro de 500 em 500: <b>500, 1.000, 1.500, "+
       "2.000 e 2.500 moedas</b>, <b>cobradas de verdade</b>. Você tem <b>"+
-      profile.coins.toLocaleString("pt-BR")+" moedas</b>.";
+      profile.coins.toLocaleString("pt-BR")+" moedas</b>"+
+      (!max&&profile.coins<cost?" — <b>faltam "+(cost-profile.coins).toLocaleString("pt-BR")+
+        " moedas</b> para o nível "+(lv+1):"")+".";
     actions=max?
       `<button class="act-btn done" disabled aria-label="Faca no máximo, nível 5 de 5, aguenta 42 golpes.">🔪 FACA MÁXIMA • Nv 5/5</button>`
-      :`<button class="act-btn" data-shop="buy-knife-upgrade" aria-label="Aprimorar a faca do nível ${lv} para ${lv+1} de 5 por ${cost} moedas, cobradas de verdade. Você tem ${profile.coins} moedas. A faca passa a aguentar ${12+6*(lv+1)} golpes.">⬆ APRIMORAR FACA • ${cost.toLocaleString("pt-BR")} • Nv ${lv}/5</button>`;
+      :`<button class="act-btn" data-shop="buy-knife-upgrade" aria-label="Comprar aprimoramento da faca, do nível ${lv} para ${lv+1} de 5, por ${cost} moedas, cobradas de verdade. Você tem ${profile.coins} moedas${profile.coins<cost?", faltam "+(cost-profile.coins)+" moedas":""}. A faca passa a aguentar ${12+6*(lv+1)} golpes.">🛒 COMPRAR APRIMORAMENTO • ${cost.toLocaleString("pt-BR")} • Nv ${lv}→${lv+1}/5</button>`;
   }else if(kind==="extra"&&key==="lanternaLoja"){
     dn="🔦 Lanterna";
     dd="Ilumina a frente nos <b>mapas escuros</b>. A <b>bateria acaba</b> com o uso "+
@@ -11160,6 +11174,13 @@ function renderShopDetail(){
      <div class="detail-actions">${actions}</div>`;
   document.querySelectorAll("#shopDetail [data-shop]").forEach(bindShopBtn);
 }
+function focusGearBuyBtn(){
+  const btn=document.querySelector(
+    '#shopDetail [data-shop="buy-flash-upgrade"],'+
+    '#shopDetail [data-shop="buy-knife-upgrade"]');
+  if(btn)btn.focus({preventScroll:true});
+  return !!btn;
+}
 function selectShop(kind,key){
   shopConfirmNewChar=false;
   shopSel={kind,key};
@@ -11167,6 +11188,21 @@ function selectShop(kind,key){
     el.classList.toggle("selected",el.dataset.shop==="card:"+kind+":"+key);
   });
   renderShopDetail();
+  /* 0.62: tocar no cartão só abre o detalhe; a voz diz o próximo passo
+     e o foco vai para o botão de comprar, logo abaixo */
+  if(kind==="extra"&&(key==="aprimorarLanterna"||key==="aprimorarFaca")){
+    const isFlash=key==="aprimorarLanterna";
+    const lv=isFlash?flashUpgradeLevel():knifeUpgradeLevel();
+    const cost=gearUpgradeCost(lv);
+    if(!cost)shopSay((isFlash?"Aprimoramento da lanterna":"Aprimoramento da faca")+
+      " já está no nível máximo, 5 de 5.");
+    else shopSay((isFlash?"Aprimorar lanterna":"Aprimorar faca")+
+      ", nível "+lv+" de 5. Para comprar o nível "+(lv+1)+", toque no botão "+
+      "Comprar aprimoramento, logo abaixo, por "+cost+" moedas. Você tem "+
+      profile.coins+" moedas"+
+      (profile.coins<cost?"; faltam "+(cost-profile.coins)+" moedas.":"."));
+    focusGearBuyBtn();
+  }
 }
 function bindShopBtn(btn){
   btn.addEventListener("pointerdown",unlockAudio);
@@ -11309,9 +11345,11 @@ function shopAction(act){
     if(!cost){shopSay(isFlash?"Sua lanterna já está no nível máximo, 5 de 5.":
       "Sua faca já está no nível máximo, 5 de 5.");return;}
     if(profile.coins<cost){
-      AudioSys.noMoney();renderShop();refocusShopCard();
+      AudioSys.noMoney();renderShop();focusGearBuyBtn();
       shopSay("Sem moedas para aprimorar "+(isFlash?"a lanterna":"a faca")+
-        ": precisa de "+cost+" moedas e você tem "+profile.coins+".");
+        ": o nível "+(lv+1)+" custa "+cost+" moedas, você tem "+
+        profile.coins+" e faltam "+(cost-profile.coins)+
+        " moedas. Junte mais moedas jogando e volte aqui.");
       return;
     }
     AudioSys.shopBuy();
@@ -11320,7 +11358,9 @@ function shopAction(act){
     else{profile.knifeUpgrade=lv+1;
       /* a faca atual ganha os 6 golpes novos na hora */
       if(profile.knives>0)profile.knifeWear=Math.min(knifeMaxWear(),profile.knifeWear+6);}
-    saveProfile();renderShop();refocusShopCard();updateMenuRec();
+    saveProfile();renderShop();
+    if(!focusGearBuyBtn())refocusShopCard();
+    updateMenuRec();
     shopSay(isFlash?
       "Lanterna aprimorada para o nível "+(lv+1)+" de 5 por "+cost+
         " moedas. Agora a bateria dura uns "+Math.round(flashDuration())+

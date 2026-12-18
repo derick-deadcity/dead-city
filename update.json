@@ -1,7 +1,7 @@
 {
-    "notes": "Dois aprimoramentos novos na loja, aba Extras, mesmo esquema da balestra: cada nível fica mais caro de 500 em 500 (500, 1.000, 1.500, 2.000 e 2.500 moedas), cobrados de verdade, com som de compra e de sem dinheiro. Aprimoramento da lanterna: até 5 níveis, cada um +20% de duração da bateria (90s para 108, 126, 144, 162 e 180s ligada). Aprimoramento da faca: até 5 níveis, cada um +6 golpes antes de quebrar (12 para 18, 24, 30, 36 e 42 golpes), vale para a faca comprada e a achada no mapa, e a faca atual ganha os golpes novos na hora. Nível atual aparece nos cartões da loja e da Mochila, com voz ao comprar; fica salvo no perfil e o reset volta ao padrão.",
-    "sha256": "59dc61894a177c79fd38a312b105febe4795c9c4bd7272ad1a5e22c5979c138d",
+    "notes": "Correção da compra dos aprimoramentos da lanterna e da faca na loja, aba Extras: tocar no cartão abre o detalhe, a voz diz o próximo passo e o foco vai para o botão Comprar aprimoramento logo abaixo, com preço e nível visíveis e falados. Se faltar moeda, toca o som de sem dinheiro e a voz diz quanto falta; comprando, toca o som de compra e a voz confirma o nível novo. Limite de 5 upgrades mantido, preços 500, 1.000, 1.500, 2.000 e 2.500 moedas.",
+    "sha256": "67409b51234811e51d537f3b3f4cc94b9c0b35c7f8f7e2dcac427842fe374c38",
     "url": "index.html",
-    "version": 55,
-    "versionName": "0.61-aprimoramentos"
+    "version": 56,
+    "versionName": "0.62-comprar-aprimoramentos"
 }
