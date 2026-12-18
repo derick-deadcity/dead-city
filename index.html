@@ -925,7 +925,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 "use strict";
-/* ================= Dead City — 1.10-porto ================= */
+/* ================= Dead City — 1.11-porto ================= */
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a,b)=>a+Math.random()*(b-a);
@@ -3265,7 +3265,7 @@ const AudioSys={
       g.gain.exponentialRampToValueAtTime(0.001,t+0.85);
       o.connect(g);g.connect(dest);o.start(t);o.stop(t+0.9);
     }else if(kind==="cais"){ /* água batendo no cais */
-      const n=ctx.createBufferSource();n.buffer=this.noiseBuf();
+      const n=this.noiseSrc(false); /* 1.11: noiseBuf e o buffer, nao funcao — chamar como funcao lancava TypeError e congelava o jogo */
       const f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.value=420;
       const g=ctx.createGain();
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.22,t+0.5);
@@ -3280,7 +3280,7 @@ const AudioSys={
         g.gain.exponentialRampToValueAtTime(0.001,t+1.7);
         o.connect(g);g.connect(dest);o.start(t);o.stop(t+1.8);});
     }else if(kind==="transito"||kind==="aviao"){ /* passando longe / vento */
-      const n=ctx.createBufferSource();n.buffer=this.noiseBuf();
+      const n=this.noiseSrc(false); /* 1.11: noiseBuf e o buffer, nao funcao — chamar como funcao lancava TypeError e congelava o jogo */
       const f=ctx.createBiquadFilter();f.type="bandpass";f.Q.value=1.2;
       f.frequency.setValueAtTime(300,t);
       f.frequency.linearRampToValueAtTime(700,t+0.9);
@@ -3306,7 +3306,7 @@ const AudioSys={
       g.gain.exponentialRampToValueAtTime(0.001,t+1.9);
       o.connect(g);g.connect(dest);o.start(t);o.stop(t+2);
     }else if(kind==="fonte"){ /* agua da fonte */
-      const n=ctx.createBufferSource();n.buffer=this.noiseBuf();
+      const n=this.noiseSrc(false); /* 1.11: noiseBuf e o buffer, nao funcao — chamar como funcao lancava TypeError e congelava o jogo */
       const f=ctx.createBiquadFilter();f.type="highpass";f.frequency.value=1800;
       const g=ctx.createGain();
       g.gain.setValueAtTime(0,t);
@@ -3339,7 +3339,7 @@ const AudioSys={
         g2.gain.exponentialRampToValueAtTime(0.001,t+off+0.18);
         o2.connect(g2);g2.connect(dest);o2.start(t+off);o2.stop(t+off+0.2);});
     }else if(kind==="radio"){ /* radio de policia chiando */
-      const n=ctx.createBufferSource();n.buffer=this.noiseBuf();
+      const n=this.noiseSrc(false); /* 1.11: noiseBuf e o buffer, nao funcao — chamar como funcao lancava TypeError e congelava o jogo */
       const f=ctx.createBiquadFilter();f.type="bandpass";
       f.frequency.value=1600;f.Q.value=2;
       const g=ctx.createGain();
@@ -3374,7 +3374,7 @@ const AudioSys={
         g.gain.exponentialRampToValueAtTime(0.001,at+0.55);
         o.connect(g);g.connect(dest);o.start(at);o.stop(at+0.6);});
     }else if(kind==="esteira"){ /* esteira de bagagem */
-      const n=ctx.createBufferSource();n.buffer=this.noiseBuf();
+      const n=this.noiseSrc(false); /* 1.11: noiseBuf e o buffer, nao funcao — chamar como funcao lancava TypeError e congelava o jogo */
       const f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.value=500;
       const g=ctx.createGain();
       g.gain.setValueAtTime(0,t);
@@ -5565,7 +5565,7 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 1.10-porto`;
+    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 1.11-porto`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -11743,8 +11743,12 @@ function updateMap(dt){
   currentLandmarks().forEach(lm=>{
     G.landmarkT[lm.id]=(G.landmarkT[lm.id]||rand(0.5,2))-dt;
     if(G.landmarkT[lm.id]<=0){
-      AudioSys.landmarkSound(lm.id,lm.x,lm.z);
+      /* 1.11: reagenda ANTES de tocar e protege o som — um erro
+         num ponto de som nunca mais congela o jogo inteiro
+         (era o travamento do Porto: o erro repetia a cada frame
+         e o render nunca acontecia) */
       G.landmarkT[lm.id]=lm.every*rand(0.9,1.15);
+      try{AudioSys.landmarkSound(lm.id,lm.x,lm.z);}catch(e){}
     }
   });
   /* 1.10: vigia do som do mar — se o ambiente de agua caiu
@@ -12554,7 +12558,7 @@ function renderShopDetail(){
     `<div class="detail-info"><div class="dn">${dn}</div><div class="dd">${dd}`+
     `<br><b>Toque no cartão do item</b> para comprar ou aprimorar: `+
     `o pop-up de confirmação abre direto.`+
-    `<br>Versão 1.10-porto</div></div>`;
+    `<br>Versão 1.11-porto</div></div>`;
 }
 function focusGearBuyBtn(){
   /* 0.79: não há mais botão no detalhe; o foco volta ao cartão */
@@ -14749,6 +14753,8 @@ function animate(nowMs){
     o.sm.material.opacity=0.13+Math.sin(G.time*0.3+o.phase)*0.045;
   });
   /* jogo */
+  try{ /* 1.11: erro numa atualizacao nao congela a tela —
+          o render abaixo acontece de qualquer jeito */
   if(G.mode==="game"||G.mode==="train"){
     if(G.mode==="game")updateMap(dt);
     updateZombies(dt);
@@ -14784,6 +14790,8 @@ function animate(nowMs){
     G.hurtFlash=Math.max(0,G.hurtFlash-dt*1.7);
     $("dmg").style.opacity=G.hurtFlash*0.95;
   }
+  }catch(e){ if(!animate._errLogged){animate._errLogged=true;
+    try{console.warn("Dead City: erro de quadro ignorado",e);}catch(_){}} }
   renderer.render(scene,camera);
 }
 setAlleys(3);
