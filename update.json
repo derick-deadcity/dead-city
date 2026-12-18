@@ -1,7 +1,7 @@
 {
-  "version": 82,
-  "versionName": "0.88-escada-igreja",
+  "version": 83,
+  "versionName": "0.89-municao",
   "url": "index.html",
-  "sha256": "92faedee7721f7779e4b6477ee6e39e3463c6b731bcf363b9a594022a5ea2c9a",
-  "notes": "Escada da Igreja aberta e visivel: removida a rampa que cobria a visao dos dois andares, beira do mezanino com abertura na saida da escada, coluna fora do meio da escada e placa alta. Degraus com friso claro, rachaduras, corrimão quebrado e luz sobre a escada. Colisao, chaves nos dois andares e noiva perseguindo entre andares sem mudanca."
+  "sha256": "6d69b877b685b964918568f8888bc1743bba851838dbee907c560e9428270184",
+  "notes": "Municao nao e infinita: reserva limitada, recarregar tira da reserva e sem reserva nao recarrega. Drop de municao com chance de uns 20% (zumbi no mapa 18% + bau 20% de vir com municao; nas ondas/fases 20% das caixas), para uma arma so, a que mais precisa. Magnum e balestra sem drop de municao: Magnum so as 6 balas do tambor por partida, dardo da balestra so comprando na loja. Sem caixa garantida, sem reposicao gratis ao continuar nas ondas infinitas e arma fora da mochila nao ganha municao."
 }
