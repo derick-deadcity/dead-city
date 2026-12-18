@@ -1,7 +1,7 @@
 {
-  "version": 39,
-  "versionName": "0.45-lista",
+  "version": 40,
+  "versionName": "0.46-magnum",
   "url": "index.html",
-  "sha256": "33f6c8e6daf438714c0012c32c0532b012b8ff1af7501d225b5b658837ebe9d3",
-  "notes": "Correções da lista do Gael: chamado de zumbi só com gesto intencional; criação completa de personagem uma vez; sem Novo personagem na loja; mapa Trem (15 chaves); Shopping detonado; HUD com rosto e vida; voz sem tutorial repetido; sala de treino com lanterna e baterias; loja espaçada com letra maior."
+  "sha256": "3df63832de3ff57409292eb1824d3eac79a0ff455ca6a52dab04fea4ecbdf3c9",
+  "notes": "Magnum do Gael: revólver prateado de 10 mil moedas na loja, tambor de só 6 balas, mata qualquer zumbi com um tiro, munição raríssima (drop raro de +3 balas no mapa e chance pequena na caixa das ondas; começa com tambor cheio e reserva zero), sem silenciador, estrondo que atrai zumbi de longe, recarga lenta de revólver."
 }
