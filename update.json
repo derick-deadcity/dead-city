@@ -1,7 +1,7 @@
 {
-    "notes": "Aprimorar so na loja, aba Aprimoramentos (Mochila so monta/equipa). Silenciador comprado vai para a Mochila e equipa/desequipa clicando na arma (botao Equipar silenciador, com tiros restantes). Quebrou apos 60 tiros: desequipa sozinho e volta quebrado para a mochila. Reparar na loja, aba Aprimoramentos, por 700; reparado volta desequipado para a mochila para equipar de novo na arma.",
-    "sha256": "ba94c4f104c3442d1d8f088dc5879d75f0baa75ef9f08962045af9b8909689e4",
+    "notes": "Chaves dos mapas uma de cada vez: pegou uma, espaco bem curto (2,5s) e outra aparece em outro lugar, ate completar o total; som das chaves balancando so na chave ativa. Depois de pegar todas as chaves, ficar mais de 90 segundos parado sem se mexer faz o zumbi mais proximo acordar e vir ate o jogador (continuou parado, vem outro depois de mais 90s; andar ou girar zera a contagem).",
+    "sha256": "04a349211b9b1a2fc94cb6eda9f3d119c60d79e7f1d107de7d93e72afafa5aaf",
     "url": "index.html",
-    "version": 75,
-    "versionName": "0.81-mochila-silenciador"
+    "version": 76,
+    "versionName": "0.82-parado"
 }
