@@ -1,7 +1,7 @@
 {
-  "version": 49,
-  "versionName": "0.55-casarao-mapa",
-  "url": "index.html",
-  "sha256": "9f679c5fb79e267a0985ab0222e2c97958228076ca6316be876dc7cc01ab7da3",
-  "notes": "O casarão também entrou nos mapas, como primeiro mapa para explorar: 1 chave e 3 minutos no salão escuro, com lanterna, faca escondida e zumbis tranquilos, desbloqueando a Rua Fechada. A cadeia empurrou uma chave (Rua 2, Floresta 3 ... Aeroporto 21, o último). Quem já tinha mapas desbloqueados mantém todos, e o casarão fica liberado para todo mundo. Nas fases/ondas continua igual: fase 1 casarão, fase 2 rua."
+    "notes": "Ajuste da BALESTRA: quanto mais aprimorar o DANO dela, mais ela acerta os golpes bons — a chance de flechada mínima cai de 10% para 2% e a de headshot sobe de 10% para 28% do nível 0 ao 5 (médio continua sendo a maioria: 80% até 70%). A voz avisa as novas chances ao aprimorar, e loja, Mochila e Como jogar mostram as chances atuais. Também entra tudo da 0.57: dano da flecha variando em mínimo/médio/headshot, balestra silenciosa por 40 mil moedas, 20 flechas no pente (+5 por nível de pente, até 45) e dardos só na loja, pack de 50 por 800 moedas.",
+    "sha256": "5cb16f820062f3ddccb977394a4ef2dec327c4c2eae126b78cd75d58620ddb7f",
+    "url": "index.html",
+    "version": 52,
+    "versionName": "0.58-balestra-upgrade"
 }
