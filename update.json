@@ -1,7 +1,7 @@
 {
-  "version": 83,
-  "versionName": "0.89-municao",
+  "version": 84,
+  "versionName": "0.90-noiva-misterio",
   "url": "index.html",
-  "sha256": "6d69b877b685b964918568f8888bc1743bba851838dbee907c560e9428270184",
-  "notes": "Municao nao e infinita: reserva limitada, recarregar tira da reserva e sem reserva nao recarrega. Drop de municao com chance de uns 20% (zumbi no mapa 18% + bau 20% de vir com municao; nas ondas/fases 20% das caixas), para uma arma so, a que mais precisa. Magnum e balestra sem drop de municao: Magnum so as 6 balas do tambor por partida, dardo da balestra so comprando na loja. Sem caixa garantida, sem reposicao gratis ao continuar nas ondas infinitas e arma fora da mochila nao ganha municao."
+  "sha256": "39e1faa18af3dca730de621bd9024d8b815b91c7c685cc2ffcebe7bb2b433c5e",
+  "notes": "Noiva zumbi misteriosa: 2.000 de vida em cada uma das tres aparicoes, cada vez num lugar sorteado da Igreja (terreo ou mezanino), longe do jogador e do lugar anterior, e a voz nao diz onde ela esta. Ela nao fica parada: persegue o jogador desde que aparece, inclusive entre terreo e mezanino, sem esperar ver ou ouvir. Igreja com 10 chaves, porque a noiva e a dificuldade do mapa, e sem cachorro zumbi (pesos redistribuidos entre grandao, corredor, cego e gritador). Facada pelas costas continua tirando muita vida sem matar de uma vez; Magnum continua matando com um tiro."
 }
