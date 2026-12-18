@@ -1,7 +1,7 @@
 {
-  "version": 40,
-  "versionName": "0.46-magnum",
+  "version": 44,
+  "versionName": "0.50-navio-noiva",
   "url": "index.html",
-  "sha256": "3df63832de3ff57409292eb1824d3eac79a0ff455ca6a52dab04fea4ecbdf3c9",
-  "notes": "Magnum do Gael: revólver prateado de 10 mil moedas na loja, tambor de só 6 balas, mata qualquer zumbi com um tiro, munição raríssima (drop raro de +3 balas no mapa e chance pequena na caixa das ondas; começa com tambor cheio e reserva zero), sem silenciador, estrondo que atrai zumbi de longe, recarga lenta de revólver."
+  "sha256": "29b79882e4a0ab4d49742353bbe049f98e8307554d0e8d3c79077d8acd6bcbe8",
+  "notes": "Pacote grande: upgrade de mochila (15 mil cada, +1 espaço, até 6 itens); metralhadora com rajada (toque curto gasta 3 balas, segurar dá rajada longa); roupas vestidas no personagem (Sobrevivente, Militar e Motoqueiro na skin escolhida); cada roupa aumenta a vida máxima (Sobrevivente +8, Militar +16, Motoqueiro +28, e upar as peças soma mais); característica por sexo (homem resistência: +10 de vida e 12% menos dano; mulher velocidade e agilidade: anda 12% e gira 18% mais rápido); fase 1 nova no Casarão, rua vira fase 2 e as fases seguintes empurram a dificuldade, sem apagar progresso; noiva zumbi chefona da Igreja; e cinco mapas novos no fim da cadeia: Porto (16 chaves), Navio Abandonado (17), Cidade Grande (18), Delegacia (19, com missão de salvar o sobrevivente preso na cela) e Aeroporto (20, o último)."
 }
