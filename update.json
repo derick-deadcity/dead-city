@@ -1,7 +1,1 @@
-{
-  "version": 90,
-  "versionName": "0.96-noiva-som",
-  "url": "index.html",
-  "sha256": "816e300837846595488f49e5046f9756ca13f3a3c5617fc7b0d5dc0629d8a4e5",
-  "notes": "A noiva zumbi ganhou voz própria na Igreja."
-}
+{"notes":"Menu de dificuldade uma vez só, com modo Acessível e vozes de ajuda só nele; passos de todos os zumbis do mesmo ambiente; recarregar e trocar de arma sem desperdiçar tiro.","sha256":"97fb93ecf3147988517136fd5e85ea19879d7167c8711c1898c21d40f35958fd","url":"index.html","version":91,"versionName":"0.97-dificuldade"}

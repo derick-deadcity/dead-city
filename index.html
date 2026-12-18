@@ -439,11 +439,15 @@
   body.testroom #testBackBtn{display:block}
   #character .testbtn{width:100%;text-align:center;margin-top:2.2vh}
   /* ---------- CRIAÇÃO DE PERSONAGEM (0.44, primeiro acesso) ---------- */
-  #create{align-items:center;justify-content:center;background:rgba(4,6,12,.85);padding:3vh 5vw;z-index:14}
-  #create .card{background:rgba(12,16,28,.97);border:2px solid rgba(255,210,31,.45);
+  #create,#difficulty{align-items:center;justify-content:center;background:rgba(4,6,12,.85);padding:3vh 5vw;z-index:14}
+  #create .card,#difficulty .card{background:rgba(12,16,28,.97);border:2px solid rgba(255,210,31,.45);
     border-radius:18px;padding:2.6vh 3.4vw;width:min(980px,96vw);max-height:94vh;overflow-y:auto}
-  #create h2{font-size:4.8vh;margin-bottom:.6vh}
-  #create .char-sub{font-size:2.5vh;color:#9fb0ca;line-height:1.35;margin-bottom:1.8vh}
+  #create h2,#difficulty h2{font-size:4.8vh;margin-bottom:.6vh}
+  #difficulty .diff-list{display:flex;flex-direction:column;gap:1.4vh;margin-top:1.6vh}
+  #difficulty .diff-opt{width:100%;text-align:center;font-size:3.6vh;padding:1.7vh 2vw}
+  #difficulty .diff-opt small{display:block;font-size:2.3vh;font-weight:700;opacity:.88;margin-top:.4vh;line-height:1.3}
+  #difficulty .diff-sub{margin-top:1.6vh;padding-top:1.6vh;border-top:2px solid rgba(255,210,31,.35)}
+  #create .char-sub,#difficulty .char-sub{font-size:2.5vh;color:#9fb0ca;line-height:1.35;margin-bottom:1.8vh}
   #create .char-grid{grid-template-columns:repeat(4,1fr);height:34vh}
   #create .name-row{display:flex;align-items:center;gap:1.2vw;margin:2vh 0 1vh}
   #create .name-row label{font-size:3vh;font-weight:800;flex:none}
@@ -464,8 +468,10 @@
   .char-hero .pskin{font-size:3vh;color:#ffd27a;font-weight:800;margin-top:.6vh}
   .char-hero .pdesc{font-size:2.5vh;color:#9fb0ca;line-height:1.35;margin-top:.6vh}
   @media (orientation:portrait){
-    #create h2{font-size:3.2vh}
-    #create .char-sub,#create .locked-note{font-size:1.9vh}
+    #create h2,#difficulty h2{font-size:3.2vh}
+    #create .char-sub,#create .locked-note,#difficulty .char-sub{font-size:1.9vh}
+    #difficulty .diff-opt{font-size:2.7vh}
+    #difficulty .diff-opt small{font-size:1.9vh}
     #create .char-grid{grid-template-columns:repeat(2,1fr);height:auto}
     #createName{font-size:2.6vh}
     .char-hero .pname{font-size:3.4vh}
@@ -701,7 +707,7 @@
       <li>🎮 <b>Modo de jogo:</b> no menu, o botão <b>🎮 Modo de jogo</b> junta tudo que é jogar: <b>🌊 Modo de ondas</b> (fases de 5 ondas e ondas sem fim), <b>🗺️ Modo de mapa</b> (todos os mapas da missão das chaves, para desbloquear e jogar), <b>🧪 Sala de treino</b> e <b>🎧 Treino de sons</b>.</li>
       <li>🧪 <b>Sala de treino:</b> em <b>🎮 Modo de jogo</b> (e também no botão <b>▶ Testar personagem</b> da tela <b>Personagem</b>), abre uma <b>sala vazia e segura</b> (sem zumbis, sem tempo, sem gastar munição, faca nem bateria) com um <b>alvo</b> para testar <b>avançar, voltar, girar, giro de 180°, chamar, gritar, atirar, facada, recarregar, trocar de arma, lanterna e pegar bateria</b>. Você já começa <b>com a lanterna ligada</b> e há <b>baterias espalhadas</b> na sala: passe por cima para aprender a recarregar. A voz confirma cada comando testado e a lista na tela ganha <b>✓</b>. Depois é só apertar <b>Voltar ao menu</b>.</li>
       <li>📷 <b>Câmera nos mapas:</b> na tela <b>Personagem</b> dá para escolher <b>primeira pessoa</b> (pelos olhos do personagem, o padrão) ou <b>terceira pessoa</b> (câmera atrás, vendo o personagem inteiro com a roupa vestida). Vale nos <b>mapas de exploração</b>; nas fases continua em primeira pessoa e a sala de treino é sempre em terceira pessoa. Os comandos, a voz de ajuda e o sonar não mudam.</li>
-      <li>🧑 <b>Criação de personagem (uma vez só):</b> no <b>primeiro acesso</b> ao jogo, antes do menu, você escolhe o <b>sexo</b> (homem ou mulher), a <b>skin</b> e <b>escreve o nome</b> do personagem. Confirmou, <b>não troca mais</b>: essas opções somem do menu. No botão <b>Personagem</b> aparece o <b>nome</b>, a <b>skin com o sexo</b> escolhidos, a <b>roupa vestida</b> e a <b>câmera</b> (primeira ou terceira pessoa). A <b>roupa</b> não é definitiva: troca na <b>Mochila</b>. Para trocar de personagem ou de gênero, só <b>resetando o jogo</b> nas Configurações: começa do zero e cria um personagem novo, com sexo, nome e skin. Em <b>Configurações</b>: <b>voz de ajuda</b> liga/desliga (a voz que avisa os lados dentro do jogo) e <b>velocidade da fala</b>. Os menus quem lê é o <b>leitor de tela do seu celular</b>, se estiver ligado.</li>
+      <li>🧑 <b>Criação de personagem (uma vez só):</b> no <b>primeiro acesso</b> ao jogo, antes do menu, você escolhe o <b>sexo</b> (homem ou mulher), a <b>skin</b> e <b>escreve o nome</b> do personagem. Confirmou, <b>não troca mais</b>: essas opções somem do menu. No botão <b>Personagem</b> aparece o <b>nome</b>, a <b>skin com o sexo</b> escolhidos, a <b>roupa vestida</b> e a <b>câmera</b> (primeira ou terceira pessoa). A <b>roupa</b> não é definitiva: troca na <b>Mochila</b>. Depois de criar, você escolhe a <b>dificuldade uma vez só</b>: <b>fácil, médio, difícil</b> ou <b>acessível</b> (fácil, médio e difícil dentro dela, com vozes de ajuda na partida, menos zumbis e mais lentos, no máximo 5 vivos e 6 com um chefão). Nos modos normais, <b>sem voz de ajuda durante a partida</b>. Para trocar de personagem, de gênero ou de dificuldade, só <b>resetando o jogo</b> nas Configurações: começa do zero e cria um personagem novo, com sexo, nome e skin. Em <b>Configurações</b>: <b>voz de ajuda</b> liga/desliga (a voz que avisa os lados dentro do jogo) e <b>velocidade da fala</b>. Os menus quem lê é o <b>leitor de tela do seu celular</b>, se estiver ligado.</li>
     </ul>
     <button class="btn primary" data-act="back" aria-label="Voltar ao menu">Voltar</button>
   </div>
@@ -751,6 +757,7 @@
       </div>
     </div>
     <p class="char-sub">A <b>skin</b> é escolhida <b>uma vez só</b>, na criação — para trocar de personagem ou de gênero, só <b>resetando o jogo</b>. A <b>roupa</b> (Sobrevivente, Militar ou Motoqueiro) você compra na <b>loja, aba Roupas</b>, e <b>veste ou troca na Mochila</b>, no corpo do personagem.</p>
+    <p class="char-sub" id="charDifficulty"></p>
     <p class="char-sub cam-sub">📷 <b>Câmera nos mapas:</b> jogue <b>pelos olhos</b> do personagem ou <b>vendo ele inteiro</b>, com a câmera atrás. Vale só nos mapas de exploração; nas fases continua em primeira pessoa e a sala de treino é sempre em terceira pessoa.</p>
     <div class="gender-row cam-row" role="group" aria-label="Câmera nos mapas: primeira pessoa ou terceira pessoa">
       <button class="btn gender-opt cam-opt" id="camPrimeiraBtn" data-act="camera-primeira" aria-pressed="true">👁️ Primeira pessoa<small>pelos olhos do personagem</small></button>
@@ -783,12 +790,33 @@
   </div>
 </div>
 
+<div id="difficulty" class="screen">
+  <div class="card">
+    <h2>🎚️ Escolha a dificuldade</h2>
+    <p class="char-sub">Escolha <b>uma vez só</b>: depois, só muda <b>zerando o jogo do início</b>. Nos modos normais, <b>sem voz de ajuda durante a partida</b>. No <b>Acessível</b>, as vozes de ajuda ficam ativas e vêm menos zumbis, mais lentos. Em todos os modos, os zumbis <b>não escutam faca, balestra nem arma com silenciador</b>.</p>
+    <div class="diff-list" role="group" aria-label="Escolher a dificuldade do jogo">
+      <button class="btn diff-opt" data-act="difficulty-facil" id="diffFacilBtn" aria-label="Dificuldade fácil. Zumbis mais lentos, escutam menos e enxergam menos. Sem voz de ajuda durante a partida. A escolha é uma vez só; depois só muda zerando o jogo do início.">🟢 Fácil<small>zumbis mais lentos, escutam e enxergam menos</small></button>
+      <button class="btn diff-opt" data-act="difficulty-medio" id="diffMedioBtn" aria-label="Dificuldade média. Zumbis enxergam e escutam um pouco mais, são mais rápidos e mais inteligentes. Sem voz de ajuda durante a partida. A escolha é uma vez só; depois só muda zerando o jogo do início.">🟡 Médio<small>enxergam e escutam um pouco mais, mais rápidos e inteligentes</small></button>
+      <button class="btn diff-opt" data-act="difficulty-dificil" id="diffDificilBtn" aria-label="Dificuldade difícil. Nada passa pelos zumbis: escutam tudo, enxergam qualquer coisa e são extremamente rápidos. Sem voz de ajuda durante a partida. A escolha é uma vez só; depois só muda zerando o jogo do início.">🔴 Difícil<small>escutam tudo, enxergam qualquer coisa, extremamente rápidos</small></button>
+      <button class="btn primary diff-opt" data-act="difficulty-acessivel" id="diffAcessivelBtn" aria-expanded="false" aria-label="Dificuldade acessível, para pessoas que não enxergam. Toque para abrir fácil, médio e difícil acessíveis. Com vozes de ajuda durante a partida, menos zumbis e mais lentos: no máximo cinco zumbis vivos, seis com um chefão.">♿ Acessível<small>com vozes de ajuda • menos zumbis, mais lentos • toque para abrir</small></button>
+    </div>
+    <div class="diff-sub" id="diffAccessibleSub" style="display:none">
+      <p class="char-sub"><b>Acessível:</b> escolha o nível. As <b>vozes de ajuda</b> ficam ativas na partida, com <b>no máximo 5 zumbis vivos</b> (6 com um chefão), repondo os que forem morrendo.</p>
+      <div class="diff-list" role="group" aria-label="Escolher o nível da dificuldade acessível">
+        <button class="btn diff-opt" data-act="difficulty-acessivel-facil" id="diffAcessivelFacilBtn" aria-label="Acessível fácil. Vozes de ajuda ativas, zumbis bem lentos, escutam e enxergam menos, no máximo cinco vivos, seis com um chefão. A escolha é uma vez só; depois só muda zerando o jogo do início.">♿🟢 Acessível fácil<small>vozes de ajuda • bem lentos • no máximo 5 zumbis</small></button>
+        <button class="btn diff-opt" data-act="difficulty-acessivel-medio" id="diffAcessivelMedioBtn" aria-label="Acessível médio. Vozes de ajuda ativas, zumbis enxergam e escutam um pouco mais, mas continuam mais lentos que no modo normal, no máximo cinco vivos, seis com um chefão. A escolha é uma vez só; depois só muda zerando o jogo do início.">♿🟡 Acessível médio<small>vozes de ajuda • mais lentos que o normal • no máximo 5 zumbis</small></button>
+        <button class="btn diff-opt" data-act="difficulty-acessivel-dificil" id="diffAcessivelDificilBtn" aria-label="Acessível difícil. Vozes de ajuda ativas, zumbis escutam e enxergam muito, mas continuam mais lentos que no difícil normal, no máximo cinco vivos, seis com um chefão. A escolha é uma vez só; depois só muda zerando o jogo do início.">♿🔴 Acessível difícil<small>vozes de ajuda • escutam e enxergam muito • no máximo 5 zumbis</small></button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="settings" class="screen">
   <div class="card">
     <h2>⚙️ Configurações</h2>
     <div class="setrow">
       <div class="info"><div class="name">🗣️ Voz de ajuda</div>
-        <div class="desc">A voz que avisa de que lado o zumbi, a munição e a vida apareceram: na sua esquerda, na sua direita, na sua frente ou atrás de você. Desligada: nenhum aviso falado dentro do jogo. Os menus são lidos pelo leitor de tela do seu celular, se estiver ligado.</div></div>
+        <div class="desc">A voz que avisa de que lado o zumbi, a munição e a vida apareceram. Ela só fica ativa durante a partida na <b>dificuldade Acessível</b>; nos modos normais fácil, médio e difícil, <b>não há voz de ajuda na partida</b>. Os menus continuam sendo lidos pelo leitor de tela do seu celular, se estiver ligado.</div></div>
       <button class="btn toggle" data-act="voice" id="voiceBtn" aria-pressed="true">Voz de ajuda: <span class="state" id="voiceState">ligada</span></button>
     </div>
     <div class="setrow">
@@ -814,7 +842,7 @@
     </div>
     <div class="setrow">
       <div class="info"><div class="name">🗑️ Resetar tudo</div>
-        <div class="desc">Recomeçar o jogo do início, como jogador novo: apaga progresso, moedas, roupas e armas compradas, pedaços, níveis e desbloqueios de mapa. Você recomeça com <b>1.000 moedas</b> e <b>cria um personagem novo</b> (sexo, skin e nome). Não tem volta.</div></div>
+        <div class="desc">Recomeçar o jogo do início, como jogador novo: apaga progresso, moedas, roupas e armas compradas, pedaços, níveis e desbloqueios de mapa. Você recomeça com <b>1.000 moedas</b>, <b>cria um personagem novo</b> (sexo, skin e nome) e <b>escolhe a dificuldade de novo</b> — é o único jeito de mudar a dificuldade. Não tem volta.</div></div>
       <button class="btn toggle danger-btn" data-act="reset-all" id="resetBtn" aria-label="Resetar tudo e recomeçar o jogo do início. Apaga progresso, moedas, roupas e armas compradas, pedaços, níveis e desbloqueios de mapa. Pede confirmação antes de apagar.">Resetar tudo</button>
     </div>
     <div class="reset-confirm" id="resetConfirm" role="group" aria-label="Confirmar reset do jogo">
@@ -925,7 +953,7 @@ const PROFILE_DEFAULT={coins:1000,loadout:{rifle:"rifle",mg:"mg",pistol:"pistol"
   outfit:"sobrevivente",skin:"classica",clothing:"sobrevivente",gender:"mulher",name:"",charCreated:false,pendingCreate:false,camera:"primeira",upgrades:{},dropUpgrades:{},pieces:{},owned:{},
   pieceEquipped:{},
   weaponParts:{},clothParts:{},
-  silencers:{},darts:0,shotgunShells:0,knives:0,knifeWear:12,flashlight:false,flashBattery:100,flashUpgrade:0,knifeUpgrade:0, /* 0.61: aprimoramentos da lanterna e da faca */menuMusic:true,tutorialSeen:false};
+  silencers:{},darts:0,shotgunShells:0,knives:0,knifeWear:12,flashlight:false,flashBattery:100,flashUpgrade:0,knifeUpgrade:0, /* 0.61: aprimoramentos da lanterna e da faca */menuMusic:true,tutorialSeen:false,difficulty:null};
 const rawProfile=store.get("profile",null);
 let profile=Object.assign({},PROFILE_DEFAULT,rawProfile||{});
 profile.loadout=Object.assign({},PROFILE_DEFAULT.loadout,profile.loadout||{});
@@ -999,6 +1027,43 @@ if(!mapUnlock.mapMig55){
    (o Gael só tinha escrito o nome na 0.44). Nada do progresso, moedas
    ou mapas é apagado. Depois de criar, trava: só resetando. */
 function needsCreation(){return !profile.createFull;}
+/* DIFICULDADE (0.97, pedido do Gael): escolhida UMA vez, depois de
+   criar o personagem (quem ja tinha personagem escolhe uma vez ao
+   atualizar, sem perder nada). So muda zerando o jogo do inicio.
+   Facil: lentos, escutam/enxergam menos. Medio: um pouco mais de
+   tudo, mais rapidos e inteligentes. Dificil: escutam tudo, enxergam
+   qualquer coisa, extremamente rapidos. Acessivel (facil/medio/
+   dificil): mesma ideia, mas para quem nao enxerga — vozes de ajuda
+   ativas na partida, menos zumbis e mais lentos que o normal, no
+   maximo 5 vivos (6 com um chefao), repondo os que morrem.
+   Em todos: nao escutam faca, balestra nem arma com silenciador. */
+const DIFFICULTIES={
+  "facil":{label:"Fácil",accessible:false,speed:0.78,sight:0.65,hear:0.60,cone:0.82,react:0.85,lose:2.5,search:3},
+  "medio":{label:"Médio",accessible:false,speed:1.08,sight:1.05,hear:1.05,cone:1.05,react:0.45,lose:5,search:5},
+  "dificil":{label:"Difícil",accessible:false,speed:1.35,sight:1.80,hear:2.00,cone:1.45,react:0.18,lose:10,search:9},
+  "acessivel-facil":{label:"Acessível fácil",accessible:true,speed:0.56,sight:0.55,hear:0.52,cone:0.78,react:0.95,lose:2.5,search:3},
+  "acessivel-medio":{label:"Acessível médio",accessible:true,speed:0.78,sight:0.90,hear:0.90,cone:0.98,react:0.55,lose:5,search:5},
+  "acessivel-dificil":{label:"Acessível difícil",accessible:true,speed:0.97,sight:1.50,hear:1.65,cone:1.30,react:0.28,lose:9,search:8}
+};
+if(!DIFFICULTIES[profile.difficulty])profile.difficulty=null;
+function difficulty(){return DIFFICULTIES[profile.difficulty]||DIFFICULTIES.medio;}
+function difficultyLabel(){return profile.difficulty?difficulty().label:"ainda não escolhida";}
+function isAccessibleDifficulty(){return !!difficulty().accessible;}
+function needsDifficulty(){return profile.createFull&&!profile.difficulty;}
+function isBossZombieType(type){return type==="grandao"||type==="noiva";}
+function accessibleAliveCounts(){
+  const alive=aliveZombies();
+  const bosses=alive.filter(z=>isBossZombieType(z.type)).length;
+  return {alive:alive.length,bosses:bosses,regular:alive.length-bosses};
+}
+/* teto acessivel: 5 zumbis comuns vivos; com chefao, 6 no total.
+   Retorna true se pode nascer um zumbi do tipo dado agora. */
+function accessibleCanSpawn(type){
+  if(!isAccessibleDifficulty())return true;
+  const c=accessibleAliveCounts();
+  if(isBossZombieType(type))return c.bosses<1&&c.alive<6;
+  return c.regular<5&&c.alive<(c.bosses?6:5);
+}
 /* voz sem tutorial repetido (0.45): explicações de como usa/para que
    serve só na primeira fase, primeira vez, e no treino de sons.
    Quem já tinha progresso conta como já viu. */
@@ -1139,6 +1204,16 @@ function announceLive(text){
    ter duas vozes brigando; desligada, nenhum aviso falado. */
 function speakAlways(text,prio){
   if(!voiceOn)return;
+  /* 0.97 (Gael): voz de ajuda DURANTE A PARTIDA so na dificuldade
+     Acessivel. Nos modos normais facil/medio/dificil, sem essas
+     vozes na partida (banner/toast visual, sons, sonar e vibracao
+     continuam). Fora da partida continua como era: menus lidos
+     pelo leitor da pessoa, treino de sons, sala de teste e telas
+     finais falando o resumo. */
+  try{
+    if(typeof G!=="undefined"&&G&&(G.mode==="game"||G.mode==="pause")&&
+       !isAccessibleDifficulty()&&!isTestRoom())return;
+  }catch(e){}
   if(talkBackOn()){announceLive(text);return;}
   SpeechQ.push(text,prio==null?2:prio);
 }
@@ -1403,15 +1478,20 @@ const AudioSys={
     this._lastBossAt=now;
   },
   /* passos do zumbi andando: loop real (passos na terra) escolhido
-     pelo Gael, espacializado no panner de cada zumbi. No mapa
-     Montanhas de Neve (snow=true, 0.83), os pes dos zumbis usam
-     o mesmo som de pisando na neve do jogador principal. Só os 3 mais
-     próximos têm voz (com folga pra não trocar de voz à toa), volume
-     compensado pela distância (o panner atenua) e corredor no mesmo
-     áudio acelerado a 1,6x, como na prévia aprovada — a troca de
-     velocidade é suave (setTargetAtTime). Chamado a cada quadro por
-     updateZombies com os candidatos já filtrados (só fases/ondas,
-     zumbi vivo se movendo); quem sai da lista apaga em fade. */
+     pelo Mabolinho, espacializado HRTF no panner de cada zumbi.
+     No mapa Montanhas de Neve (snow=true, 0.83), os pes dos zumbis
+     usam o mesmo som de pisando na neve do jogador principal.
+     0.97: TODOS os zumbis se movendo no mesmo ambiente (mesmo
+     andar/area e ate 24m) tem passos audiveis, com volume caindo
+     com a distancia; outro ambiente/longe demais nao se escuta.
+     Teto inteligente de 8 vozes simultaneas priorizando os mais
+     proximos (na pratica cobre todos: mapas tem no maximo 6+boss,
+     ondas 7), com histerese pra nao trocar de voz a toa. Corredor
+     no mesmo audio acelerado a 1,6x; grandao 0,85x e noiva 0,9x
+     (passo pesado/lento dela); cachorro continua no passo
+     sintetizado de patinhas, tambem so no mesmo ambiente/alcance.
+     Chamado a cada quadro por updateZombies com os candidatos ja
+     filtrados; quem sai da lista apaga em fade. */
   _stepVoices:[],_lastStepAt:-9,
   zombieSteps(cands,snow){
     if(!this.ctx)return;
@@ -1420,13 +1500,13 @@ const AudioSys={
     this._lastStepAt=now;
     const bufName=snow?"snowSteps":"zombieSteps";
     const buf=this.samples[bufName]||this.samples.zombieSteps;
-    let want=buf?cands.slice(0,3):[];
+    let want=buf?cands.slice(0,8):[]; /* teto de 8 vozes, mais proximos */
     /* histerese: quem já tem voz e continua perto fica, mesmo se
        outro zumbi passar um pouquinho na frente */
-    if(want.length===3){
+    if(want.length===8){
       this._stepVoices.forEach(v=>{
         const c=cands.find(x=>x.z===v.z);
-        if(c&&!want.includes(c)&&c.dist<want[2].dist+3)want[2]=c;
+        if(c&&!want.includes(c)&&c.dist<want[7].dist+3)want[7]=c;
       });
       want.sort((a,b)=>a.dist-b.dist);
     }
@@ -1444,8 +1524,12 @@ const AudioSys={
     want.forEach(c=>{
       const z=c.z;
       const rate=c.running?1.6:(z.type==="grandao"?0.85:z.type==="noiva"?0.9:1);
+      /* volume cai com a distancia e some no limite do ambiente
+         (24m); a compensacao parcial evita o panner apagar o passo
+         de quem esta a meia distancia, sem deixar longe alto */
+      const rangeFade=clamp((24-c.dist)/8,0,1);
       const vol=(z.type==="grandao"?0.5:z.type==="noiva"?0.46:0.4)*
-        clamp(c.dist/9,0.55,2.6);
+        clamp(c.dist/9,0.55,1.8)*rangeFade;
       let v=this._stepVoices.find(x=>x.z===z);
       if(!v){
         try{
@@ -5212,7 +5296,7 @@ function switchAlley(dir){
 setInterval(()=>{if(AudioSys._menuWanted&&AudioSys.ctx&&!AudioSys._menuSrc)AudioSys.menuMusic(true);},1500);
 function isTestRoom(){return !!(G.map&&G.map.kind==="teste");}
 function refreshMenuMusic(screenId){
-  const menus=["menu","modes","waves","artilharia","howto","shop","inventory","character","create","mapselect","gameover","stageclear"];
+  const menus=["menu","modes","waves","artilharia","howto","shop","inventory","character","create","difficulty","mapselect","gameover","stageclear"];
   /* na sala de teste a música do menu CONTINUA (ambiente calmo de
      treino, sem a música tensa da partida) */
   const on=profile.menuMusic&&(menus.indexOf(screenId)>=0||isTestRoom()||
@@ -5220,7 +5304,7 @@ function refreshMenuMusic(screenId){
   AudioSys.menuMusic(on);
 }
 function showScreen(id){
-  ["menu","modes","waves","artilharia","howto","hud","train","pause","gameover","stageclear","settings","shop","inventory","mapselect","knifeswap","character","create"].forEach(s=>{
+  ["menu","modes","waves","artilharia","howto","hud","train","pause","gameover","stageclear","settings","shop","inventory","mapselect","knifeswap","character","create","difficulty"].forEach(s=>{
     $(s).classList.toggle("on",s===id);
   });
   refreshMenuMusic(id);
@@ -5232,7 +5316,7 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 0.96-noiva-som`;
+    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 0.97-dificuldade`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -5403,7 +5487,7 @@ function spawnZombie(type,alleyKey,dist,mapPos){
   const z={type,mesh,parts:mesh.userData.parts,hp:hp,maxHp:hp,alley:key,
     sonarT:0.9,sonarBand:null,
     speed:t.speed*zombieSpeedMul(G.gameMode==="mapa"?mapWaveEquivalent():effWave())*
-      rand(0.88,1.12),state:"walk",animT:rand(0,10),
+      difficulty().speed*rand(0.88,1.12),state:"walk",animT:rand(0,10),
     groanT:rand(0.2,1.6),stepT:rand(0,0.4),attackT:0,deadT:0,flashT:0,
     wobble:rand(0,TAU),audio,warnedClose:false,
     aware:false,seeT:0,loseT:0,faceA:rand(0,TAU),investigate:null,
@@ -5482,7 +5566,7 @@ function attractByNoise(radius,announce){
   aliveZombies().forEach(z=>{
     /* o cego ouve muito bem: barulho atrai ele de bem mais longe
        (tiro sem silenciador, recarga, corrida) */
-    const reach=z.type==="cego"?radius*1.9+6:radius;
+    const reach=(z.type==="cego"?radius*1.9+6:radius)*difficulty().hear;
     if(zombieDist(z)<=reach&&zombiePerceive(z,"barulho"))novos++;
     else if(z.aware)z.loseT=0;
   });
@@ -5509,7 +5593,7 @@ function callZombie(alto){
     testMark(alto?"chamarAlto":"chamarBaixo");
     return true;
   }
-  const radius=alto?28:14,cone=alto?0.8:0.65;
+  const radius=(alto?28:14)*difficulty().hear,cone=alto?0.8:0.65;
   const cands=aliveZombies().filter(z=>!z.aware&&!z.brideHunt&&
     (z.type==="cego"?zombieDist(z)<=radius*1.8:
      zombieDist(z)<=radius&&angleToZombie(z)<=cone));
@@ -5538,9 +5622,9 @@ function updateZombiePerception(step){
   aliveZombies().forEach(z=>{
     const p=z.mesh.position,dist=Math.hypot(p.x-pp.x,p.z-pp.z);
     if(z.aware){
-      if(z.idleHunt||z.brideHunt||dist<=15)z.loseT=0; /* 0.82/0.90: não desiste */
+      if(z.idleHunt||z.brideHunt||dist<=15*difficulty().sight)z.loseT=0; /* 0.82/0.90: não desiste */
       else{z.loseT+=step;
-        if(z.loseT>4){z.aware=false;z.seeT=0;
+        if(z.loseT>difficulty().lose){z.aware=false;z.seeT=0;
           z.faceA=Math.atan2(pp.x-p.x,pp.z-p.z);}}
       return;
     }
@@ -5552,15 +5636,15 @@ function updateZombiePerception(step){
     if(z.type==="cego"){
       /* não enxerga nada (lanterna não chama atenção): só barulho.
          Correndo, ele ouve de longe; esbarrar nele acorda. */
-      if(m&&m.running&&dist<12)vendo=true;
+      if(m&&m.running&&dist<12*difficulty().hear)vendo=true;
       else if(dist<1.5&&sameFloor)vendo=true;
       if(vendo)zombiePerceive(z,"barulho");
       return;
     }
     if(dist<2.7&&sameFloor&&!atrasDele)vendo=true; /* esbarrou / sentiu de pertinho */
-    else if(dist<10.5&&sameFloor&&Math.abs(angDiff(toPlayer,z.faceA))<1.05)vendo=true;
-    if(m&&m.running&&dist<6.2)vendo=true; /* correndo faz barulho */
-    if(vendo){z.seeT+=step;if(z.seeT>=0.5)zombiePerceive(z,"visao");}
+    else if(dist<10.5*difficulty().sight&&sameFloor&&Math.abs(angDiff(toPlayer,z.faceA))<1.05*difficulty().cone)vendo=true;
+    if(m&&m.running&&dist<6.2*difficulty().hear)vendo=true; /* correndo faz barulho */
+    if(vendo){z.seeT+=step;if(z.seeT>=difficulty().react)zombiePerceive(z,"visao");}
     else z.seeT=Math.max(0,z.seeT-step*2);
   });
 }
@@ -5581,7 +5665,7 @@ function screamerShout(z){
     if(o===z||o.state==="dead")return;
     const d=Math.hypot(o.mesh.position.x-z.mesh.position.x,
       o.mesh.position.z-z.mesh.position.z);
-    if(d<=20)zombiePerceive(o,"grito");
+    if(d<=20*difficulty().hear)zombiePerceive(o,"grito");
     else if(o.aware)o.loseT=0;
   });
 }
@@ -5620,7 +5704,7 @@ function updateZombies(dt){
     const chasing=G.gameMode==="mapa"&&(z.aware||z.brideHunt);
     const inv=G.gameMode==="mapa"&&!z.aware&&!z.brideHunt?z.investigate:null;
     if(inv&&!inv.arrived&&Math.hypot(inv.x-p.x,inv.z-p.z)<1.6){
-      inv.arrived=true;inv.search=5; /* chegou: fica procurando */
+      inv.arrived=true;inv.search=difficulty().search; /* chegou: fica procurando */
     }
     if(inv&&inv.arrived){
       inv.search-=dt;z.faceA+=dt*0.55*inv.searchDir;
@@ -5658,7 +5742,7 @@ function updateZombies(dt){
       const cap=z.type==="cachorro"?2.9:z.type==="corredor"?2.45:
         z.type==="cego"?1.9:z.type==="grandao"?0.85:z.type==="noiva"?1.35:1.5;
       const spd=G.gameMode==="mapa"?Math.min(z.speed*(investigating?1.15:1.35),
-        investigating?cap*0.85:cap):z.speed;
+        (investigating?cap*0.85:cap)*difficulty().speed):z.speed;
       const zox=p.x,zoz=p.z;
       p.x-=Math.sin(dir)*spd*dt;p.z-=Math.cos(dir)*spd*dt;
       if(G.gameMode==="mapa"){
@@ -5764,12 +5848,20 @@ function updateZombies(dt){
         if(z.type==="corredor")AudioSys.breath(z.audio.panner);
         z.groanT=rand(t.groanEvery[0],t.groanEvery[1]);
       }
-      if(!attacking&&G.mode==="game"&&(G.gameMode!=="mapa"||z.aware||z.brideHunt||investigating)){
+      /* 0.97 (Mabolinho): passos de TODOS os zumbis se movendo no
+         mesmo ambiente do personagem — mesmo andar/area e ate 24m.
+         Outro ambiente (outro andar da igreja/navio) ou longe
+         demais: nao se escuta. Parado nao faz passo. */
+      const sameEnv=Math.abs((z.y||0)-playerY())<1.7&&dist<=24;
+      if(!attacking&&G.mode==="game"&&sameEnv&&
+         (G.gameMode!=="mapa"||z.aware||z.brideHunt||investigating)){
         if((AudioSys.samples.zombieSteps||AudioSys.samples.snowSteps)&&z.type!=="cachorro"){
-          /* loop de passos reais (corredor acelerado a 1,6x) */
+          /* loop de passos reais (corredor acelerado a 1,6x; noiva
+             incluida, passo lento dela) */
           stepCands.push({z:z,dist:dist,
             running:z.type==="corredor"||z.type==="cego"||z.speed>=1.7});
         }else if(z.stepT<=0){
+          /* cachorro: patinhas sintetizadas; sem sample, fallback */
           AudioSys.step(z.audio.panner,z.type);
           z.stepT=t.stepEvery*rand(0.9,1.1);
         }
@@ -5923,8 +6015,8 @@ function refreshStageSelect(){
   grid.innerHTML=html;
 }
 /* ritmo gentil: um zumbi, uma pausa, outro — e acelera aos poucos */
-function spawnIntervalForWave(w){return Math.max(2.4,6.8-(w-1)*0.6);}
-function maxAliveForWave(w){return Math.min(7,2+Math.floor((w-1)/2));}
+function spawnIntervalForWave(w){const base=Math.max(2.4,6.8-(w-1)*0.6);return isAccessibleDifficulty()?base*1.35:base;}
+function maxAliveForWave(w){const base=Math.min(7,2+Math.floor((w-1)/2));return isAccessibleDifficulty()?Math.min(base,5):base;}
 function zombieSpeedMul(w){return Math.min(1.5,1+(Math.max(1,w)-1)*0.07);}
 function waveComposition(w){
   const list=[];
@@ -6003,8 +6095,10 @@ function updateWaves(dt){
   if(G.waveState==="spawning"){
     G.spawnTimer-=dt;
     const alive=aliveZombies().length;
-    if(G.spawnTimer<=0&&G.toSpawn>0&&alive<maxAliveForWave(effWave())){
-      const type=G.spawnQueue[G.spawnQueue.length-G.toSpawn];
+    const nextType=G.toSpawn>0?G.spawnQueue[G.spawnQueue.length-G.toSpawn]:null;
+    if(G.spawnTimer<=0&&G.toSpawn>0&&alive<maxAliveForWave(effWave())&&
+       accessibleCanSpawn(nextType)){
+      const type=nextType;
       const z=spawnZombie(type,null,
         (G.gameMode==="fases"&&G.stage===1)?rand(15,18):null);
       announceSpawn(z);
@@ -6326,7 +6420,7 @@ function startReload(manual){
   G.reloading=w.reload;G.lowAmmoWarned=false;
   AudioSys.reloadSounds(w.sound,w.reload);
   if(isTestRoom())testMark("recarregar");
-  if(G.gameMode==="mapa"&&G.weapon!=="balestra")attractByNoise(G.weapon==="magnum"?10:7,false); /* recarregar faz barulho; balestra, não */
+  if(G.gameMode==="mapa"&&G.weapon!=="balestra"&&!silencerActive(G.weapon))attractByNoise(G.weapon==="magnum"?10:7,false); /* recarregar faz barulho; balestra e arma com silenciador, nao */
   updateHUD();
   return true;
 }
@@ -11176,9 +11270,13 @@ function updateMap(dt){
   const ztMax=zt.max||6;
   /* mapa só de grandões: começa com 2 vivos e sobe para 3 depois de
      1 minuto; nos outros, teto cresce de 3 até o max do mapa */
-  const maxAlive=Math.min(ztMax,(ztMax<=3?2:3)+
-    Math.floor(m.elapsed/(ztMax<=3?60:45)));
-  if(m.spawnT<=0&&aliveZombies().length<maxAlive){
+  /* acessivel: mantem ate 5 comuns vivos (sem passar do teto do
+     mapa), repondo rapido quem morre; chefao entra como o sexto */
+  const maxAlive=isAccessibleDifficulty()?Math.min(5,ztMax):
+    Math.min(ztMax,(ztMax<=3?2:3)+Math.floor(m.elapsed/(ztMax<=3?60:45)));
+  if(m.spawnT<=0&&(isAccessibleDifficulty()?
+      accessibleAliveCounts().regular<maxAlive:
+      aliveZombies().length<maxAlive)){
     const r=Math.random();let type="comum";
     if(zt.legacy||zt.comum==null){
       /* Rua/Floresta: sorteio antigo, como sempre foi */
@@ -11193,6 +11291,15 @@ function updateMap(dt){
         roll-=w;
       }
     }
+    if(isAccessibleDifficulty()&&!accessibleCanSpawn(type)){
+      /* chefao ja vivo: repoe com tipo comum DO MAPA (nunca inventa
+         tipo que o mapa nao tem; mapa so de grandoes espera) */
+      const alts=["corredor","cego","gritador","cachorro","comum"]
+        .filter(k=>(zt[k]||0)>0);
+      type=alts.length?alts[Math.floor(Math.random()*alts.length)]:null;
+    }
+    if(!type){m.spawnT=1;}
+    else{
     const sp=randomMapPos(m.kind,1.1,9);
     let sx=sp.x,sz=sp.z,sFloor=sp.floor||0;
     for(let tries=0;tries<24&&aliveZombies().some(o=>
@@ -11204,8 +11311,9 @@ function updateMap(dt){
       y:floorYAt(m.kind,sx,sz,sFloor)});
   if(m.kind==="delegacia")z.huntSurvivor=Math.random()<0.4;
     announceSpawn(z);
-    m.spawnT=Math.max(2.5,5.4-m.elapsed/42)*rand(0.85,1.2)*(zt.spawn||1);
+    m.spawnT=isAccessibleDifficulty()?rand(0.7,1.3):Math.max(2.5,5.4-m.elapsed/42)*rand(0.85,1.2)*(zt.spawn||1);
     updateHUD();
+    }
   }
   /* pontos de som */
   currentLandmarks().forEach(lm=>{
@@ -12083,7 +12191,7 @@ function renderShopDetail(){
     `<div class="detail-info"><div class="dn">${dn}</div><div class="dd">${dd}`+
     `<br><b>Toque no cartão do item</b> para comprar ou aprimorar: `+
     `o pop-up de confirmação abre direto.`+
-    `<br>Versão 0.96-noiva-som</div></div>`;
+    `<br>Versão 0.97-dificuldade</div></div>`;
 }
 function focusGearBuyBtn(){
   /* 0.79: não há mais botão no detalhe; o foco volta ao cartão */
@@ -13505,6 +13613,32 @@ function confirmCreate(){
     " Vida máxima: "+maxPlayerHp()+". Boa sorte na Dead City!";
   toast(msg,6200);
   speakAlways(msg,3);
+  if(needsDifficulty()){openDifficulty();return;}
+  G.mode="menu";showScreen("menu");updateMenuRec();
+}
+/* ---------- dificuldade (0.97): uma vez so ---------- */
+let difficultyAccessibleOpen=false;
+function openDifficulty(){
+  difficultyAccessibleOpen=false;
+  const sub=$("diffAccessibleSub");if(sub)sub.style.display="none";
+  const ab=$("diffAcessivelBtn");if(ab)ab.setAttribute("aria-expanded","false");
+  G.mode="difficulty";showScreen("difficulty");updateMenuRec();
+  if(talkBackOn()){
+    const el=$("diffFacilBtn");
+    if(el)setTimeout(()=>el.focus({preventScroll:true}),60);
+  }
+}
+function chooseDifficulty(key){
+  if(!DIFFICULTIES[key]||profile.difficulty)return;
+  profile.difficulty=key;saveProfile();
+  const d=DIFFICULTIES[key];
+  const msg="Dificuldade escolhida: "+d.label+". "+
+    (d.accessible?
+      "Vozes de ajuda ativas na partida, menos zumbis e mais lentos: no máximo cinco vivos, seis com um chefão. ":
+      "Sem voz de ajuda durante a partida. ")+
+    "Para mudar, só zerando o jogo do início. Boa sorte na Dead City!";
+  toast(msg,6200);
+  if(talkBackOn())announceLive(msg);else speakAlways(msg,3);
   G.mode="menu";showScreen("menu");updateMenuRec();
 }
 /* ---------- tela Personagem: só mostra o personagem criado (0.44) ----------
@@ -13516,6 +13650,14 @@ function renderCharacter(){
   $("charName").textContent=profile.name||skinName(profile.skin);
   $("charSkin").textContent="Skin "+skinName(profile.skin)+" • "+profile.gender+
     " • vestindo "+clothingName(profile.clothing);
+  const cd=$("charDifficulty");
+  if(cd)cd.innerHTML="🎚️ <b>Dificuldade: "+difficultyLabel()+"</b>"+
+    (profile.difficulty?
+      (isAccessibleDifficulty()?
+        " — vozes de ajuda ativas na partida, menos zumbis e mais lentos (no máximo 5 vivos, 6 com um chefão).":
+        " — sem voz de ajuda durante a partida.")+
+      " Só muda <b>zerando o jogo do início</b>.":
+      " — escolha ao entrar no jogo.");
   $("charDesc").textContent=skinDesc(profile.skin)+". "+
     clothingDesc(profile.clothing)+". "+genderTraitText(profile.gender)+
     " "+clothingHpText(profile.clothing)+
@@ -13558,7 +13700,7 @@ function resetAllProgress(){
   resetLoot();refreshWeaponStats();
   $("resetConfirm").classList.remove("on");
   updateSettingsUI();updateMenuRec();renderCharacter();
-  const msg="Tudo resetado. Você recomeçou do início, com mil moedas. Crie seu personagem: escolha sexo, skin e nome.";
+  const msg="Tudo resetado. Você recomeçou do início, com mil moedas. Crie seu personagem: escolha sexo, skin e nome. Depois escolha a dificuldade de novo.";
   speakSetting(msg);toast(msg,5200);
   openCreate("novo");
 }
@@ -13706,14 +13848,15 @@ function joyRelease(){
    Toque do lado direito atira na hora: o tiro sai logo ao encostar o dedo,
    sem esperar soltar, sem toque duplo e sem lugar exato — a área é generosa
    (tudo à direita do joystick, incluindo a bolinha da arma em uso).
-   Só existe uma janelinha de 60ms para separar toque de deslize: se o dedo
-   já sai deslizando (trocar de arma / recarregar / repetir posição), o tiro
-   é cancelado e o deslize acontece sem gastar bala. Toque parado atira
-   antes mesmo de o dedo levantar; toque rapidíssimo também atira.
+   Janela de 190ms para separar toque de deslize (0.97, correcao do
+   Gael: recarregar/trocar desperdicava um tiro): se o dedo ja sai
+   deslizando (trocar de arma / recarregar / repetir posicao), o tiro
+   e cancelado e o deslize acontece sem gastar bala. Toque parado
+   atira ao fim da janela; toque rapidissimo atira ao soltar.
    O leitor de tela é só dos menus e nunca segura o toque de atirar. */
-const FIRE_GRACE_MS=60;      /* separar toque de deslize sem atrasar o tiro */
-const FIRE_CANCEL_PX=20;     /* mexeu mais que isso na janelinha = deslize */
-const SWIPE_X_PX=44,SWIPE_Y_PX=50;
+const FIRE_GRACE_MS=190;     /* 0.97: menos sensivel, deslize nao desperdica tiro */
+const FIRE_CANCEL_PX=14;     /* mexeu mais que isso na janelinha = deslize */
+const SWIPE_X_PX=52,SWIPE_Y_PX=60; /* 0.97: gesto um pouco menos sensivel */
 document.addEventListener("pointerdown",e=>{
   unlockAudio();
   if(!inGameTouch())return;
@@ -13770,6 +13913,9 @@ document.addEventListener("pointermove",e=>{
   const dx=e.clientX-p.sx,dy=e.clientY-p.sy;
   p.moved=Math.max(p.moved,Math.hypot(dx,dy));
   p.x=e.clientX;p.y=e.clientY;
+  if(p.shotTimer&&p.moved>FIRE_CANCEL_PX){
+    clearTimeout(p.shotTimer);p.shotTimer=0; /* virou deslize: sem tiro */
+  }
   if(Math.abs(dx)>SWIPE_X_PX&&Math.abs(dx)>Math.abs(dy)*1.1){
     /* deslizar direita = pistola (menor alcance); esquerda = rifle (maior) */
     if(p.shotTimer){clearTimeout(p.shotTimer);p.shotTimer=0;}
@@ -13824,10 +13970,11 @@ function endPointer(e,cancelled){
     if(p.moved<36)selectWeapon(p.slot);
     return;
   }
-  /* toque meio deslizado (mexeu um pouco, mas não virou deslize de verdade):
-     atira ao soltar em vez de perder o toque. Se o timer ainda está pendente
-     (toque rapidíssimo), ele atira sozinho daqui a pouquinho. */
-  if(!p.shotDone&&!p.shotTimer&&p.moved<=36){
+  /* toque rapidissimo (soltou antes da janela): atira ao soltar, sem
+     esperar o timer. Mexeu alem do cancelamento = era deslize de
+     trocar/recarregar: nunca atira, nao desperdica bala (0.97). */
+  if(p.shotTimer){clearTimeout(p.shotTimer);p.shotTimer=0;}
+  if(!p.shotDone&&p.moved<=FIRE_CANCEL_PX){
     p.shotDone=true;shoot(true);
   }
 }
@@ -13845,7 +13992,7 @@ setInterval(()=>{
   for(const p of pointers.values()){
     if(p.role!=="right"||p.gestured||!p.canFire)continue;
     if(now-p.t<150)continue;
-    if(p.shotDone?p.moved>=44:p.moved>FIRE_CANCEL_PX)continue;
+    if(p.moved>FIRE_CANCEL_PX)continue; /* 0.97: deslizando nao atira segurando */
     if(shoot())p.shotDone=true;
   }
 },25);
@@ -13955,6 +14102,25 @@ function menuAction(act){
     speakSetting(msg);toast(msg);
     if(vibrationOn)vibrate(25);
   }
+  else if(act==="difficulty-acessivel"){
+    difficultyAccessibleOpen=!difficultyAccessibleOpen;
+    const sub=$("diffAccessibleSub");
+    if(sub)sub.style.display=difficultyAccessibleOpen?"":"none";
+    const ab=$("diffAcessivelBtn");
+    if(ab)ab.setAttribute("aria-expanded",difficultyAccessibleOpen?"true":"false");
+    if(difficultyAccessibleOpen){
+      const msg="Acessível: escolha fácil, médio ou difícil. Vozes de ajuda ativas na partida, menos zumbis e mais lentos.";
+      toast(msg,4200);
+      if(talkBackOn()){
+        announceLive(msg);
+        const el=$("diffAcessivelFacilBtn");
+        if(el)setTimeout(()=>el.focus({preventScroll:true}),60);
+      }else speakAlways(msg,3);
+    }
+  }
+  else if(act.indexOf("difficulty-")===0){
+    chooseDifficulty(act.slice("difficulty-".length));
+  }
   else if(act==="reset-all"){
     const c=$("resetConfirm");c.classList.add("on");
     const msg="Tem certeza? Isso apaga tudo: progresso, moedas, roupas e armas compradas, pedaços, níveis, desbloqueios de mapa e o personagem. Você recomeça do início, com mil moedas, e cria um personagem novo. Confirme em Sim, apagar tudo, ou toque em Cancelar.";
@@ -14025,7 +14191,7 @@ function animate(nowMs){
   /* câmera: mira travada na horizontal, sem olhar para cima/baixo */
   camera.rotation.order="YXZ";
   camera.rotation.x=0;camera.rotation.z=0;
-  if(G.mode==="menu"||G.mode==="howto"||G.mode==="shop"||G.mode==="inventory"||G.mode==="character"||G.mode==="create"||G.mode==="mapselect"||G.mode==="over"||G.mode==="stageclear"||
+  if(G.mode==="menu"||G.mode==="howto"||G.mode==="shop"||G.mode==="inventory"||G.mode==="character"||G.mode==="create"||G.mode==="difficulty"||G.mode==="mapselect"||G.mode==="over"||G.mode==="stageclear"||
      (G.mode==="settings"&&G.settingsReturn!=="pause")){
     menuYaw+=dt*0.055;
     if(playerModel)playerModel.visible=false;
@@ -14213,6 +14379,7 @@ refreshMapSelect();
 updateSettingsUI();
 /* primeiro acesso: criação de personagem antes do menu (0.44) */
 if(needsCreation())openCreate("novo");
+else if(needsDifficulty())openDifficulty();
 else showScreen("menu");
 requestAnimationFrame(animate);
 
@@ -14222,14 +14389,14 @@ window.__DC={
   startGame,startTraining,shoot,selectWeapon,cycleWeapon,updateCarousel,showDirection,startReload,repeatPosition,
   switchAlley,spawnZombie,clearZombies,aimTargetNow,currentAlleyKey,
   relativeDir,REL_DIR,announceSpawn,refreshDirBanner,mostThreatening,
-  joyState,joyActivatePx,JOY_REARM_PX,JOY_REARM_MS,pointers,FIRE_GRACE_MS,
+  joyState,joyActivatePx,JOY_REARM_PX,JOY_REARM_MS,pointers,FIRE_GRACE_MS,FIRE_CANCEL_PX,SWIPE_X_PX,SWIPE_Y_PX,
   startWave,setAlleys,alleyCountForWave,hurtPlayer,gameOver,trainConfirm,
   killZombie,trainSoundDemo,knifeAttack,stealthTarget,chooseKnife,cancelKnife,triggerQuickTurn,callZombie,pickupGroundWeapon,refreshMenuMusic,
   spawnPickup,clearPickups,collectPickup,menuAction,setSpeechRate,
   profile,saveProfile,carriedWeapons,OUTFITS,PIECES,outfitStats,refreshWeaponStats,
   startMapGame,startTestRoom,exitTestRoom,testMark,TEST_COMMANDS,spawnDrop,clearDrops,collectDrop,openChest,nearChest,updateMap,
   mapUnlock,refreshMapSelect,nearestMissionKey,attractByNoise,MAP_DEFS,MAP_ORDER,mapUnlocked,indoorGroups,silencerActive,setFlashlight,wearKnife,
-  renderShop,shopAction,openShop,selectShop,openCreate,confirmCreate,needsCreation,shopState(){return{tab:shopTab,sel:Object.assign({},shopSel)};},nearestLandmark,relativeDirTo,playerPos,mapGroup,forestGroup,FOREST_TREES,mapDisplayName,
+  renderShop,shopAction,openShop,selectShop,openCreate,confirmCreate,needsCreation,DIFFICULTIES,difficulty,difficultyLabel,isAccessibleDifficulty,needsDifficulty,openDifficulty,chooseDifficulty,accessibleCanSpawn,accessibleAliveCounts,shopState(){return{tab:shopTab,sel:Object.assign({},shopSel)};},nearestLandmark,relativeDirTo,playerPos,mapGroup,forestGroup,FOREST_TREES,mapDisplayName,
   spawnIntervalForWave,maxAliveForWave,zombieSpeedMul,
   SONAR_BANDS,sonarBandForDist,zombieHpForWave,zombieHpMul,updateSonar,
   settings(){return{voiceOn,speechRate,menuMusic:profile.menuMusic,vibrationOn};},
