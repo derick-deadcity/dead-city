@@ -1,1 +1,1 @@
-{"version": 102, "versionName": "1.08-ambientes", "url": "index.html", "sha256": "d749ccb53832ecf353089f0a4fc841e972ac10bf3332232b5a3dfc6ef8abeded", "notes": "Ambientes novos: o trem andando de fundo no mapa do Trem e a nevasca de fundo nas Montanhas de Neve, em loop com volume baixo."}
+{"version": 103, "versionName": "1.09-trem", "url": "index.html", "sha256": "2786735dcf7eb9fd094eb597fa076e615e92f4d2f2cd8f396723960d4eca736b", "notes": "O Trem agora pede só 6 chaves, sem cachorro zumbi dentro dos vagões; em compensação os zumbis de lá estão um pouco mais difíceis."}
