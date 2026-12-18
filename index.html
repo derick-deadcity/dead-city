@@ -954,7 +954,7 @@ const PROFILE_DEFAULT={coins:1000,loadout:{rifle:"rifle",mg:"mg",pistol:"pistol"
   outfit:"sobrevivente",skin:"classica",clothing:"sobrevivente",gender:"mulher",name:"",charCreated:false,pendingCreate:false,camera:"primeira",upgrades:{},dropUpgrades:{},pieces:{},owned:{},
   pieceEquipped:{},
   weaponParts:{},clothParts:{},
-  silencers:{},darts:0,shotgunShells:0,knives:0,knifeWear:12,flashlight:false,flashBattery:100,flashUpgrade:0,knifeUpgrade:0, /* 0.61: aprimoramentos da lanterna e da faca */menuMusic:true,tutorialSeen:false,difficulty:null};
+  silencers:{},darts:0,shotgunShells:0,knives:0,knifeWear:12,flashlight:false,flashBattery:100,flashUpgrade:0,knifeUpgrade:0, /* 0.61: aprimoramentos da lanterna e da faca */menuMusic:true,tutorialSeen:false,difficulty:null,difficultyRechoose99:false};
 const rawProfile=store.get("profile",null);
 let profile=Object.assign({},PROFILE_DEFAULT,rawProfile||{});
 profile.loadout=Object.assign({},PROFILE_DEFAULT.loadout,profile.loadout||{});
@@ -1047,10 +1047,19 @@ const DIFFICULTIES={
   "acessivel-dificil":{label:"Acessível difícil",accessible:true,speed:0.97,sight:1.50,hear:1.65,cone:1.30,react:0.28,lose:9,search:8}
 };
 if(!DIFFICULTIES[profile.difficulty])profile.difficulty=null;
+/* 0.99 (pedido do Mabolinho): ele apertou sem querer uma
+   dificuldade que nao queria e nao vai resetar o jogo. A escolha
+   aparece DE NOVO uma vez ao atualizar para esta versao, sem
+   apagar progresso nenhum. A flag difficultyRechoose99 marca que
+   a nova escolha ja foi feita; depois dela volta a regra de
+   sempre: so muda zerando o jogo do inicio. Sem troca livre nas
+   Configuracoes. Quem ainda nao tinha escolhido escolhe normal
+   e a flag ja nasce marcada nessa primeira escolha. */
+profile.difficultyRechoose99=!!profile.difficultyRechoose99;
 function difficulty(){return DIFFICULTIES[profile.difficulty]||DIFFICULTIES.medio;}
 function difficultyLabel(){return profile.difficulty?difficulty().label:"ainda não escolhida";}
 function isAccessibleDifficulty(){return !!difficulty().accessible;}
-function needsDifficulty(){return profile.createFull&&!profile.difficulty;}
+function needsDifficulty(){return profile.createFull&&(!profile.difficulty||!profile.difficultyRechoose99);}
 /* BOSS DE MAPA (0.98, pedidos do Mabolinho): iguais a noiva —
    aparecem tres vezes (comeco, meio e fim), 2.000 de vida por
    aparicao, lugar sorteado, voz sem denunciar onde estao, perseguem
@@ -5474,7 +5483,7 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 0.98-boss`;
+    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 0.99-dificuldade-de-novo`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -12434,7 +12443,7 @@ function renderShopDetail(){
     `<div class="detail-info"><div class="dn">${dn}</div><div class="dd">${dd}`+
     `<br><b>Toque no cartão do item</b> para comprar ou aprimorar: `+
     `o pop-up de confirmação abre direto.`+
-    `<br>Versão 0.98-boss</div></div>`;
+    `<br>Versão 0.99-dificuldade-de-novo</div></div>`;
 }
 function focusGearBuyBtn(){
   /* 0.79: não há mais botão no detalhe; o foco volta ao cartão */
@@ -13872,8 +13881,9 @@ function openDifficulty(){
   }
 }
 function chooseDifficulty(key){
-  if(!DIFFICULTIES[key]||profile.difficulty)return;
-  profile.difficulty=key;saveProfile();
+  if(!DIFFICULTIES[key])return;
+  if(profile.difficulty&&profile.difficultyRechoose99)return; /* 0.99: ja reescolheu, trava de novo */
+  profile.difficulty=key;profile.difficultyRechoose99=true;saveProfile();
   const d=DIFFICULTIES[key];
   const msg="Dificuldade escolhida: "+d.label+". "+
     (d.accessible?
