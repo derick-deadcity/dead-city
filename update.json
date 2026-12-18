@@ -1,7 +1,7 @@
 {
-    "notes": "Sons dos mapas escolhidos pelo Gael: no Trem os passos do jogador sao em tapete/carpete; no Casarao e na Igreja, em chao de madeira; no Porto e no Navio Abandonado fica de fundo o som de agua e barco aprovado por ele. Treino de sons anuncia e toca os tres sons novos. Passos de neve, floresta e asfalto continuam como estavam.",
-    "sha256": "54b1c3b344e21be9ec2305b1a2adade5ba1ad66ca5919fb54570e6bcf42be9f1",
-    "url": "index.html",
-    "version": 78,
-    "versionName": "0.84-sons-mapas"
+  "version": 80,
+  "versionName": "0.86-mochila-popup",
+  "url": "index.html",
+  "sha256": "d0ddb158bc5716b3e5429183e8d143a0fb1c9808bbe450b7fe329d692e618a0c",
+  "notes": "Na Mochila, clicar na arma abre um pop-up de opcoes: ir para a loja upar, colocar ou tirar o silenciador (quebrado repara na loja, sem silenciador compra na loja) e montar no trio. Embaixo da tela fica so a descricao da arma, sem botao nenhum. Pente por aprimoramento: comuns +3 balas, media +4, raras +5; cadencia 4% e recarga 5% mais rapidas por nivel. Magnum com ganho bem reduzido: tambor sempre 6, dano um tiro mata, cadencia 2% e recarga 3% por nivel."
 }
