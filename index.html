@@ -559,7 +559,7 @@
 <div id="menu" class="screen on">
   <div class="left">
     <h1>DEAD<br><span class="red">CITY</span></h1>
-    <div class="sub">Zumbis na rua destruída.<br>Ouça o lado. Vire. Atire. 🎧🧟</div>
+    <div class="sub">Do casarão à rua destruída.<br>Ouça o lado. Vire. Atire. 🎧🧟</div>
     <div class="rec" id="menuRec"></div>
   </div>
   <div class="right" id="menuBtns">
@@ -586,9 +586,8 @@
 <div id="waves" class="screen">
   <div class="card">
     <h2>🌊 Modo de ondas</h2>
-    <p>Os zumbis vêm até você. Ouça o lado, vire e atire.</p>
-    <p><b>Fases</b> — 5 ondas cada. Vença uma fase para liberar a próxima.</p>
-    <div id="stageGrid" role="group" aria-label="Escolha da fase"><button class="btn primary" data-fase="1" aria-label="Fase 1, Casarão. Casa grande antiga e abandonada. Cinco ondas. Toque para jogar.">🏚️ Fase 1 — Casarão<small>5 ondas</small></button><button class="btn primary" data-fase="2" aria-label="Fase 2, Rua e becos. A rua destruída com becos, como sempre foi. Cinco ondas. Toque para jogar.">🛣️ Fase 2 — Rua e becos<small>5 ondas</small></button></div>
+    <p><b>Fases</b> — 5 ondas cada. A <b>fase 1 é o Casarão</b> 🏚️ e a fase 2 é a rua. Vença uma fase para liberar a próxima.</p>
+    <div id="stageGrid" role="group" aria-label="Escolha da fase. A primeira fase é o Casarão."><button class="btn primary" data-act="fase-1" data-fase="1" aria-label="Fase 1, Casarão. Casa grande antiga e abandonada. Cinco ondas. Toque para jogar.">🏚️ Fase 1 — Casarão<small>5 ondas • comece por aqui</small></button><button class="btn primary" data-act="fase-2" data-fase="2" aria-label="Fase 2, Rua e becos. A rua destruída com becos, como sempre foi. Cinco ondas. Toque para jogar.">🛣️ Fase 2 — Rua e becos<small>5 ondas</small></button></div>
     <button class="btn" data-act="infinito" aria-label="Ondas sem fim. Sobreviva o máximo e bata o recorde.">♾️ Ondas sem fim<small>Sobreviva e bata o recorde</small></button>
     <button class="btn" data-act="back-modes" aria-label="Voltar ao modo de jogo">Voltar</button>
   </div>
@@ -4635,7 +4634,7 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 0.53-correcoes`;
+    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 0.54-casarao`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -4726,7 +4725,7 @@ function updateHUD(){
       (G.map.hasKnife?" • 🔪×"+profile.knives:"")+
       (profile.flashlight?" • 🔦 "+Math.round(profile.flashBattery)+"%":"");
   }else{
-    $("hudWave").textContent=(G.gameMode==="fases"?"FASE "+G.stage+" • ONDA ":"ONDA ")+Math.max(1,G.wave);
+    $("hudWave").textContent=(G.gameMode==="fases"?"FASE "+G.stage+" "+stageName(G.stage)+" • ONDA ":"ONDA ")+Math.max(1,G.wave);
     $("hudScore").textContent=G.score+" pontos • 🎒 saque 🪙 "+G.loot.coins;
     const left=G.zombies.filter(z=>z.state!=="dead").length+G.toSpawn;
     $("hudLeft").textContent=left>0?("🧟 "+left+" zumbi"+(left>1?"s":"")+" restante"+(left>1?"s":"")):"";
@@ -5348,7 +5347,7 @@ function startWave(w){
     houseComposition(w):waveComposition(effWave());
   G.toSpawn=G.spawnQueue.length;G.spawnTimer=w===1?2.6:1.8;
   AudioSys.waveSting();
-  banner((G.gameMode==="fases"?"FASE "+G.stage+" • ":"")+"ONDA "+w,
+  banner((G.gameMode==="fases"?"FASE "+G.stage+" — "+stageName(G.stage).toUpperCase()+" • ":"")+"ONDA "+w,
     count>prevCount?"🆕 Eles vêm de mais lados!":
     (w===1?"← esquerda • direita → • ↑ na sua frente 🎧":""));
   if(w===1&&G.gameMode==="fases"&&G.stage===1&&!profile.houseSeen){
@@ -11703,7 +11702,11 @@ document.addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false;
 function menuAction(act){
   AudioSys.init();AudioSys.uiClick();
   if(act==="modes"){G.mode="modes";showScreen("modes");}
-  else if(act==="waves"){G.mode="waves";showScreen("waves");refreshStageSelect();}
+  else if(act==="waves"){G.mode="waves";refreshStageSelect();showScreen("waves");
+    const wc=document.querySelector("#waves .card");if(wc)wc.scrollTop=0;
+    const fb=document.querySelector('#stageGrid [data-fase="1"]');
+    if(fb&&talkBackOn())setTimeout(()=>fb.focus(),60);
+    speakSetting("Modo de ondas. A fase um é o casarão. A fase dois é a rua e os becos.");}
   else if(act==="back-modes"){G.mode="modes";showScreen("modes");}
   else if(act.indexOf("fase-")===0){
     const n=parseInt(act.slice(5),10)||1;
