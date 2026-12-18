@@ -925,7 +925,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 "use strict";
-/* ================= Dead City — versão de teste ================= */
+/* ================= Dead City — 1.06-loja ================= */
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a,b)=>a+Math.random()*(b-a);
@@ -947,7 +947,7 @@ vibrationOn=store.get("vibration",true)!==false;
 let speechRate=clamp(parseFloat(store.get("rate",1.1))||1.1,0.7,2);
 let best=store.get("best",{wave:0,score:0});
 /* perfil persistente: moedas, trio carregado, roupa, peças e melhorias.
-   Nesta versão de teste tudo está liberado na loja, com preço aparecendo. */
+   Desde a 1.06 a loja cobra de verdade: sem moedas, não compra. */
 /* jogador novo começa sempre com 1.000 moedas (perfil novo e após reset);
    perfil já salvo mantém as moedas que tem */
 const PROFILE_DEFAULT={coins:1000,loadout:{rifle:"rifle",mg:"mg",pistol:"pistol"},
@@ -5493,7 +5493,7 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 1.05-tentar`;
+    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 1.06-loja`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -12041,7 +12041,7 @@ function shopItemInfo(kind,key){
       equipped:silencerActive(key),badge:sl?(sl.type==="premium"?"PREMIUM":sl.shots<=0?"QUEBRADO":"COMUM"):"",
       say:"Silenciador para "+w.say+". "+(sl?silencerLabel(key)+". ":"Você ainda não tem. ")+
         "Comum: 1.000 moedas, gasta depois de 60 tiros, mas comprou é seu: continua na mochila mesmo quebrado e repara aqui na loja por 700 moedas, voltando aos 60 tiros. Premium: 20 mil moedas, nunca quebra. "+
-        "O silenciador não muda o dano da arma: só deixa o tiro silencioso, para o zumbi não detectar. Com ele equipado, os zumbis não ouvem o tiro. Comprar e reparar é aqui na loja; equipar e guardar é na Mochila. Liberado no teste, nada é cobrado na compra; o reparo cobra 700 de verdade."};
+        "O silenciador não muda o dano da arma: só deixa o tiro silencioso, para o zumbi não detectar. Com ele equipado, os zumbis não ouvem o tiro. Comprar e reparar é aqui na loja; equipar e guardar é na Mochila. Comprar e reparar cobra de verdade das suas moedas."};
   }
   if(kind==="extra"&&key==="facaLoja"){
     return {name:"Faca",type:"Extra • "+profile.knives+"/3 na mochila",price:100,
@@ -12050,7 +12050,7 @@ function shopItemInfo(kind,key){
       say:"Faca furtiva, 100 moedas, acumulável até 3 na mochila. Você tem "+
         profile.knives+". Quem comprou já entra no mapa com ela. "+
         "Quebra depois de "+knifeMaxWear()+" golpes; quebraram todas, ache a faca escondida no mapa. "+
-        "Comprar é aqui na loja; suas facas aparecem na Mochila. Liberado no teste, nada é cobrado."};
+        "Comprar é aqui na loja; suas facas aparecem na Mochila. Cobrado de verdade das suas moedas."};
   }
   if(kind==="extra"&&key==="upgradeMochila"){
     const lv=profile.bagUpgrades,cap=bagCapacity(),max=lv>=BAG_MAX_UPGRADES;
@@ -12064,7 +12064,7 @@ function shopItemInfo(kind,key){
         (max?", o máximo.":". Comprando, passa a carregar "+(cap+1)+". ")+
         "Com espaço sobrando, a faca escondida do mapa entra sem precisar "+
         "trocar por uma arma. Montar as armas nos espaços extras é na "+
-        "Mochila, aba Armas. Liberado no teste, nada é cobrado."};
+        "Mochila, aba Armas. Cobrado de verdade das suas moedas."};
   }
   if(kind==="extra"&&key==="dardosBalestra"){
     return {name:"Pack de dardos da balestra",
@@ -12075,7 +12075,7 @@ function shopItemInfo(kind,key){
         "Você tem "+profile.darts+" dardos guardados. "+
         "Flecha raríssima no drop (1%, 10 flechas); aqui na loja é o jeito garantido. "+
         "nem nas ondas, e caixa de munição e baú não repõem a balestra. "+
-        "Comprar soma 50 ao seu estoque. Liberado no teste, nada é cobrado."};
+        "Comprar soma 50 ao seu estoque. Cobrado de verdade das suas moedas."};
   }
   if(kind==="extra"&&key==="balasShotgun"){
     return {name:"Pack de balas da shotgun",
@@ -12086,7 +12086,7 @@ function shopItemInfo(kind,key){
         "Você tem "+profile.shotgunShells+" balas guardadas. "+
         "No drop do mapa a bala dela vem com 12, com dez por cento de chance; "+
         "aqui na loja é o jeito garantido. Comprar soma 50 ao seu estoque. "+
-        "Liberado no teste, nada é cobrado."};
+        "Cobrado de verdade das suas moedas."};
   }
   if(kind==="extra"&&key==="aprimorarLanterna"){
     const lv=flashUpgradeLevel(),cost=gearUpgradeCost(lv),max=!cost;
@@ -12131,7 +12131,7 @@ function shopItemInfo(kind,key){
       say:"Lanterna, 200 moedas. Ilumina a frente nos mapas escuros. "+
         "A bateria acaba com o uso e baterias escondidas nos mapas recarregam. "+
         (profile.flashlight?"Você já tem, bateria "+Math.round(profile.flashBattery)+" por cento. ":"")+
-        "Comprar é aqui na loja; ela aparece na Mochila. Liberado no teste, nada é cobrado."};
+        "Comprar é aqui na loja; ela aparece na Mochila. Cobrado de verdade das suas moedas."};
   }
   if(kind==="weapon"){
     const w=WEAPONS[key],carrying=carriedWeapons().indexOf(key)>=0;
@@ -12145,11 +12145,11 @@ function shopItemInfo(kind,key){
         "de 3 balas; segurar dá rajada longa, gastando de 3 em 3 até "+
         "soltar ou acabar o pente. Aceita silenciador: com ele, a rajada "+
         "fica abafada e os zumbis não ouvem. Preço "+w.price+
-        " moedas, liberado no teste. "+
+        " moedas, cobrado de verdade. "+
         (own?"Você já tem esta arma. Montar o trio é na Mochila; aprimorar dano, pente, recarga e cadência é na loja, aba Aprimoramentos, gastando pedaços e moedas."
             :"Comprar é aqui na loja. Depois, montar o trio e aprimorar é na categoria Aprimoramentos da loja."):
         key==="balestra"?
-        w.say+". "+w.desc+". Custa 40 mil moedas, liberado no teste, e já vem "+
+        w.say+". "+w.desc+". Custa 40 mil moedas, cobrado de verdade, e já vem "+
         "com 20 flechas. É semiautomática: dá alguns disparos e para para "+
         "recarregar. Dano da flecha varia: "+balestraDamageText(w)+
         ". Pente de "+w.mag+" flechas. "+
@@ -12163,7 +12163,7 @@ function shopItemInfo(kind,key){
           "custando em moedas 500, depois 1.000, depois 1.500, subindo de 500 em 500, além dos pedaços."
             :"Comprar é aqui na loja. Depois, montar o trio e aprimorar é na categoria Aprimoramentos da loja."):
         key==="magnum"?
-        w.say+". "+w.desc+". Custa 10 mil moedas, liberado no teste. "+
+        w.say+". "+w.desc+". Custa 10 mil moedas, cobrado de verdade. "+
         "Começa cada partida com o tambor cheio, 6 balas, e nenhuma reserva: "+
         "bala rara no drop, 6% de chance. "+
         "O estrondo atrai zumbi de longe "+
@@ -12171,7 +12171,7 @@ function shopItemInfo(kind,key){
         (own?"Você já tem esta arma. Montar o trio é na Mochila; aprimorar recarga e cadência é na loja, aba Aprimoramentos, gastando pedaços e moedas."
             :"Comprar é aqui na loja. Depois, montar o trio é na Mochila."):
         w.say+". "+w.desc+". Dano "+w.damage+", pente "+w.mag+
-        ". Preço "+w.price+" moedas, liberado no teste. "+
+        ". Preço "+w.price+" moedas, cobrado de verdade. "+
         (own?"Você já tem esta arma. Montar o trio é na Mochila; aprimorar dano, pente, recarga e cadência é na loja, aba Aprimoramentos, gastando pedaços e moedas."
             :"Comprar é aqui na loja. Depois, montar o trio e aprimorar é na categoria Aprimoramentos da loja.")};
   }
@@ -12185,7 +12185,7 @@ function shopItemInfo(kind,key){
         "É roupa de verdade, vestida no seu personagem, na skin que você escolheu. "+
         (wearing?"Você está vestindo esta roupa agora. "
           :own?"Você já tem esta roupa: vestir é na Mochila, aba Roupas e peças. "
-          :"Preço "+o.price+" moedas, liberado no teste. Comprar é aqui na loja; "+
+          :"Preço "+o.price+" moedas, cobrado de verdade. Comprar é aqui na loja; "+
            "depois vestir é na Mochila, aba Roupas e peças. ")+
         "As peças desta roupa você equipa na Mochila; aprimorar é na loja, aba Aprimoramentos."};
   }
@@ -12198,7 +12198,7 @@ function shopItemInfo(kind,key){
     say:"Peça "+pc.name+", "+scope.toLowerCase()+". "+pc.desc+
       (pc.outfit?". Cada upgrade desta peça soma +"+CLOTHING_HP[pc.outfit].per+
         " de vida máxima à "+clothingName(pc.outfit):"")+
-      ". Preço "+pc.price+" moedas, liberado no teste. "+
+      ". Preço "+pc.price+" moedas, cobrado de verdade. "+
       (own?"Você já tem esta peça, nível "+lv+" de 3, com "+clothParts(key)+
         " pedaços. Equipar, guardar e aprimorar é na categoria Aprimoramentos da loja."
         :"Comprar é aqui na loja. Depois, equipar é na Mochila e aprimorar é na loja, aba Aprimoramentos.")};
@@ -12222,6 +12222,7 @@ function shopCardAction(kind,key){
     "shop-piece-upgrade:"+key:"goto-roupa:"+key;
   if(kind==="extra"){
     if(key==="dardosBalestra")return "buy-darts";
+    if(key==="balasShotgun")return "buy-shells";
     if(key==="facaLoja")return "buy-knife";
     if(key==="lanternaLoja")return "buy-flashlight";
     if(key==="upgradeMochila")return "buy-bag-upgrade";
@@ -12332,7 +12333,7 @@ function renderShopDetail(){
       "<b>Pack de 50 flechas por 800 moedas</b> (categoria Armas); no drop, flecha raríssima: <b>1%</b>, vindo com <b>10 flechas</b>. "+
       "Não acha na arena, nos mapas nem nas ondas; caixa de munição e baú não repõem. "+
       "Você tem <b>"+profile.darts+" dardos</b>.<br>"+
-      "40.000 moedas — liberado no teste, nada é cobrado, e já vem com 20 flechas.<br>"+
+      "40.000 moedas — cobrado de verdade das suas moedas, e já vem com 20 flechas.<br>"+
       (own?"Você já tem esta arma. <b>Montar o trio é na 🎒 Mochila e aprimorar é na categoria Aprimoramentos</b> "+
           "(um aprimoramento só, até 5 vezes, só com moedas: dano com chances melhores, pente +5, cadência e recarga mais rápidas, tudo junto)."
           :"Comprar é aqui. Depois, <b>montar o trio é na 🎒 Mochila</b>."):
@@ -12343,16 +12344,16 @@ function renderShopDetail(){
       "Começa a partida com o tambor cheio e <b>reserva zero</b>, "+
       "<b>bala rara no drop</b>: <b>6%</b> de chance. "+
       "<b>Sem silenciador</b> e o estrondo atrai zumbi de longe.<br>"+
-      "10.000 moedas — liberado no teste, nada é cobrado.<br>"+
+      "10.000 moedas — cobrado de verdade das suas moedas.<br>"+
       (own?"Você já tem esta arma. <b>Montar o trio é na 🎒 Mochila e aprimorar recarga e cadência é na categoria Aprimoramentos.</b>"
           :"Comprar é aqui. Depois, <b>montar o trio é na 🎒 Mochila</b>."):
       w.desc+" • "+w.rangeLabel+" alcance • Dano "+w.damage+(w.burst?" por bala":"")+" • Pente "+w.mag+
       " • Recarga "+w.reload.toFixed(1).replace(".",",")+"s<br>"+
-      w.price.toLocaleString("pt-BR")+" moedas — liberado no teste, nada é cobrado.<br>"+
+      w.price.toLocaleString("pt-BR")+" moedas — cobrado de verdade das suas moedas.<br>"+
       (own?"Você já tem esta arma. <b>Montar o trio é na 🎒 Mochila; aprimorar é na loja, aba Aprimoramentos.</b>"
           :"Comprar é aqui. Depois, <b>montar o trio é na 🎒 Mochila e aprimorar é na categoria Aprimoramentos</b>.");
     actions=own?goInv("armas","Monte o trio e aprimore")
-      :`<button class="act-btn" data-shop="buy-weapon:${key}" aria-label="Comprar ${w.say} por ${w.price} moedas. Liberado no teste, nada é cobrado. Depois monte o trio na Mochila; aprimorar é na loja, aba Aprimoramentos.">COMPRAR • ${w.price.toLocaleString("pt-BR")}</button>`;
+      :`<button class="act-btn" data-shop="buy-weapon:${key}" aria-label="Comprar ${w.say} por ${w.price} moedas. Cobrado de verdade das suas moedas. Depois monte o trio na Mochila; aprimorar é na loja, aba Aprimoramentos.">COMPRAR • ${w.price.toLocaleString("pt-BR")}</button>`;
   }else if(kind==="silencer"){
     const w=WEAPONS[key],sl=silencerOf(key);
     dn="Silenciador — "+w.name;
@@ -12361,7 +12362,7 @@ function renderShopDetail(){
       "Atual: <b>"+silencerLabel(key)+"</b><br>"+
       "Comum <b>1.000 moedas</b> (gasta em 60 tiros, mas <b>comprou, é seu</b>: fica na mochila mesmo quebrado) • "+
       "<b>Reparo 700 moedas</b> (volta aos 60 tiros, cobrado de verdade) • Premium 20.000 (vitalício)"+
-      " — compra liberada no teste, nada é cobrado.<br>"+
+      " — compra cobrada de verdade das suas moedas.<br>"+
       "Você tem <b>"+profile.coins.toLocaleString("pt-BR")+" moedas</b>.<br>"+
       "<b>Equipar e guardar é na 🎒 Mochila.</b>";
     actions=(sl&&sl.type==="comum"?
@@ -12369,24 +12370,24 @@ function renderShopDetail(){
         `<button class="act-btn" data-shop="silencer-repair:${key}" aria-label="Reparar o silenciador comum da ${w.say} por 700 moedas, cobradas de verdade. Ele está com ${sl.shots} de 60 tiros${sl.shots<=0?", quebrado":""}. Reparando, volta aos 60 tiros. Você tem ${profile.coins} moedas${profile.coins<SILENCER_REPAIR_PRICE?", faltam "+(SILENCER_REPAIR_PRICE-profile.coins)+" moedas":""}.">🔧 REPARAR • 700 • ${sl.shots}/60 tiros</button>`
         :`<button class="act-btn done" data-shop="silencer-repair:${key}" aria-label="Silenciador comum da ${w.say} já está novo, 60 de 60 tiros. Não precisa reparar.">✓ COMUM NOVO • 60/60 tiros</button>`)
       :sl&&sl.type==="premium"?""
-      :`<button class="act-btn" data-shop="silencer-comum:${key}" aria-label="Comprar silenciador comum para ${w.say}, 1.000 moedas. Gasta depois de 60 tiros, mas continua na sua mochila mesmo quebrado e repara aqui por 700 moedas. Liberado no teste. Equipar é na Mochila.">COMPRAR COMUM • 1.000</button>`)+
+      :`<button class="act-btn" data-shop="silencer-comum:${key}" aria-label="Comprar silenciador comum para ${w.say}, 1.000 moedas. Gasta depois de 60 tiros, mas continua na sua mochila mesmo quebrado e repara aqui por 700 moedas. Cobrado de verdade. Equipar é na Mochila.">COMPRAR COMUM • 1.000</button>`)+
       (sl&&sl.type==="premium"?"":
-      `<button class="act-btn up" data-shop="silencer-premium:${key}" aria-label="Comprar silenciador premium para ${w.say}, 20 mil moedas. Vitalício, nunca quebra. Liberado no teste. Equipar é na Mochila.">⭐ COMPRAR PREMIUM • 20.000</button>`)+
+      `<button class="act-btn up" data-shop="silencer-premium:${key}" aria-label="Comprar silenciador premium para ${w.say}, 20 mil moedas. Vitalício, nunca quebra. Cobrado de verdade. Equipar é na Mochila.">⭐ COMPRAR PREMIUM • 20.000</button>`)+
       (sl?goInv("extras","Equipe ou guarde"):"");
   }else if(kind==="extra"&&key==="balasShotgun"){
     dn="🔫 Pack de balas da shotgun";
     dd="<b>50 balas</b> para a shotgun por <b>500 moedas</b>. Você tem <b>"+
       profile.shotgunShells+" balas</b> guardadas.<br>"+
       "No mapa, a bala dela dropa com <b>12 balas</b> (10% de chance), só depois de ganhar a shotgun.<br>"+
-      "500 moedas — liberado no teste, nada é cobrado.";
-    actions=`<button class="act-btn" data-shop="buy-shells" aria-label="Comprar pack de 50 balas da shotgun por 500 moedas. Você tem ${profile.shotgunShells} balas. Liberado no teste.">COMPRAR PACK DE 50 • 500</button>`;
+      "500 moedas — cobrado de verdade das suas moedas.";
+    actions=`<button class="act-btn" data-shop="buy-shells" aria-label="Comprar pack de 50 balas da shotgun por 500 moedas. Você tem ${profile.shotgunShells} balas. Cobrado de verdade.">COMPRAR PACK DE 50 • 500</button>`;
   }else if(kind==="extra"&&key==="facaLoja"){
     dn="🔪 Faca";
     dd="Ataque furtivo e silencioso por trás do zumbi. <b>Acumulável até 3</b> "+
       "na mochila (você tem <b>"+profile.knives+"</b>). Quem comprou já entra "+
       "no mapa com ela. <b>Quebra depois de "+knifeMaxWear()+" golpes</b>; quebraram todas, "+
-      "ache a faca escondida no mapa.<br>100 moedas — liberado no teste, nada é cobrado.";
-    actions=`<button class="act-btn${profile.knives>=3?" done":""}" data-shop="buy-knife" aria-label="${profile.knives>=3?"Mochila cheia, 3 facas, o máximo.":"Comprar uma faca por 100 moedas. Você tem "+profile.knives+" de 3 na mochila. Liberado no teste."}">${profile.knives>=3?"MOCHILA CHEIA ×3":"COMPRAR FACA • 100 • ×"+profile.knives+"/3"}</button>`;
+      "ache a faca escondida no mapa.<br>100 moedas — cobrado de verdade das suas moedas.";
+    actions=`<button class="act-btn${profile.knives>=3?" done":""}" data-shop="buy-knife" aria-label="${profile.knives>=3?"Mochila cheia, 3 facas, o máximo.":"Comprar uma faca por 100 moedas. Você tem "+profile.knives+" de 3 na mochila. Cobrado de verdade."}">${profile.knives>=3?"MOCHILA CHEIA ×3":"COMPRAR FACA • 100 • ×"+profile.knives+"/3"}</button>`;
   }else if(kind==="extra"&&key==="upgradeMochila"){
     const lv=profile.bagUpgrades,cap=bagCapacity(),max=lv>=BAG_MAX_UPGRADES;
     dn="🎒 Upgrade de mochila";
@@ -12397,11 +12398,11 @@ function renderShopDetail(){
         "<br>Comprando, passa a carregar <b>"+(cap+1)+" itens</b>.")+
       "<br>Com <b>espaço sobrando</b>, a <b>faca escondida do mapa</b> entra "+
       "<b>sem precisar trocar por uma arma</b>.<br>"+
-      "5.000 moedas cada — liberado no teste, nada é cobrado.<br>"+
+      "5.000 moedas cada — cobrado de verdade das suas moedas.<br>"+
       "<b>Montar as armas nos espaços extras é na 🎒 Mochila, aba Armas.</b>";
     actions=(max?
       `<button class="act-btn done" disabled aria-label="Mochila no máximo, ${cap} espaços, nível ${lv} de ${BAG_MAX_UPGRADES}.">🎒 MOCHILA MÁXIMA • ${cap} ESPAÇOS</button>`
-      :`<button class="act-btn" data-shop="buy-bag-upgrade" aria-label="Comprar upgrade de mochila por 5 mil moedas. Você está no nível ${lv} de ${BAG_MAX_UPGRADES}, com ${cap} espaços. Comprando, passa a carregar ${cap+1} itens. Liberado no teste, nada é cobrado.">COMPRAR UPGRADE • 5.000 • Nv ${lv}/${BAG_MAX_UPGRADES}</button>`)+
+      :`<button class="act-btn" data-shop="buy-bag-upgrade" aria-label="Comprar upgrade de mochila por 5 mil moedas. Você está no nível ${lv} de ${BAG_MAX_UPGRADES}, com ${cap} espaços. Comprando, passa a carregar ${cap+1} itens. Cobrado de verdade das suas moedas.">COMPRAR UPGRADE • 5.000 • Nv ${lv}/${BAG_MAX_UPGRADES}</button>`)+
       (lv>0?goInv("armas","Monte as armas nos espaços extras"):"");
   }else if(kind==="extra"&&key==="dardosBalestra"){
     dn="🏹 Pack de dardos da balestra";
@@ -12409,8 +12410,8 @@ function renderShopDetail(){
       " dardos</b> guardados.<br><b>Flecha raríssima no drop (1%, 10 flechas)</b>; aqui é o jeito garantido: "+
       "não acha na arena, nos mapas nem nas ondas, e <b>caixa de munição "+
       "e baú não repõem</b> a balestra.<br>"+
-      "800 moedas — liberado no teste, nada é cobrado. Comprar soma 50 ao estoque.";
-    actions=`<button class="act-btn" data-shop="buy-darts" aria-label="Comprar pack de 50 dardos da balestra por 800 moedas. Você tem ${profile.darts} dardos. Flecha raríssima no drop, um por cento vindo com dez. Liberado no teste.">COMPRAR PACK DE 50 • 800</button>`;
+      "800 moedas — cobrado de verdade das suas moedas. Comprar soma 50 ao estoque.";
+    actions=`<button class="act-btn" data-shop="buy-darts" aria-label="Comprar pack de 50 dardos da balestra por 800 moedas. Você tem ${profile.darts} dardos. Flecha raríssima no drop, um por cento vindo com dez. Cobrado de verdade.">COMPRAR PACK DE 50 • 800</button>`;
   }else if(kind==="extra"&&key==="aprimorarLanterna"){
     const lv=flashUpgradeLevel(),cost=gearUpgradeCost(lv),max=!cost;
     dn="🔦⬆ Aprimorar lanterna";
@@ -12454,8 +12455,8 @@ function renderShopDetail(){
       "(uns "+Math.round(flashDuration())+" segundos ligada) e <b>baterias escondidas nos mapas</b> recarregam. "+
       "Também dá para encontrar a lanterna escondida em qualquer mapa.<br>"+
       (profile.flashlight?"Você já tem — bateria <b>"+Math.round(profile.flashBattery)+"%</b>.<br>":"")+
-      "200 moedas — liberado no teste, nada é cobrado.";
-    actions=`<button class="act-btn${profile.flashlight?" done":""}" data-shop="buy-flashlight" aria-label="${profile.flashlight?"Você já tem a lanterna, bateria "+Math.round(profile.flashBattery)+" por cento. Toque para recarregar a bateria por completo, liberado no teste.":"Comprar a lanterna por 200 moedas. Liberado no teste."}">${profile.flashlight?"✓ SUA • RECARREGAR BATERIA":"COMPRAR LANTERNA • 200"}</button>`;
+      "200 moedas — cobrado de verdade das suas moedas.";
+    actions=`<button class="act-btn${profile.flashlight?" done":""}" data-shop="buy-flashlight" aria-label="${profile.flashlight?"Você já tem a lanterna, bateria "+Math.round(profile.flashBattery)+" por cento. Toque para recarregar a bateria por completo, cobrado de verdade.":"Comprar a lanterna por 200 moedas. Cobrado de verdade."}">${profile.flashlight?"✓ SUA • RECARREGAR BATERIA":"COMPRAR LANTERNA • 200"}</button>`;
   }else if(kind==="clothing"){
     const o=OUTFITS[key],own=isOwned(kind,key),wearing=profile.clothing===key;
     dn=clothingName(key);
@@ -12463,22 +12464,22 @@ function renderShopDetail(){
       "👕 Roupa <b>vestida no seu personagem</b>, na skin <b>"+skinName(profile.skin)+
       "</b> — aparece no corpo em <b>terceira pessoa</b> e na sala de treino.<br>"+
       (wearing?"✓ Você está <b>vestindo esta roupa</b> agora.<br>":"")+
-      o.price.toLocaleString("pt-BR")+" moedas — liberado no teste, nada é cobrado.<br>"+
+      o.price.toLocaleString("pt-BR")+" moedas — cobrado de verdade das suas moedas.<br>"+
       (own?"<b>Vestir é na 🎒 Mochila, aba Roupas e peças, e aprimorar as peças é na categoria Aprimoramentos.</b>"
           :"Comprar é aqui. Depois, <b>vestir é na 🎒 Mochila</b>.");
     actions=own?goInv("roupas",wearing?"Veja as peças desta roupa":"Vista esta roupa")
-      :`<button class="act-btn" data-shop="buy-clothing:${key}" aria-label="Comprar a ${clothingName(key)} por ${o.price} moedas. Liberado no teste, nada é cobrado. Depois vista na Mochila, no corpo do seu personagem.">COMPRAR ROUPA • ${o.price.toLocaleString("pt-BR")} 🪙</button>`;
+      :`<button class="act-btn" data-shop="buy-clothing:${key}" aria-label="Comprar a ${clothingName(key)} por ${o.price} moedas. Cobrado de verdade das suas moedas. Depois vista na Mochila, no corpo do seu personagem.">COMPRAR ROUPA • ${o.price.toLocaleString("pt-BR")} 🪙</button>`;
   }else{
     const pc=PIECES[key],own=isOwned(kind,key),lv=pieceLevel(key);
     const scope=pc.outfit?("Específica da "+clothingName(pc.outfit)):"Universal: melhora qualquer personagem";
     dn=pc.name;
     dd=scope+" • "+pc.desc+(own?" • Nível "+lv+"/3 • 🧩 "+clothParts(key)+" pedaços":"")+
       "<br>Preço "+pc.price.toLocaleString("pt-BR")+
-      " moedas — liberado no teste, nada é cobrado.<br>"+
+      " moedas — cobrado de verdade das suas moedas.<br>"+
       (own?"Você já tem esta peça. <b>Equipar e guardar é na 🎒 Mochila; aprimorar é na categoria Aprimoramentos.</b>"
           :"Comprar é aqui. Depois, <b>equipar é na 🎒 Mochila e aprimorar é na loja, aba Aprimoramentos</b>.");
     actions=own?goInv("roupas","Equipe e aprimore")
-      :`<button class="act-btn" data-shop="buy-piece:${key}" aria-label="Comprar a peça ${pc.name} por ${pc.price} moedas. Liberado no teste, nada é cobrado. Depois equipe na Mochila; aprimorar é na loja, aba Aprimoramentos.">COMPRAR • ${pc.price.toLocaleString("pt-BR")}</button>`;
+      :`<button class="act-btn" data-shop="buy-piece:${key}" aria-label="Comprar a peça ${pc.name} por ${pc.price} moedas. Cobrado de verdade das suas moedas. Depois equipe na Mochila; aprimorar é na loja, aba Aprimoramentos.">COMPRAR • ${pc.price.toLocaleString("pt-BR")}</button>`;
   }
   /* 0.79 (pedido do Gael): o painel de baixo é SÓ informação.
      Sem botão amarelo de comprar/aprimorar: tocou no cartão,
@@ -12487,7 +12488,7 @@ function renderShopDetail(){
     `<div class="detail-info"><div class="dn">${dn}</div><div class="dd">${dd}`+
     `<br><b>Toque no cartão do item</b> para comprar ou aprimorar: `+
     `o pop-up de confirmação abre direto.`+
-    `<br>Versão 1.05-tentar</div></div>`;
+    `<br>Versão 1.06-loja</div></div>`;
 }
 function focusGearBuyBtn(){
   /* 0.79: não há mais botão no detalhe; o foco volta ao cartão */
@@ -12772,7 +12773,24 @@ $("buyConfirm").addEventListener("keydown",e=>{
     btns[(i+1)%btns.length].focus({preventScroll:true});
   }
 });
-const BUY_TEST_DETAIL="Liberado no teste: nada é cobrado das suas moedas.";
+/* 1.06-loja (Mabolinho): a loja cobra de verdade em tudo.
+   Sem moedas, o pop-up explica a falta e nada é entregue. */
+function buyChargeDetail(price){
+  return "Cobrado de verdade. Você tem "+fmtCoins(profile.coins)+
+    "; depois da compra restam "+fmtCoins(profile.coins-price)+".";
+}
+function shopCharge(price){
+  price=Math.max(0,price|0);
+  if(profile.coins<price){
+    try{AudioSys.noMoney();}catch(e){}
+    renderShop();refocusShopCard();
+    shopSay("Faltam "+(price-profile.coins)+" moedas. Custa "+price+
+      " e você tem "+profile.coins+".");
+    return false;
+  }
+  profile.coins-=price;
+  return true;
+}
 function shopBuyConfirmInfo(act){
   const parts=act.split(":");
   if(parts[0]==="shop-upgrade"){
@@ -12795,15 +12813,15 @@ function shopBuyConfirmInfo(act){
   }
   if(parts[0]==="buy-clothing"){
     const key=parts[1];
-    if(isOwned("clothing",key))return null;
+    if(isOwned("clothing",key)||profile.coins<OUTFITS[key].price)return null;
     return {title:clothingName(key),price:fmtCoins(OUTFITS[key].price),
-      detail:BUY_TEST_DETAIL};
+      detail:buyChargeDetail(OUTFITS[key].price)};
   }
   if(parts[0]==="buy-weapon"||parts[0]==="buy-piece"){
     const kind=parts[0]==="buy-weapon"?"weapon":"piece",key=parts[1];
-    if(isOwned(kind,key))return null;
     const it=kind==="weapon"?WEAPONS[key]:PIECES[key];
-    return {title:it.name,price:fmtCoins(it.price),detail:BUY_TEST_DETAIL};
+    if(isOwned(kind,key)||profile.coins<it.price)return null;
+    return {title:it.name,price:fmtCoins(it.price),detail:buyChargeDetail(it.price)};
   }
   if(parts[0]==="silencer-repair"){
     const key=parts[1],cur=silencerOf(key);
@@ -12822,27 +12840,33 @@ function shopBuyConfirmInfo(act){
     const cur=silencerOf(key);
     if(cur&&cur.type==="premium"&&!premium)return null;
     if(cur&&cur.type==="comum"&&!premium)return null; /* já tem: é reparar */
+    const price=premium?20000:SILENCER_COMUM_PRICE;
+    if(profile.coins<price)return null;
     return {title:"Silenciador "+(premium?"premium":"comum")+" — "+WEAPONS[key].name,
-      price:fmtCoins(premium?20000:SILENCER_COMUM_PRICE),
-      detail:BUY_TEST_DETAIL+(premium?"":" Gasta em 60 tiros, continua na mochila mesmo quebrado e repara na loja por 700 moedas.")};
+      price:fmtCoins(price),
+      detail:buyChargeDetail(price)+(premium?"":" Gasta em 60 tiros, continua na mochila mesmo quebrado e repara na loja por 700 moedas.")};
   }
-  if(parts[0]==="buy-darts")
+  if(parts[0]==="buy-darts"){
+    if(profile.coins<800)return null;
     return {title:"Pack de 50 dardos da balestra",price:fmtCoins(800),
-      detail:BUY_TEST_DETAIL+" Você tem "+profile.darts+" dardos."};
-  if(parts[0]==="buy-shells")
+      detail:buyChargeDetail(800)+" Você tem "+profile.darts+" dardos."};
+  }
+  if(parts[0]==="buy-shells"){
+    if(profile.coins<500)return null;
     return {title:"Pack de 50 balas da shotgun",price:fmtCoins(500),
-      detail:BUY_TEST_DETAIL+" Você tem "+profile.shotgunShells+" balas."};
+      detail:buyChargeDetail(500)+" Você tem "+profile.shotgunShells+" balas."};
+  }
   if(parts[0]==="buy-knife"){
-    if(profile.knives>=3)return null;
+    if(profile.knives>=3||profile.coins<100)return null;
     return {title:"Faca",price:fmtCoins(100),
-      detail:BUY_TEST_DETAIL+" Você tem "+profile.knives+" de 3 facas."};
+      detail:buyChargeDetail(100)+" Você tem "+profile.knives+" de 3 facas."};
   }
   if(parts[0]==="buy-bag-upgrade"){
-    if(profile.bagUpgrades>=BAG_MAX_UPGRADES)return null;
+    if(profile.bagUpgrades>=BAG_MAX_UPGRADES||profile.coins<BAG_UPGRADE_PRICE)return null;
     return {title:"Upgrade de mochila, nível "+profile.bagUpgrades+
         " para "+(profile.bagUpgrades+1)+" de "+BAG_MAX_UPGRADES,
-      price:fmtCoins(5000),
-      detail:BUY_TEST_DETAIL+" Sua mochila passa a ter "+
+      price:fmtCoins(BAG_UPGRADE_PRICE),
+      detail:buyChargeDetail(BAG_UPGRADE_PRICE)+" Sua mochila passa a ter "+
         (bagCapacity()+1)+" espaços."};
   }
   if(parts[0]==="buy-flash-upgrade"||parts[0]==="buy-knife-upgrade"){
@@ -12859,11 +12883,13 @@ function shopBuyConfirmInfo(act){
         "Cobrado de verdade. Você tem "+fmtCoins(profile.coins)+
         "; depois da compra restam "+fmtCoins(profile.coins-cost)+"."};
   }
-  if(parts[0]==="buy-flashlight")
+  if(parts[0]==="buy-flashlight"){
+    if(profile.coins<200)return null;
     return profile.flashlight?
       {title:"Recarregar a bateria da lanterna",price:fmtCoins(200),
-       detail:BUY_TEST_DETAIL+" A bateria volta para 100%."}:
-      {title:"Lanterna",price:fmtCoins(200),detail:BUY_TEST_DETAIL};
+       detail:buyChargeDetail(200)+" A bateria volta para 100%."}:
+      {title:"Lanterna",price:fmtCoins(200),detail:buyChargeDetail(200)};
+  }
   return null;
 }
 function invBuyConfirmInfo(act){
@@ -12884,9 +12910,6 @@ function shopBlockedPopup(act){
     detail=!cost?"Já está no nível máximo, 5 de 5.":
       "Faltam "+(cost-profile.coins)+" moedas. Custa "+cost+
       " e você tem "+profile.coins+".";
-  }else if(parts[0]==="buy-bag-upgrade"){
-    title="Upgrade de mochila";
-    detail="Sua mochila já está no máximo: "+bagCapacity()+" espaços.";
   }else if(parts[0]==="shop-upgrade"){
     const key=parts[1];
     const lv=weaponUpgradeLevel(key),cost=weaponUpgradeCostFor(key,lv);
@@ -12906,14 +12929,31 @@ function shopBlockedPopup(act){
       ". Precisa de "+cost.parts+" pedaços (você tem "+
       clothParts(key)+") e "+cost.coins+" moedas (você tem "+
       profile.coins+").";
-  }else if(parts[0]==="buy-shells"){
-    shopSel={kind:"extra",key:"balasShotgun"};
-    AudioSys.shopBuy();
-    profile.shotgunShells+=50;saveProfile();
-    renderShop();refocusShopCard();
-    shopSay("Pack comprado. Você tem "+profile.shotgunShells+" balas de shotgun.");
-  }else if(parts[0]==="buy-knife"){
-    title="Faca";detail="Mochila cheia: 3 facas, o máximo.";
+  }else if(parts[0]==="buy-clothing"||parts[0]==="buy-weapon"||parts[0]==="buy-piece"||
+      parts[0]==="silencer-comum"||parts[0]==="silencer-premium"||
+      parts[0]==="buy-darts"||parts[0]==="buy-shells"||parts[0]==="buy-knife"||
+      parts[0]==="buy-bag-upgrade"||parts[0]==="buy-flashlight"){
+    const key=parts[1];
+    let price=null;
+    if(parts[0]==="buy-clothing"){title=clothingName(key);price=OUTFITS[key].price;}
+    else if(parts[0]==="buy-weapon"){title=WEAPONS[key].name;price=WEAPONS[key].price;}
+    else if(parts[0]==="buy-piece"){title=PIECES[key].name;price=PIECES[key].price;}
+    else if(parts[0]==="silencer-comum"||parts[0]==="silencer-premium"){
+      title="Silenciador "+(parts[0]==="silencer-premium"?"premium":"comum");
+      price=parts[0]==="silencer-premium"?20000:SILENCER_COMUM_PRICE;}
+    else if(parts[0]==="buy-darts"){title="Pack de 50 dardos da balestra";price=800;}
+    else if(parts[0]==="buy-shells"){title="Pack de 50 balas da shotgun";price=500;}
+    else if(parts[0]==="buy-knife"){title="Faca";price=100;}
+    else if(parts[0]==="buy-bag-upgrade"){title="Upgrade de mochila";price=BAG_UPGRADE_PRICE;}
+    else if(parts[0]==="buy-flashlight"){
+      title=profile.flashlight?"Recarregar a bateria da lanterna":"Lanterna";price=200;}
+    if(parts[0]==="buy-knife"&&profile.knives>=3)
+      detail="Mochila cheia: 3 facas, o máximo.";
+    else if(parts[0]==="buy-bag-upgrade"&&profile.bagUpgrades>=BAG_MAX_UPGRADES)
+      detail="Sua mochila já está no máximo: "+bagCapacity()+" espaços.";
+    else if(price!=null&&profile.coins>=price)return false;
+    else detail="Faltam "+(price-profile.coins)+" moedas. Custa "+price+
+      " e você tem "+profile.coins+".";
   }else if(parts[0]==="silencer-repair"){
     title="Reparar silenciador";
     detail="Faltam "+Math.max(0,SILENCER_REPAIR_PRICE-profile.coins)+
@@ -13057,6 +13097,8 @@ function shopAction(act,confirmed,fromCard){
     shopSay("Peça "+pc.name+": nível "+profile.pieces[key]+" de 3.");
   }else if(parts[0]==="buy-clothing"){
     const key=parts[1];shopSel={kind:"clothing",key};
+    if(isOwned("clothing",key)){shopSay("Você já tem esta roupa.");return;}
+    if(!shopCharge(OUTFITS[key].price))return;
     AudioSys.shopBuy();
     markOwned("clothing",key);markOwned("outfit",key);
     saveProfile();renderShop();refocusShopCard();
@@ -13066,6 +13108,8 @@ function shopAction(act,confirmed,fromCard){
     const key=parts[1];shopSel={kind,key};
     const wasOwned=isOwned(kind,key);
     if(key==="shotgun"){shopSay("Essa arma não está à venda na loja.");return;}
+    if(wasOwned){shopSay("Você já tem este item.");return;}
+    if(!shopCharge(kind==="weapon"?WEAPONS[key].price:PIECES[key].price))return;
     AudioSys.shopBuy();
     markOwned(kind,key);
     if(key==="balestra"&&!wasOwned)profile.darts+=20; /* já vem com 20 flechas */
@@ -13110,6 +13154,7 @@ function shopAction(act,confirmed,fromCard){
         "Você já tem o silenciador comum, com "+cur.shots+" de 60 tiros. Repare aqui na loja por 700 moedas.");
       return;
     }
+    if(!shopCharge(premium?20000:SILENCER_COMUM_PRICE))return;
     AudioSys.shopBuy();
     profile.silencers[key]=premium?{type:"premium",equipped:false}:
       {type:"comum",shots:SILENCER_MAX_SHOTS,equipped:false}; /* 0.81: comprou, vai p/ mochila; equipar é na arma, na Mochila */
@@ -13117,16 +13162,25 @@ function shopAction(act,confirmed,fromCard){
     shopSay("Silenciador "+(premium?"premium, vitalício,":"comum, 60 tiros,")+
       " comprado para "+WEAPONS[key].name.toLowerCase()+
       ". Preço "+(premium?"20 mil":"1.000")+
-      " moedas, liberado no teste. Ele está na sua mochila: abra a Mochila, clique na arma e aperte Equipar silenciador.");
+      " moedas. Ele está na sua mochila: abra a Mochila, clique na arma e aperte Equipar silenciador.");
   }else if(parts[0]==="buy-darts"){
     shopSel={kind:"extra",key:"dardosBalestra"};
+    if(!shopCharge(800))return;
     AudioSys.shopBuy();
     profile.darts+=50;saveProfile();
     renderShop();refocusShopCard();
     shopSay("Pack comprado. Você tem "+profile.darts+" dardos.");
+  }else if(parts[0]==="buy-shells"){
+    shopSel={kind:"extra",key:"balasShotgun"};
+    if(!shopCharge(500))return;
+    AudioSys.shopBuy();
+    profile.shotgunShells+=50;saveProfile();
+    renderShop();refocusShopCard();
+    shopSay("Pack comprado. Você tem "+profile.shotgunShells+" balas de shotgun.");
   }else if(parts[0]==="buy-knife"){
     shopSel={kind:"extra",key:"facaLoja"};
     if(profile.knives>=3){shopSay("Mochila cheia: 3 facas, o máximo.");return;}
+    if(!shopCharge(100))return;
     AudioSys.shopBuy();
     profile.knives++;profile.knifeWear=knifeMaxWear();saveProfile();
     renderShop();refocusShopCard();
@@ -13135,6 +13189,7 @@ function shopAction(act,confirmed,fromCard){
     shopSel={kind:"extra",key:"upgradeMochila"};
     if(profile.bagUpgrades>=BAG_MAX_UPGRADES){
       shopSay("Sua mochila já está no máximo: "+bagCapacity()+" espaços.");return;}
+    if(!shopCharge(BAG_UPGRADE_PRICE))return;
     AudioSys.shopBuy();
     profile.bagUpgrades++;saveProfile();
     renderShop();refocusShopCard();
@@ -13161,8 +13216,9 @@ function shopAction(act,confirmed,fromCard){
     updateMenuRec();
     shopSay((isFlash?"Lanterna":"Faca")+": nível "+(lv+1)+" de 5.");
   }else if(parts[0]==="buy-flashlight"){
-    AudioSys.shopBuy();
     shopSel={kind:"extra",key:"lanternaLoja"};
+    if(!shopCharge(200))return;
+    AudioSys.shopBuy();
     const had=profile.flashlight;
     profile.flashlight=true;profile.flashBattery=100;saveProfile();
     renderShop();refocusShopCard();
