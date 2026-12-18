@@ -1,7 +1,7 @@
 {
-  "version": 80,
-  "versionName": "0.86-mochila-popup",
+  "version": 82,
+  "versionName": "0.88-escada-igreja",
   "url": "index.html",
-  "sha256": "d0ddb158bc5716b3e5429183e8d143a0fb1c9808bbe450b7fe329d692e618a0c",
-  "notes": "Na Mochila, clicar na arma abre um pop-up de opcoes: ir para a loja upar, colocar ou tirar o silenciador (quebrado repara na loja, sem silenciador compra na loja) e montar no trio. Embaixo da tela fica so a descricao da arma, sem botao nenhum. Pente por aprimoramento: comuns +3 balas, media +4, raras +5; cadencia 4% e recarga 5% mais rapidas por nivel. Magnum com ganho bem reduzido: tambor sempre 6, dano um tiro mata, cadencia 2% e recarga 3% por nivel."
+  "sha256": "92faedee7721f7779e4b6477ee6e39e3463c6b731bcf363b9a594022a5ea2c9a",
+  "notes": "Escada da Igreja aberta e visivel: removida a rampa que cobria a visao dos dois andares, beira do mezanino com abertura na saida da escada, coluna fora do meio da escada e placa alta. Degraus com friso claro, rachaduras, corrimão quebrado e luz sobre a escada. Colisao, chaves nos dois andares e noiva perseguindo entre andares sem mudanca."
 }
