@@ -1,1 +1,1 @@
-{"version": 1, "versionName": "demo-1", "url": "index-demo.html", "sha256": "c3ddd8c8388a90f898cc043eab363ff133dac66b7679d2777ef383a86f275f9f", "notes": "Demo do Dead City com 3 mapas, agora com atualizacao automatica propria, separada do jogo principal."}
+{"version": 2, "versionName": "demo-2", "url": "index-demo.html", "sha256": "0d123f93683e81c865e44eb3983805034b58ebd1ba1a866c8a2de16fc3bcfbd8", "notes": "Demo do Dead City agora com 5 mapas, ate o Hospital, desbloqueando um por um e mantendo o progresso anterior."}

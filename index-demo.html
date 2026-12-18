@@ -624,7 +624,7 @@
 <div id="mapselect" class="screen">
   <div class="card">
     <h2>Escolha o mapa 🗺️ — Demo</h2>
-    <p><b>Demo com 3 mapas:</b> Casarão 🏚️, Rua Fechada 🛣️ e Floresta 🌲. Comece pelo Casarão, ache as chaves escondidas 🔑 e sobreviva o tempo do mapa para desbloquear o próximo. Vencer a Floresta encerra a demo. Os zumbis ficam parados, mas se virem você ou ouvirem barulho, vão atrás de você!</p>
+    <p><b>Demo com 5 mapas:</b> Casarão 🏚️, Rua Fechada 🛣️, Floresta 🌲, Supermercado 🛒 e Hospital 🏥. Comece pelo Casarão, ache as chaves escondidas 🔑 e sobreviva o tempo do mapa para desbloquear o próximo, um por um. Vencer o Hospital encerra a demo. Os zumbis ficam parados, mas se virem você ou ouvirem barulho, vão atrás de você!</p>
     <div id="mapGrid" role="group" aria-label="Mapas em quadradinhos">    <button class="btn primary" data-act="mapa-casarao" data-mapkind="casarao">🏚️ Casarão</button>
     <button class="btn primary" data-act="mapa-rua" data-mapkind="rua">🛣️ Rua Fechada</button>
     <button class="btn primary" data-act="mapa-floresta" data-mapkind="floresta">🌲 Floresta</button>
@@ -1018,6 +1018,16 @@ function saveMapUnlock(){store.set("map_unlock",mapUnlock);}
    liberado para todo mundo. Jogador novo (sem perfil salvo e sem
    nenhum desbloqueio) comeca so no casarao e desbloqueia a Rua
    achando a chave e sobrevivendo os 3 minutos. */
+/* DEMO 2 (pedido do Mabolinho): a demo agora vai até o Hospital,
+   desbloqueando um por um, e o progresso anterior fica salvo. A
+   demo antiga (3 mapas) não registrava a vitória da Floresta, só o
+   desbloqueio dela; por isso, quem já tinha a Floresta desbloqueada
+   continua do Supermercado, e o Hospital só libera vencendo o
+   Supermercado. Roda uma vez só: jogador novo não ganha nada. */
+if(!mapUnlock.demoMig2){
+  if(mapUnlock.floresta&&!mapUnlock.supermercado)mapUnlock.supermercado=true;
+  mapUnlock.demoMig2=true;saveMapUnlock();
+}
 if(!mapUnlock.mapMig55){
   const jaJogava=!!rawProfile||Object.keys(mapUnlock).some(k=>mapUnlock[k]);
   if(jaJogava)mapUnlock.rua=true;
@@ -5492,7 +5502,7 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão Demo 1 — 3 mapas`;
+    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão Demo 2 — 5 mapas`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -6987,8 +6997,8 @@ function updatePickups(dt){
 /* ---------- fluxo ---------- */
 function startGame(mode,mapKind,stage){
   if(mode==="mapa"){startMapGame(mapKind||G.lastMapKind||"casarao");return;}
-  /* DEMO: sem modo de ondas/fases, só os 3 mapas. */
-  toast("🎮 Na demo são só os 3 mapas: Casarão, Rua Fechada e Floresta.",3600);return;
+  /* DEMO: sem modo de ondas/fases, só os 5 mapas até o Hospital. */
+  toast("🎮 Na demo são só os 5 mapas até o Hospital: Casarão, Rua Fechada, Floresta, Supermercado e Hospital.",3600);return;
   clearZombies();clearPickups();clearDrops();clearMissionKeys();clearKnife();clearGroundWeapon();SpeechQ.clear();
   document.body.classList.remove("testroom");
   refreshWeaponStats();
@@ -7826,10 +7836,11 @@ const MAP_DEFS={
     desc:"Sala vazia e segura para testar os comandos, com um alvo à frente."}
 };
 const MAP_ORDER=["casarao","rua","floresta","supermercado","hospital","fabrica","escola","shopping","parque","praca","cemiterio","mina","montanha","igreja","estacionamento","trem","porto","navio","cidade","delegacia","aeroporto"];
-/* DEMO (pedido do Mabolinho): só os 3 primeiros mapas —
-   Casarão, Rua Fechada e Floresta. Vencer um desbloqueia o
-   próximo; vencer a Floresta encerra a demo. */
-const DEMO_MAPS=["casarao","rua","floresta"];
+/* DEMO (pedido do Mabolinho): só os 5 primeiros mapas, até o
+   Hospital — Casarão, Rua Fechada, Floresta, Supermercado e
+   Hospital. Nada vem liberado: vencer um desbloqueia o próximo,
+   um por um; vencer o Hospital encerra a demo. */
+const DEMO_MAPS=["casarao","rua","floresta","supermercado","hospital"];
 function mapUnlocked(kind){
   if(kind==="teste")return true;
   if(!DEMO_MAPS.includes(kind))return false;
@@ -11345,8 +11356,8 @@ function updateMap(dt){
         extraHtml="🔓 <b>Você desbloqueou: "+nextDef.name+"!</b>";
         extraSay="Você desbloqueou: "+nextDef.name+"!";
       }else{
-        extraHtml="🏆 <b>Parabéns! Você completou a demo do Dead City!</b><br>Foram os 3 mapas da demo: Casarão, Rua Fechada e Floresta. O jogo completo tem muito mais mapas esperando por você!";
-        extraSay="Parabéns! Você completou a demo do Dead City! Foram os três mapas da demo: Casarão, Rua Fechada e Floresta. O jogo completo tem muito mais mapas esperando por você!";
+        extraHtml="🏆 <b>Parabéns! Você completou a demo do Dead City!</b><br>Foram os 5 mapas da demo: Casarão, Rua Fechada, Floresta, Supermercado e Hospital. O jogo completo tem muito mais mapas esperando por você!";
+        extraSay="Parabéns! Você completou a demo do Dead City! Foram os cinco mapas da demo: Casarão, Rua Fechada, Floresta, Supermercado e Hospital. O jogo completo tem muito mais mapas esperando por você!";
       }
       if(mapBossDef(m.kind)&&m.brideDefeated){ /* bônus secreto do boss */
         const bonus=grantBossBonus(m.kind);
@@ -12496,7 +12507,7 @@ function renderShopDetail(){
     `<div class="detail-info"><div class="dn">${dn}</div><div class="dd">${dd}`+
     `<br><b>Toque no cartão do item</b> para comprar ou aprimorar: `+
     `o pop-up de confirmação abre direto.`+
-    `<br>Versão Demo 1 — 3 mapas</div></div>`;
+    `<br>Versão Demo 2 — 5 mapas</div></div>`;
 }
 function focusGearBuyBtn(){
   /* 0.79: não há mais botão no detalhe; o foco volta ao cartão */
@@ -14000,7 +14011,7 @@ function resetAllProgress(){
   profile.stageUnlocked=1;profile.stageCleared=0;profile.stageMig51=true;profile.stageMig53=true;
   profile.houseCleared=false;profile.houseSeen=false;profile.houseMapSeen=false;
   saveProfile();
-  mapUnlock={rua:false,floresta:false,supermercado:false,hospital:false,fabrica:false,escola:false,shopping:false,parque:false,praca:false,cemiterio:false,mina:false,montanha:false,igreja:false,estacionamento:false,trem:false,porto:false,navio:false,cidade:false,delegacia:false,aeroporto:false,proximo:false,mapMig55:true};
+  mapUnlock={rua:false,floresta:false,supermercado:false,hospital:false,fabrica:false,escola:false,shopping:false,parque:false,praca:false,cemiterio:false,mina:false,montanha:false,igreja:false,estacionamento:false,trem:false,porto:false,navio:false,cidade:false,delegacia:false,aeroporto:false,proximo:false,mapMig55:true,demoMig2:true};
   saveMapUnlock();
   best={wave:0,score:0};store.set("best",best);
   resetLoot();refreshWeaponStats();
