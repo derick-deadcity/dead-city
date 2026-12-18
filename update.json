@@ -1,7 +1,7 @@
 {
-    "notes": "Loja organizada nas categorias do Gael: ARMAS (todas as armas da comum verde à melhorzinha marrom, à rara roxa e às especiais azuis, mais munição/pack de dardos, faca, lanterna e silenciadores), ROUPA (roupas e peças) e APRIMORAMENTOS (dá para aprimorar tudo por essa aba: mochila, lanterna, faca, armas e peças, com pop-up de confirmação, som de compra e som de sem dinheiro dizendo quanto falta). Armas ordenadas comum, melhorzinha, rara e especial, com cor e nome da raridade falado. Botões de aprimorar não ficam mais desabilitados: tocando, a voz diz o que falta. Nada sumiu da loja.",
-    "sha256": "6f30d7c9e40ab8f5d58618d5acdab007b71e6891928c61e0547eeb3b47674fcd",
+    "notes": "Arma e peça só dá para aprimorar na aba Aprimoramentos se você tiver ela na mochila. Se ainda não tiver, o cartão avisa que precisa comprar primeiro e leva para a categoria Armas ou Roupa, sem abrir pop-up de aprimoramento. Ter só pedaços guardados não conta como ter a arma ou a peça. Quem já tem na mochila aprimora normalmente, com o pop-up direto.",
+    "sha256": "c4b31ac577e720c4cb30f891e90fe44b94d2b23509182c94fe905ce75a1e1737",
     "url": "index.html",
-    "version": 58,
-    "versionName": "0.64-loja-categorias"
+    "version": 60,
+    "versionName": "0.66-aprimorar-mochila"
 }
