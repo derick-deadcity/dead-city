@@ -1,1 +1,1 @@
-{"version": 103, "versionName": "1.09-trem", "url": "index.html", "sha256": "2786735dcf7eb9fd094eb597fa076e615e92f4d2f2cd8f396723960d4eca736b", "notes": "O Trem agora pede só 6 chaves, sem cachorro zumbi dentro dos vagões; em compensação os zumbis de lá estão um pouco mais difíceis."}
+{"version": 104, "versionName": "1.10-porto", "url": "index.html", "sha256": "c907b85e1a1c115d4e4e67b48db11e7ef8124076d9b1c8e0270371e023524d02", "notes": "Correção do Porto: sem travar ao entrar, nascimento em lugar livre e som do mar de volta, mais alto. Revisão dos mapas do Porto em diante."}

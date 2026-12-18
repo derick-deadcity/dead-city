@@ -925,7 +925,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 "use strict";
-/* ================= Dead City — 1.09-trem ================= */
+/* ================= Dead City — 1.10-porto ================= */
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a,b)=>a+Math.random()*(b-a);
@@ -2721,7 +2721,7 @@ const AudioSys={
         src.buffer=buf;src.loop=true;
         src.loopStart=0;src.loopEnd=buf.duration;
         g.gain.setValueAtTime(0.0001,now);
-        g.gain.exponentialRampToValueAtTime(0.16,now+1.6);
+        g.gain.exponentialRampToValueAtTime(0.36,now+1.6); /* 1.10: mar mais alto, dava pra nao ouvir */
         src.connect(g);this.connectAmbience(g);
         src.start(now,0);
         this._waterSrc=src;this._waterGain=g;
@@ -5565,7 +5565,7 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 1.09-trem`;
+    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 1.10-porto`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -9014,10 +9014,8 @@ function buildIndoorMap(kind){
       const beacon=new THREE.Mesh(new THREE.SphereGeometry(0.14,10,8),
         new THREE.MeshBasicMaterial({color:0xff8c1a}));
       beacon.position.set(fx,2.45,fz);grp.add(beacon);
-      const bl=new THREE.PointLight(0xff8c1a,0.5,9);
-      bl.position.set(fx,2.6,fz);grp.add(bl);
-      (grp.userData.flicker=grp.userData.flicker||[]).push(
-        {light:bl,base:0.5,phase:rand(0,9)});});
+      /* 1.10: sem PointLight na empilhadeira (so o giroflex visual),
+         pra nao travar o aparelho fraco no Porto */});
     /* cais no fundo: agua escura e navios atracados */
     const water=new THREE.Mesh(new THREE.PlaneGeometry(90,26),
       new THREE.MeshStandardMaterial({color:0x0a2233,roughness:0.35,
@@ -9037,8 +9035,7 @@ function buildIndoorMap(kind){
           new THREE.MeshBasicMaterial({color:0xffd98a}));
         win.position.set(x+(i?-7:7)-1.2+k*0.6,7.6,-B.z-11.15);grp.add(win);}
       const mast=cyl(x+(i?8:-8),8,-B.z-13,0.14,9,0x3a424c,7);
-      const ml=new THREE.PointLight(0xffe2b0,0.55,18);
-      ml.position.set(x,9,-B.z-12);grp.add(ml);});
+      /* 1.10: navio atracado sem PointLight (janelinhas acesas bastam) */});
     /* postes do cais com luz fria */
     [[-14,20],[14,20],[-14,-20],[14,-20],[0,0]].forEach(pt=>{
       cyl(pt[0],3.4,pt[1],0.14,6.8,0x39424e,8);
@@ -9239,7 +9236,12 @@ function buildIndoorMap(kind){
     grp.add(mastGlow);grp.userData.alarmGlow=mastGlow;
   }
   /* luzes do ambiente interno */
-  (kind==="trem"||kind==="navio"?[]:[[-7,-16],[7,-16],[-7,0],[7,0],[-7,16],[7,16]]).forEach(pt=>{
+  /* 1.10 (Mabolinho: Porto travado): luz pontual demais derruba
+     o celular fraco (Porto tinha 17). Mapas grandes ganham so 2
+     luzes genericas; o resto e o tematico de cada mapa. */
+  (kind==="trem"||kind==="navio"?[]:
+   (kind==="porto"||kind==="cidade"||kind==="delegacia"||kind==="aeroporto")?
+   [[-7,0],[7,0]]:[[-7,-16],[7,-16],[-7,0],[7,0],[-7,16],[7,16]]).forEach(pt=>{
     const L=new THREE.PointLight(0xfff0d8,def.outdoor?0.75:1.6,20,1.55); /* luz fraca de referência, não ilumina o mapa */
     L.position.set(pt[0],4.3,pt[1]);grp.add(L);
     if(!def.outdoor){ /* luminária de teto só nos mapas fechados */
@@ -10804,6 +10806,22 @@ function startMapGame(kind){
     flashPickup:null,batteries:[],flashOn:false,
     quickTurn:null,quickTurnAt:-9,turnLatch:false,obstacleWarnAt:-9,obstacleWarnLabel:"",
     bridePhase:0,brideReturnAt:null}; /* 0.87: noiva volta 3x na Igreja */
+  /* 1.10 (Mabolinho: Porto travado, sem conseguir se mexer, e
+     reentrando no meio da cidade): nascimento SEMPRE em ponto
+     livre conferido (se o ponto padrao estiver bloqueado por
+     algum objeto, procura o livre mais perto), camera de
+     terceira pessoa zerada e cidade base escondida de novo. */
+  G.camDist=null;
+  if(mapPointBlocked(kind,G.map.x,G.map.z,0)){
+    let best=null,bd=1e9;
+    for(let gx=-def.bounds.x;gx<=def.bounds.x;gx+=0.5)
+      for(let gz=-def.bounds.z;gz<=def.bounds.z;gz+=0.5){
+        if(mapPointBlocked(kind,gx,gz,0))continue;
+        const d=Math.hypot(gx-G.map.x,gz-G.map.z);
+        if(d<bd){bd=d;best={x:gx,z:gz};}
+      }
+    if(best){G.map.x=best.x;G.map.z=best.z;}
+  }
   spawnMissionKeys(kind);
   spawnKnife(kind);
   spawnFlashItems(kind);
@@ -11525,6 +11543,19 @@ function updateMap(dt){
          se não conseguiu se mover nada */
       const slid=tryMove(nx,m.z)||tryMove(m.x,nz);
       blocked=!slid;
+      /* 1.10 anti-travamento: se o proprio ponto onde o jogador
+         esta ja e bloqueado (nasceu/foi empurrado pra dentro de
+         um objeto), empurra pra fora pro ponto livre mais perto
+         em vez de ficar preso sem conseguir se mexer. */
+      if(blocked&&mapPointBlocked(m.kind,m.x,m.z,m.floor||0)){
+        let best=null,bd=1e9;
+        for(let a=0;a<16;a++)for(let r=0.4;r<=3.2;r+=0.4){
+          const tx=m.x+Math.cos(a/16*6.283)*r,tz=m.z+Math.sin(a/16*6.283)*r;
+          if(mapPointBlocked(m.kind,tx,tz,m.floor||0))continue;
+          if(r<bd){bd=r;best={x:tx,z:tz};}
+        }
+        if(best){m.x=best.x;m.z=best.z;blocked=false;}
+      }
     }
     /* passos do personagem: loop do terreno (floresta/asfalto)
        enquanto anda de verdade; encostado sem sair do lugar, para.
@@ -11716,6 +11747,15 @@ function updateMap(dt){
       G.landmarkT[lm.id]=lm.every*rand(0.9,1.15);
     }
   });
+  /* 1.10: vigia do som do mar — se o ambiente de agua caiu
+     (sample decodificando, contexto suspenso), religa sozinho
+     no Porto/Navio em vez de ficar mudo a partida inteira */
+  if((m.kind==="porto"||m.kind==="navio")&&!AudioSys._waterSrc&&
+     G.time-(m.waterRetryAt||0)>2){
+    m.waterRetryAt=G.time;
+    if(AudioSys.ctx&&AudioSys.ctx.state==="suspended")AudioSys.ctx.resume();
+    AudioSys.waterAmbience(true);
+  }
   const ig=indoorGroups[m.kind];
   if(ig&&ig.userData.flicker)ig.userData.flicker.forEach(f=>{
     const seed=f.seed!=null?f.seed:(f.phase||0);
@@ -12514,7 +12554,7 @@ function renderShopDetail(){
     `<div class="detail-info"><div class="dn">${dn}</div><div class="dd">${dd}`+
     `<br><b>Toque no cartão do item</b> para comprar ou aprimorar: `+
     `o pop-up de confirmação abre direto.`+
-    `<br>Versão 1.09-trem</div></div>`;
+    `<br>Versão 1.10-porto</div></div>`;
 }
 function focusGearBuyBtn(){
   /* 0.79: não há mais botão no detalhe; o foco volta ao cartão */
