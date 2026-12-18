@@ -1,7 +1,7 @@
 {
-    "notes": "Mapa Montanhas de Neve com som de pisando na neve escolhido pelo Gael: toca nos passos do jogador principal andando e correndo e tambem nos pes dos zumbis andando na neve, vindo da direcao deles. Treino de sons anuncia e toca os passos na neve. Ambiente de nevasca ainda pendente: o link enviado foi bloqueado no download, entao o ambiente atual foi mantido.",
-    "sha256": "c0d9a6a7dc40e1436ffe7099bdc75c01720ea7b28aca4a553e4042c144b8f201",
+    "notes": "Sons dos mapas escolhidos pelo Gael: no Trem os passos do jogador sao em tapete/carpete; no Casarao e na Igreja, em chao de madeira; no Porto e no Navio Abandonado fica de fundo o som de agua e barco aprovado por ele. Treino de sons anuncia e toca os tres sons novos. Passos de neve, floresta e asfalto continuam como estavam.",
+    "sha256": "54b1c3b344e21be9ec2305b1a2adade5ba1ad66ca5919fb54570e6bcf42be9f1",
     "url": "index.html",
-    "version": 77,
-    "versionName": "0.83-neve"
+    "version": 78,
+    "versionName": "0.84-sons-mapas"
 }
