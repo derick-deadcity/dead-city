@@ -882,8 +882,8 @@
   <div class="card">
     <h2 class="red">VOCÊ MORREU</h2>
     <p id="goInfo"></p>
-    <button class="btn primary" data-act="again" aria-label="Jogar de novo">↻ Jogar de novo</button>
-    <button class="btn" data-act="quit" aria-label="Voltar ao menu">Menu</button>
+    <button class="btn primary" data-act="again" aria-label="Tentar novamente. Começa a partida do começo.">↻ Tentar novamente</button>
+    <button class="btn" data-act="quit" aria-label="Voltar ao menu">Voltar ao menu</button>
   </div>
 </div>
 
@@ -891,8 +891,9 @@
   <div class="card">
     <h2>🏆 FASE VENCIDA!</h2>
     <p id="scInfo"></p>
-    <button class="btn primary" data-act="continue" aria-label="Continuar jogando ondas mais difíceis">▶ Continuar</button>
-    <button class="btn" data-act="quit" aria-label="Voltar ao menu">Menu</button>
+    <button class="btn primary" data-act="retry" id="scRetry" style="display:none" aria-label="Tentar novamente. Começa a partida do começo, no mesmo mapa.">↻ Tentar novamente</button>
+    <button class="btn primary" data-act="continue" id="scContinue" aria-label="Continuar jogando ondas mais difíceis">▶ Continuar</button>
+    <button class="btn" data-act="quit" aria-label="Voltar ao menu">Voltar ao menu</button>
   </div>
 </div>
 
@@ -5492,7 +5493,7 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 1.04-chaves`;
+    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 1.05-tentar`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -6315,7 +6316,17 @@ function saveRecord(){
   if(G.score>best.score){best={wave:G.wave,score:G.score};store.set("best",best);return true;}
   return false;
 }
+/* 1.05 (Mabolinho): tela final de mapa/morte sem Continuar
+   (bugava e ficava parado no mesmo lugar): Tentar novamente
+   começa a partida do começo no mesmo mapa, ou Voltar ao menu.
+   Continuar só na fase de ondas vencida, para a próxima fase. */
+function setEndButtons(retry){
+  const r=$("scRetry"),c=$("scContinue");
+  if(r)r.style.display=retry?"":"none";
+  if(c)c.style.display=retry?"none":"";
+}
 function stageClear(){
+  setEndButtons(false);
   AudioSys.stopZombieSteps();AudioSys.stopPlayerSteps();
   G.mode="stageclear";G.score+=500;
   const clearedStage=G.stage||1;
@@ -7013,7 +7024,7 @@ function gameOver(){
       "Você morreu no mapa "+mapDisplayName()+".",
       "🔑 Chaves: "+mk.keysFound+" de "+mk.keysNeeded+" — não desbloqueou.",
       "Você achou "+mk.keysFound+" de "+mk.keysNeeded+
-        (mk.keysNeeded>1?" chaves":" chave")+". Não desbloqueou o próximo mapa.");
+        (mk.keysNeeded>1?" chaves":" chave")+". Não desbloqueou o próximo mapa.",true);
     return;
   }
   G.mode="over";
@@ -7028,7 +7039,8 @@ function gameOver(){
   speakAlways("Você morreu na onda "+G.wave+". "+
     (lostLoot?"Você perdeu o saque: "+lostLoot+". ":"")+
     G.kills+" zumbis mortos. "+
-    G.score+" pontos."+(isRecord?" Novo recorde!":""),3);
+    G.score+" pontos."+(isRecord?" Novo recorde!":"")+
+    " Toque em Tentar novamente para começar do começo, ou volte ao menu.",3);
 }
 function toMenu(){
   const quitLoot=(G.mode==="game"||G.mode==="pause")&&!isTestRoom()?
@@ -10910,7 +10922,8 @@ function exitTestRoom(){
   toMenu();
   speakAlways("Sala de teste encerrada. Menu principal.",3);
 }
-function mapSummary(title,sayTitle,extraHtml,extraSay){
+function mapSummary(title,sayTitle,extraHtml,extraSay,failed){
+  setEndButtons(true); /* fim de mapa: Tentar novamente + menu, sem Continuar */
   clearGroundWeapon();
   AudioSys.stopPlayerSteps();
   AudioSys.forestAmbience(false);AudioSys.waterAmbience(false);
@@ -10929,7 +10942,9 @@ function mapSummary(title,sayTitle,extraHtml,extraSay){
     " zumbis mortos. "+G.score+" pontos. "+
     (G.lootResult?G.lootResult.say+" Total "+profile.coins+" moedas.":
       G.coinsEarned+" moedas ganhas. Total "+profile.coins+" moedas.")+
-    (isRecord?" Novo recorde!":""),3);
+    (isRecord?" Novo recorde!":"")+
+    (failed?" Toque em Tentar novamente para começar o mapa do começo, ou volte ao menu.":
+      " Toque em Tentar novamente para jogar o mapa de novo, ou volte ao menu."),3);
 }
 /* ponto bloqueado no mapa atual (mesma regra do movimento) */
 function mapPointBlocked(kind,x,z,floor){
@@ -11088,7 +11103,7 @@ function rescueFail(){
     "Tente de novo: pegue a chave da cela no interrogatório e corra "+
     "para a cela do fundo, do lado esquerdo.",
     "💔 <b>"+r.name+" morreu.</b> O Aeroporto <b>não desbloqueou</b>.",
-    "O Aeroporto não desbloqueou.");
+    "O Aeroporto não desbloqueou.",true);
 }
 function updateRescue(dt){
   const m=G.map;if(!m||m.kind!=="delegacia"||!m.rescue)return;
@@ -12472,7 +12487,7 @@ function renderShopDetail(){
     `<div class="detail-info"><div class="dn">${dn}</div><div class="dd">${dd}`+
     `<br><b>Toque no cartão do item</b> para comprar ou aprimorar: `+
     `o pop-up de confirmação abre direto.`+
-    `<br>Versão 1.04-chaves</div></div>`;
+    `<br>Versão 1.05-tentar</div></div>`;
 }
 function focusGearBuyBtn(){
   /* 0.79: não há mais botão no detalhe; o foco volta ao cartão */
@@ -14427,8 +14442,14 @@ function menuAction(act){
   else if(act==="knife-5")chooseKnife(5);
   else if(act==="knife-cancel")cancelKnife();
   else if(act==="resume")resumeGame();
-  else if(act==="again")startGame(G.gameMode,null,G.stage);
+  else if(act==="again"||act==="retry"){
+    /* Tentar novamente: partida do começo, mesmo mapa/fase */
+    if(G.gameMode==="mapa")startGame("mapa",G.lastMapKind||(G.map&&G.map.kind)||null,null);
+    else startGame(G.gameMode,null,G.stage);
+  }
   else if(act==="continue"){
+    if(G.gameMode==="mapa"){ /* nunca continuar parado no mapa */
+      startGame("mapa",G.lastMapKind||(G.map&&G.map.kind)||null,null);return;}
     if(G.gameMode==="fases"){startGame("fases",null,(G.stage||1)+1);return;}
     G.mode="game";G.gameMode="infinito";
     G.hp=clamp(G.hp+40,0,maxPlayerHp());
