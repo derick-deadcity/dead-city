@@ -1,7 +1,7 @@
 {
-  "version": 88,
-  "versionName": "0.94-shotgun-som",
+  "version": 90,
+  "versionName": "0.96-noiva-som",
   "url": "index.html",
-  "sha256": "9e21ba02af0017e324ce3675ebe506ce829a95c59986bf30dba61d5a5f965124",
-  "notes": "Som da shotgun aprovado pelo Gael (corte exato, byte a byte), substituindo o estrondo sintetizado provisorio, em binaural 3D como os outros tiros, e anunciado no treino de sons. Junto vai a 0.93: shotgun de presente para quem matar a noiva tres vezes, coletar as chaves, vencer a Igreja e desbloquear o proximo mapa; municao dela so depois de adquirir e loja com imagem limpa, preco embaixo e informacoes embaixo na tela."
+  "sha256": "816e300837846595488f49e5046f9756ca13f3a3c5617fc7b0d5dc0629d8a4e5",
+  "notes": "A noiva zumbi ganhou voz própria na Igreja."
 }
