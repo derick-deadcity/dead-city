@@ -1,7 +1,7 @@
 {
-    "notes": "Ajuste da BALESTRA: quanto mais aprimorar o DANO dela, mais ela acerta os golpes bons — a chance de flechada mínima cai de 10% para 2% e a de headshot sobe de 10% para 28% do nível 0 ao 5 (médio continua sendo a maioria: 80% até 70%). A voz avisa as novas chances ao aprimorar, e loja, Mochila e Como jogar mostram as chances atuais. Também entra tudo da 0.57: dano da flecha variando em mínimo/médio/headshot, balestra silenciosa por 40 mil moedas, 20 flechas no pente (+5 por nível de pente, até 45) e dardos só na loja, pack de 50 por 800 moedas.",
-    "sha256": "5cb16f820062f3ddccb977394a4ef2dec327c4c2eae126b78cd75d58620ddb7f",
+    "notes": "Correção da LANTERNA: se a lanterna já é sua (comprada na loja ou achada no mapa) e a bateria acabou, ao pegar uma bateria nova no mapa ela REACENDE SOZINHA na hora, com aviso na tela e voz \"Lanterna reacendeu!\". Vale para bateria escondida, drop raro e sala de treino. Quem ainda não tem lanterna continua guardando a carga para quando achar uma.",
+    "sha256": "2aaf7fada18cfb27c3fab45b193dab908f32b5afed45a24009714d13ae70db31",
     "url": "index.html",
-    "version": 52,
-    "versionName": "0.58-balestra-upgrade"
+    "version": 53,
+    "versionName": "0.59-lanterna"
 }
