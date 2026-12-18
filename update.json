@@ -1,7 +1,7 @@
 {
-  "version": 84,
-  "versionName": "0.90-noiva-misterio",
+  "version": 86,
+  "versionName": "0.92-binaural",
   "url": "index.html",
-  "sha256": "39e1faa18af3dca730de621bd9024d8b815b91c7c685cc2ffcebe7bb2b433c5e",
-  "notes": "Noiva zumbi misteriosa: 2.000 de vida em cada uma das tres aparicoes, cada vez num lugar sorteado da Igreja (terreo ou mezanino), longe do jogador e do lugar anterior, e a voz nao diz onde ela esta. Ela nao fica parada: persegue o jogador desde que aparece, inclusive entre terreo e mezanino, sem esperar ver ou ouvir. Igreja com 10 chaves, porque a noiva e a dificuldade do mapa, e sem cachorro zumbi (pesos redistribuidos entre grandao, corredor, cego e gritador). Facada pelas costas continua tirando muita vida sem matar de uma vez; Magnum continua matando com um tiro."
+  "sha256": "784550c30f2b1b7db2448760c46aa9c99c3d60d2f63f6fe39a4dd67a31cb2ee7",
+  "notes": "Sons aprovados pelo Gael: faca escondida chamando no mapa, bateria da lanterna chamando e lanterna escondida chamando, espacializados ate pegar. Audio binaural 3D em toda a partida do mapa (HRTF): zumbis, objetos, tiros, recarga, passos, ambientes e feedbacks posicionados em 3D para quem usa fone perceber a localizacao; voz de ajuda e menu/loja normais."
 }
