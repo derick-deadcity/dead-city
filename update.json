@@ -1,7 +1,7 @@
 {
-    "notes": "Correcao do pop-up da aba Aprimoramentos: ele abria no pointerup e o click sintetizado do mesmo toque caia no fundo do pop-up e fechava na hora. Agora delegacao de eventos na loja, trava contra o click sintetizado, retorno imediato ao tocar, pop-up sempre abre (mesmo sem moedas/pedacos, explicando) e Sim aplica e salva.",
-    "sha256": "a0b1d55707f1521840ecab412fd5188d3279c576f351eb9851e32fa742ee3429",
+    "notes": "Aprimorar so na loja, aba Aprimoramentos (Mochila so monta/equipa). Silenciador comprado vai para a Mochila e equipa/desequipa clicando na arma (botao Equipar silenciador, com tiros restantes). Quebrou apos 60 tiros: desequipa sozinho e volta quebrado para a mochila. Reparar na loja, aba Aprimoramentos, por 700; reparado volta desequipado para a mochila para equipar de novo na arma.",
+    "sha256": "ba94c4f104c3442d1d8f088dc5879d75f0baa75ef9f08962045af9b8909689e4",
     "url": "index.html",
-    "version": 74,
-    "versionName": "0.80-aprimoramentos"
+    "version": 75,
+    "versionName": "0.81-mochila-silenciador"
 }
