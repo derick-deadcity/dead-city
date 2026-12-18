@@ -1,7 +1,7 @@
 {
-  "version": 33,
-  "versionName": "0.39-terceira-pessoa",
+  "version": 38,
+  "versionName": "0.44-criar-personagem",
   "url": "index.html",
-  "sha256": "c3c23b3e375d7a7839becc5321eae1764820a38704d194028b3e2c9ee07af031",
-  "notes": "Câmera nos mapas escolhida na tela Personagem: primeira pessoa (padrão) ou terceira pessoa vendo o personagem inteiro com a skin, com colisão de câmera nas paredes e objetos. Fases continuam em primeira pessoa e a sala de teste é sempre em terceira pessoa."
+  "sha256": "04c755b0aaecd58c7c6d0793d2702d519cebea82b8ad3d3460389f3177dda244",
+  "notes": "Criação de personagem no primeiro acesso: antes do menu, a pessoa escolhe o sexo, a skin e escreve o nome do personagem, uma vez só. Depois essas opções somem do menu; no botão Personagem só fica o nome, a skin com o sexo escolhidos e a câmera primeira/terceira pessoa. Para trocar de personagem ou de gênero: resetar o jogo nas Configurações (começa do zero e cria de novo) ou comprar Novo personagem na loja por 5.000 moedas, cobradas de verdade com confirmação, mantendo progresso, mapas e equipamentos. Skin não se vende mais na loja. Quem já jogava mantém sexo e skin atuais e só escreve o nome uma vez. Junto vão a facada pelas costas com hit kill na cabeça, o menu com Modo de jogo e Artilharia (Loja e Mochila), os mapas Igreja (dois andares) e Estacionamento (só cachorros) e a escolha de mapa em quadradinhos com miniatura."
 }
