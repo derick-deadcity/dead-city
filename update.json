@@ -1,7 +1,7 @@
 {
-  "version": 44,
-  "versionName": "0.50-navio-noiva",
+  "version": 46,
+  "versionName": "0.52-roupas-imagens",
   "url": "index.html",
-  "sha256": "29b79882e4a0ab4d49742353bbe049f98e8307554d0e8d3c79077d8acd6bcbe8",
-  "notes": "Pacote grande: upgrade de mochila (15 mil cada, +1 espaço, até 6 itens); metralhadora com rajada (toque curto gasta 3 balas, segurar dá rajada longa); roupas vestidas no personagem (Sobrevivente, Militar e Motoqueiro na skin escolhida); cada roupa aumenta a vida máxima (Sobrevivente +8, Militar +16, Motoqueiro +28, e upar as peças soma mais); característica por sexo (homem resistência: +10 de vida e 12% menos dano; mulher velocidade e agilidade: anda 12% e gira 18% mais rápido); fase 1 nova no Casarão, rua vira fase 2 e as fases seguintes empurram a dificuldade, sem apagar progresso; noiva zumbi chefona da Igreja; e cinco mapas novos no fim da cadeia: Porto (16 chaves), Navio Abandonado (17), Cidade Grande (18), Delegacia (19, com missão de salvar o sobrevivente preso na cela) e Aeroporto (20, o último)."
+  "sha256": "0f0cd47bab90f10758c425ac6aaff0189bbf10af06a69a843609b0d83706a305",
+  "notes": "As roupas agora mostram a imagem do personagem com a roupa escolhida: Sobrevivente (roupa preta), Motoqueiro e Militar, homem e mulher, nos cartões da loja e da Mochila, na tela Personagem e no retrato da vida durante a partida. Vale para a skin das fotos; a skin Clássica continua desenhada como antes. Também inclui a correção da fase 1 ser o Casarão para todo mundo."
 }
