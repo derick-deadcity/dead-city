@@ -1,7 +1,7 @@
 {
-  "version": 86,
-  "versionName": "0.92-binaural",
+  "version": 88,
+  "versionName": "0.94-shotgun-som",
   "url": "index.html",
-  "sha256": "784550c30f2b1b7db2448760c46aa9c99c3d60d2f63f6fe39a4dd67a31cb2ee7",
-  "notes": "Sons aprovados pelo Gael: faca escondida chamando no mapa, bateria da lanterna chamando e lanterna escondida chamando, espacializados ate pegar. Audio binaural 3D em toda a partida do mapa (HRTF): zumbis, objetos, tiros, recarga, passos, ambientes e feedbacks posicionados em 3D para quem usa fone perceber a localizacao; voz de ajuda e menu/loja normais."
+  "sha256": "9e21ba02af0017e324ce3675ebe506ce829a95c59986bf30dba61d5a5f965124",
+  "notes": "Som da shotgun aprovado pelo Gael (corte exato, byte a byte), substituindo o estrondo sintetizado provisorio, em binaural 3D como os outros tiros, e anunciado no treino de sons. Junto vai a 0.93: shotgun de presente para quem matar a noiva tres vezes, coletar as chaves, vencer a Igreja e desbloquear o proximo mapa; municao dela so depois de adquirir e loja com imagem limpa, preco embaixo e informacoes embaixo na tela."
 }
