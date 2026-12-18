@@ -448,7 +448,7 @@
   #difficulty .diff-opt small{display:block;font-size:2.3vh;font-weight:700;opacity:.88;margin-top:.4vh;line-height:1.3}
   #difficulty .diff-sub{margin-top:1.6vh;padding-top:1.6vh;border-top:2px solid rgba(255,210,31,.35)}
   #create .char-sub,#difficulty .char-sub{font-size:2.5vh;color:#9fb0ca;line-height:1.35;margin-bottom:1.8vh}
-  #create .char-grid{grid-template-columns:repeat(4,1fr);height:34vh}
+  #create .char-grid{grid-template-columns:minmax(0,360px);justify-content:center;height:34vh}
   #create .name-row{display:flex;align-items:center;gap:1.2vw;margin:2vh 0 1vh}
   #create .name-row label{font-size:3vh;font-weight:800;flex:none}
   #createName{flex:1;min-width:0;font-size:3.4vh;font-weight:800;font-family:inherit;
@@ -472,7 +472,7 @@
     #create .char-sub,#create .locked-note,#difficulty .char-sub{font-size:1.9vh}
     #difficulty .diff-opt{font-size:2.7vh}
     #difficulty .diff-opt small{font-size:1.9vh}
-    #create .char-grid{grid-template-columns:repeat(2,1fr);height:auto}
+    #create .char-grid{grid-template-columns:minmax(0,320px);justify-content:center;height:42vh}
     #createName{font-size:2.6vh}
     .char-hero .pname{font-size:3.4vh}
     .char-hero .pskin{font-size:2.2vh}
@@ -594,7 +594,7 @@
   <div class="right" id="menuBtns">
     <button class="btn primary" data-act="modes" aria-label="Modo de jogo. Escolha como jogar: modo de ondas, com fases e ondas sem fim; modo de mapa, com a missão das chaves e todos os mapas para desbloquear; sala de treino, para testar os comandos sem perigo; e treino de sons.">🎮 Modo de jogo<small>Ondas • mapas • sala de treino</small></button>
     <button class="btn" data-act="artilharia" aria-label="Artilharia. Seus equipamentos: a Loja, para comprar armas, peças e extras; e a Mochila, com as coisas que você tem, para montar o trio de armas e equipar roupas e silenciador. Aprimorar é na loja, aba Aprimoramentos.">🔫 Artilharia<small>Loja • mochila</small></button>
-    <button class="btn" data-act="character" aria-label="Personagem. Veja seu personagem: nome, skin e sexo escolhidos na criação, a roupa que ele está vestindo, e a opção de câmera primeira ou terceira pessoa nos mapas.">🧑 Personagem<small>Seu personagem • câmera</small></button>
+    <button class="btn" data-act="character" aria-label="Personagem. Veja seu personagem: nome e sexo escolhidos na criação, a roupa que ele está vestindo, e a opção de câmera primeira ou terceira pessoa nos mapas.">🧑 Personagem<small>Seu personagem • câmera</small></button>
     <button class="btn" data-act="howto" aria-label="Como jogar. Controles e dicas.">❓ Como jogar<small>Controles e dicas</small></button>
     <button class="btn" data-act="settings" aria-label="Configurações. Voz de ajuda, música do menu, vibração, velocidade da fala e resetar tudo.">⚙️ Configurações<small>Voz de ajuda • vibração • fala • reset</small></button>
   </div>
@@ -698,17 +698,17 @@
       <li>🎒 <b>Morreu, perdeu o saque:</b> moedas e <b>pedaços de roupa</b> pegos na partida ficam no <b>saque</b> e <b>só são seus de verdade</b> se você <b>sobreviver o tempo todo do mapa</b> ou <b>passar de fase</b>. Nas <b>ondas infinitas</b>, o saque é depositado <b>a cada onda vencida</b>. <b>Se morrer, perde tudo que pegou naquela partida</b> — o que você já tinha antes continua seu.</li>
       <li>🎁 <b>Drops no mapa:</b> zumbi morto pode deixar <b>munição por tipo</b> (bala de rifle <b>20%</b>, pistola <b>15%</b>, metralhadora <b>15%</b>, Magnum <b>6%</b>, flecha <b>1%</b> com 10 flechas), <b>vida</b>, <b>moedas</b>, <b>pedaço de roupa</b> ou um <b>baú</b> raro, e o baú sorteia o mesmo tipo de munição, em quantidade maior. Cada um tem som chamando e a voz fala o lado. Vida, moedas e pedaços pega <b>passando por cima</b>. O <b>baú</b> também pega <b>passando por cima</b>. No mapa, os <b>zumbis ficam parados</b> espalhados pela rua e <b>só atacam se você esbarrar neles</b> — ouça o sonar e a voz para achar cada um.</li>
       <li>⬆ <b>Aprimorar é só na loja, aba Aprimoramentos:</b> <b>arma aprimora um aprimoramento só, até 5 vezes, custando só moedas</b> (500, 1.000, 1.500, 2.000 e 2.500) — <b>sem pedaços de arma</b>, eles saíram do jogo e não dropam mais em modo nenhum. Cada vez melhora <b>tudo junto</b>: <b>dano</b> (comum <b>+3%</b>, média <b>+5%</b>, rara <b>+10%</b> por nível, sobre o dano base), <b>pente maior</b> (rifle +1, pistola +3, metralhadora +8, balestra +5 flechas por nível), <b>cadência mais rápida</b> (atira mais rápido) e <b>recarga mais rápida</b> (troca o pente mais rápido). A <b>Magnum</b> melhora só recarga e cadência: o dano já mata zumbi comum com um tiro (chefão em no máximo 10 tiros) e o tambor é sempre de 6. <b>Peça de roupa</b> continua aprimorando com pedaços de roupa + moedas, e a <b>faca</b> sobe <b>+1% de dano</b> e <b>+6 golpes</b> de resistência por nível. Toque no cartão do item e confirme no pop-up Sim ou Não.</li>
-      <li>👕 <b>Roupa vestida no personagem:</b> <b>Sobrevivente</b> (grátis, equilibrada), <b>Militar</b> (700 moedas: colete e capacete, aguenta mais dano e anda mais devagar) e <b>Motoqueiro</b> (700 moedas: jaqueta de couro, anda e recarrega mais rápido e aguenta menos dano) são <b>roupas de verdade</b>, vestidas na <b>skin</b> que você escolheu na criação — aparecem no <b>corpo do personagem</b> em terceira pessoa e na sala de treino. Compre na <b>loja, aba Roupas</b>, e <b>vista ou troque na Mochila</b>, aba Roupas e peças. As <b>peças</b> de cada roupa (colete, capacete, jaqueta...) só funcionam <b>vestindo aquela roupa</b>; botas, luvas e joelheira servem com qualquer roupa.</li>
+      <li>👕 <b>Roupa vestida no personagem:</b> <b>Sobrevivente</b> (grátis, equilibrada), <b>Militar</b> (700 moedas: colete e capacete, aguenta mais dano e anda mais devagar) e <b>Motoqueiro</b> (700 moedas: jaqueta de couro, anda e recarrega mais rápido e aguenta menos dano) são <b>roupas de verdade</b>, vestidas no <b>personagem das fotos</b> — aparecem no <b>corpo do personagem</b> em terceira pessoa e na sala de treino. Compre na <b>loja, aba Roupas</b>, e <b>vista ou troque na Mochila</b>, aba Roupas e peças. As <b>peças</b> de cada roupa (colete, capacete, jaqueta...) só funcionam <b>vestindo aquela roupa</b>; botas, luvas e joelheira servem com qualquer roupa.</li>
       <li>🎒 <b>Loja compra, Mochila monta:</b> dentro da <b>🔫 Artilharia</b>, na <b>🛒 Loja</b> você só <b>compra</b> armas, roupas, peças e extras. Na <b>🎒 Mochila</b> ficam as <b>coisas que você tem</b>: lá você <b>monta o trio de armas</b> (um rifle, uma metralhadora e uma pistola), <b>veste a roupa</b>, <b>equipa ou guarda as peças</b>, vê seus <b>pedaços</b> e <b>equipa o silenciador</b> na arma. <b>Aprimorar não é na Mochila</b>: é só na loja, aba Aprimoramentos. Jogador novo começa com <b>1.000 moedas</b>; em <b>Configurações</b> dá para <b>resetar tudo</b> e recomeçar do início.</li>
       <li>🔫 <b>Artilharia:</b> no menu, o botão <b>🔫 Artilharia</b> junta seus equipamentos: a <b>🛒 Loja</b>, para <b>comprar</b> armas, roupas, peças e extras, e a <b>🎒 Mochila</b>, com as <b>coisas que você tem</b>, para <b>montar</b> o trio, vestir roupas e equipar o silenciador. Aprimorar é na Loja, aba Aprimoramentos.</li>
-      <li>🛒 <b>Loja, dentro da Artilharia, só para comprar:</b> cartões grandes e espaçados, com letra maior, organizados em categorias: <b>ARMAS</b> (todas as armas da mais comum para a mais rara — <b>comum verde, média marrom, rara roxa e especial azul</b> — mais a munição, a faca, a lanterna e os silenciadores), <b>ROUPA</b> (roupas e peças) e <b>APRIMORAMENTOS</b> (dá para aprimorar tudo por essa aba: mochila, lanterna, faca, armas e peças — mas <b>arma e peça só aprimora se você tiver ela na mochila</b>; se ainda não tiver, o cartão leva você para comprar primeiro na categoria <b>Armas</b> ou <b>Roupa</b>) e suas moedas no canto. Toque num cartão e o <b>pop-up abre direto na tela</b> (sem botão lá embaixo): item com escolha, como qual parte da arma aprimorar ou silenciador comum/premium, mostra as <b>opções no próprio pop-up</b> e depois pede a confirmação; com o leitor do seu celular, deslize pra ouvir e toque duas vezes pra escolher. O pop-up mostra o nome do item e o preço, perguntando <b>“Você tem certeza que quer comprar?”</b> — toque em <b>✅ Sim, comprar</b> para confirmar ou em <b>❌ Não</b> para voltar sem gastar nada. São 2 rifles, 2 metralhadoras e 3 pistolas, peças <b>específicas</b> de cada roupa e <b>universais</b> (botas, luvas, joelheira), silenciadores, faca e lanterna — <b>tudo liberado pra testar</b> com preço aparecendo. Skin não se compra: o personagem é escolhido <b>uma vez só</b>, na criação. Para trocar de personagem, só <b>resetando o jogo</b> nas Configurações e começando do início. Comprou, o item vai para a sua <b>🎒 Mochila</b>: <b>clicou em cima da arma, abre um pop-upzinho de opções</b> — <b>ir para a loja para upar ela</b>, <b>colocar ou tirar o silenciador</b> e <b>montar o trio</b> (só 3 armas, uma de cada alcance). Embaixo da tela fica só a <b>descrição da arma</b>, com nível e características, <b>sem botão nenhum</b>. <b>Aprimorar</b> é na loja, categoria <b>APRIMORAMENTOS</b>. O carrossel é <b>infinito</b> em todos os modos: deslizando pra qualquer lado sempre tem arma, do rifle chega na pistola e da pistola volta.</li>
+      <li>🛒 <b>Loja, dentro da Artilharia, só para comprar:</b> cartões grandes e espaçados, com letra maior, organizados em categorias: <b>ARMAS</b> (todas as armas da mais comum para a mais rara — <b>comum verde, média marrom, rara roxa e especial azul</b> — mais a munição, a faca, a lanterna e os silenciadores), <b>ROUPA</b> (roupas e peças) e <b>APRIMORAMENTOS</b> (dá para aprimorar tudo por essa aba: mochila, lanterna, faca, armas e peças — mas <b>arma e peça só aprimora se você tiver ela na mochila</b>; se ainda não tiver, o cartão leva você para comprar primeiro na categoria <b>Armas</b> ou <b>Roupa</b>) e suas moedas no canto. Toque num cartão e o <b>pop-up abre direto na tela</b> (sem botão lá embaixo): item com escolha, como qual parte da arma aprimorar ou silenciador comum/premium, mostra as <b>opções no próprio pop-up</b> e depois pede a confirmação; com o leitor do seu celular, deslize pra ouvir e toque duas vezes pra escolher. O pop-up mostra o nome do item e o preço, perguntando <b>“Você tem certeza que quer comprar?”</b> — toque em <b>✅ Sim, comprar</b> para confirmar ou em <b>❌ Não</b> para voltar sem gastar nada. São 2 rifles, 2 metralhadoras e 3 pistolas, peças <b>específicas</b> de cada roupa e <b>universais</b> (botas, luvas, joelheira), silenciadores, faca e lanterna — <b>tudo liberado pra testar</b> com preço aparecendo. O personagem é o <b>das fotos</b> (mulher de preto ou homem de óculos, conforme o sexo) e é criado <b>uma vez só</b>. Para trocar de personagem, só <b>resetando o jogo</b> nas Configurações e começando do início. Comprou, o item vai para a sua <b>🎒 Mochila</b>: <b>clicou em cima da arma, abre um pop-upzinho de opções</b> — <b>ir para a loja para upar ela</b>, <b>colocar ou tirar o silenciador</b> e <b>montar o trio</b> (só 3 armas, uma de cada alcance). Embaixo da tela fica só a <b>descrição da arma</b>, com nível e características, <b>sem botão nenhum</b>. <b>Aprimorar</b> é na loja, categoria <b>APRIMORAMENTOS</b>. O carrossel é <b>infinito</b> em todos os modos: deslizando pra qualquer lado sempre tem arma, do rifle chega na pistola e da pistola volta.</li>
       <li>🎒 <b>Upgrade de mochila (loja, aba EXTRAS, 5 mil moedas cada):</b> cada upgrade dá <b>+1 espaço na mochila</b>, para carregar <b>um item a mais</b> — 4, 5, até <b>6 itens</b> no máximo (3 upgrades). Monte as armas dos <b>espaços extras</b> na <b>🎒 Mochila, aba Armas</b>, onde dá para ver os <b>espaços usados e o total</b>. Com <b>espaço sobrando</b>, a <b>faca escondida do mapa</b> entra direto, <b>sem precisar trocar por uma arma</b>; mochila cheia, continua a troca de sempre, com a arma ficando no chão para buscar depois.</li>
       <li>🔊 <b>Sons que guiam:</b> nos mapas, a <b>chave que está no mapa</b> (uma de cada vez) faz som de <b>chaves penduradas balançando</b> — siga o som, ele fica <b>mais alto ao aproximar</b>. O <b>baú</b> fica <b>balançando com som de saquinho de moedas</b> até você abrir, e pegar <b>moedas</b> toca o saquinho. Na <b>loja</b>, comprar toca o <b>som de compra</b>; sem moedas ou pedaços para comprar/aprimorar, toca o <b>som de sem dinheiro</b>. E quando a <b>mira fica vermelha</b>, com zumbi na mira, o celular <b>vibra leve</b> (e repete de leve a cada segundo) — dá para <b>desligar a vibração nas Configurações</b>. <b>Pedaço de arma e peça de roupa</b> ficaram <b>mais raros</b> nos drops.</li>
       <li>🎵 <b>Gemidos pra dar medo e música tensa</b> durante o jogo: a música acelera com zumbi perto e pesa com a vida baixa, sempre abaixando quando a voz fala, pra não cobrir voz nem sonar.</li>
       <li>🎮 <b>Modo de jogo:</b> no menu, o botão <b>🎮 Modo de jogo</b> junta tudo que é jogar: <b>🌊 Modo de ondas</b> (fases de 5 ondas e ondas sem fim), <b>🗺️ Modo de mapa</b> (todos os mapas da missão das chaves, para desbloquear e jogar), <b>🧪 Sala de treino</b> e <b>🎧 Treino de sons</b>.</li>
       <li>🧪 <b>Sala de treino:</b> em <b>🎮 Modo de jogo</b> (e também no botão <b>▶ Testar personagem</b> da tela <b>Personagem</b>), abre uma <b>sala vazia e segura</b> (sem zumbis, sem tempo, sem gastar munição, faca nem bateria) com um <b>alvo</b> para testar <b>avançar, voltar, girar, giro de 180°, chamar, gritar, atirar, facada, recarregar, trocar de arma, lanterna e pegar bateria</b>. Você já começa <b>com a lanterna ligada</b> e há <b>baterias espalhadas</b> na sala: passe por cima para aprender a recarregar. A voz confirma cada comando testado e a lista na tela ganha <b>✓</b>. Depois é só apertar <b>Voltar ao menu</b>.</li>
       <li>📷 <b>Câmera nos mapas:</b> na tela <b>Personagem</b> dá para escolher <b>primeira pessoa</b> (pelos olhos do personagem, o padrão) ou <b>terceira pessoa</b> (câmera atrás, vendo o personagem inteiro com a roupa vestida). Vale nos <b>mapas de exploração</b>; nas fases continua em primeira pessoa e a sala de treino é sempre em terceira pessoa. Os comandos, a voz de ajuda e o sonar não mudam.</li>
-      <li>🧑 <b>Criação de personagem (uma vez só):</b> no <b>primeiro acesso</b> ao jogo, antes do menu, você escolhe o <b>sexo</b> (homem ou mulher), a <b>skin</b> e <b>escreve o nome</b> do personagem. Confirmou, <b>não troca mais</b>: essas opções somem do menu. No botão <b>Personagem</b> aparece o <b>nome</b>, a <b>skin com o sexo</b> escolhidos, a <b>roupa vestida</b> e a <b>câmera</b> (primeira ou terceira pessoa). A <b>roupa</b> não é definitiva: troca na <b>Mochila</b>. Depois de criar, você escolhe a <b>dificuldade uma vez só</b>: <b>fácil, médio, difícil</b> ou <b>acessível</b> (fácil, médio e difícil dentro dela, com menos zumbis e mais lentos, no máximo 5 vivos e 6 com um chefão). A <b>voz de ajuda</b> fica ativa na partida em <b>todos os modos</b>; quem não quiser desativa nas Configurações. Para trocar de personagem, de gênero ou de dificuldade, só <b>resetando o jogo</b> nas Configurações: começa do zero e cria um personagem novo, com sexo, nome e skin. Em <b>Configurações</b>: <b>voz de ajuda</b> liga/desliga (a voz que avisa os lados dentro do jogo) e <b>velocidade da fala</b>. Os menus quem lê é o <b>leitor de tela do seu celular</b>, se estiver ligado.</li>
+      <li>🧑 <b>Criação de personagem (uma vez só):</b> no <b>primeiro acesso</b> ao jogo, antes do menu, você escolhe o <b>sexo</b> (homem ou mulher) e <b>escreve o nome</b> do personagem — o personagem é o <b>das fotos</b>: mulher de preto ou homem de óculos. Confirmou, <b>não troca mais</b>: essas opções somem do menu. No botão <b>Personagem</b> aparece o <b>nome</b>, o <b>personagem com o sexo</b> escolhido, a <b>roupa vestida</b> e a <b>câmera</b> (primeira ou terceira pessoa). A <b>roupa</b> não é definitiva: troca na <b>Mochila</b>. Depois de criar, você escolhe a <b>dificuldade uma vez só</b>: <b>fácil, médio, difícil</b> ou <b>acessível</b> (fácil, médio e difícil dentro dela, com menos zumbis e mais lentos, no máximo 5 vivos e 6 com um chefão). A <b>voz de ajuda</b> fica ativa na partida em <b>todos os modos</b>; quem não quiser desativa nas Configurações. Para trocar de personagem, de gênero ou de dificuldade, só <b>resetando o jogo</b> nas Configurações: começa do zero e cria um personagem novo, com sexo e nome. Em <b>Configurações</b>: <b>voz de ajuda</b> liga/desliga (a voz que avisa os lados dentro do jogo) e <b>velocidade da fala</b>. Os menus quem lê é o <b>leitor de tela do seu celular</b>, se estiver ligado.</li>
     </ul>
     <button class="btn primary" data-act="back" aria-label="Voltar ao menu">Voltar</button>
   </div>
@@ -757,7 +757,7 @@
         <div class="pdesc" id="charDesc"></div>
       </div>
     </div>
-    <p class="char-sub">A <b>skin</b> é escolhida <b>uma vez só</b>, na criação — para trocar de personagem ou de gênero, só <b>resetando o jogo</b>. A <b>roupa</b> (Sobrevivente, Militar ou Motoqueiro) você compra na <b>loja, aba Roupas</b>, e <b>veste ou troca na Mochila</b>, no corpo do personagem.</p>
+    <p class="char-sub">O <b>personagem das fotos</b> é criado <b>uma vez só</b> — para trocar de personagem ou de gênero, só <b>resetando o jogo</b>. A <b>roupa</b> (Sobrevivente, Militar ou Motoqueiro) você compra na <b>loja, aba Roupas</b>, e <b>veste ou troca na Mochila</b>, no corpo do personagem.</p>
     <p class="char-sub" id="charDifficulty"></p>
     <p class="char-sub cam-sub">📷 <b>Câmera nos mapas:</b> jogue <b>pelos olhos</b> do personagem ou <b>vendo ele inteiro</b>, com a câmera atrás. Vale só nos mapas de exploração; nas fases continua em primeira pessoa e a sala de treino é sempre em terceira pessoa.</p>
     <div class="gender-row cam-row" role="group" aria-label="Câmera nos mapas: primeira pessoa ou terceira pessoa">
@@ -772,14 +772,14 @@
 <div id="create" class="screen">
   <div class="card">
     <h2 id="createTitle">🧑 Crie seu personagem</h2>
-    <p class="char-sub" id="createSub">Escolha o <b>sexo</b>, a <b>skin</b> e escreva o <b>nome</b> do personagem. Pense bem: a escolha é <b>uma vez só</b> e depois não dá para trocar no menu.</p>
+    <p class="char-sub" id="createSub">Escolha o <b>sexo</b> e escreva o <b>nome</b> do personagem das fotos. Pense bem: a escolha é <b>uma vez só</b> e depois não dá para trocar no menu.</p>
     <p class="locked-note" id="createLocked" style="display:none"></p>
     <div id="createChoices">
       <div class="gender-row" role="group" aria-label="Sexo do personagem: mulher ou homem">
         <button class="btn gender-opt" id="createMulherBtn" aria-pressed="true">👩 Mulher<small id="createMulherSub"></small></button>
         <button class="btn gender-opt" id="createHomemBtn" aria-pressed="false">👨 Homem<small id="createHomemSub"></small></button>
       </div>
-      <div class="char-grid" id="createGrid" role="group" aria-label="Escolher a skin do personagem"></div>
+      <div class="char-grid" id="createGrid" role="group" aria-label="Seu personagem das fotos"></div>
     </div>
     <div class="name-row">
       <label for="createName">Nome:</label>
@@ -843,7 +843,7 @@
     </div>
     <div class="setrow">
       <div class="info"><div class="name">🗑️ Resetar tudo</div>
-        <div class="desc">Recomeçar o jogo do início, como jogador novo: apaga progresso, moedas, roupas e armas compradas, pedaços, níveis e desbloqueios de mapa. Você recomeça com <b>1.000 moedas</b>, <b>cria um personagem novo</b> (sexo, skin e nome) e <b>escolhe a dificuldade de novo</b> — é o único jeito de mudar a dificuldade. Não tem volta.</div></div>
+        <div class="desc">Recomeçar o jogo do início, como jogador novo: apaga progresso, moedas, roupas e armas compradas, pedaços, níveis e desbloqueios de mapa. Você recomeça com <b>1.000 moedas</b>, <b>cria um personagem novo</b> (sexo e nome) e <b>escolhe a dificuldade de novo</b> — é o único jeito de mudar a dificuldade. Não tem volta.</div></div>
       <button class="btn toggle danger-btn" data-act="reset-all" id="resetBtn" aria-label="Resetar tudo e recomeçar o jogo do início. Apaga progresso, moedas, roupas e armas compradas, pedaços, níveis e desbloqueios de mapa. Pede confirmação antes de apagar.">Resetar tudo</button>
     </div>
     <div class="reset-confirm" id="resetConfirm" role="group" aria-label="Confirmar reset do jogo">
@@ -925,7 +925,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 "use strict";
-/* ================= Dead City — 1.06-loja ================= */
+/* ================= Dead City — 1.07-skin ================= */
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a,b)=>a+Math.random()*(b-a);
@@ -952,7 +952,7 @@ let best=store.get("best",{wave:0,score:0});
    perfil já salvo mantém as moedas que tem */
 const PROFILE_DEFAULT={coins:1000,loadout:{rifle:"rifle",mg:"mg",pistol:"pistol"},
   bagUpgrades:0,extraLoadout:[], /* upgrade de mochila (0.47): +1 espaço cada */
-  outfit:"sobrevivente",skin:"classica",clothing:"sobrevivente",gender:"mulher",name:"",charCreated:false,pendingCreate:false,camera:"primeira",upgrades:{},dropUpgrades:{},pieces:{},owned:{},
+  outfit:"sobrevivente",skin:"sobreviventes",clothing:"sobrevivente",gender:"mulher",name:"",charCreated:false,pendingCreate:false,camera:"primeira",upgrades:{},dropUpgrades:{},pieces:{},owned:{},
   pieceEquipped:{},
   weaponParts:{},clothParts:{},
   silencers:{},darts:0,shotgunShells:0,knives:0,knifeWear:12,flashlight:false,flashBattery:100,flashUpgrade:0,knifeUpgrade:0, /* 0.61: aprimoramentos da lanterna e da faca */menuMusic:true,tutorialSeen:false,difficulty:null,difficultyRechoose99:false};
@@ -973,7 +973,7 @@ if(!profile.weaponPartsConverted){
 if(profile.gender!=="homem")profile.gender="mulher"; /* sexo escolhido na criação (0.44) */
 profile.name=typeof profile.name==="string"?profile.name.trim().slice(0,16):"";
 profile.charCreated=!!profile.charCreated;
-profile.createFull=!!profile.createFull; /* já escolheu sexo+skin+nome (0.45) */
+profile.createFull=!!profile.createFull; /* já escolheu sexo+nome (0.45) */
 if(profile.camera!=="terceira")profile.camera="primeira"; /* câmera nos mapas (0.39): padrão 1ª pessoa */
 profile.silencers=profile.silencers||{};
 delete profile.silencers.magnum; /* 0.46: Magnum é revólver, NÃO aceita silenciador */
@@ -983,14 +983,15 @@ Object.keys(profile.silencers).forEach(k=>{const sl=profile.silencers[k];
 profile.darts=Math.max(0,profile.darts|0); /* dardos da balestra: loja e drop raro (0.91) */
 profile.shotgunShells=Math.max(0,profile.shotgunShells|0); /* 0.93: balas da shotgun (presente da noiva) */
 profile.bagUpgrades=clamp(profile.bagUpgrades|0,0,3); /* 0.47: teto +3 espaços */
-/* ROUPA VESTIDA NA SKIN (0.49, pedido do Gael): a skin é o rosto/corpo
-   escolhido na criação (Clássica ou a das fotos) e Sobrevivente,
-   Militar e Motoqueiro são ROUPAS vestidas no personagem. Migração:
-   quem tinha a "skin" militar/motoqueiro/sobrevivente passa a vestir
-   essa roupa na skin clássica; quem tinha a das fotos mantém a skin
-   e começa vestindo a roupa Sobrevivente. Nada comprado se perde. */
-if(profile.skin!=="sobreviventes"&&profile.skin!=="classica")
-  profile.skin=profile.outfit==="sobreviventes"?"sobreviventes":"classica";
+/* PERSONAGEM DAS FOTOS (1.07, pedido do Mabolinho): a skin
+   antiga (bonequinho quadradinho) foi apagada. Fica só o
+   personagem das fotos que ele mandou — mulher de preto ou homem
+   de óculos, conforme o sexo — vestindo Sobrevivente, Militar ou
+   Motoqueiro. Migração: quem estava com a antiga (ou qualquer
+   skin antiga) passa para a das fotos sem perder progresso,
+   moedas, mapas nem roupas compradas. */
+const skinMig107=profile.skin!=="sobreviventes";
+profile.skin="sobreviventes";
 if(["sobrevivente","militar","motoqueiro"].indexOf(profile.clothing)<0)
   profile.clothing=["sobrevivente","militar","motoqueiro"]
     .indexOf(profile.outfit)>=0?profile.outfit:"sobrevivente";
@@ -1005,6 +1006,7 @@ profile.flashlight=!!profile.flashlight;
 profile.flashBattery=clamp(profile.flashBattery==null?100:profile.flashBattery,0,100);
 profile.menuMusic=profile.menuMusic!==false; /* música do menu liga/desliga */
 function saveProfile(){store.set("profile",profile);}
+if(skinMig107&&rawProfile)saveProfile(); /* 1.07: grava a troca para a skin das fotos */
 /* missão das chaves: progresso de desbloqueio dos mapas (save próprio) */
 let mapUnlock=Object.assign({rua:false,floresta:false,supermercado:false,hospital:false,
   fabrica:false,escola:false,shopping:false,parque:false,praca:false,
@@ -1024,8 +1026,8 @@ if(!mapUnlock.mapMig55){
   if(jaJogava)mapUnlock.rua=true;
   mapUnlock.mapMig55=true;saveMapUnlock();
 }
-/* criação de personagem (0.44/0.45): quem ainda não escolheu sexo,
-   skin e nome vê a criação COMPLETA uma vez, mesmo já tendo progresso
+/* criação de personagem (0.44/0.45): quem ainda não escolheu sexo
+   e nome vê a criação COMPLETA uma vez, mesmo já tendo progresso
    (o Gael só tinha escrito o nome na 0.44). Nada do progresso, moedas
    ou mapas é apagado. Depois de criar, trava: só resetando. */
 function needsCreation(){return !profile.createFull;}
@@ -4254,7 +4256,7 @@ const skinHandMat=new THREE.MeshStandardMaterial({color:0x9c7a5c,roughness:0.85}
 function applyOutfitHands(){
   const fem=profile.gender==="mulher";
   const pal={sobrevivente:0x5a5a3e,militar:0x445c33,motoqueiro:0x1d1d24};
-  const skinTone=profile.skin==="sobreviventes"?(fem?0xa9744f:0xb98a68):0x9c7a5c;
+  const skinTone=fem?0xa9744f:0xb98a68; /* pele do personagem das fotos */
   const c=[pal[profile.clothing]||pal.sobrevivente,skinTone];
   gloveMat.color.setHex(c[0]);skinHandMat.color.setHex(c[1]);
 }
@@ -4555,7 +4557,7 @@ function buildPlayerModel(){
   const fem=profile.gender==="mulher",key=profile.clothing,skinKey=profile.skin;
   playerModelKey=profile.gender+"|"+skinKey+"|"+key;
   const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.9});
-  const skinC=(skinKey==="sobreviventes")?(fem?0xa9744f:0xb98a68):0xc98d64;
+  const skinC=fem?0xa9744f:0xb98a68; /* pele do personagem das fotos */
   const pal={sobrevivente:{top:0x6b5a3e,pants:0x4a4238,boot:0x2c241c,acc:0xb33a2e},
     militar:{top:0x445c33,pants:0x4c5c38,boot:0x22281c,acc:0x2e4023},
     motoqueiro:{top:0x1d1d24,pants:0x2c3a55,boot:0x141419,acc:0xc22e2e},
@@ -4581,13 +4583,13 @@ function buildPlayerModel(){
   if(key==="sobrevivente")B(0.34,0.14,0.34,mat(pal.acc),0,1.52,0); /* lenço */
   /* mochila nas costas (+Z): marrom / cinza na skin nova masculina */
   if(key==="sobrevivente"){ /* mochila da roupa Sobrevivente */
-    const bpC=(skinKey==="sobreviventes"&&!fem)?0x6b7280:0x7a4a2a;
+    const bpC=!fem?0x6b7280:0x7a4a2a; /* mochila cinza do homem das fotos */
     B(0.44,0.58,0.24,mat(bpC),0,1.2,0.28);
-    B(0.34,0.24,0.06,mat((skinKey==="sobreviventes"&&!fem)?0x565d68:0x96603a),0,1.05,0.42);
+    B(0.34,0.24,0.06,mat(!fem?0x565d68:0x96603a),0,1.05,0.42);
     B(0.09,0.5,0.03,mat(bpC),-0.17,1.22,-0.16);        /* alças */
     B(0.09,0.5,0.03,mat(bpC),0.17,1.22,-0.16);
   }
-  if(skinKey==="sobreviventes"&&fem&&key==="sobrevivente"){ /* colar + coração + tatuagem (só com o peito à mostra) */
+  if(fem&&key==="sobrevivente"){ /* colar + coração + tatuagem (só com o peito à mostra) */
     const heart=S(0.055,mat(0xd8a83c),0,1.38,-0.18);heart.scale.set(1,1.15,0.45);
     B(0.02,0.16,0.01,mat(0x0a0a0a),-0.07,1.47,-0.16).rotation.z=0.5;
     B(0.02,0.16,0.01,mat(0x0a0a0a),0.07,1.47,-0.16).rotation.z=-0.5;
@@ -4598,16 +4600,16 @@ function buildPlayerModel(){
   S(0.21,mat(skinC),0,0,0,head,1.12);
   S(0.028,mat(0x241a12),-0.075,0.03,-0.19,head);
   S(0.028,mat(0x241a12),0.075,0.03,-0.19,head);
-  if(skinKey==="sobreviventes"&&fem){ /* batom vermelho */
+  if(fem){ /* batom vermelho da mulher das fotos */
     const lip=S(0.045,mat(0xc2183f),0,-0.09,-0.185,head);lip.scale.set(1.5,0.55,0.5);}
-  const hairC=skinKey==="sobreviventes"?0x0d0d10:0x3a2417;
-  if(fem){ /* cabelo longo preto (skin nova) ou castanho */
+  const hairC=0x0d0d10; /* cabelo preto das fotos */
+  if(fem){ /* cabelo longo preto da mulher das fotos */
     const h=S(0.235,mat(hairC),0,0.05,0.045,head,1.15);h.scale.z=1.05;
     B(0.4,0.62,0.16,mat(hairC),0,-0.28,0.17,head);     /* costas do cabelo */
     B(0.11,0.5,0.2,mat(hairC),-0.22,-0.2,0.02,head);   /* laterais */
     B(0.11,0.5,0.2,mat(hairC),0.22,-0.2,0.02,head);
   }else{ /* cabelo curto */
-    const h=S(0.225,mat(skinKey==="sobreviventes"?0x1c1410:0x2c1c10),0,0.07,0.03,head,0.95);
+    const h=S(0.225,mat(0x1c1410),0,0.07,0.03,head,0.95);
     h.scale.z=1.02;
   }
   if(key==="sobrevivente"){ /* boné */
@@ -4620,7 +4622,7 @@ function buildPlayerModel(){
     const hel=S(0.26,mat(0x3f5a34),0,0.08,0,head,0.85);
     const brim=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.32,0.05,18),
       mat(0x2e4426));brim.position.y=0.05;head.add(brim);}
-  if(skinKey==="sobreviventes"&&!fem){ /* óculos pretos grandes */
+  if(!fem){ /* óculos pretos grandes do homem das fotos */
     const gm=mat(0x0c0c10);
     [-0.085,0.085].forEach(x=>{
       const ring=new THREE.Mesh(new THREE.TorusGeometry(0.062,0.014,8,20),gm);
@@ -4632,7 +4634,7 @@ function buildPlayerModel(){
   /* braços com pivô no ombro; pernas com pivô no quadril */
   function arm(side){
     const sh=new THREE.Group();sh.position.set(side*0.32,1.44,0);body.add(sh);
-    const bare=(skinKey==="sobreviventes"&&fem&&key==="sobrevivente"); /* braço de pele com a roupa Sobrevivente */
+    const bare=(fem&&key==="sobrevivente"); /* braço de pele com a roupa Sobrevivente */
     B(0.15,0.34,0.17,mat(bare?skinC:pal.top),0,-0.16,0,sh);
     const el=new THREE.Group();el.position.y=-0.34;sh.add(el);
     B(0.13,0.32,0.15,mat(bare?skinC:pal.top),0,-0.14,0,el);
@@ -4933,20 +4935,19 @@ function clothingName(key,gender){const o=OUTFITS[key]||OUTFITS.sobrevivente;
 function clothingDesc(key,gender){const o=OUTFITS[key]||OUTFITS.sobrevivente;
   return ((gender||profile.gender)==="mulher"?o.descF:o.descM)||o.desc;}
 const outfitName=clothingName,outfitDesc=clothingDesc; /* nomes antigos */
-/* SKINS (rosto/corpo, escolhidas uma vez só na criação, 0.49):
-   Clássica (desenhada) ou a das fotos do Gael. A skin das fotos
-   mantém o bônus leve que já tinha; a roupa vestida soma por cima. */
+/* SKIN ÚNICA (1.07): só o personagem das fotos que o Mabolinho
+   mandou — mulher de preto ou homem de óculos, conforme o sexo
+   escolhido na criação. Mantém o bônus leve que já tinha; a
+   roupa vestida (Sobrevivente, Militar, Motoqueiro) soma por cima. */
 const CLOTHES=["sobrevivente","militar","motoqueiro"];
 const SKINS={
-  classica:{name:"O Clássico",nameF:"A Clássica",resist:1,walk:1,reload:1,
-    desc:"Rosto clássico de sobrevivente. Veste qualquer roupa: Sobrevivente, Militar ou Motoqueiro"},
   sobreviventes:{name:"O Sobrevivente de Óculos",nameF:"A Sobrevivente de Preto",
     resist:0.95,walk:1.08,reload:0.95,
     descF:"Cabelo preto ondulado, batom vermelho, colar de coração dourado e tatuagem de coração. Um pouco mais rápida; veste qualquer roupa",
     descM:"Óculos pretos grandes e cabelo curto cacheado. Um pouco mais rápido; veste qualquer roupa"}};
-function skinName(key,gender){const o=SKINS[key]||SKINS.classica;
+function skinName(key,gender){const o=SKINS[key]||SKINS.sobreviventes;
   return (gender||profile.gender)==="mulher"?o.nameF:o.name;}
-function skinDesc(key,gender){const o=SKINS[key]||SKINS.classica;
+function skinDesc(key,gender){const o=SKINS[key]||SKINS.sobreviventes;
   return ((gender||profile.gender)==="mulher"?o.descF:o.descM)||o.desc||"";}
 /* imagens aprovadas das roupas (0.52): personagem das fotos vestindo
    Sobrevivente, Motoqueiro e Militar, homem e mulher, comprimidas
@@ -5055,7 +5056,7 @@ function genderTraitText(gender){
 }
 function outfitStats(){
   const o=OUTFITS[profile.clothing]||OUTFITS.sobrevivente;
-  const sk=SKINS[profile.skin]||SKINS.classica;
+  const sk=SKINS[profile.skin]||SKINS.sobreviventes;
   let resist=o.resist*sk.resist,walk=o.walk*sk.walk,reload=o.reload*sk.reload;
   let turn=1;
   if(profile.gender==="homem")resist*=0.88; /* resistencia */
@@ -5493,7 +5494,7 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 1.06-loja`;
+    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 1.07-skin`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -10996,8 +10997,8 @@ function warnObstacleAhead(m,fx,fz){
 /* ===== MISSAO ESPECIAL DA DELEGACIA (0.50) =====
    Regras exatas:
    - O sobrevivente preso e o personagem que o jogador NAO escolheu
-     na criacao: outro sexo e a outra skin (Classica <-> a das
-     fotos). Mulher = Lia, homem = Rafa.
+     na criacao: o outro sexo, tambem o das fotos (mulher de preto
+     ou homem de oculos). Mulher = Lia, homem = Rafa.
    - Ele comeca com 100 de vida, que cai sozinha em ~4 minutos
      (240s) de ferimento/medo; zumbi encostado na cela tira mais
      5 de vida por segundo cada um. Avisos em 75/50/25%.
@@ -11016,7 +11017,7 @@ function warnObstacleAhead(m,fx,fz){
      sobreviver os 5 minutos. */
 function setupRescue(){
   const gender=profile.gender==="homem"?"mulher":"homem";
-  const skin=profile.skin==="sobreviventes"?"classica":"sobreviventes";
+  const skin="sobreviventes"; /* 1.07: só o personagem das fotos */
   G.map.rescue={gender:gender,skin:skin,
     name:gender==="mulher"?"Lia":"Rafa",
     hp:100,state:"preso", /* preso | seguindo | escapou | morto */
@@ -11028,7 +11029,7 @@ function setupRescue(){
     sv.visible=true;sv.position.set(-9,0,-13.2);sv.rotation.set(0,0,0);
     if(parts){
       parts.body.material.color.setHex(gender==="mulher"?0x7a4a5e:0x3a4a6b);
-      parts.hair.material.color.setHex(skin==="sobreviventes"?0x1a120c:0x4a3420);
+      parts.hair.material.color.setHex(0x1a120c); /* cabelo preto das fotos */
       parts.sign.visible=true;
     }
     if(grp.userData.cellDoor)grp.userData.cellDoor.rotation.y=0;
@@ -11822,92 +11823,21 @@ function weaponArt(k){
     <path d="M76 84h28M80 98h28M84 112h26" stroke="#35b6ff" stroke-width="4"/>
     <path d="M102 67q22 4 16 22" stroke="${dk}" stroke-width="6" fill="none"/></g></svg>`;
 }
-/* prévia do personagem VESTINDO a roupa: a imagem aprovada do
-   personagem com aquela roupa, para TODO MUNDO, qualquer skin
-   (0.53, pedido do Gael: nada de boneco desenhado nos cartões da
-   loja/Mochila, na tela Personagem e no HUD). O desenho abaixo
-   só aparece na tela de criação, para diferenciar a skin
-   Clássica da skin das fotos, e como reserva se faltar imagem. */
-function clothingArt(k,gender,skinKey,drawnOnly){
-  gender=gender||profile.gender;skinKey=skinKey||profile.skin;
-  const photo=skinKey==="sobreviventes";
-  if(!drawnOnly&&OUTFIT_ART[gender]&&OUTFIT_ART[gender][k])
-    return `<img src="${OUTFIT_ART[gender][k]}" alt="" aria-hidden="true" draggable="false">`;
-  const skin=photo?(gender==="mulher"?"#a9744f":"#b98a68"):"#c98d64";
-  const hairC=photo?"#0d0d10":"#3a2417";
-  const pal={
-    sobrevivente:{top:"#6b5a3e",top2:"#8a7a52",pants:"#4a4238",boot:"#2c241c",acc:"#b33a2e"},
-    militar:{top:"#445c33",top2:"#55663f",pants:"#4c5c38",boot:"#22281c",acc:"#2e4023"},
-    motoqueiro:{top:"#1d1d24",top2:"#34343f",pants:"#2c3a55",boot:"#141419",acc:"#c22e2e"}}[k];
-  let head="",extra="";
-  if(k==="sobrevivente"){
-    head=`<circle cx="80" cy="36" r="17" fill="${skin}"/>
-      <path d="M62 32a18 15 0 0 1 36 0z" fill="#5b6b3a"/>
-      <rect x="58" y="30" width="44" height="6" rx="3" fill="#46532c"/>
-      <path d="M66 52h28l-4 12H70z" fill="${pal.acc}"/>`;
-    extra=`<rect x="34" y="66" width="20" height="52" rx="8" fill="#7a4a2a"/>
-      <rect x="106" y="66" width="20" height="52" rx="8" fill="#7a4a2a"/>
-      <rect x="38" y="82" width="12" height="16" rx="3" fill="#96603a"/>
-      <rect x="110" y="82" width="12" height="16" rx="3" fill="#96603a"/>`;
-  }else if(k==="militar"){
-    head=`<circle cx="80" cy="38" r="16" fill="${skin}"/>
-      <path d="M58 36a22 19 0 0 1 44 0l3 6H55z" fill="#3f5a34"/>
-      <rect x="54" y="40" width="52" height="6" rx="3" fill="#2e4426"/>
-      <circle cx="70" cy="30" r="4" fill="#55663f"/><circle cx="90" cy="26" r="5" fill="#2e4426"/>`;
-    extra=`<rect x="56" y="66" width="48" height="44" rx="7" fill="#37492a"/>
-      <rect x="61" y="76" width="14" height="16" rx="2" fill="#4c6338"/>
-      <rect x="85" y="76" width="14" height="16" rx="2" fill="#4c6338"/>
-      <rect x="61" y="96" width="38" height="9" rx="2" fill="#2e4023"/>
-      <rect x="100" y="58" width="7" height="20" rx="2" fill="#1c2416"/>
-      <path d="M103 58l8-20" stroke="#1c2416" stroke-width="3"/>`;
-  }else{ /* motoqueiro: bandana vermelha */
-    head=`<circle cx="80" cy="36" r="17" fill="${skin}"/>
-      <path d="M61 36a19 17 0 0 1 38 0l-2-14H63z" fill="${hairC}"/>
-      <rect x="60" y="24" width="40" height="9" rx="4" fill="#8a1f2e"/>
-      <path d="M100 30l10 16-8 3-6-14z" fill="#8a1f2e"/>`;
-    extra=`<path d="M80 62v52" stroke="#9aa4b2" stroke-width="4"/>
-      <path d="M58 78l44 26M102 78L58 104" stroke="#34343f" stroke-width="6"/>
-      <rect x="66" y="84" width="28" height="22" rx="3" fill="${pal.acc}"/>
-      <circle cx="122" cy="128" r="19" fill="#23232b"/>
-      <path d="M104 124a19 15 0 0 1 36 0z" fill="#3d5a78"/>
-      <rect x="104" y="122" width="36" height="7" rx="3" fill="#101014"/>`;
-  }
-  const hair=gender==="mulher"
-    ?`<path d="M58 30q22-20 44 0l6 52q-14 8-28 2q-14 6-28-2z" fill="${hairC}"/>`
-    :(photo?`<path d="M62 34a18 16 0 0 1 36 0l-3-13H65z" fill="#1c1410"/>`:"");
-  const faceExtra=(photo&&gender==="mulher"
-      ?`<ellipse cx="80" cy="47" rx="6" ry="2.6" fill="#c2183f"/>`:"")+
-    (photo&&gender!=="mulher"
-      ?`<circle cx="72" cy="38" r="8" fill="none" stroke="#0c0c10" stroke-width="3"/>
-        <circle cx="89" cy="38" r="8" fill="none" stroke="#0c0c10" stroke-width="3"/>
-        <path d="M80 36h2M64 36l-6-2M97 36l6-2" stroke="#0c0c10" stroke-width="3"/>`:"");
-  return `<svg viewBox="0 0 160 224" aria-hidden="true">
-    ${hair}
-    <polygon points="56,66 38,118 50,124 62,86" fill="${pal.top}"/>
-    <polygon points="104,66 122,118 110,124 98,86" fill="${pal.top}"/>
-    <circle cx="45" cy="126" r="8" fill="${skin}"/><circle cx="115" cy="126" r="8" fill="${skin}"/>
-    <path d="M56 60h48l6 58H50z" fill="${pal.top}"/>
-    <path d="M56 60h48l2 20H54z" fill="${pal.top2}"/>
-    <rect x="50" y="112" width="60" height="10" fill="#1d1a14"/>
-    <rect x="73" y="113" width="14" height="8" fill="#c9a13c"/>
-    <polygon points="52,122 76,122 74,196 54,196" fill="${pal.pants}"/>
-    <polygon points="84,122 108,122 106,196 86,196" fill="${pal.pants}"/>
-    <rect x="48" y="194" width="30" height="14" rx="4" fill="${pal.boot}"/>
-    <rect x="82" y="194" width="30" height="14" rx="4" fill="${pal.boot}"/>
-    ${extra}
-    ${head}
-    <circle cx="73" cy="38" r="2.2" fill="#241a12"/><circle cx="87" cy="38" r="2.2" fill="#241a12"/>
-    <path d="M74 47q6 4 12 0" stroke="#7a4a30" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-    ${faceExtra}
-  </svg>`;
+/* prévia do personagem VESTINDO a roupa (1.07): só a imagem
+   aprovada do personagem das fotos com aquela roupa — Sobrevivente,
+   Militar ou Motoqueiro, homem ou mulher. O boneco desenhado
+   quadradinho foi apagado junto com a skin antiga. */
+function clothingArt(k,gender){
+  gender=gender||profile.gender;
+  if(!OUTFIT_ART[gender]||!OUTFIT_ART[gender][k])k="sobrevivente";
+  return `<img src="${OUTFIT_ART[gender][k]}" alt="" aria-hidden="true" draggable="false">`;
 }
 const outfitArt=clothingArt;
-/* retrato (rosto): imagem da roupa atual, para qualquer skin;
-   drawnOnly só na criação, para diferenciar as skins */
-function skinArt(skinKey,gender,clothing,drawnOnly){
+/* retrato (rosto): imagem do personagem das fotos na roupa atual
+   (o HUD recorta o rosto no topo) */
+function skinArt(skinKey,gender,clothing){
   gender=gender||profile.gender;
-  /* retrato conforme a roupa vestida (HUD recorta o rosto no topo) */
-  return clothingArt(clothing||profile.clothing,gender,skinKey,drawnOnly);
+  return clothingArt(clothing||profile.clothing,gender);
 }
 function pieceArt(k){
   const dk="#1d2129";
@@ -12488,7 +12418,7 @@ function renderShopDetail(){
     `<div class="detail-info"><div class="dn">${dn}</div><div class="dd">${dd}`+
     `<br><b>Toque no cartão do item</b> para comprar ou aprimorar: `+
     `o pop-up de confirmação abre direto.`+
-    `<br>Versão 1.06-loja</div></div>`;
+    `<br>Versão 1.07-skin</div></div>`;
 }
 function focusGearBuyBtn(){
   /* 0.79: não há mais botão no detalhe; o foco volta ao cartão */
@@ -13857,15 +13787,15 @@ function openInventory(tab,kind,key){
   renderInventory();showScreen("inventory");
 }
 /* ---------- criação de personagem (0.44): uma vez só ----------
-   Primeiro acesso (ou após reset): escolhe sexo, skin e nome antes do
+   Primeiro acesso (ou após reset): escolhe sexo e nome antes do
    menu. Quem já tinha progresso mas nunca escolheu (0.45) também vê a
    criação completa uma vez, sem perder nada. Depois, só resetando.
-   Todas as skins ficam disponíveis na criação, sem pagar: a escolhida
-   já é sua e é definitiva; skin não se vende mais na loja. */
-let createState={mode:"novo",gender:"mulher",skin:"classica",name:""};
+   O personagem é o das fotos (1.07): mulher de preto ou homem de
+   óculos, conforme o sexo — não há escolha de skin nem loja. */
+let createState={mode:"novo",gender:"mulher",skin:"sobreviventes",name:""};
 function openCreate(mode){
   createState={mode:mode||"novo",gender:profile.gender,
-    skin:profile.skin,name:profile.name||""};
+    skin:"sobreviventes",name:profile.name||""};
   G.mode="create";renderCreate();showScreen("create");
   if(talkBackOn()){
     const el=createState.mode==="nome"?$("createName"):$("createMulherBtn");
@@ -13876,7 +13806,7 @@ function renderCreate(){
   const st=createState,nomeSo=false;
   $("createTitle").textContent="🧑 Crie seu personagem";
   $("createSub").innerHTML=
-    "Escolha o <b>sexo</b>, a <b>skin</b> (o rosto do personagem) e escreva o <b>nome</b>. "+
+    "Escolha o <b>sexo</b> e escreva o <b>nome</b> do <b>personagem das fotos</b> — mulher de preto ou homem de óculos. "+
     "<b>Homem é resistência</b>: +10 de vida e recebe 12% menos dano. "+
     "<b>Mulher é velocidade e agilidade</b>: anda e corre 12% mais rápido, "+
     "gira 18% mais rápido e recarrega 6% mais rápido. Pense bem: a escolha é <b>uma vez só</b> e depois não dá para trocar no menu — só <b>resetando o jogo</b> e começando do início. As <b>roupas</b> (Sobrevivente, Militar e Motoqueiro) você compra na loja e <b>veste no personagem</b> quando quiser. Seu progresso, moedas e mapas continuam como estão.";
@@ -13904,25 +13834,15 @@ function renderCreate(){
     hb.onclick=()=>{unlockAudio();AudioSys.init();AudioSys.uiClick();
       st.gender="homem";renderCreate();
       if(talkBackOn())hb.focus({preventScroll:true});};
-    $("createGrid").innerHTML=Object.keys(SKINS).map(key=>{
-      const sel=st.skin===key;
-      return `<button class="card-item rar-${key==="sobreviventes"?"dourado":"azul"}${sel?" equipped selected":""}" data-create="${key}" aria-pressed="${sel}" aria-label="Skin ${skinName(key,st.gender)}. ${skinDesc(key,st.gender)}.${sel?" Selecionada.":" Toque duas vezes para escolher."} A escolha da skin é definitiva; as roupas você veste e troca na Mochila.">
-        ${sel?'<span class="badge-eq">ESCOLHIDA</span>':""}
-        <span class="art">${skinArt(key,st.gender,"sobrevivente",key==="classica")}</span>
-        <span class="meta"><span class="nm">${skinName(key,st.gender)}</span><br><span class="tp">${skinDesc(key,st.gender)}</span></span>
-      </button>`;
-    }).join("");
-    document.querySelectorAll("#createGrid [data-create]").forEach(btn=>{
-      btn.addEventListener("pointerdown",unlockAudio);
-      btn.addEventListener("click",()=>{
-        AudioSys.init();AudioSys.uiClick();
-        st.skin=btn.dataset.create;renderCreate();
-        if(talkBackOn()){
-          const el=document.querySelector('#createGrid [data-create="'+st.skin+'"]');
-          if(el)el.focus({preventScroll:true});
-        }
-      });
-    });
+    /* 1.07: prévia única do personagem das fotos (sem escolha de
+       skin); trocar o sexo troca a figura mulher/homem */
+    st.skin="sobreviventes";
+    $("createGrid").innerHTML=
+      `<div class="card-item rar-dourado equipped selected" role="img" aria-label="Seu personagem: ${skinName(st.skin,st.gender)}. ${skinDesc(st.skin,st.gender)}. As roupas você veste e troca na Mochila.">
+        <span class="badge-eq">SEU PERSONAGEM</span>
+        <span class="art">${skinArt(st.skin,st.gender,"sobrevivente")}</span>
+        <span class="meta"><span class="nm">${skinName(st.skin,st.gender)}</span><br><span class="tp">${skinDesc(st.skin,st.gender)}</span></span>
+      </div>`;
   }
   const inp=$("createName");
   if(document.activeElement!==inp)inp.value=st.name;
@@ -13949,7 +13869,7 @@ function confirmCreate(){
     return;
   }
   profile.gender=st.gender;
-  profile.skin=st.skin;
+  profile.skin="sobreviventes"; /* 1.07: só o personagem das fotos */
   if(CLOTHES.indexOf(profile.clothing)<0)profile.clothing="sobrevivente";
   profile.outfit=profile.clothing;
   markOwned("clothing",profile.clothing);markOwned("outfit",profile.clothing);
@@ -13995,7 +13915,7 @@ function chooseDifficulty(key){
   G.mode="menu";showScreen("menu");updateMenuRec();
 }
 /* ---------- tela Personagem: só mostra o personagem criado (0.44) ----------
-   Nome, skin e sexo escolhidos na criação, sem trocar, + câmera.
+   Nome e sexo escolhidos na criação, sem trocar, + câmera.
    O botão Testar personagem continua aqui (e a sala de treino também
    fica no Modo de jogo). */
 function renderCharacter(){
@@ -14014,7 +13934,7 @@ function renderCharacter(){
   $("charDesc").textContent=skinDesc(profile.skin)+". "+
     clothingDesc(profile.clothing)+". "+genderTraitText(profile.gender)+
     " "+clothingHpText(profile.clothing)+
-    " A skin foi escolhida na criação, uma vez só; a roupa você troca na Mochila.";
+    " O personagem é o das fotos, criado uma vez só; a roupa você troca na Mochila.";
   const third=profile.camera==="terceira";
   const cp=$("camPrimeiraBtn"),ct=$("camTerceiraBtn");
   cp.classList.toggle("selected",!third);ct.classList.toggle("selected",third);
@@ -14053,7 +13973,7 @@ function resetAllProgress(){
   resetLoot();refreshWeaponStats();
   $("resetConfirm").classList.remove("on");
   updateSettingsUI();updateMenuRec();renderCharacter();
-  const msg="Tudo resetado. Você recomeçou do início, com mil moedas. Crie seu personagem: escolha sexo, skin e nome. Depois escolha a dificuldade de novo.";
+  const msg="Tudo resetado. Você recomeçou do início, com mil moedas. Crie seu personagem: escolha sexo e nome. Depois escolha a dificuldade de novo.";
   speakSetting(msg);toast(msg,5200);
   openCreate("novo");
 }
