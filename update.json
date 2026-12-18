@@ -1,7 +1,7 @@
 {
-  "version": 48,
-  "versionName": "0.54-casarao",
+  "version": 49,
+  "versionName": "0.55-casarao-mapa",
   "url": "index.html",
-  "sha256": "5f9d05883402911ea0b594d82fc9ee98c48c57901b92c27c4358fa86845987e8",
-  "notes": "Correção do casarão: ao abrir o Modo de ondas, a lista de fases já começa com a Fase 1 — Casarão bem no topo, com a voz avisando que a fase um é o casarão e a fase dois é a rua. Entrando na fase 1, o cenário é o salão do casarão e o nome Casarão aparece no banner e no HUD. Sem apagar progresso, moedas ou mapas."
+  "sha256": "9f679c5fb79e267a0985ab0222e2c97958228076ca6316be876dc7cc01ab7da3",
+  "notes": "O casarão também entrou nos mapas, como primeiro mapa para explorar: 1 chave e 3 minutos no salão escuro, com lanterna, faca escondida e zumbis tranquilos, desbloqueando a Rua Fechada. A cadeia empurrou uma chave (Rua 2, Floresta 3 ... Aeroporto 21, o último). Quem já tinha mapas desbloqueados mantém todos, e o casarão fica liberado para todo mundo. Nas fases/ondas continua igual: fase 1 casarão, fase 2 rua."
 }
