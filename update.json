@@ -1,7 +1,7 @@
 {
-  "version": 38,
-  "versionName": "0.44-criar-personagem",
+  "version": 39,
+  "versionName": "0.45-lista",
   "url": "index.html",
-  "sha256": "04c755b0aaecd58c7c6d0793d2702d519cebea82b8ad3d3460389f3177dda244",
-  "notes": "Criação de personagem no primeiro acesso: antes do menu, a pessoa escolhe o sexo, a skin e escreve o nome do personagem, uma vez só. Depois essas opções somem do menu; no botão Personagem só fica o nome, a skin com o sexo escolhidos e a câmera primeira/terceira pessoa. Para trocar de personagem ou de gênero: resetar o jogo nas Configurações (começa do zero e cria de novo) ou comprar Novo personagem na loja por 5.000 moedas, cobradas de verdade com confirmação, mantendo progresso, mapas e equipamentos. Skin não se vende mais na loja. Quem já jogava mantém sexo e skin atuais e só escreve o nome uma vez. Junto vão a facada pelas costas com hit kill na cabeça, o menu com Modo de jogo e Artilharia (Loja e Mochila), os mapas Igreja (dois andares) e Estacionamento (só cachorros) e a escolha de mapa em quadradinhos com miniatura."
+  "sha256": "33f6c8e6daf438714c0012c32c0532b012b8ff1af7501d225b5b658837ebe9d3",
+  "notes": "Correções da lista do Gael: chamado de zumbi só com gesto intencional; criação completa de personagem uma vez; sem Novo personagem na loja; mapa Trem (15 chaves); Shopping detonado; HUD com rosto e vida; voz sem tutorial repetido; sala de treino com lanterna e baterias; loja espaçada com letra maior."
 }

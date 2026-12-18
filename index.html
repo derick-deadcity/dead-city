@@ -113,15 +113,23 @@
     color:#ffe9bb;font-size:2.6vh;font-weight:900;font-family:inherit;
     text-shadow:0 1px 4px #000;display:none}
   #flashBtn.on{background:rgba(120,90,20,.88);border-color:#ffd21f}
-  /* vida no topo da tela */
-  #lifeTop{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 1.2vh);
-    transform:translateX(-50%);width:min(50vw,560px);text-align:center;pointer-events:none}
+  /* 0.45: foto do rosto + barra de vida no cantinho (mapa e ondas) */
+  #lifeTop{position:absolute;left:2vw;top:calc(env(safe-area-inset-top,0px) + 1.2vh);
+    display:flex;align-items:center;gap:1.4vh;pointer-events:none}
+  #hudFace{width:11vh;height:11vh;border-radius:50%;overflow:hidden;flex:none;
+    border:3px solid rgba(255,210,122,.9);background:#1a2030;
+    box-shadow:0 3px 10px rgba(0,0,0,.65);display:flex;
+    align-items:flex-start;justify-content:center}
+  #hudFace img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  #hudFace svg{height:235%;width:auto;flex:none}
+  #lifeCol{width:min(34vw,340px)}
   #lifeTop .lbl{font-size:2.6vh;font-weight:900;letter-spacing:.22em;color:#fff;
     text-shadow:0 1px 4px #000,0 0 10px rgba(0,0,0,.7)}
-  #hpbar{height:2.4vh;background:rgba(0,0,0,.55);border:1.5px solid rgba(255,255,255,.65);
+  #hpbar{height:2.8vh;background:rgba(0,0,0,.55);border:1.5px solid rgba(255,255,255,.65);
     border-radius:8px;overflow:hidden;margin-top:.4vh;box-shadow:0 2px 8px rgba(0,0,0,.55)}
   #hpfill{height:100%;width:100%;background:linear-gradient(90deg,#2fae4e,#7ed321);
     border-radius:6px;transition:width .18s}
+  #hpfill.mid{background:linear-gradient(90deg,#d98a1c,#ffd21f)}
   #hpfill.low{background:linear-gradient(90deg,#c81e1e,#ff7a3c)}
   /* direção escrita na tela (pra jogar sem leitor) */
   #dirBanner{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8.6vh);
@@ -140,7 +148,7 @@
   #alleyDots{font-size:2.2vh;letter-spacing:.35em;color:#8fa2c0;line-height:1.1}
   #alleyDots .cur{color:#ffd27a}#alleyDots .danger{color:#ff4747}#alleyDots .pickup{color:#ffb02a}
   /* canto pequeno: onda/pontos */
-  #hudTL{position:absolute;left:2vw;top:calc(env(safe-area-inset-top,0px) + 1.4vh);
+  #hudTL{position:absolute;left:2vw;top:calc(env(safe-area-inset-top,0px) + 13.6vh);
     text-shadow:0 1px 4px #000;pointer-events:none}
   #hudTL .wave{font-size:3.4vh;font-weight:900}
   #hudTL .score{font-size:2.6vh;color:#ffd27a;font-weight:700}
@@ -221,10 +229,13 @@
   .shop-coins{flex:none;display:flex;align-items:center;gap:.7vw;
     background:#0a2c5c;padding:0 1.8vw;font-size:3.6vh;font-weight:900;color:#bfe3ff}
   .shop-coins svg{width:4.6vh;height:4.6vh}
-  .shop-main{flex:1;display:flex;gap:1.6vw;padding:2vh 1.6vw 1.2vh;min-height:0}
-  .shop-sec{display:flex;flex-direction:column;min-width:0;min-height:0}
-  #shopFeatSec{width:55%}
-  #shopDailySec{flex:1}
+  /* 0.45 (pedido do Gael): itens abertos/espaçados, letra maior,
+     TODOS do mesmo tamanho — destaque ganha só um contorno diferente */
+  .shop-main{flex:1;display:flex;flex-direction:column;gap:2.4vh;
+    padding:2.2vh 2vw 1.6vh;min-height:0;overflow-y:auto;
+    -webkit-overflow-scrolling:touch}
+  .shop-sec{display:flex;flex-direction:column;min-width:0;flex:none}
+  #shopFeatSec,#shopDailySec{width:100%}
   .sec-head{flex:none;display:flex;justify-content:space-between;align-items:center;
     background:linear-gradient(90deg,rgba(74,100,138,.9),rgba(74,100,138,.28));
     padding:1vh 1.4vw 1vh 1.2vw;margin-bottom:1.2vh;
@@ -233,10 +244,10 @@
     text-shadow:0 2px 4px rgba(0,0,0,.55)}
   .sec-head .timer{font-size:2.9vh;font-weight:800;color:#dbe7f7;
     font-variant-numeric:tabular-nums}
-  .feat-row{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:1vw;min-height:0}
-  .daily-grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);
-    grid-auto-rows:1fr;gap:1vw;min-height:0}
-  .daily-grid.cols2{grid-template-columns:repeat(2,1fr)}
+  .feat-row,.daily-grid{display:grid;gap:2.2vh 1.6vw;
+    grid-template-columns:repeat(auto-fill,minmax(36vh,1fr));
+    grid-auto-rows:38vh}
+  .card-item.feat-item{outline:4px solid #ffd21f;outline-offset:-4px}
   .card-item{position:relative;appearance:none;font-family:inherit;cursor:pointer;
     border:3px solid var(--rc);color:#fff;padding:0;overflow:hidden;
     display:flex;flex-direction:column;text-align:center;min-height:0;
@@ -250,33 +261,28 @@
   .card-item .art svg{height:100%;max-width:97%;pointer-events:none;
   .card-item .art img{height:100%;max-width:97%;object-fit:cover;object-position:top center;border-radius:8px;pointer-events:none}
     filter:drop-shadow(0 7px 9px rgba(0,0,0,.45))}
-  .daily-grid .card-item .art{position:absolute;left:0;right:0;top:0;bottom:25%;
-    padding:2.2vh 5% 0}
-  .daily-grid .card-item .art svg{width:100%;height:100%}
-  .daily-grid .card-item .meta{margin-top:auto;position:relative;z-index:1;
+  .feat-row .card-item .art,.daily-grid .card-item .art{position:absolute;
+    left:0;right:0;top:0;bottom:27%;padding:2.4vh 6% 0}
+  .feat-row .card-item .art svg,.daily-grid .card-item .art svg{width:100%;height:100%}
+  .feat-row .card-item .meta,.daily-grid .card-item .meta{margin-top:auto;
+    position:relative;z-index:1;
     background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.62) 45%)}
-  .feat-row .card-item .art svg{max-width:98%}
   .card-item .art svg.wide{width:98%;height:auto;max-height:100%}
   .card-item .meta{flex:none;pointer-events:none;
     background:linear-gradient(180deg,rgba(0,0,0,.16),rgba(0,0,0,.5));
     padding:.8vh .5vw .6vh}
-  .card-item .nm{font-size:3.15vh;font-weight:900;letter-spacing:.03em;line-height:1.04;
+  .card-item .nm{font-size:3.5vh;font-weight:900;letter-spacing:.03em;line-height:1.05;
     text-transform:uppercase;text-shadow:0 2px 5px rgba(0,0,0,.65)}
-  .daily-grid .card-item .nm{font-size:2.15vh}
-  .card-item .tp{font-size:2.25vh;color:#eaf2ff;opacity:.94;margin-top:.2vh}
-  .daily-grid .card-item .tp{font-size:2vh}
+  .card-item .tp{font-size:2.6vh;color:#eaf2ff;opacity:.94;margin-top:.3vh;line-height:1.15}
   .card-item .price{flex:none;pointer-events:none;background:#04122e;
     display:flex;align-items:center;justify-content:center;gap:.6vw;
-    font-size:3.1vh;font-weight:900;padding:.85vh 0}
-  .daily-grid .card-item .price{font-size:2.6vh;padding:.6vh 0}
-  .card-item .price svg{width:3.5vh;height:3.5vh}
-  .daily-grid .card-item .price svg{width:3vh;height:3vh}
+    font-size:3.3vh;font-weight:900;padding:1vh 0}
+  .card-item .price svg{width:3.8vh;height:3.8vh}
   .tag-new{position:absolute;top:1.1vh;left:0;z-index:2;pointer-events:none;
     background:#ff2e4d;color:#fff;font-weight:900;font-size:2.6vh;
     padding:.5vh 1.6vw .5vh 1vw;transform:rotate(-3deg);
     clip-path:polygon(0 0,100% 0,85% 100%,0 100%);
     text-shadow:0 1px 3px rgba(0,0,0,.5)}
-  .daily-grid .tag-new{font-size:1.85vh;padding:.4vh 1.2vw .4vh .8vw}
   .badge-eq{position:absolute;top:1vh;right:.6vw;z-index:2;pointer-events:none;
     background:#ffd21f;color:#231a00;font-weight:900;font-size:2.15vh;
     padding:.45vh .8vw;border-radius:.6vh;box-shadow:0 2px 6px rgba(0,0,0,.45)}
@@ -290,14 +296,14 @@
     border:2px solid rgba(120,180,255,.45);
     display:flex;align-items:center;gap:1.4vw;padding:1.2vh 1.5vw}
   .detail-info{flex:1;min-width:0}
-  .detail-info .dn{font-size:3.5vh;font-weight:900;text-transform:uppercase;
+  .detail-info .dn{font-size:3.9vh;font-weight:900;text-transform:uppercase;
     letter-spacing:.03em;line-height:1.05}
-  .detail-info .dd{font-size:2.3vh;color:#c4d5ee;line-height:1.28;margin-top:.4vh}
+  .detail-info .dd{font-size:2.7vh;color:#c4d5ee;line-height:1.28;margin-top:.4vh}
   .detail-actions{display:flex;gap:.7vw;flex-wrap:wrap;justify-content:flex-end;
     align-content:center;max-width:63%}
   .act-btn{appearance:none;border:none;cursor:pointer;font-family:inherit;
     background:linear-gradient(180deg,#ffd21f,#f5a623);color:#241a00;
-    font-weight:900;font-size:2.5vh;padding:1.4vh 1.5vw;border-radius:.9vh;
+    font-weight:900;font-size:2.9vh;padding:1.6vh 1.8vw;border-radius:.9vh;
     box-shadow:0 4px 12px rgba(0,0,0,.45)}
   .act-btn.up{background:linear-gradient(180deg,#1d7fd1,#0b4d91);color:#eaf6ff;
     font-size:2.15vh;padding:1.1vh 1vw}
@@ -308,36 +314,33 @@
   /* ---------- MOCHILA (0.38): o que a pessoa TEM ---------- */
   .inv-main{flex:1;display:flex;flex-direction:column;gap:1vh;
     padding:2vh 1.6vw 1.2vh;min-height:0}
-  .inv-grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);
-    grid-auto-rows:1fr;gap:1vw;min-height:0}
+  .inv-grid{flex:1;display:grid;gap:2.2vh 1.6vw;overflow-y:auto;
+    grid-template-columns:repeat(auto-fill,minmax(36vh,1fr));
+    grid-auto-rows:38vh;min-height:0}
   .inv-grid .card-item .art{position:absolute;left:0;right:0;top:0;bottom:25%;
     padding:2.2vh 5% 0}
   .inv-grid .card-item .art svg{width:100%;height:100%}
   .inv-grid .card-item .meta{margin-top:auto;position:relative;z-index:1;
     background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.62) 45%)}
-  .inv-grid .card-item .nm{font-size:2.15vh}
-  .inv-grid .card-item .tp{font-size:2vh}
-  .inv-grid .card-item .price{font-size:2.6vh;padding:.6vh 0}
+
   .inv-empty{grid-column:1/-1;display:flex;align-items:center;justify-content:center;
     text-align:center;font-size:3vh;font-weight:800;color:#c4d5ee;
     border:2px dashed rgba(120,180,255,.4);border-radius:1.4vh;padding:3vh 4vw}
   .inv-head-hint{font-size:2.4vh;color:#c4d5ee;font-weight:700}
   @media (orientation:portrait){
-    .inv-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:23vh;overflow-y:auto}
+    .inv-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:32vh}
     .inv-empty{font-size:2.2vh}
     .shop-top{height:auto;flex-wrap:wrap}
     .shop-tabs{order:3;flex-basis:100%}
     .shop-tab{font-size:2vh;padding:1.2vh 3vw}
     .shop-back{font-size:2vh;padding:1.2vh 3vw}
     .shop-coins{font-size:2.4vh;padding:1vh 3vw}
-    .shop-main{flex-direction:column;overflow-y:auto}
-    #shopFeatSec{width:100%}
-    .feat-row{flex:none;height:44vh}
-    .daily-grid{flex:none;grid-auto-rows:23vh}
-    .sec-head h3{font-size:2.2vh}.sec-head .timer{font-size:2vh}
-    .card-item .nm{font-size:2.1vh}.daily-grid .card-item .nm{font-size:1.8vh}
-    .card-item .tp{font-size:1.7vh}.daily-grid .card-item .tp{font-size:1.6vh}
-    .card-item .price{font-size:2.2vh}.daily-grid .card-item .price{font-size:2vh}
+    .feat-row,.daily-grid{grid-template-columns:repeat(2,1fr);
+      grid-auto-rows:32vh;gap:1.8vh 3vw}
+    .sec-head h3{font-size:2.6vh}.sec-head .timer{font-size:2.3vh}
+    .card-item .nm{font-size:2.5vh}
+    .card-item .tp{font-size:2vh}
+    .card-item .price{font-size:2.6vh}
     .shop-detail{height:auto;flex-wrap:wrap}
     .detail-info{flex-basis:100%}
     .detail-info .dn{font-size:2.6vh}.detail-info .dd{font-size:2vh}
@@ -504,8 +507,11 @@
   <div id="cross" aria-hidden="true"><div class="dot"></div></div>
   <div id="hitmark" aria-hidden="true"></div>
   <div id="lifeTop" role="status" aria-live="off" aria-label="Vida 100">
-    <div class="lbl">VIDA <span id="hpNum">100</span></div>
-    <div id="hpbar"><div id="hpfill"></div></div>
+    <div id="hudFace" aria-hidden="true"></div>
+    <div id="lifeCol">
+      <div class="lbl">VIDA <span id="hpNum">100</span></div>
+      <div id="hpbar"><div id="hpfill"></div></div>
+    </div>
   </div>
   <div id="dirBanner" class="calm" aria-hidden="true">
     <div id="dirText">✓ SEM ZUMBI AGORA</div>
@@ -557,7 +563,7 @@
   </div>
   <div class="right" id="menuBtns">
     <button class="btn primary" data-act="modes" aria-label="Modo de jogo. Escolha como jogar: modo de ondas, com fases e ondas sem fim; modo de mapa, com a missão das chaves e todos os mapas para desbloquear; sala de treino, para testar os comandos sem perigo; e treino de sons.">🎮 Modo de jogo<small>Ondas • mapas • sala de treino</small></button>
-    <button class="btn" data-act="artilharia" aria-label="Artilharia. Seus equipamentos: a Loja, para comprar armas, peças, extras e um novo personagem; e a Mochila, com as coisas que você tem, para montar o trio de armas, equipar as roupas e aprimorar gastando pedaços e moedas.">🔫 Artilharia<small>Loja • mochila • aprimorar</small></button>
+    <button class="btn" data-act="artilharia" aria-label="Artilharia. Seus equipamentos: a Loja, para comprar armas, peças e extras; e a Mochila, com as coisas que você tem, para montar o trio de armas, equipar as roupas e aprimorar gastando pedaços e moedas.">🔫 Artilharia<small>Loja • mochila • aprimorar</small></button>
     <button class="btn" data-act="character" aria-label="Personagem. Veja seu personagem: nome, skin e sexo escolhidos na criação, e a opção de câmera primeira ou terceira pessoa nos mapas.">🧑 Personagem<small>Seu personagem • câmera</small></button>
     <button class="btn" data-act="howto" aria-label="Como jogar. Controles e dicas.">❓ Como jogar<small>Controles e dicas</small></button>
     <button class="btn" data-act="settings" aria-label="Configurações. Voz de ajuda, música do menu, velocidade da fala e resetar tudo.">⚙️ Configurações<small>Voz de ajuda • fala • reset</small></button>
@@ -604,6 +610,7 @@
     <button class="btn primary" data-act="mapa-montanha" data-mapkind="montanha">🏔️ Montanhas de Neve</button>
     <button class="btn primary" data-act="mapa-igreja" data-mapkind="igreja">⛪ Igreja</button>
     <button class="btn primary" data-act="mapa-estacionamento" data-mapkind="estacionamento">🅿️ Estacionamento</button>
+    <button class="btn primary" data-act="mapa-trem" data-mapkind="trem">🚂 Trem</button>
     </div>
     <button class="btn" data-act="back-modes" aria-label="Voltar ao modo de jogo">Voltar</button>
   </div>
@@ -613,7 +620,7 @@
   <div class="card">
     <h2>🔫 Artilharia</h2>
     <p>Seus equipamentos: compre na loja e monte tudo na mochila.</p>
-    <button class="btn primary" data-act="shop" aria-label="Loja. Só comprar: armas, peças e extras, e um novo personagem por cinco mil moedas. Montar o trio, equipar peças e aprimorar é na Mochila.">🛒 Loja<small>Só comprar • armas • peças • extras</small></button>
+    <button class="btn primary" data-act="shop" aria-label="Loja. Só comprar: armas, peças e extras. Montar o trio, equipar peças e aprimorar é na Mochila.">🛒 Loja<small>Só comprar • armas • peças • extras</small></button>
     <button class="btn primary" data-act="inventory" aria-label="Mochila. As coisas que você tem: monte o trio de armas, equipe as peças de roupa, veja seus pedaços e aprimore armas e roupas gastando pedaços e moedas.">🎒 Mochila<small>Suas coisas • montar • aprimorar</small></button>
     <button class="btn" data-act="back" aria-label="Voltar ao menu principal">Voltar</button>
   </div>
@@ -623,7 +630,7 @@
   <div class="card">
     <h2>Como jogar 🧟</h2>
     <ul>
-      <li>🎧 <b>Use fone de ouvido</b>, celular <b>deitado</b>. Você está no meio de uma <b>rua destruída</b> e os zumbis vêm <b>bem no meio da tela</b>. A <b>vida fica no topo</b>. Assim que um zumbi aparece, o jogo <b>fala e escreve com seta grande</b> onde ele está <b>em relação a você</b>: <b>← na sua esquerda</b>, <b>→ na sua direita</b>, <b>↑ na sua frente</b> ou <b>↓ atrás de você</b> — não importa para onde você esteja olhando, é sempre assim. Os menus são lidos pelo leitor de tela do seu celular, se estiver ligado.</li>
+      <li>🎧 <b>Use fone de ouvido</b>, celular <b>deitado</b>. Você está no meio de uma <b>rua destruída</b> e os zumbis vêm <b>bem no meio da tela</b>. No <b>cantinho de cima</b> ficam a <b>foto do rosto</b> do seu personagem e a <b>barra de vida</b> ao lado, que muda de cor quando a vida está acabando. Assim que um zumbi aparece, o jogo <b>fala e escreve com seta grande</b> onde ele está <b>em relação a você</b>: <b>← na sua esquerda</b>, <b>→ na sua direita</b>, <b>↑ na sua frente</b> ou <b>↓ atrás de você</b> — não importa para onde você esteja olhando, é sempre assim. Os menus são lidos pelo leitor de tela do seu celular, se estiver ligado.</li>
       <li>🕹️ <b>Joystick no canto esquerdo:</b> ouviu <b>“na sua esquerda”</b>, <b>puxe firme</b> o polegar para a <b>esquerda</b>; ouviu <b>“na sua direita”</b>, puxe firme para a <b>direita</b>. <b>Um puxão = um passo</b>: para virar de novo, volte o polegar ao centro e puxe outra vez (ou levante e puxe de novo). Ele é <b>firme</b>: tremidinha não vira, e segurar na borda não fica virando sozinho. <b>Cada virada tem som</b>: o corpo girando, a roupa roçando e a bota arrastando, <b>varrendo para o lado que você virou</b> — virou para a esquerda, o som termina no ouvido esquerdo; para a direita, no direito. Quando o zumbi ficar bem na sua frente, você ouve o <b>tique da mira</b> e a voz confirma <b>“Na sua frente!”</b> — aí é atirar. Se ouvir <b>“atrás de você”</b>, puxe para qualquer lado, volte ao centro e puxe de novo até ouvir “Na sua frente!”. Nas primeiras ondas eles vêm de 3 lados, depois de 4 e de 5.</li>
       <li>🔫 <b>Carrossel de armas (3 bolinhas, canto direito):</b> a bolinha do <b>meio, maior</b>, é a arma em uso. Da esquerda pra direita: <b>LONGO</b> rifle, <b>MÉDIO</b> metralhadora, <b>CURTO</b> pistola. <b>Deslize o dedo para a direita</b> no lado direito para ir à arma de menor alcance (rifle → metralhadora → pistola); <b>deslize para a esquerda</b> para voltar à de maior alcance. A voz fala a arma.</li>
       <li>➡️ <b>Lado direito:</b> <b>toque do lado direito atira na hora</b> — encostou o dedo, atirou, sem esperar soltar e sem toque duplo. <b>Segure</b> para continuar atirando (a metralhadora é automática). Deslize para <b>cima</b> para <b>recarregar</b> e para <b>baixo</b> para repetir <b>por voz e por escrito</b> de que lado o zumbi mais perigoso está e se está perto ou longe — deslize não gasta bala.</li>
@@ -633,24 +640,24 @@
       <li>🗺️ <b>Mapa Rua Fechada (3 minutos):</b> rua curta e larga, fechada dos dois lados por barricadas. No meio, um <b>carro virado com alarme</b> é a referência principal; de um lado, uma <b>loja destruída com gerador falhando</b>; do outro, um <b>beco com vento forte</b>. <b>Joystick esquerdo:</b> pra <b>cima anda pra frente</b>, pros <b>lados vira o boneco</b>, pra <b>baixo anda de ré</b> — quanto mais empurrar, mais rápido. Encostou em barricada ou no carro: <b>som de batida e vibração</b>. Os zumbis nascem nas pontas da rua e vêm até você; a voz, o aviso escrito e o sonar continuam relativos a você. Deslize pra baixo no lado direito pra repetir o zumbi mais perigoso e perto de qual ponto você está.</li>
       <li>🌲 <b>Mapa Floresta (3 minutos):</b> chão de terra e grama, <b>muitas árvores</b>, pedras, arbustos e <b>neblina</b> entre as árvores. No meio, uma <b>fogueira acesa</b> é a referência principal; de um lado, um <b>riozinho</b>; do outro, uma <b>cabana</b>. Mesmas regras da rua: zumbis parados espalhados entre as árvores, só atacam se você esbarrar neles; tronco de árvore <b>não atravessa</b> — encostou, som de batida e vibração. Drops e baú pegam passando por cima.</li>
       <li>🔪 <b>Faca furtiva e giro rápido (mapas):</b> sempre há uma <b>faca escondida</b> fazendo um som chamando. Passe por cima e <b>abandone uma arma</b> para pegar (só naquela partida). Com a faca selecionada, chegue <b>por trás de um zumbi sem ser visto</b>, andando devagar: a voz avisa <b>“Você está atrás dele. Ataque agora!”</b>. Toque para atacar <b>em silêncio</b>, sem atrair os outros: pegando ele <b>de costas, sem ele ter te visto</b>, a facada vai <b>direto na cabeça e mata na hora, um golpe só</b> — vale até para grandão, cego, gritador e cachorro. Se ele já te viu, ou o golpe for de frente, é facada normal: <b>vários golpes</b> e ele percebe você. <b>Puxe o joystick para cima e para baixo rápido para virar de costas</b> (giro de 180°). A arma abandonada <b>fica no chão onde foi deixada</b>, com nome e som chamando: volte e passe por cima para <b>pegar de volta</b> (a faca fica no chão no lugar dela).</li>
-      <li>📣 <b>Chamar zumbi (mapas, furtivo):</b> <b>dois toques rápidos no joystick</b> e a personagem chama baixinho — atrai <b>só o zumbi em curto/médio alcance que estiver na sua mira</b>. <b>Dois toques e segurar</b> é o <b>grito alto</b>, que atrai o zumbi <b>mais longe</b> na direção da mira. Ele vem investigar e, se não te ver, fica <b>procurando por alguns segundos</b>: é a hora de chegar por trás e dar a facada. A voz confirma: <b>“Ele ouviu você e está vindo.”</b></li>
+      <li>📣 <b>Chamar zumbi (mapas, furtivo):</b> <b>dois toques bem curtinhos no joystick, sem empurrar</b> (toque, solte, toque de novo no mesmo lugar) e a personagem chama baixinho. Andar empurrando o joystick <b>nunca chama sozinho</b> — atrai <b>só o zumbi em curto/médio alcance que estiver na sua mira</b>. <b>Dois toques e segurar</b> é o <b>grito alto</b>, que atrai o zumbi <b>mais longe</b> na direção da mira. Ele vem investigar e, se não te ver, fica <b>procurando por alguns segundos</b>: é a hora de chegar por trás e dar a facada. A voz confirma: <b>“Ele ouviu você e está vindo.”</b></li>
       <li>🔇 <b>Silenciadores (loja, aba EXTRAS):</b> cada arma tem o seu. O <b>comum custa 30 mil moedas</b> e <b>quebra depois de 60 tiros</b>; o <b>premium custa 60 mil</b> e <b>nunca quebra</b>. Com silenciador equipado (equipar e guardar é na <b>🎒 Mochila</b>), o tiro faz o som abafado e <b>os zumbis não ouvem</b> — não atrai ninguém pelo barulho. A voz avisa quando o comum estiver acabando e quando quebrar.</li>
       <li>🔪 <b>Faca da loja e lanterna:</b> a faca custa <b>100 moedas</b> e é <b>acumulável até 3</b> na mochila — quem comprou já entra no mapa com ela, mas ela <b>quebra depois de 12 golpes</b>; quebraram todas, ache a faca escondida no mapa. A <b>lanterna custa 200 moedas</b> ou pode ser <b>encontrada em qualquer mapa</b>: os mapas são escuros e ela ilumina a frente, mas a <b>bateria acaba</b> — ache <b>baterias escondidas nos mapas</b> para recarregar e desligue no botão 🔦 para economizar.</li>
-      <li>🗺️ <b>Mapas em cadeia:</b> Rua Fechada (1 chave) → Floresta (2) → Supermercado (3) → Hospital (4) → Fábrica (5) → Escola (6) → Shopping (7) → Parque de Diversões (8) → Praça Abandonada (9) → Cemitério (10) → Mina de Mineração (11) → Montanhas de Neve (12) → Igreja (13) → Estacionamento (14). Cada mapa pede <b>mais chaves</b> que o anterior; nos mapas novos (do Parque em diante) o tempo é <b>fixo: 5 minutos</b> para achar as chaves e sobreviver. Só desbloqueia o próximo <b>sobrevivendo o tempo todo com todas as chaves</b>.</li>
+      <li>🗺️ <b>Mapas em cadeia:</b> Rua Fechada (1 chave) → Floresta (2) → Supermercado (3) → Hospital (4) → Fábrica (5) → Escola (6) → Shopping (7) → Parque de Diversões (8) → Praça Abandonada (9) → Cemitério (10) → Mina de Mineração (11) → Montanhas de Neve (12) → Igreja (13) → Estacionamento (14) → Trem (15). Cada mapa pede <b>mais chaves</b> que o anterior; nos mapas novos (do Parque em diante) o tempo é <b>fixo: 5 minutos</b> para achar as chaves e sobreviver. Só desbloqueia o próximo <b>sobrevivendo o tempo todo com todas as chaves</b>.</li>
       <li>🧟 <b>Os mapas vão ficando mais difíceis, misturando aos poucos:</b> <b>Rua Fechada: só zumbis normais</b>. Floresta: normais e corredores. Supermercado: entra um grandão bem raro. Hospital: menos normais, mais corredores e grandões. <b>Fábrica: só corredores</b>. Escola: corredores e grandão raro. <b>Shopping: só grandões</b> — são poucos, mas aguentam muito tiro e batem forte, então prefira a <b>faca furtiva</b> e o <b>silenciador</b>. Parque: grandões e poucos corredores. Praça e Cemitério: grandões, corredores e <b>cachorros zumbis</b>. <b>Mina, Montanhas de Neve e Igreja: grandões, corredores, zumbis cegos, gritadores e cachorros</b>, zero zumbi normal. E o <b>Estacionamento é só de cachorros zumbis</b> — rápidos e baixos, ouça o rosnado. A tela de escolha mostra o perigo de cada mapa e a voz avisa ao entrar.</li>
-      <li>⛪🅿️ <b>Igreja e Estacionamento (últimos mapas):</b> a <b>Igreja</b> é bem grandona, bonita e detonada, com <b>dois andares</b>: bancos quebrados, altar com cruz, vitrais coloridos quebrados, sino, órgão e velas. As chaves ficam <b>espalhadas nos dois andares</b> — suba a <b>escada larga do lado esquerdo</b> até o <b>mezanino/coro</b>; a voz avisa quando você sobe e quando desce, e deslizar para baixo fala em qual andar a chave está. No <b>Estacionamento</b> de um prédio bem grande tem fileiras de carros abandonados, pilares, rampa, guarita com cancela quebrada e luzes piscando — e <b>só cachorros zumbis</b>. Na tela <b>Modo de mapa</b>, os mapas ficam em <b>quadradinhos lado a lado</b>, cada um com uma <b>miniatura do lugar</b>, nome, cadeado, chaves e tempo.</li>
+      <li>⛪🅿️🚂 <b>Igreja, Estacionamento e Trem (últimos mapas):</b> a <b>Igreja</b> é bem grandona, bonita e detonada, com <b>dois andares</b>: bancos quebrados, altar com cruz, vitrais coloridos quebrados, sino, órgão e velas. As chaves ficam <b>espalhadas nos dois andares</b> — suba a <b>escada larga do lado esquerdo</b> até o <b>mezanino/coro</b>; a voz avisa quando você sobe e quando desce, e deslizar para baixo fala em qual andar a chave está. No <b>Estacionamento</b> de um prédio bem grande tem fileiras de carros abandonados, pilares, rampa, guarita com cancela quebrada e luzes piscando — e <b>só cachorros zumbis</b>. No <b>Trem</b>, o último mapa, você joga <b>dentro de um trem bem grande, com 10 vagões</b> ligados em <b>linha reta</b>: bancos dos lados, bagageiros, janelas com a paisagem escura passando, portas entre os vagões e a <b>locomotiva no fim</b>, com apito distante. Na tela <b>Modo de mapa</b>, os mapas ficam em <b>quadradinhos lado a lado</b>, cada um com uma <b>miniatura do lugar</b>, nome, cadeado, chaves e tempo.</li>
       <li>🦯📢🐕 <b>Inimigos novos nos últimos mapas:</b> o <b>zumbi cego</b> (olhos brancos, cabeça inclinada) <b>não enxerga nada</b> — a lanterna não chama a atenção dele — mas <b>ouve muito bem</b>: tiro sem silenciador, recarga, corrida e chamado atraem ele de longe, e ele bate forte. Contra ele: <b>silenciador, andar devagar e faca furtiva</b>. Reconheça pelo som: respiração pesada e estalidos. O <b>gritador</b> (boca bem aberta) para e <b>grita alto</b> quando percebe você, <b>acordando os zumbis próximos</b> — mate ele rápido, antes do grito, ou chegue por trás com a faca. O <b>cachorro zumbi</b> é <b>baixo, rápido e morde em sequência</b>, mas aguenta pouco tiro: <b>ouça o latido</b> para saber de onde ele vem.</li>
       <li>🎒 <b>Morreu, perdeu o saque:</b> moedas, <b>pedaços de arma</b> e <b>pedaços de roupa</b> pegos na partida ficam no <b>saque</b> e <b>só são seus de verdade</b> se você <b>sobreviver o tempo todo do mapa</b> ou <b>passar de fase</b>. Nas <b>ondas infinitas</b>, o saque é depositado <b>a cada onda vencida</b>. <b>Se morrer, perde tudo que pegou naquela partida</b> — o que você já tinha antes continua seu.</li>
       <li>🎁 <b>Drops no mapa:</b> zumbi morto pode deixar <b>pedaço de arma</b> (vai para o saque), <b>vida</b>, <b>moedas</b>, <b>pedaço de roupa</b> ou um <b>baú</b> raro. Cada um tem som chamando e a voz fala o lado. Vida, moedas e pedaços pega <b>passando por cima</b>. O <b>baú</b> também pega <b>passando por cima</b>. No mapa, os <b>zumbis ficam parados</b> espalhados pela rua e <b>só atacam se você esbarrar neles</b> — ouça o sonar e a voz para achar cada um.</li>
       <li>🧩 <b>Aprimorar é na Mochila:</b> juntar pedaços <b>não sobe o nível sozinho</b> — os pedaços só ficam guardados. Para aprimorar uma arma ou peça de roupa, entre na <b>🎒 Mochila</b>, escolha o item e aperte <b>Aprimorar</b>: gasta os <b>pedaços daquela arma/peça</b> e <b>moedas</b>, cobrados de verdade, e <b>cada nível custa mais</b> que o anterior. Se faltar pedaço ou moeda, o botão mostra o que falta.</li>
       <li>🎒 <b>Loja compra, Mochila monta:</b> dentro da <b>🔫 Artilharia</b>, na <b>🛒 Loja</b> você só <b>compra</b> armas, peças e extras. Na <b>🎒 Mochila</b> ficam as <b>coisas que você tem</b>: lá você <b>monta o trio de armas</b> (um rifle, uma metralhadora e uma pistola), <b>equipa ou guarda as peças de roupa</b>, vê seus <b>pedaços</b> e <b>aprimora</b> armas e roupas. Jogador novo começa com <b>1.000 moedas</b>; em <b>Configurações</b> dá para <b>resetar tudo</b> e recomeçar do início.</li>
       <li>🔫 <b>Artilharia:</b> no menu, o botão <b>🔫 Artilharia</b> junta seus equipamentos: a <b>🛒 Loja</b>, para <b>comprar</b> armas, roupas, peças e extras, e a <b>🎒 Mochila</b>, com as <b>coisas que você tem</b>, para <b>montar</b> o trio e as roupas e <b>aprimorar</b> gastando pedaços e moedas.</li>
-      <li>🛒 <b>Loja, dentro da Artilharia, só para comprar:</b> vitrine com <b>DESTAQUES</b> e <b>ITENS DO DIA</b> em cartões coloridos por raridade, abas <b>LOJA, ARMAS, PEÇAS e EXTRAS</b> e suas moedas no canto. Toque num cartão pra ver os detalhes embaixo; com o leitor do seu celular, deslize pra ouvir e toque duas vezes pra escolher. São 2 rifles, 2 metralhadoras e 3 pistolas, peças <b>específicas</b> de cada roupa e <b>universais</b> (botas, luvas, joelheira), silenciadores, faca e lanterna — <b>tudo liberado pra testar</b> com preço aparecendo. Skin não se compra: o personagem é escolhido <b>uma vez só</b>, na criação. Para trocar de personagem, compre <b>🧑 Novo personagem</b> por <b>5.000 moedas</b> (cobrado de verdade, com confirmação) ou <b>resete o jogo</b> nas Configurações. Comprou, o item vai para o sua <b>🎒 Mochila</b>: é lá que você <b>monta o trio</b> (só 3 armas, uma de cada alcance), <b>equipa as peças</b> e <b>aprimora</b>. O carrossel é <b>infinito</b> em todos os modos: deslizando pra qualquer lado sempre tem arma, do rifle chega na pistola e da pistola volta.</li>
+      <li>🛒 <b>Loja, dentro da Artilharia, só para comprar:</b> vitrine com <b>DESTAQUES</b> (só um contorno amarelo, mesmo tamanho dos outros) e <b>ITENS DO DIA</b> em cartões grandes e espaçados, com letra maior, coloridos por raridade, abas <b>LOJA, ARMAS, PEÇAS e EXTRAS</b> e suas moedas no canto. Toque num cartão pra ver os detalhes embaixo; com o leitor do seu celular, deslize pra ouvir e toque duas vezes pra escolher. São 2 rifles, 2 metralhadoras e 3 pistolas, peças <b>específicas</b> de cada roupa e <b>universais</b> (botas, luvas, joelheira), silenciadores, faca e lanterna — <b>tudo liberado pra testar</b> com preço aparecendo. Skin não se compra: o personagem é escolhido <b>uma vez só</b>, na criação. Para trocar de personagem, só <b>resetando o jogo</b> nas Configurações e começando do início. Comprou, o item vai para o sua <b>🎒 Mochila</b>: é lá que você <b>monta o trio</b> (só 3 armas, uma de cada alcance), <b>equipa as peças</b> e <b>aprimora</b>. O carrossel é <b>infinito</b> em todos os modos: deslizando pra qualquer lado sempre tem arma, do rifle chega na pistola e da pistola volta.</li>
       <li>🎵 <b>Gemidos pra dar medo e música tensa</b> durante o jogo: a música acelera com zumbi perto e pesa com a vida baixa, sempre abaixando quando a voz fala, pra não cobrir voz nem sonar.</li>
       <li>🎮 <b>Modo de jogo:</b> no menu, o botão <b>🎮 Modo de jogo</b> junta tudo que é jogar: <b>🌊 Modo de ondas</b> (fases de 5 ondas e ondas sem fim), <b>🗺️ Modo de mapa</b> (todos os mapas da missão das chaves, para desbloquear e jogar), <b>🧪 Sala de treino</b> e <b>🎧 Treino de sons</b>.</li>
-      <li>🧪 <b>Sala de treino:</b> em <b>🎮 Modo de jogo</b> (e também no botão <b>▶ Testar personagem</b> da tela <b>Personagem</b>), abre uma <b>sala vazia e segura</b> (sem zumbis, sem tempo, sem gastar munição, faca nem bateria) com um <b>alvo</b> para testar <b>avançar, voltar, girar, giro de 180°, chamar, gritar, atirar, facada, recarregar, trocar de arma e lanterna</b>. A voz confirma cada comando testado e a lista na tela ganha <b>✓</b>. Depois é só apertar <b>Voltar ao menu</b>.</li>
+      <li>🧪 <b>Sala de treino:</b> em <b>🎮 Modo de jogo</b> (e também no botão <b>▶ Testar personagem</b> da tela <b>Personagem</b>), abre uma <b>sala vazia e segura</b> (sem zumbis, sem tempo, sem gastar munição, faca nem bateria) com um <b>alvo</b> para testar <b>avançar, voltar, girar, giro de 180°, chamar, gritar, atirar, facada, recarregar, trocar de arma, lanterna e pegar bateria</b>. Você já começa <b>com a lanterna ligada</b> e há <b>baterias espalhadas</b> na sala: passe por cima para aprender a recarregar. A voz confirma cada comando testado e a lista na tela ganha <b>✓</b>. Depois é só apertar <b>Voltar ao menu</b>.</li>
       <li>📷 <b>Câmera nos mapas:</b> na tela <b>Personagem</b> dá para escolher <b>primeira pessoa</b> (pelos olhos do personagem, o padrão) ou <b>terceira pessoa</b> (câmera atrás, vendo o personagem inteiro com a skin). Vale nos <b>mapas de exploração</b>; nas fases continua em primeira pessoa e a sala de treino é sempre em terceira pessoa. Os comandos, a voz de ajuda e o sonar não mudam.</li>
-      <li>🧑 <b>Criação de personagem (uma vez só):</b> no <b>primeiro acesso</b> ao jogo, antes do menu, você escolhe o <b>sexo</b> (homem ou mulher), a <b>skin</b> e <b>escreve o nome</b> do personagem. Confirmou, <b>não troca mais</b>: essas opções somem do menu. No botão <b>Personagem</b> só aparece o <b>nome</b>, a <b>skin com o sexo</b> escolhidos e a <b>câmera</b> (primeira ou terceira pessoa). Para trocar de personagem ou de gênero há dois caminhos: <b>resetar o jogo</b> nas Configurações (começa do zero e cria de novo) ou <b>comprar um Novo personagem na loja por 5.000 moedas</b> (mantém progresso, mapas e equipamentos; só o personagem muda). Em <b>Configurações</b>: <b>voz de ajuda</b> liga/desliga (a voz que avisa os lados dentro do jogo) e <b>velocidade da fala</b>. Os menus quem lê é o <b>leitor de tela do seu celular</b>, se estiver ligado.</li>
+      <li>🧑 <b>Criação de personagem (uma vez só):</b> no <b>primeiro acesso</b> ao jogo, antes do menu, você escolhe o <b>sexo</b> (homem ou mulher), a <b>skin</b> e <b>escreve o nome</b> do personagem. Confirmou, <b>não troca mais</b>: essas opções somem do menu. No botão <b>Personagem</b> só aparece o <b>nome</b>, a <b>skin com o sexo</b> escolhidos e a <b>câmera</b> (primeira ou terceira pessoa). Para trocar de personagem ou de gênero, só <b>resetando o jogo</b> nas Configurações: começa do zero e cria um personagem novo, com sexo, nome e skin. Em <b>Configurações</b>: <b>voz de ajuda</b> liga/desliga (a voz que avisa os lados dentro do jogo) e <b>velocidade da fala</b>. Os menus quem lê é o <b>leitor de tela do seu celular</b>, se estiver ligado.</li>
     </ul>
     <button class="btn primary" data-act="back" aria-label="Voltar ao menu">Voltar</button>
   </div>
@@ -699,7 +706,7 @@
         <div class="pdesc" id="charDesc"></div>
       </div>
     </div>
-    <p class="char-sub">O personagem é escolhido <b>uma vez só</b>, na criação. Para trocar de personagem ou de gênero: <b>resete o jogo</b> nas Configurações (começa do zero) ou <b>compre um Novo personagem na loja</b>, por <b>5.000 moedas</b>, mantendo seu progresso.</p>
+    <p class="char-sub">O personagem é escolhido <b>uma vez só</b>, na criação. Para trocar de personagem ou de gênero, só <b>resetando o jogo</b> nas Configurações e começando do início.</p>
     <p class="char-sub cam-sub">📷 <b>Câmera nos mapas:</b> jogue <b>pelos olhos</b> do personagem ou <b>vendo ele inteiro</b>, com a câmera atrás. Vale só nos mapas de exploração; nas fases continua em primeira pessoa e a sala de treino é sempre em terceira pessoa.</p>
     <div class="gender-row cam-row" role="group" aria-label="Câmera nos mapas: primeira pessoa ou terceira pessoa">
       <button class="btn gender-opt cam-opt" id="camPrimeiraBtn" data-act="camera-primeira" aria-pressed="true">👁️ Primeira pessoa<small>pelos olhos do personagem</small></button>
@@ -849,7 +856,7 @@ const PROFILE_DEFAULT={coins:1000,loadout:{rifle:"rifle",mg:"mg",pistol:"pistol"
   outfit:"sobrevivente",gender:"mulher",name:"",charCreated:false,pendingCreate:false,camera:"primeira",upgrades:{},dropUpgrades:{},pieces:{},owned:{},
   pieceEquipped:{},
   weaponParts:{},clothParts:{},
-  silencers:{},knives:0,knifeWear:12,flashlight:false,flashBattery:100,menuMusic:true};
+  silencers:{},knives:0,knifeWear:12,flashlight:false,flashBattery:100,menuMusic:true,tutorialSeen:false};
 const rawProfile=store.get("profile",null);
 let profile=Object.assign({},PROFILE_DEFAULT,rawProfile||{});
 profile.loadout=Object.assign({},PROFILE_DEFAULT.loadout,profile.loadout||{});
@@ -860,6 +867,7 @@ profile.weaponParts=profile.weaponParts||{};profile.clothParts=profile.clothPart
 if(profile.gender!=="homem")profile.gender="mulher"; /* sexo escolhido na criação (0.44) */
 profile.name=typeof profile.name==="string"?profile.name.trim().slice(0,16):"";
 profile.charCreated=!!profile.charCreated;
+profile.createFull=!!profile.createFull; /* já escolheu sexo+skin+nome (0.45) */
 if(profile.camera!=="terceira")profile.camera="primeira"; /* câmera nos mapas (0.39): padrão 1ª pessoa */
 profile.silencers=profile.silencers||{};
 profile.knives=clamp(profile.knives|0,0,3);
@@ -871,23 +879,24 @@ function saveProfile(){store.set("profile",profile);}
 /* missão das chaves: progresso de desbloqueio dos mapas (save próprio) */
 let mapUnlock=Object.assign({floresta:false,supermercado:false,hospital:false,
   fabrica:false,escola:false,shopping:false,parque:false,praca:false,
-  cemiterio:false,mina:false,montanha:false,igreja:false,estacionamento:false,proximo:false},store.get("map_unlock",{}));
+  cemiterio:false,mina:false,montanha:false,igreja:false,estacionamento:false,trem:false,proximo:false},store.get("map_unlock",{}));
 if(mapUnlock.proximo&&!mapUnlock.supermercado)mapUnlock.supermercado=true; /* save antigo */
 function saveMapUnlock(){store.set("map_unlock",mapUnlock);}
-/* criação de personagem (0.44): quem já jogava não perde nada — o sexo e
-   a skin atuais viram definitivos e, se ainda não tiver nome, a tela de
-   criação pede só o nome, uma vez. Jogador novo (ou após reset) cria tudo. */
-if(!profile.charCreated&&rawProfile){
-  const temProgresso=profile.coins!==1000||profile.outfit!=="sobrevivente"||
-    profile.gender==="homem"||profile.knives>0||profile.flashlight||
-    best.score>0||Object.keys(profile.owned).length>0||
-    Object.keys(profile.upgrades).length>0||Object.keys(profile.pieces).length>0||
-    Object.keys(profile.weaponParts).length>0||Object.keys(profile.clothParts).length>0||
-    Object.keys(profile.silencers).length>0||
+/* criação de personagem (0.44/0.45): quem ainda não escolheu sexo,
+   skin e nome vê a criação COMPLETA uma vez, mesmo já tendo progresso
+   (o Gael só tinha escrito o nome na 0.44). Nada do progresso, moedas
+   ou mapas é apagado. Depois de criar, trava: só resetando. */
+function needsCreation(){return !profile.createFull;}
+/* voz sem tutorial repetido (0.45): explicações de como usa/para que
+   serve só na primeira fase, primeira vez, e no treino de sons.
+   Quem já tinha progresso conta como já viu. */
+if(rawProfile&&profile.tutorialSeen==null)
+  profile.tutorialSeen=best.score>0||Object.keys(profile.owned||{}).length>0||
     Object.keys(mapUnlock).some(k=>mapUnlock[k]);
-  if(temProgresso)profile.charCreated=true;
+profile.tutorialSeen=!!profile.tutorialSeen;
+function tutorialVoice(){
+  return G.mode==="train"||!!G.tutorialRun;
 }
-function needsCreation(){return !!profile.pendingCreate||!profile.charCreated||!profile.name;}
 
 /* ---------- voz (pt-BR) com fila e prioridades ---------- */
 /* Prioridades: 3 = crítico (interrompe tudo), 2 = importante (troca de beco/arma,
@@ -2444,6 +2453,32 @@ const AudioSys={
         o.connect(og);og.connect(dest);o.start(t+0.5+i*0.42);
         o.stop(t+0.9+i*0.42);
       });
+    }else if(kind==="trilhos"){ /* vagões nos trilhos: ta-tam, ta-tam */
+      [0,0.16,0.62,0.78].forEach(off=>{
+        this.metalClack(off,0.2,520,0);this.mechThump(off+0.02,0.16,74,0);});
+      const n=this.noiseSrc(false),f=ctx.createBiquadFilter(),g=ctx.createGain();
+      f.type="lowpass";f.frequency.value=420;
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.2,t+0.2);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+1.15);
+      n.connect(f);f.connect(g);g.connect(dest);n.start(t);n.stop(t+1.2);
+    }else if(kind==="apito"){ /* apito distante da locomotiva */
+      [392,494,587].forEach(fr=>{
+        const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";
+        o.frequency.setValueAtTime(fr*0.97,t);
+        o.frequency.linearRampToValueAtTime(fr,t+0.18);
+        this.env(g,t,0.16,0.09,1.5);
+        o.connect(g);g.connect(dest);o.start(t);o.stop(t+1.6);});
+    }else if(kind==="porta"){ /* porta entre vagões rangendo */
+      const o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+      o.type="sawtooth";
+      o.frequency.setValueAtTime(320,t);
+      o.frequency.linearRampToValueAtTime(170,t+0.65);
+      o.frequency.linearRampToValueAtTime(260,t+1.05);
+      f.type="bandpass";f.Q.value=8;f.frequency.value=1100;
+      this.env(g,t,0.14,0.13,1.15);
+      o.connect(f);f.connect(g);g.connect(dest);o.start(t);o.stop(t+1.2);
+      this.metalClack(0.72,0.14,680,0);
     }else if(kind==="cancela"){ /* cancela quebrada rangendo + metal */
       const o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
       o.type="sawtooth";
@@ -4099,7 +4134,7 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||outfitName(profile.outfit)} (${outfitName(profile.outfit)})<br>Versão 0.44-criar-personagem`;
+    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||outfitName(profile.outfit)} (${outfitName(profile.outfit)})<br>Versão 0.45-lista`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -4216,7 +4251,7 @@ function updateHUD(){
     fb.style.display=show?"block":"none";
     if(show){
       const on=!!G.map.flashOn,
-        pct=isTestRoom()?100:Math.round(profile.flashBattery);
+        pct=isTestRoom()?Math.round(G.map.testBattery==null?55:G.map.testBattery):Math.round(profile.flashBattery);
       fb.textContent="🔦 "+pct+"%";
       fb.classList.toggle("on",on);
       fb.setAttribute("aria-label","Lanterna "+(on?"ligada":"desligada")+
@@ -4227,6 +4262,10 @@ function updateHUD(){
   $("lifeTop").setAttribute("aria-label","Vida "+Math.max(0,Math.ceil(G.hp)));
   const fill=$("hpfill");fill.style.width=clamp(G.hp,0,100)+"%";
   fill.classList.toggle("low",G.hp<=32);
+  fill.classList.toggle("mid",G.hp>32&&G.hp<=55);
+  const faceKey=profile.outfit+"|"+profile.gender;
+  if(updateHUD._face!==faceKey){updateHUD._face=faceKey;
+    $("hudFace").innerHTML=outfitArt(profile.outfit,profile.gender);}
   $("lowhp").style.opacity=G.hp<=32&&G.mode==="game"?0.75:0;
   updateCarousel();
   updateAlleyHud();
@@ -4704,11 +4743,14 @@ function startWave(w){
   AudioSys.waveSting();
   banner("ONDA "+w,count>prevCount?"🆕 Eles vêm de mais lados!":
     (w===1?"← esquerda • direita → • ↑ na sua frente 🎧":""));
-  if(w===1){
+  if(w===1&&!profile.tutorialSeen){
+    G.tutorialRun=true;profile.tutorialSeen=true;saveProfile();
     speakAlways("Onda 1. Eles vêm da sua esquerda, da sua direita ou da sua frente. Ouça o lado, vire para lá e atire. "+
       (G.gameMode==="infinito"?
         "As moedas vão para o saque e são depositadas a cada onda vencida. Se morrer, perde o saque da onda.":
         "As moedas vão para o saque: só ficam suas se passar de fase. Se morrer, perde o saque."),3);
+  }else if(w===1){
+    speakAlways("Onda 1.",2);
   }else if(count>prevCount&&count===4){
     speakAlways("Onda "+w+". Agora eles também vêm de trás de você!",3);
   }else if(count>prevCount&&count===5){
@@ -5771,7 +5813,7 @@ const MAP_DEFS={
     zombies:{comum:0,corredor:0,grandao:100,max:3,spawn:1.7,label:"🦍 só grandões",warn:"Só zumbis grandões aqui, nenhum zumbi normal. São poucos, mas aguentam muito tiro e batem forte. Prefira a faca furtiva e o silenciador!"},
     bounds:{x:12,z:26},next:"parque",indoor:true,
     floor:0xcbb9a0,wall:0xe6d8c4,accent:0x8a3ffc,sign:"SHOPPING",
-    desc:"Praça central com fonte, lojas e vitrines dos lados, musiquinha ambiente e escada rolante.",
+    desc:"Shopping detonado: praça central com fonte quebrada, lojas destruídas dos lados, vitrines estouradas, algumas lojas pegando fogo, escombros e mercadorias espalhadas, placas caídas e escada rolante parada.",
     landmarks:indoorLandmarks(
       {id:"rio",name:"fonte",say:"da fonte, na praça central do shopping",x:0,z:-2,every:4.6},
       {id:"musica",name:"lojas",say:"das lojas com musiquinha ambiente",x:-10,z:-11,every:6.2},
@@ -5832,19 +5874,28 @@ const MAP_DEFS={
       {id:"orgao",name:"órgão do coro",say:"do órgão desafinado, no segundo andar",x:2,z:23,every:6.8})},
   estacionamento:{name:"Estacionamento",emoji:"🅿️",keys:14,time:300,
     zombies:{comum:0,corredor:0,grandao:0,cego:0,gritador:0,cachorro:100,max:5,spawn:1.12,label:"🐕 só cachorros zumbis",warn:"Neste mapa só há cachorros zumbis, nenhum outro zumbi. Eles são rápidos, baixos e mordem em sequência: ouça o rosnado para saber de onde vêm e não deixe cercarem você. Cuidado!"},
-    bounds:{x:14,z:28},next:null,indoor:true,wallH:5.6,
+    bounds:{x:14,z:28},next:"trem",indoor:true,wallH:5.6,
     floor:0x3c4046,wall:0x565c64,accent:0xffd21f,sign:"🅿️ ESTACIONAMENTO",
     desc:"Estacionamento amplo de um prédio bem grande: fileiras de vagas com carros abandonados e quebrados, pilares, rampa ao fundo, guarita com cancela quebrada e luzes piscando. Alguns carros disparam o alarme de vez em quando.",
     landmarks:indoorLandmarks(
       {id:"alarme",name:"carro com alarme",say:"do carro com alarme disparando, no meio do estacionamento",x:0,z:-4,every:5.2},
       {id:"cancela",name:"guarita e cancela",say:"da guarita, com a cancela quebrada rangendo",x:11,z:12,every:6.2},
       {id:"vento",name:"rampa",say:"da rampa ao fundo, com vento forte",x:-10,z:-22,every:6.6})},
+  trem:{name:"Trem",emoji:"🚂",keys:15,time:300,
+    zombies:{comum:0,corredor:30,grandao:30,cego:15,gritador:10,cachorro:15,max:4,spawn:1.25,label:"🦍🏃🦯📢🐕 grandões, corredores, cegos, gritadores e cachorros",warn:"Grandões, corredores, zumbis cegos, gritadores e cachorros zumbis dentro do trem. O corredor é estreito: use silenciador, ande devagar e mate o gritador antes do grito. Cuidado!"},
+    bounds:{x:3.4,z:58},next:null,indoor:true,wallH:3.6,
+    floor:0x4a4038,wall:0x5a4a52,accent:0xc22e2e,sign:"🚂 TREM",
+    desc:"Trem bem grande, com dez vagões ligados em linha reta: bancos dos lados, bagageiros em cima, janelas com a paisagem escura passando e a locomotiva no fim. Só dá para andar pelo corredor, vagão por vagão.",
+    landmarks:indoorLandmarks(
+      {id:"trilhos",name:"vagões",say:"dos vagões balançando nos trilhos",x:0,z:0,every:4.8},
+      {id:"apito",name:"locomotiva",say:"da locomotiva, com apito distante",x:0,z:-52,every:7.5},
+      {id:"porta",name:"portas entre vagões",say:"das portas entre os vagões, rangendo",x:0,z:22,every:6.0})},
   /* sala de teste do personagem: fora da cadeia de desbloqueio */
   teste:{name:"Sala de teste",emoji:"🧪",keys:0,time:999999,
     bounds:{x:10,z:14},landmarks:[],next:null,
     desc:"Sala vazia e segura para testar os comandos, com um alvo à frente."}
 };
-const MAP_ORDER=["rua","floresta","supermercado","hospital","fabrica","escola","shopping","parque","praca","cemiterio","mina","montanha","igreja","estacionamento"];
+const MAP_ORDER=["rua","floresta","supermercado","hospital","fabrica","escola","shopping","parque","praca","cemiterio","mina","montanha","igreja","estacionamento","trem"];
 function mapUnlocked(kind){
   if(kind==="rua"||kind==="teste")return true;
   return !!mapUnlock[kind];
@@ -5991,30 +6042,78 @@ function buildIndoorMap(kind){
     box(-10,-11,1.8,3.4,2.2,0x6e4f30,"armário");
     box(10,9,2.6,5,1.25,0xb9b2a2,"balcão da cantina");
   }else if(kind==="shopping"){
-    /* fonte na praça central */
+    /* 0.45: shopping DETONADO — fonte quebrada, lojas destruídas,
+       vitrines estouradas, fogo em algumas lojas, escombros dos lados
+       (corredores livres para navegar) */
     const basin=new THREE.Mesh(new THREE.CylinderGeometry(2.5,2.7,0.85,18),
-      mat(0xb9c4cc));basin.position.set(0,0.43,-2);grp.add(basin);
-    const water=new THREE.Mesh(new THREE.CylinderGeometry(2.25,2.25,0.16,18),
-      new THREE.MeshStandardMaterial({color:0x3d9bd9,roughness:0.2,
-        emissive:0x1a5d8a,emissiveIntensity:0.5}));
-    water.position.set(0,0.88,-2);grp.add(water);
-    const jet=new THREE.Mesh(new THREE.ConeGeometry(0.5,2.1,10),
-      new THREE.MeshBasicMaterial({color:0x9fd8ff,transparent:true,opacity:0.75}));
-    jet.position.set(0,1.9,-2);grp.add(jet);
-    obs.push({x:0,z:-2,hw:2.1,hd:2.1,label:"fonte"});
-    /* vitrines dos dois lados */
+      mat(0x8a929c));basin.position.set(0,0.43,-2);basin.rotation.z=0.05;grp.add(basin);
+    const water=new THREE.Mesh(new THREE.CylinderGeometry(2.25,2.25,0.14,18),
+      new THREE.MeshStandardMaterial({color:0x2c4a44,roughness:0.35,
+        emissive:0x12302c,emissiveIntensity:0.4}));
+    water.position.set(0.25,0.8,-2.1);water.rotation.z=0.04;grp.add(water);
+    const jet=new THREE.Mesh(new THREE.ConeGeometry(0.34,1.15,10),
+      new THREE.MeshBasicMaterial({color:0x9fd8ff,transparent:true,opacity:0.5}));
+    jet.position.set(0.55,1.35,-2);jet.rotation.z=0.5;grp.add(jet); /* jato torto */
+    box(1.9,0.4,1.3,0.8,0.55,0x8a929c,"pedaço da fonte quebrada");
+    obs.push({x:0,z:-2,hw:2.1,hd:2.1,label:"fonte quebrada"});
     const shopNames=["ROUPAS","GAMES","CAFÉ","LIVROS","TÊNIS","CINEMA"];
-    [-10.8,10.8].forEach(x=>[-19,-11,-3,5,13,21].forEach((z,i)=>{
-      box(x,z,2.4,6.4,3.1,shelfColors[i%6],"vitrine");
-      const glass=new THREE.Mesh(new THREE.BoxGeometry(0.14,2.2,5.6),
-        new THREE.MeshStandardMaterial({color:0xbfe3ff,roughness:0.15,
-          metalness:0.2,emissive:0x3d7ab9,emissiveIntensity:0.35}));
-      glass.position.set(x+(x<0?1.28:-1.28),1.5,z);grp.add(glass);
+    const burning=[1,4]; /* lojas pegando fogo */
+    grp.userData.fires=[];
+    [-10.8,10.8].forEach((x,side)=>[-19,-11,-3,5,13,21].forEach((z,i)=>{
+      const idx=side*6+i,fire=burning.includes(idx%6)&&side===idx%2;
+      box(x,z,2.4,6.4,3.1,fire?0x3a2c26:shelfColors[i%6],
+        fire?"loja pegando fogo":"loja quebrada");
+      /* vitrine estourada: vidro faltando/torto/escuro */
+      if(idx%3!==2){
+        const glass=new THREE.Mesh(new THREE.BoxGeometry(0.14,2.2,idx%3?5.6:2.6),
+          new THREE.MeshStandardMaterial({color:0x5a6a72,roughness:0.4,
+            metalness:0.2,emissive:0x1a2c38,emissiveIntensity:0.25}));
+        glass.position.set(x+(x<0?1.28:-1.28),1.5,z+(idx%3?0:1.4));
+        glass.rotation.x=idx%2?0.12:-0.08;grp.add(glass);}
+      /* cacos e mercadoria espalhada na frente da loja (sem bloquear) */
+      for(let k=0;k<4;k++)
+        box(x+(x<0?2.3:-2.3)+((k*37+idx*13)%3-1)*0.35,z-2+k*1.35,
+          0.55,0.55,0.32,shelfColors[(idx+k)%6],"mercadoria espalhada",true);
       const s2=signSprite(shopNames[i],"#ffd21f");
-      s2.scale.set(4.6,1,1);s2.position.set(x+(x<0?1.6:-1.6),3.55,z);grp.add(s2);
+      s2.scale.set(4.6,1,1);
+      s2.position.set(x+(x<0?1.6:-1.6),idx%4===3?0.75:3.55,z);
+      s2.material.rotation=idx%4===3?0.55:(idx%2?0.14:-0.1); /* placa caída/torta */
+      grp.add(s2);
+      if(fire){
+        const fx=x+(x<0?1.7:-1.7);
+        for(let f=0;f<3;f++){
+          const flame=cone(fx,1.15+f*0.55,z-1.6+f*1.6,0.85-f*0.18,2.1-f*0.4,
+            f?0xff7a2a:0xffb02a,10);
+          flame.material=new THREE.MeshBasicMaterial({
+            color:f?0xff7a2a:0xffd21f,transparent:true,opacity:0.85});
+          grp.userData.fires.push({m:flame,seed:idx*2+f});}
+        const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:lampGlowTex,
+          color:0xff7a2a,transparent:true,opacity:0.9,depthWrite:false,
+          blending:THREE.AdditiveBlending}));
+        glow.scale.set(7,7,1);glow.position.set(fx,2,z);grp.add(glow);
+        grp.userData.fires.push({m:glow,seed:idx*3+1,glow:true});
+        const fl=new THREE.PointLight(0xff8a3c,2.2,15,1.6);
+        fl.position.set(fx+(x<0?1.2:-1.2),2.2,z);grp.add(fl);
+        grp.userData.fires.push({m:fl,seed:idx*5+2,light:true});
+        for(let sm=0;sm<3;sm++){
+          const smoke=sph(fx,3.6+sm*0.8,z-1+sm,0.9+sm*0.35,0x2c2c30);
+          smoke.material=new THREE.MeshStandardMaterial({color:0x2c2c30,
+            transparent:true,opacity:0.55,roughness:1});
+          grp.userData.fires.push({m:smoke,seed:idx+sm,smoke:true,
+            baseY:3.6+sm*0.8});}
+      }
     }));
-    box(10,9,2.2,8,1,0x8a8f96,"escada rolante");
-    [-5,5].forEach(x=>[-14,6].forEach(z=>box(x,z,1.7,1.7,0.6,0x4f9e57,"vaso de planta",true)));
+    /* escombros e manequins/prateleiras caídas dos lados */
+    [[-6.5,-15],[6.5,-7],[-6.5,9],[6.5,17],[-5.5,22],[5.5,-22]].forEach((pt,i)=>{
+      box(pt[0],pt[1],2.1,1.5,0.75,0x6e6258,"escombros");
+      box(pt[0]+0.5,pt[1]+0.4,1.2,0.9,0.5,0x8a7a68,"escombros",true)
+        .position.y=0.95;
+      if(i%2)box(pt[0],pt[1]+1.8,0.55,0.55,1.65,0xc8b498,"manequim caído",true)
+        .rotation.z=1.35;});
+    box(10,9,2.2,8,1,0x5a6068,"escada rolante parada");
+    [-5,5].forEach(x=>[-14,6].forEach(z=>{
+      box(x,z,1.7,1.7,0.6,0x4a5a44,"vaso de planta quebrado",true)
+        .rotation.z=0.18;}));
   }else if(kind==="parque"){
     /* roda-gigante quebrada no meio (0,-2): aro, raios, cabines, apoios */
     const wheel=new THREE.Group();wheel.position.set(0,5.6,-2);
@@ -6406,9 +6505,85 @@ function buildIndoorMap(kind){
       const L=new THREE.PointLight(0xdfeaff,0.9,17,1.6);
       L.position.set(pt[0],4.8,pt[1]);grp.add(L);
       grp.userData.flicker.push({lamp:lamp,light:L,seed:i*1.7});});
+  }else if(kind==="trem"){
+    /* 0.45: trem bem grande, 10 vagões em linha reta + locomotiva.
+       Corredor central livre; bancos/bagageiros dos lados. */
+    const winTex=canvasTex(256,128,(g,w,h)=>{
+      g.fillStyle="#0a1420";g.fillRect(0,0,w,h);
+      g.fillStyle="#e8ecf4";g.beginPath();g.arc(214,30,13,0,7);g.fill();
+      g.fillStyle="#16283c";
+      for(let i=0;i<7;i++){const x=i*42+((i*29)%17);
+        g.beginPath();g.moveTo(x,h);g.lineTo(x+16,42+(i%3)*14);
+        g.lineTo(x+34,h);g.fill();}
+      g.fillStyle="#0d1c14";g.fillRect(0,h-24,w,24);
+      g.fillStyle="#ffd27a";
+      for(let i=0;i<9;i++)g.fillRect(12+i*28,66+(i%4)*9,4,5);});
+    winTex.wrapS=THREE.RepeatWrapping;
+    grp.userData.trainTex=winTex;
+    const winMat=new THREE.MeshBasicMaterial({map:winTex});
+    for(let v=0;v<10;v++){
+      const cz=50-v*11; /* centro do vagão */
+      const bodyC=[0x6e3a44,0x3a5a6e,0x5a6e3a,0x6e5a3a][v%4];
+      /* paredes laterais do vagão com janelas (paisagem passando) */
+      [-3.55,3.55].forEach(x=>{
+        box(x,cz,0.35,10.6,3.3,bodyC,"parede do vagão",true);
+        for(let wn=0;wn<4;wn++){
+          const win=new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.15),winMat);
+          win.position.set(x+(x<0?0.2:-0.2),2.05,cz-3.9+wn*2.6);
+          win.rotation.y=x<0?Math.PI/2:-Math.PI/2;grp.add(win);}
+        /* bagageiro em cima */
+        box(x+(x<0?0.75:-0.75),cz,1.15,9.6,0.16,0x8a7a68,
+          "bagageiro",true).position.y=2.95;
+        for(let bg=0;bg<4;bg++)
+          box(x+(x<0?0.75:-0.75),cz-3.6+bg*2.4,0.85,1.15,0.55,
+            shelfColors[(v+bg)%6],"mala no bagageiro",true).position.y=3.3;
+      });
+      /* teto do vagão */
+      box(0,cz,7.4,10.7,0.22,0x3c3438,"teto do vagão",true).position.y=3.5;
+      /* bancos dos dois lados, corredor central livre */
+      [-2.25,2.25].forEach(x=>[-3.4,-0.4,2.6].forEach(dz=>{
+        box(x,cz+dz,1.9,2.1,0.62,v%2?0x7a3a3a:0x3a5a7a,"banco do vagão");
+        box(x+(x<0?-0.8:0.8),cz+dz,0.32,2.1,1.25,v%2?0x5e2c2c:0x2c4460,
+          "encosto do banco",true);}));
+      /* placa do vagão */
+      const vs=signSprite("VAGÃO "+(v+1),"#ffd21f");
+      vs.scale.set(3.6,0.8,1);vs.position.set(0,3.05,cz+5.1);grp.add(vs);
+      /* porta entre vagões: divisória com passagem central larga */
+      if(v<10){
+        const dz=cz-5.5;
+        [-2.45,2.45].forEach(x=>box(x,dz,2.3,0.32,3.3,0x4a3c44,
+          "porta entre vagões"));
+        box(0,dz,2.6,0.32,0.75,0x4a3c44,"porta entre vagões",true)
+          .position.y=3.0;
+        /* porta aberta encostada, rangendo */
+        box(-1.45,dz-0.55,0.14,1.15,2.5,0x8a6a44,"porta aberta",true)
+          .position.y=1.35;
+      }
+      /* luminária fraca do vagão */
+      const lamp=new THREE.Mesh(new THREE.BoxGeometry(1.5,0.13,0.45),
+        new THREE.MeshBasicMaterial({color:0xfff0d8}));
+      lamp.position.set(0,3.32,cz);grp.add(lamp);
+      const L=new THREE.PointLight(0xffe0b8,0.85,13,1.6);
+      L.position.set(0,3.0,cz);grp.add(L);
+    }
+    /* locomotiva no fim (z=-54): cabine, caldeira, chaminé, farol */
+    box(0,-54.5,5.6,6.4,3.1,0x2c2c30,"locomotiva");
+    const boiler=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.35,4.6,16),
+      mat(0x3c3c42));
+    boiler.rotation.x=Math.PI/2;boiler.position.set(0,2.15,-53.4);grp.add(boiler);
+    cyl(0,4.15,-51.8,0.42,1.7,0x242428,12);
+    const headlamp=new THREE.Sprite(new THREE.SpriteMaterial({map:lampGlowTex,
+      color:0xffd27a,transparent:true,opacity:0.95,depthWrite:false,
+      blending:THREE.AdditiveBlending}));
+    headlamp.scale.set(4.6,4.6,1);headlamp.position.set(0,2.3,-50.9);grp.add(headlamp);
+    const ls=signSprite("🚂 LOCOMOTIVA","#ffd21f");
+    ls.scale.set(5.2,1.15,1);ls.position.set(0,3.4,-50.8);grp.add(ls);
+    /* malas e caixas caídas dos lados do corredor */
+    [[-2.6,38],[2.6,16],[-2.6,-6],[2.6,-28],[-2.6,-42]].forEach((pt,i)=>
+      box(pt[0],pt[1],1.05,1.3,0.8,shelfColors[i%6],"mala caída"));
   }
   /* luzes do ambiente interno */
-  [[-7,-16],[7,-16],[-7,0],[7,0],[-7,16],[7,16]].forEach(pt=>{
+  (kind==="trem"?[]:[[-7,-16],[7,-16],[-7,0],[7,0],[-7,16],[7,16]]).forEach(pt=>{
     const L=new THREE.PointLight(0xfff0d8,def.outdoor?0.75:1.6,20,1.55); /* luz fraca de referência, não ilumina o mapa */
     L.position.set(pt[0],4.3,pt[1]);grp.add(L);
     if(!def.outdoor){ /* luminária de teto só nos mapas fechados */
@@ -6418,7 +6593,7 @@ function buildIndoorMap(kind){
   });
   return grp;
 }
-["supermercado","hospital","fabrica","escola","shopping","parque","praca","cemiterio","mina","montanha","igreja","estacionamento"].forEach(buildIndoorMap);
+["supermercado","hospital","fabrica","escola","shopping","parque","praca","cemiterio","mina","montanha","igreja","estacionamento","trem"].forEach(buildIndoorMap);
 /* sala de teste: ambiente simples e CLARO, alvo parado à frente */
 const testGroup=new THREE.Group();testGroup.visible=false;scene.add(testGroup);
 (function buildTestRoom(){
@@ -6676,6 +6851,8 @@ function grantPiece(key,fromChest){
     label:"1 pedaço de roupa "+pc.name});
   const scope=pc.outfit?("peça específica da roupa "+outfitName(pc.outfit))
     :"peça universal, melhora qualquer personagem";
+  if(!tutorialVoice())
+    return "1 pedaço de "+pc.name+". Total: "+total+" pedaços.";
   return "1 pedaço de "+pc.name+" ("+scope+") no saque. Sobreviva para "+
     "ficar com ele. Juntando pedaços, você aprimora na Mochila pagando "+
     "moedas — o nível não sobe sozinho. Com este, são "+total+
@@ -6687,6 +6864,9 @@ function grantImprovement(){
   const total=weaponParts(key)+lootPending("improvement",key)+1;
   G.loot.items.push({kind:"improvement",key:key,
     label:"1 pedaço de arma "+WEAPONS[key].name.toLowerCase()});
+  if(!tutorialVoice())
+    return "1 pedaço de arma: "+WEAPONS[key].name.toLowerCase()+
+      ". Total: "+total+" pedaços desta arma.";
   return "1 pedaço de arma: "+WEAPONS[key].name.toLowerCase()+
     ", no saque. Sobreviva para ficar com ele. Juntando pedaços, "+
     "você aprimora na Mochila pagando moedas — o nível não sobe "+
@@ -6697,8 +6877,8 @@ function collectDrop(dr){
   if(type==="coins"){
     const n=Math.round(rand(18,38));lootAddCoins(n);
     AudioSys.dropPickup("coins");vibrate(35);
-    speakAlways("Pegou "+n+" moedas no saque. Saque: "+G.loot.coins+
-      " moedas. Sobreviva para ficar com elas.",2);
+    speakAlways("Pegou "+n+" moedas. Saque: "+G.loot.coins+" moedas."+
+      (tutorialVoice()?" Sobreviva para ficar com elas.":""),2);
     toast("🎒 +"+n+" moedas no saque — saque "+G.loot.coins,2600);
   }else if(type==="life"){
     G.hp=clamp(G.hp+35,0,100);if(G.hp>40)G.lowHpWarned=false;
@@ -6787,7 +6967,8 @@ function mapArt(kind){
   mina:'<rect width="160" height="100" fill="#171208"/>'+ground("#3a332c")+'<path d="M30 100V34q50-26 100 0v66h-18V44q-32-16-64 0v56z" fill="#554a3e"/><path d="M62 92l8-26 8 26z" fill="#3cc8ff"/><path d="M84 92l7-20 7 20z" fill="#b07aff"/><rect x="58" y="88" width="44" height="8" fill="#6e4a2a"/>',
   montanha:'<rect width="160" height="100" fill="#1c2c44"/>'+ground("#dfe8f2")+'<path d="M6 76L54 18l30 38 22-28 48 48z" fill="#8aa2ba"/><path d="M40 36l14-18 13 17-9 5-6-7-5 7zM96 40l10-12 11 13-8 4-5-6-4 6z" fill="#f2f7fc"/><path d="M118 84l9-24 9 24zM132 86l8-20 8 20z" fill="#2e5d43"/>',
   igreja:sky+ground("#4a4238")+'<rect x="42" y="42" width="76" height="34" fill="#cabfa8"/><path d="M36 44l44-22 44 22z" fill="#6e3a2e"/><rect x="70" y="8" width="20" height="34" fill="#bfae90"/><path d="M66 10l14-9 14 9z" fill="#6e3a2e"/><path d="M80 2v12M74 7h12" stroke="#ffd21f" stroke-width="4"/><path d="M54 76V56q6-7 12 0v20z" fill="#3c78d9"/><path d="M94 76V56q6-7 12 0v20z" fill="#d93c5e"/><path d="M74 76V58q6-8 12 0v18z" fill="#3a2c1c"/>',
-  estacionamento:'<rect width="160" height="100" fill="#0d1219"/>'+ground("#2c3036")+'<rect x="14" y="10" width="132" height="26" fill="#39404c"/><path d="M26 36v10M54 36v10M82 36v10M110 36v10M134 36v10" stroke="#8a94a2" stroke-width="6"/><rect x="18" y="60" width="42" height="15" rx="5" fill="#8a2e2e"/><rect x="28" y="50" width="24" height="12" rx="4" fill="#18222e"/><rect x="96" y="60" width="42" height="15" rx="5" fill="#2e4a7a"/><rect x="106" y="50" width="24" height="12" rx="4" fill="#18222e"/><path d="M8 86h144" stroke="#ffd21f" stroke-width="4" stroke-dasharray="12 8"/>'
+  estacionamento:'<rect width="160" height="100" fill="#0d1219"/>'+ground("#2c3036")+'<rect x="14" y="10" width="132" height="26" fill="#39404c"/><path d="M26 36v10M54 36v10M82 36v10M110 36v10M134 36v10" stroke="#8a94a2" stroke-width="6"/><rect x="18" y="60" width="42" height="15" rx="5" fill="#8a2e2e"/><rect x="28" y="50" width="24" height="12" rx="4" fill="#18222e"/><rect x="96" y="60" width="42" height="15" rx="5" fill="#2e4a7a"/><rect x="106" y="50" width="24" height="12" rx="4" fill="#18222e"/><path d="M8 86h144" stroke="#ffd21f" stroke-width="4" stroke-dasharray="12 8"/>',
+  trem:'<rect width="160" height="100" fill="#0a1420"/><circle cx="138" cy="16" r="8" fill="#e8ecf4"/><rect y="74" width="160" height="26" fill="#2c2622"/><path d="M4 82h152M4 90h152" stroke="#8a94a2" stroke-width="3"/><rect x="8" y="38" width="34" height="34" rx="4" fill="#6e3a44"/><rect x="46" y="38" width="34" height="34" rx="4" fill="#3a5a6e"/><rect x="84" y="38" width="34" height="34" rx="4" fill="#5a6e3a"/><path d="M14 48h10M28 48h10M52 48h10M66 48h10M90 48h10M104 48h10" stroke="#ffd27a" stroke-width="6"/><rect x="122" y="30" width="30" height="42" rx="4" fill="#2c2c30"/><rect x="132" y="14" width="9" height="18" fill="#242428"/><circle cx="137" cy="56" r="6" fill="#ffd27a"/><circle cx="24" cy="78" r="7" fill="#14161a"/><circle cx="62" cy="78" r="7" fill="#14161a"/><circle cx="100" cy="78" r="7" fill="#14161a"/><circle cx="136" cy="78" r="8" fill="#14161a"/>'
   };
   return '<svg viewBox="0 0 160 100" aria-hidden="true" focusable="false">'+(A[kind]||sky+ground("#444"))+'</svg>';
 }
@@ -7146,11 +7327,12 @@ function chooseKnife(slot){
   if(G.weapon===abandoned){G.weapon="faca";G.switchAnim=0.34;showWeaponMesh("faca");}
   AudioSys.knife();vibrate([40,30,80]);
   banner("🔪 FACA PEGA!","Abandonou "+WEAPONS[abandoned].name.toLowerCase(),3000);
-  speakAlways("Você pegou a faca. Você deixou "+
-    WEAPONS[abandoned].name.toLowerCase()+
-    " aqui. Volte para buscar quando precisar. Chegue por trás de um zumbi "+
-    "sem ser visto, com a faca selecionada, e toque para atacar em silêncio. "+
-    "São vários golpes: se ele sobreviver a alguns, percebe você.",3);
+  speakAlways("Você pegou a faca. Deixou "+
+    WEAPONS[abandoned].name.toLowerCase()+" aqui."+
+    (tutorialVoice()?" Volte para buscar quando precisar. Chegue por trás "+
+      "de um zumbi sem ser visto, com a faca selecionada, e toque para "+
+      "atacar em silêncio. São vários golpes: se ele sobreviver a "+
+      "alguns, percebe você.":""),3);
   updateHUD();refreshDirBanner(true);
 }
 function cancelKnife(){
@@ -7383,18 +7565,20 @@ function clearFlashItems(){
 }
 function setFlashlight(on,announce){
   const m=G.map;if(!m)return;
-  if(isTestRoom()){ /* lanterna de teste: sempre disponível, bateria infinita */
+  if(isTestRoom()){ /* lanterna de teste: já vem com você, bateria local */
     m.flashOn=!!on;
     AudioSys.click(on?1900:1200,0.22,0.05,0);vibrate(25);
-    if(announce)speakAlways(on?"Lanterna ligada.":"Lanterna desligada.",2);
+    if(announce)speakAlways(on?"Lanterna ligada. Bateria "+
+      Math.round(m.testBattery==null?55:m.testBattery)+" por cento.":
+      "Lanterna desligada.",2);
     testMark("lanterna");updateHUD();return;
   }
   if(on&&!profile.flashlight){
-    if(announce)speakAlways("Você ainda não tem lanterna. Ache uma escondida no mapa ou compre na loja por 200 moedas.",2);
+    if(announce)speakAlways("Você ainda não tem lanterna."+(tutorialVoice()?" Ache uma escondida no mapa ou compre na loja por 200 moedas.":""),2);
     return;
   }
   if(on&&profile.flashBattery<=0){
-    if(announce)speakAlways("A bateria da lanterna acabou! Ache uma bateria escondida no mapa.",3);
+    if(announce)speakAlways("Bateria da lanterna acabou!"+(tutorialVoice()?" Ache uma bateria escondida no mapa.":""),3);
     m.flashOn=false;updateHUD();return;
   }
   m.flashOn=!!on;
@@ -7404,7 +7588,38 @@ function setFlashlight(on,announce){
   updateHUD();
 }
 function updateFlashlight(dt){
-  const m=G.map;if(!m||isTestRoom())return; /* sem gasto de bateria no teste */
+  const m=G.map;if(!m)return;
+  if(isTestRoom()){ /* baterias da sala: pegar recarrega (nada do perfil) */
+    const pp=playerPos();
+    if(m.testBattery==null)m.testBattery=55;
+    for(let i=(m.batteries||[]).length-1;i>=0;i--){
+      const b=m.batteries[i],p=b.mesh.position;
+      b.mesh.position.y=Math.sin(G.time*2.6+b.phase)*0.09;
+      b.mesh.rotation.y+=dt*1.4;b.callT-=dt;
+      if(b.callT<=0){
+        if(!b.audio&&AudioSys.ctx){b.audio=AudioSys.makePanner();
+          b.audio.setPos(p.x,1,p.z);}
+        AudioSys.dropCall(b.audio?b.audio.panner:null,"bateria");
+        b.callT=4.4;
+      }
+      if(Math.hypot(p.x-pp.x,p.z-pp.z)<=1.6&&G.mode==="game"){
+        scene.remove(b.mesh);if(b.audio)b.audio.dispose();
+        m.batteries.splice(i,1);
+        m.testBattery=clamp(m.testBattery+55,0,100);
+        AudioSys.success();vibrate([40,30,70]);
+        banner("🔋 BATERIA!","Lanterna com "+Math.round(m.testBattery)+"%",2800);
+        speakAlways("Bateria pegada! Lanterna recarregada para "+
+          Math.round(m.testBattery)+" por cento.",3);
+        testMark("bateria");updateHUD();
+      }
+    }
+    if(m.flashOn&&G.mode==="game"&&m.testBattery>0){
+      m.testBattery=Math.max(0,m.testBattery-dt*100/180);
+      if(m.testBattery<=0){m.flashOn=false;
+        speakAlways("Bateria da lanterna acabou! Pegue uma bateria da sala.",3);}
+    }
+    return;
+  }
   const pp=playerPos();
   /* item lanterna chamando e pegando por cima */
   if(m.flashPickup){
@@ -7424,10 +7639,11 @@ function updateFlashlight(dt){
       scene.remove(it.mesh);if(it.audio)it.audio.dispose();m.flashPickup=null;
       AudioSys.success();vibrate([50,40,90]);
       banner("🔦 LANTERNA!","Bateria cheia",3000);
-      speakAlways(had?"Você achou outra lanterna! Bateria cheia de novo.":
-        "Você achou uma lanterna! Ela acende sozinha nos mapas escuros. "+
-        "A bateria acaba com o uso: ache baterias escondidas no mapa para recarregar. "+
-        "Botão da lanterna na tela liga e desliga.",3);
+      speakAlways(had?"Você achou outra lanterna! Bateria cheia.":
+        "Você achou uma lanterna! Bateria cheia."+
+        (tutorialVoice()?" Ela acende sozinha nos mapas escuros. A bateria "+
+          "acaba com o uso: ache baterias escondidas no mapa para "+
+          "recarregar. Botão da lanterna na tela liga e desliga.":""),3);
       setFlashlight(true,false);updateHUD();
     }
   }
@@ -7461,10 +7677,10 @@ function updateFlashlight(dt){
     if(before>25&&profile.flashBattery<=25)
       speakAlways("Bateria da lanterna acabando: 25 por cento.",2);
     if(before>10&&profile.flashBattery<=10)
-      speakAlways("Bateria da lanterna quase no fim! Ache uma bateria escondida no mapa.",3);
+      speakAlways("Bateria da lanterna quase no fim!"+(tutorialVoice()?" Ache uma bateria escondida no mapa.":""),3);
     if(profile.flashBattery<=0){
       m.flashOn=false;
-      speakAlways("A bateria da lanterna acabou! O mapa ficou escuro. Ache uma bateria.",3);
+      speakAlways("Bateria da lanterna acabou! O mapa ficou escuro.",3);
       banner("🔦 BATERIA ACABOU!","Ache uma bateria no mapa",3200);
       vibrate([80,50,80]);
     }
@@ -7534,7 +7750,7 @@ function startMapGame(kind){
   G.lastMapKind=kind;
   clearZombies();clearPickups();clearDrops();SpeechQ.clear();
   refreshWeaponStats();
-  G.mode="game";G.gameMode="mapa";
+  G.mode="game";G.gameMode="mapa";G.tutorialRun=false;
   G.hp=100;G.score=0;G.kills=0;resetLoot();G.lootResult=null;G.wave=1;
   G.yaw=0;G.yawTarget=0;
   clearMissionKeys();clearKnife();clearGroundWeapon();clearFlashItems();G.map=null;
@@ -7544,7 +7760,7 @@ function startMapGame(kind){
        no lugar da pistola (volta quando as facas quebrarem) */
     abandoned=loadout[2];loadout[2]="faca";hasKnife=true;
   }
-  G.map={kind:kind,x:0,z:12,y:0,floor:0,stairHintAt:-9,timeLeft:def.time,elapsed:0,spawnT:2.2,endSide:1,
+  G.map={kind:kind,x:0,z:kind==="trem"?52:12,y:0,floor:0,stairHintAt:-9,timeLeft:def.time,elapsed:0,spawnT:2.2,endSide:1,
     joyX:0,joyY:0,stepAcc:0,collideT:0,warned:{},lastTapAt:0,
     keysNeeded:def.keys,keysFound:0,keys:[],
     shotTimes:[],running:false,seeWarnAt:-9,noiseWarnAt:-9,
@@ -7558,7 +7774,7 @@ function startMapGame(kind){
   spawnKnife(kind);
   spawnFlashItems(kind);
   if(hasKnife&&abandoned) /* pistola trocada pela faca da loja fica no chão no início */
-    spawnGroundWeapon(abandoned,0,12,2,true);
+    spawnGroundWeapon(abandoned,0,G.map.z,2,true);
   G.weapon=loadout[0];
   const os=outfitStats();
   G.ammo={};G.reserve={};
@@ -7582,32 +7798,20 @@ function startMapGame(kind){
   const next=def.next?MAP_DEFS[def.next].name:null;
   banner(def.emoji+" "+def.name.toUpperCase(),
     "🔑 Ache "+def.keys+(def.keys>1?" chaves":" chave")+" e sobreviva "+tempo,3400);
-  let intro="Mapa "+def.name+". Missão: encontre "+def.keys+
-    (def.keys>1?" chaves escondidas":" chave escondida")+
-    " e sobreviva "+tempo+(next?" para desbloquear: "+next+".":", o último mapa.")+
-    " Joystick esquerdo: pra cima anda pra frente, pros lados vira o boneco, "+
-    "pra baixo anda de ré. "+def.desc+" "+
+  /* intro curta (0.45): missão, perigo e lanterna — sem repetir o
+     tutorial de comandos em todo mapa */
+  let intro="Mapa "+def.name+". Ache "+def.keys+
+    (def.keys>1?" chaves":" chave")+" e sobreviva "+tempo+
+    (next?" para desbloquear: "+next+".":", o último mapa.")+" "+
+    def.desc+" "+
     ((def.zombies&&def.zombies.warn)?def.zombies.warn+" ":"")+
-    "Os zumbis ficam parados espalhados, mas se virem você ou ouvirem "+
-    "barulho de tiro, vão atrás de você. "+
-    "A chave faz um som chamando: siga o som e passe por cima pra pegar. "+
-    "Sempre tem uma faca escondida fazendo um som chamando, e de vez em "+
-    "quando outra faca aparece como drop raro durante a partida. Com a faca, "+
-    "chegue por trás do zumbi sem ser visto e ataque em silêncio. "+
-    "Puxe o joystick para cima e para baixo rápido para virar de costas. "+
-    "Dois toques rápidos no joystick chamam o zumbi da sua mira; dois toques e segurar gritam para o mais longe. "+
-    "Drop e baú também pegam passando por cima. "+
-    "Moedas, pedaços de arma e de roupa vão para o saque: só ficam seus se sobreviver o tempo todo. Se morrer, perde o saque.";
-  if(kind==="igreja")intro+=" A escada larga para o segundo andar fica do lado esquerdo, "+
-    "perto do meio da igreja, com som de órgão vindo de cima. A voz avisa quando você subir e quando descer.";
-  if(hasKnife)intro+=" Você entrou com "+profile.knives+
-    (profile.knives>1?" facas":" faca")+" da mochila, no lugar da pistola. "+
-    "A pistola ficou no chão aqui no início: volte para buscar quando precisar.";
-  intro+=profile.flashlight?
-    " O mapa está escuro: sua lanterna acende sozinha, a bateria acaba "+
-    "com o uso e baterias aparecem espalhadas pelo mapa durante a partida, como drop raro, para recarregar.":
-    " O mapa está escuro: tem uma lanterna escondida fazendo som "+
-    "chamando, e baterias aparecem espalhadas durante a partida para recarregar. Sem lanterna, guie-se pelos sons.";
+    (profile.flashlight?"Lanterna ligada, bateria "+
+      Math.round(profile.flashBattery)+" por cento.":
+      "Mapa escuro: ache a lanterna escondida, pelo som chamando.");
+  if(kind==="igreja")intro+=" Escada para o segundo andar do lado esquerdo.";
+  if(kind==="trem")intro+=" Você está dentro do trem: só dá para andar "+
+    "em linha reta, vagão por vagão, até a locomotiva no fim.";
+  if(hasKnife)intro+=" Você entrou com faca da mochila.";
   speakAlways(intro,3);
   if(profile.flashlight&&profile.flashBattery>0)
     G.map.flashOn=true;
@@ -7630,7 +7834,8 @@ const TEST_COMMANDS=[
   {id:"facada",label:"Facada no alvo",say:"Facada no alvo"},
   {id:"recarregar",label:"Recarregar",say:"Recarregou"},
   {id:"trocar",label:"Trocar de arma",say:"Trocou de arma"},
-  {id:"lanterna",label:"Lanterna liga/desliga",say:"Lanterna"}
+  {id:"lanterna",label:"Lanterna liga/desliga",say:"Lanterna"},
+  {id:"bateria",label:"Pegar bateria (recarrega a lanterna)",say:"Bateria pegada, lanterna recarregada"}
 ];
 function renderTestList(){
   const done=(G.map&&G.map.testDone)||{};
@@ -7676,7 +7881,7 @@ function startTestRoom(){
     seeWarnAt:-9,noiseWarnAt:-9,loadout:loadout,hasKnife:true,knife:null,
     abandoned:null,knifeHintAt:-9,stealthWarnAt:-9,stealthInside:false,
     groundWeapon:null,callAt:-9,flashPickup:null,batteries:[],
-    flashOn:false,quickTurn:null,quickTurnAt:-9,turnLatch:false,
+    flashOn:true,testBattery:55,quickTurn:null,quickTurnAt:-9,turnLatch:false,
     obstacleWarnAt:-9,obstacleWarnLabel:"",
     testDone:{},testAllSaid:false,testTargetSayAt:-9,
     testSnapshot:snapshot};
@@ -7688,6 +7893,15 @@ function startTestRoom(){
   G.reloading=0;G.switchAnim=0;G.pendingShotUntil=0;G.lastShot=-9;
   G.lowHpWarned=false;G.lowAmmoWarned=false;G.hurtFlash=0;
   G.alleys=ALLEY_SETS[3].slice();G.alleyIdx=0;
+  /* 0.45: já começa COM a lanterna (ligada, bateria pela metade) e
+     baterias espalhadas na sala para aprender a recarregar */
+  [[-5,2],[5,-2],[-4,-10]].forEach(pt=>{
+    const bm=buildFlashPickupMesh("bateria");
+    bm.position.set(pt[0],0,pt[1]);scene.add(bm);
+    let ba=null;
+    if(AudioSys.ctx){ba=AudioSys.makePanner();ba.setPos(pt[0],1,pt[1]);}
+    G.map.batteries.push({mesh:bm,audio:ba,callT:rand(2,4),
+      phase:rand(0,TAU),floor:0,baseY:0});});
   hideMapGroups();testGroup.visible=true;
   setMapAmbience("teste");setAlleyGates([]);
   document.body.classList.add("testroom");
@@ -7703,7 +7917,10 @@ function startTestRoom(){
     "vire de costas puxando o joystick para cima e para baixo rápido, "+
     "chame com dois toques no joystick, grite com dois toques e segurar, "+
     "atire no alvo à sua frente, dê a facada chegando perto dele, "+
-    "recarregue, troque de arma e ligue a lanterna. "+
+    "recarregue, troque de arma e ligue e desligue a lanterna. "+
+    "Você já começa com a lanterna ligada, com a bateria pela metade: "+
+    "pegue uma das baterias espalhadas na sala, passando por cima, "+
+    "para aprender a recarregar. "+
     "Sem zumbis, sem tempo e sem gastar nada. "+
     "A voz confirma cada comando testado. "+
     "Aperte voltar ao menu quando quiser.",3);
@@ -7951,6 +8168,7 @@ function updateMap(dt){
   /* zumbis parados, espalhados em lugares aleatórios do mapa
      (na sala de teste não nasce zumbi nenhum) */
   if(isTestRoom()){
+    updateFlashlight(dt);
     if(Math.floor(G.time*2)!==updateMap._tick){
       updateMap._tick=Math.floor(G.time*2);updateHUD();}
     return;
@@ -8002,6 +8220,15 @@ function updateMap(dt){
     const on=Math.sin(G.time*23+f.seed*7)>-0.55&&Math.random()>0.06;
     f.light.intensity=on?0.95:0.08;
     f.lamp.material.color.setHex(on?0xfff6da:0x4a5058);});
+  if(ig&&ig.userData.fires)ig.userData.fires.forEach(f=>{
+    const w=Math.sin(G.time*9+f.seed*3.1)*0.5+Math.sin(G.time*15+f.seed)*0.5;
+    if(f.light)f.m.intensity=2.1+w*0.7;
+    else if(f.glow)f.m.material.opacity=0.75+w*0.22;
+    else if(f.smoke){f.m.position.y=f.baseY+Math.sin(G.time*0.7+f.seed)*0.35;
+      f.m.material.opacity=0.45+w*0.14;}
+    else f.m.scale.set(1+w*0.16,1+w*0.24,1+w*0.16);});
+  if(ig&&ig.userData.trainTex)ig.userData.trainTex.offset.x=
+    (ig.userData.trainTex.offset.x+dt*0.55)%1; /* paisagem passando */
   if(ig&&ig.userData.alarmGlow)
     ig.userData.alarmGlow.material.opacity=
       0.35+Math.max(0,Math.sin(G.time*5.2))*0.6;
@@ -8041,9 +8268,7 @@ function updateMusic(dt){
 /* ---------- loja (dentro da Artilharia, SÓ COMPRAR) — vitrine de cartões ---------- */
 function shopSay(text){if(talkBackOn())announceLive(text);toast(text,3400);}
 let shopTab="loja";
-let shopSel={kind:"extra",key:"novoPersonagem"};
-let shopConfirmNewChar=false;
-const NEW_CHAR_PRICE=5000;
+let shopSel={kind:"weapon",key:"riflePrecisao"};
 let shopClock=null;
 const SHOP_RARITY={
   rifle:"verde",riflePrecisao:"dourado",mg:"verde",mgPesada:"roxo",
@@ -8051,9 +8276,9 @@ const SHOP_RARITY={
   sobrevivente:"azul",militar:"roxo",motoqueiro:"dourado",sobreviventes:"dourado",
   mochila:"azul",jaquetaRemendada:"verde",colete:"roxo",
   capaceteMilitar:"azul",jaquetaCouro:"roxo",capaceteMoto:"dourado",
-  botas:"azul",luvas:"verde",joelheira:"azul",facaLoja:"dourado",lanternaLoja:"roxo",novoPersonagem:"dourado"};
+  botas:"azul",luvas:"verde",joelheira:"azul",facaLoja:"dourado",lanternaLoja:"roxo"};
 const SHOP_NOVO={riflePrecisao:1,mgPesada:1,magnum:1,pistolRapida:1,
-  capaceteMoto:1,colete:1,novoPersonagem:1};
+  capaceteMoto:1,colete:1};
 function coinSVG(){
   return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#ffd21f" stroke="#b97e06" stroke-width="3"/><circle cx="20" cy="20" r="11.5" fill="none" stroke="#b97e06" stroke-width="2.4"/><path d="M20 12l2.2 5.2 5.6.5-4.2 3.8 1.3 5.5L20 24l-4.9 3 1.3-5.5-4.2-3.8 5.6-.5z" fill="#b97e06"/></svg>`;
 }
@@ -8294,15 +8519,6 @@ function shopItemInfo(kind,key){
         "Comum: 30 mil moedas, quebra depois de 60 tiros. Premium: 60 mil moedas, nunca quebra. "+
         "Com silenciador equipado, os zumbis não ouvem o tiro. Comprar é aqui na loja; equipar e guardar é na Mochila. Liberado no teste, nada é cobrado."};
   }
-  if(kind==="extra"&&key==="novoPersonagem"){
-    return {name:"Novo personagem",type:"Personagem • trocar sexo, skin e nome",
-      price:NEW_CHAR_PRICE,art:outfitArt(profile.outfit),equipped:false,badge:"",
-      say:"Novo personagem, "+NEW_CHAR_PRICE.toLocaleString("pt-BR")+" moedas, cobradas de verdade. "+
-        "Comprando, abre a tela de criação para escolher sexo, skin e nome de novo, "+
-        "mantendo seu progresso, suas moedas restantes, os mapas desbloqueados e os equipamentos. "+
-        "Só o personagem muda. Você tem "+profile.coins.toLocaleString("pt-BR")+" moedas. "+
-        "Pede confirmação antes de cobrar. O outro caminho para trocar é resetar o jogo nas Configurações, começando do zero."};
-  }
   if(kind==="extra"&&key==="facaLoja"){
     return {name:"Faca",type:"Extra • "+profile.knives+"/3 na mochila",price:100,
       art:extraArt(kind,key),equipped:profile.knives>0,
@@ -8341,7 +8557,7 @@ function shopItemInfo(kind,key){
       say:outfitName(key)+". "+outfitDesc(key)+". "+
         (using?"É o seu personagem, escolhido na criação. "
               :"Skin não se compra nem troca no menu: o personagem é escolhido uma vez só, na criação. ")+
-        "Para trocar de personagem, compre Novo personagem na loja ou resete o jogo. "+
+        "Para trocar de personagem, só resetando o jogo e começando do início. "+
         "Montar e aprimorar as peças é na Mochila."};
   }
   const pc=PIECES[key],lv=pieceLevel(key),own=isOwned(kind,key);
@@ -8356,10 +8572,10 @@ function shopItemInfo(kind,key){
         " pedaços. Equipar, guardar e aprimorar é na Mochila."
         :"Comprar é aqui na loja. Depois, equipar e aprimorar com pedaços e moedas é na Mochila.")};
 }
-function shopCardHTML(kind,key){
+function shopCardHTML(kind,key,feat){
   const it=shopItemInfo(kind,key);
   const sel=shopSel.kind===kind&&shopSel.key===key;
-  return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${it.equipped?" equipped":""}${sel?" selected":""}" data-shop="card:${kind}:${key}" aria-label="${it.name}, ${it.type}, ${it.price} moedas${it.equipped?", equipado":""}">
+  return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${feat?" feat-item":""}${it.equipped?" equipped":""}${sel?" selected":""}" data-shop="card:${kind}:${key}" aria-label="${it.name}, ${it.type}, ${it.price} moedas${it.equipped?", equipado":""}">
     ${SHOP_NOVO[key]?'<span class="tag-new">NOVO!</span>':""}
     ${it.badge?`<span class="badge-eq">${it.badge}</span>`:""}
     <span class="art">${it.art}</span>
@@ -8369,17 +8585,17 @@ function shopCardHTML(kind,key){
 }
 function shopSections(){
   /* skin não se vende mais (0.44): o personagem é escolhido uma vez só,
-     na criação. Para trocar: item Novo personagem ou resetar o jogo. */
+     na criação. Para trocar: só resetando o jogo. */
   const weapons=Object.keys(WEAPONS).filter(k=>k!=="faca").map(k=>["weapon",k]);
   const specific=Object.keys(PIECES).filter(k=>PIECES[k].outfit).map(k=>["piece",k]);
   const universal=Object.keys(PIECES).filter(k=>!PIECES[k].outfit).map(k=>["piece",k]);
   if(shopTab==="armas")return {feat:[["weapon","riflePrecisao"],["weapon","mgPesada"],["weapon","magnum"]],
     daily:[["weapon","rifle"],["weapon","mg"],["weapon","pistol"],["weapon","pistolRapida"]],cols2:true};
   if(shopTab==="pecas")return {feat:universal,daily:specific,cols2:false};
-  if(shopTab==="extras")return {feat:[["extra","novoPersonagem"],["extra","facaLoja"],["extra","lanternaLoja"]],
+  if(shopTab==="extras")return {feat:[["extra","facaLoja"],["extra","lanternaLoja"]],
     daily:Object.keys(WEAPONS).filter(k=>k!=="faca").map(k=>["silencer",k]),
     cols2:true};
-  return {feat:[["extra","novoPersonagem"],["weapon","riflePrecisao"],["weapon","magnum"]],
+  return {feat:[["weapon","riflePrecisao"],["weapon","mgPesada"],["weapon","magnum"]],
     daily:weapons,cols2:false};
 }
 function renderShopDetail(){
@@ -8408,25 +8624,6 @@ function renderShopDetail(){
     actions=`<button class="act-btn" data-shop="silencer-comum:${key}" aria-label="Comprar silenciador comum para ${w.say}, 30 mil moedas. Quebra depois de 60 tiros. Liberado no teste. Equipar é na Mochila.">COMPRAR COMUM • 30.000</button>`+
       `<button class="act-btn up" data-shop="silencer-premium:${key}" aria-label="Comprar silenciador premium para ${w.say}, 60 mil moedas. Vitalício, nunca quebra. Liberado no teste. Equipar é na Mochila.">⭐ COMPRAR PREMIUM • 60.000</button>`+
       (sl?goInv("extras","Equipe ou guarde"):"");
-  }else if(kind==="extra"&&key==="novoPersonagem"){
-    dn="🧑 Novo personagem";
-    const falta=NEW_CHAR_PRICE-profile.coins;
-    dd="Trocar de <b>personagem e de gênero</b> sem perder nada: abre a <b>tela de criação</b> "+
-      "para escolher <b>sexo, skin e nome</b> de novo, <b>mantendo</b> progresso, moedas restantes, "+
-      "mapas desbloqueados e equipamentos. Só o personagem muda.<br>"+
-      "Preço <b>"+NEW_CHAR_PRICE.toLocaleString("pt-BR")+" moedas, cobradas de verdade</b> "+
-      "(o resto da loja continua liberado no teste). Você tem <b>"+
-      profile.coins.toLocaleString("pt-BR")+" moedas</b>."+
-      (falta>0?"<br>Faltam <b>"+falta.toLocaleString("pt-BR")+" moedas</b>.":"")+
-      "<br>O outro caminho é <b>resetar o jogo</b> nas Configurações, começando do zero.";
-    if(shopConfirmNewChar){
-      actions=`<button class="act-btn up" data-shop="newchar-confirm" aria-label="Confirmar a compra do novo personagem por ${NEW_CHAR_PRICE.toLocaleString("pt-BR")} moedas, cobradas de verdade. Abre a tela de criação mantendo seu progresso. Toque duas vezes para confirmar.">⚠️ CONFIRMAR • ${NEW_CHAR_PRICE.toLocaleString("pt-BR")} MOEDAS</button>`+
-        `<button class="act-btn done" data-shop="newchar-cancel" aria-label="Cancelar a compra do novo personagem. Nada é cobrado.">CANCELAR</button>`;
-    }else{
-      actions=`<button class="act-btn${falta>0?" done":""}" data-shop="newchar-buy"${falta>0?" disabled":""} aria-label="${falta>0?
-        "Novo personagem custa "+NEW_CHAR_PRICE.toLocaleString("pt-BR")+" moedas e você tem "+profile.coins.toLocaleString("pt-BR")+". Faltam "+falta.toLocaleString("pt-BR")+" moedas.":
-        "Comprar novo personagem por "+NEW_CHAR_PRICE.toLocaleString("pt-BR")+" moedas, cobradas de verdade. Pede confirmação antes de cobrar e abre a tela de criação mantendo seu progresso."}">COMPRAR NOVO PERSONAGEM • ${NEW_CHAR_PRICE.toLocaleString("pt-BR")}${falta>0?" • FALTAM "+falta.toLocaleString("pt-BR"):""}</button>`;
-    }
   }else if(kind==="extra"&&key==="facaLoja"){
     dn="🔪 Faca";
     dd="Ataque furtivo e silencioso por trás do zumbi. <b>Acumulável até 3</b> "+
@@ -8448,7 +8645,7 @@ function renderShopDetail(){
     dd=outfitDesc(key)+"<br>"+
       (using?"✓ É o seu personagem, escolhido na criação.<br>":"")+
       "Skin <b>não se compra nem troca no menu</b>: o personagem é escolhido <b>uma vez só</b>, na criação. "+
-      "Para trocar, compre <b>🧑 Novo personagem</b> aqui na loja ou <b>resete o jogo</b>. "+
+      "Para trocar, só <b>resetando o jogo</b> nas Configurações e começando do início. "+
       "Montar e aprimorar as <b>peças</b> é na <b>🎒 Mochila</b>.";
     actions=`<button class="act-btn done" data-shop="goto-character" aria-label="Abrir a tela Personagem para ver seu personagem.">🧑 VER MEU PERSONAGEM</button>`;
   }else{
@@ -8506,16 +8703,16 @@ function renderShop(){
   refreshWeaponStats();
   $("shopCoins").innerHTML=coinSVG()+"<span>"+profile.coins.toLocaleString("pt-BR")+"</span>";
   const tabs=[["jogar","JOGAR","Voltar ao menu principal para jogar."],
-    ["loja","LOJA","Aba Loja. Destaques: novo personagem e as armas melhores. Itens do dia: as sete armas."],
+    ["loja","LOJA","Aba Loja. Destaques: as armas melhores. Itens do dia: as sete armas."],
     ["armas","ARMAS","Aba Armas. Destaques com as armas melhores e itens do dia com as outras armas."],
     ["pecas","PEÇAS","Aba Peças. Destaques com as peças universais e itens do dia com as peças específicas de cada roupa."],
-    ["extras","EXTRAS","Aba Extras. Destaques: novo personagem, faca e lanterna. Itens do dia: silenciador para cada arma."]];
+    ["extras","EXTRAS","Aba Extras. Destaques: faca e lanterna. Itens do dia: silenciador para cada arma."]];
   $("shopTabs").innerHTML=tabs.map(t=>
     `<button class="shop-tab${shopTab===t[0]?" active":""}" data-shop="tab:${t[0]}" aria-label="${t[2]}">${t[1]}</button>`).join("");
   const sec=shopSections();
-  $("shopFeat").innerHTML=sec.feat.map(it=>shopCardHTML(it[0],it[1])).join("");
+  $("shopFeat").innerHTML=sec.feat.map(it=>shopCardHTML(it[0],it[1],true)).join("");
   const daily=$("shopDaily");
-  daily.className="daily-grid"+(sec.cols2?" cols2":"");
+  daily.className="daily-grid";
   daily.innerHTML=sec.daily.map(it=>shopCardHTML(it[0],it[1])).join("");
   document.querySelectorAll("#shopTabs [data-shop], #shopFeat [data-shop], #shopDaily [data-shop]")
     .forEach(bindShopBtn);
@@ -8527,12 +8724,11 @@ function shopAction(act){
   const parts=act.split(":");
   if(parts[0]==="tab"){
     if(parts[1]==="jogar"){menuAction("back");return;}
-    shopConfirmNewChar=false;
     shopTab=parts[1];renderShop();
-    const names={loja:"Loja, só comprar. Destaques: novo personagem por cinco mil moedas, cobrado de verdade, e as armas melhores. Itens do dia: as sete armas. Montar, equipar e aprimorar é na Mochila.",
+    const names={loja:"Loja, só comprar. Destaques: as armas melhores. Itens do dia: as sete armas. Montar, equipar e aprimorar é na Mochila.",
       armas:"Armas para comprar. Destaques: rifle de precisão, metralhadora pesada e revólver magnum.",
       pecas:"Peças para comprar. Destaques: botas, luvas e joelheira, que servem para qualquer personagem. Itens do dia: peças específicas de cada roupa.",
-      extras:"Extras para comprar. Destaques: novo personagem por cinco mil moedas, cobrado de verdade, faca de 100 moedas, acumulável até 3, e lanterna de 200 moedas. Itens do dia: silenciador para cada arma, comum 30 mil que quebra em 60 tiros, premium 60 mil vitalício."};
+      extras:"Extras para comprar. Destaques: faca de 100 moedas, acumulável até 3, e lanterna de 200 moedas. Itens do dia: silenciador para cada arma, comum 30 mil que quebra em 60 tiros, premium 60 mil vitalício."};
     shopSay(names[shopTab]||"Loja.");
     if(talkBackOn()){
       const el=document.querySelector('#shopTabs [data-shop="tab:'+shopTab+'"]');
@@ -8565,42 +8761,6 @@ function shopAction(act){
       " comprado para "+WEAPONS[key].name.toLowerCase()+
       ". Preço "+(premium?"60 mil":"30 mil")+
       " moedas, liberado no teste. Equipe na Mochila, aba Extras.");
-  }else if(parts[0]==="newchar-buy"){
-    shopSel={kind:"extra",key:"novoPersonagem"};
-    if(profile.coins<NEW_CHAR_PRICE){
-      shopSay("Faltam "+(NEW_CHAR_PRICE-profile.coins).toLocaleString("pt-BR")+
-        " moedas para o novo personagem. Ele custa "+
-        NEW_CHAR_PRICE.toLocaleString("pt-BR")+" e você tem "+
-        profile.coins.toLocaleString("pt-BR")+".");
-      renderShopDetail();return;
-    }
-    shopConfirmNewChar=true;renderShopDetail();
-    shopSay("Confirmar a compra do novo personagem por "+
-      NEW_CHAR_PRICE.toLocaleString("pt-BR")+" moedas, cobradas de verdade? "+
-      "Abre a tela de criação mantendo seu progresso, mapas e equipamentos. "+
-      "Confirme no botão Confirmar ou cancele.");
-    if(talkBackOn()){
-      const el=document.querySelector('#shopDetail [data-shop="newchar-confirm"]');
-      if(el)el.focus({preventScroll:true});
-    }
-  }else if(parts[0]==="newchar-cancel"){
-    shopConfirmNewChar=false;renderShopDetail();
-    shopSay("Compra cancelada. Nada foi cobrado.");
-  }else if(parts[0]==="newchar-confirm"){
-    shopConfirmNewChar=false;
-    if(profile.coins<NEW_CHAR_PRICE){
-      renderShopDetail();
-      shopSay("Faltam moedas para o novo personagem. Nada foi cobrado.");
-      return;
-    }
-    profile.coins-=NEW_CHAR_PRICE;
-    profile.pendingCreate=true; /* se fechar no meio, a criação reabre */
-    saveProfile();updateMenuRec();
-    shopSay("Novo personagem comprado por "+
-      NEW_CHAR_PRICE.toLocaleString("pt-BR")+" moedas. "+
-      "Escolha sexo, skin e nome na tela de criação. "+
-      "Seu progresso, mapas e equipamentos continuam.");
-    openCreate("comprar");
   }else if(parts[0]==="buy-knife"){
     shopSel={kind:"extra",key:"facaLoja"};
     if(profile.knives>=3){shopSay("Mochila cheia: 3 facas, o máximo.");return;}
@@ -8674,7 +8834,7 @@ function invSay(kind,key){
   if(kind==="outfit"){
     return (profile.name?profile.name+", ":"")+outfitName(key)+". "+outfitDesc(key)+". "+
       "É o seu personagem, escolhido na criação. Para trocar de personagem ou de gênero: "+
-      "compre Novo personagem na loja, por cinco mil moedas, ou resete o jogo nas Configurações. "+
+      "resete o jogo nas Configurações e comece do início. "+
       "As peças desta roupa você equipa e aprimora aqui na Mochila.";
   }
   if(kind==="piece"){
@@ -8736,11 +8896,10 @@ function renderInvDetail(){
     dn=(profile.name?profile.name+" • ":"")+outfitName(key);
     dd=outfitDesc(key)+"<br>"+
       "✓ É o seu personagem, escolhido <b>uma vez só</b> na criação.<br>"+
-      "Para trocar de personagem ou de gênero: compre <b>🧑 Novo personagem</b> na loja "+
-      "(<b>"+NEW_CHAR_PRICE.toLocaleString("pt-BR")+" moedas</b>, mantém o progresso) "+
-      "ou <b>resete o jogo</b> nas Configurações. "+
+      "Para trocar de personagem ou de gênero, só <b>resetando o jogo</b> "+
+      "nas Configurações e começando do início. "+
       "As <b>peças</b> desta roupa você equipa, guarda e aprimora aqui nesta aba.";
-    actions=`<button class="act-btn" data-inv="goto-shop:loja" aria-label="Abrir a loja para comprar um novo personagem por ${NEW_CHAR_PRICE.toLocaleString("pt-BR")} moedas.">🛒 NOVO PERSONAGEM NA LOJA</button>`;
+    actions="";
   }else if(kind==="piece"){
     const pc=PIECES[key],lv=pieceLevel(key),cost=pieceUpgradeCost(lv);
     const have=clothParts(key),reason=upgradeBlockReason(have,cost);
@@ -8923,9 +9082,8 @@ function openInventory(tab,kind,key){
 }
 /* ---------- criação de personagem (0.44): uma vez só ----------
    Primeiro acesso (ou após reset): escolhe sexo, skin e nome antes do
-   menu. Quem já jogava mantém sexo/skin atuais e só escreve o nome uma
-   vez. Comprando "Novo personagem" na loja, a criação abre de novo
-   mantendo progresso, moedas restantes, mapas e equipamentos.
+   menu. Quem já tinha progresso mas nunca escolheu (0.45) também vê a
+   criação completa uma vez, sem perder nada. Depois, só resetando.
    Todas as skins ficam disponíveis na criação, sem pagar: a escolhida
    já é sua e é definitiva; skin não se vende mais na loja. */
 let createState={mode:"novo",gender:"mulher",outfit:"sobrevivente",name:""};
@@ -8939,22 +9097,13 @@ function openCreate(mode){
   }
 }
 function renderCreate(){
-  const st=createState,nomeSo=st.mode==="nome";
-  $("createTitle").textContent=nomeSo?"🧑 Qual é o nome do seu personagem?":
-    st.mode==="comprar"?"🧑 Novo personagem":"🧑 Crie seu personagem";
-  $("createSub").innerHTML=nomeSo?
-    "Você já joga com este personagem, então o <b>sexo</b> e a <b>skin</b> continuam os mesmos. Só falta escrever o <b>nome</b> dele — é uma vez só.":
-    st.mode==="comprar"?
-    "Escolha o <b>sexo</b>, a <b>skin</b> e o <b>nome</b> do novo personagem. Seu <b>progresso, mapas e equipamentos continuam</b>; só o personagem muda. Pense bem: depois não dá para trocar no menu.":
-    "Escolha o <b>sexo</b>, a <b>skin</b> e escreva o <b>nome</b> do personagem. Pense bem: a escolha é <b>uma vez só</b> e depois não dá para trocar no menu.";
-  const locked=$("createLocked");
-  if(nomeSo){
-    locked.style.display="";
-    locked.innerHTML="Seu personagem: <b>"+outfitName(profile.outfit)+"</b> ("+
-      profile.gender+"). "+outfitDesc(profile.outfit)+".";
-  }else locked.style.display="none";
-  $("createChoices").style.display=nomeSo?"none":"";
-  if(!nomeSo){
+  const st=createState,nomeSo=false;
+  $("createTitle").textContent="🧑 Crie seu personagem";
+  $("createSub").innerHTML=
+    "Escolha o <b>sexo</b>, a <b>skin</b> e escreva o <b>nome</b> do personagem. Pense bem: a escolha é <b>uma vez só</b> e depois não dá para trocar no menu — só <b>resetando o jogo</b> e começando do início. Seu progresso, moedas e mapas continuam como estão.";
+  $("createLocked").style.display="none";
+  $("createChoices").style.display="";
+  {
     const fem=st.gender==="mulher";
     const mb=$("createMulherBtn"),hb=$("createHomemBtn");
     mb.classList.toggle("selected",fem);hb.classList.toggle("selected",!fem);
@@ -8997,9 +9146,8 @@ function renderCreate(){
   inp.oninput=()=>{st.name=inp.value;$("createError").classList.remove("on");};
   inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();confirmCreate();}};
   const cb=$("createConfirmBtn");
-  cb.textContent=nomeSo?"✅ Confirmar nome":"✅ Confirmar personagem";
-  cb.setAttribute("aria-label",nomeSo?
-    "Confirmar o nome do personagem. Depois não dá para trocar no menu.":
+  cb.textContent="✅ Confirmar personagem";
+  cb.setAttribute("aria-label",
     "Confirmar personagem: "+(st.gender==="mulher"?"mulher":"homem")+", "+
     outfitName(st.outfit,st.gender)+", com o nome escrito no campo. "+
     "A escolha é uma vez só; depois não dá para trocar no menu.");
@@ -9017,14 +9165,13 @@ function confirmCreate(){
     if(talkBackOn())$("createName").focus({preventScroll:true});
     return;
   }
-  if(st.mode!=="nome"){
-    profile.gender=st.gender;
-    profile.outfit=st.outfit;
-    markOwned("outfit",st.outfit);
-  }
+  profile.gender=st.gender;
+  profile.outfit=st.outfit;
+  markOwned("outfit",st.outfit);
   profile.name=name;
   profile.charCreated=true;
   profile.pendingCreate=false;
+  profile.createFull=true;
   saveProfile();refreshWeaponStats();applyOutfitHands();
   updateMenuRec();updateSettingsUI();
   const msg="Personagem criado: "+name+", "+outfitName(profile.outfit)+
@@ -9074,7 +9221,7 @@ function resetAllProgress(){
   saveProfile();
   mapUnlock={floresta:false,supermercado:false,hospital:false,fabrica:false,
     escola:false,shopping:false,parque:false,praca:false,cemiterio:false,
-    mina:false,montanha:false,igreja:false,estacionamento:false,proximo:false};
+    mina:false,montanha:false,igreja:false,estacionamento:false,trem:false,proximo:false};
   saveMapUnlock();
   best={wave:0,score:0};store.set("best",best);
   resetLoot();refreshWeaponStats();
@@ -9085,7 +9232,7 @@ function resetAllProgress(){
   openCreate("novo");
 }
 function openShop(){
-  G.mode="shop";shopTab="loja";shopConfirmNewChar=false;shopSel={kind:"extra",key:"novoPersonagem"};
+  G.mode="shop";shopTab="loja";shopSel={kind:"weapon",key:"riflePrecisao"};
   renderShop();showScreen("shop");
   if(!shopClock)shopClock=setInterval(tickShopClock,1000);
   tickShopClock();
@@ -9117,8 +9264,18 @@ const joyState={active:false,pointerId:null,ox:0,oy:0,dx:0,dy:0,
   armed:true,latched:0,centerSince:0,maxTravel:34};
 /* dois toques rápidos no joystick = chamar zumbi perto/médio na mira;
    dois toques e segurar = grito para o mais longe (só nos mapas).
-   Toque = rápido e sem empurrar forte, pra não disparar andando. */
-const callTap={firstUpAt:0,holdTimer:0,consumed:false};
+   BUG corrigido (0.45): a janela era larga demais (toque de até 420ms
+   mexendo até 38px, segundo toque em até 750ms, segurar mexendo até
+   42px) — andando, soltar e encostar de novo no joystick contava como
+   dois toques e o personagem chamava zumbi sozinho, sem ordem.
+   Agora o gesto é intencional e claro: dois toques bem curtinhos
+   (até 260ms), quase sem mexer o dedo (até 20px), um logo depois do
+   outro (até 450ms) e no mesmo lugar; o grito exige segurar o segundo
+   toque 600ms com o dedo parado (até 16px). Empurrar para andar,
+   mesmo devagar, nunca chama. */
+const CALL_TAP_MS=260,CALL_TAP_PX=20,CALL_GAP_MS=450,
+  CALL_HOLD_MS=600,CALL_HOLD_PX=16,CALL_SAME_PX=70;
+const callTap={firstUpAt:0,firstX:0,firstY:0,holdTimer:0,consumed:false};
 function joySize(){
   const r=$("joy").getBoundingClientRect();
   return Math.max(r.width,60);
@@ -9237,7 +9394,8 @@ document.addEventListener("pointerdown",e=>{
     if(joyState.active)return; /* um polegar só comanda o joystick */
     const nowMs=performance.now();
     const isSecond=G.mode==="game"&&G.gameMode==="mapa"&&
-      callTap.firstUpAt&&nowMs-callTap.firstUpAt<=750;
+      callTap.firstUpAt&&nowMs-callTap.firstUpAt<=CALL_GAP_MS&&
+      Math.hypot(e.clientX-callTap.firstX,e.clientY-callTap.firstY)<=CALL_SAME_PX;
     pointers.set(e.pointerId,{role:"joy",sx:e.clientX,sy:e.clientY,
       t:nowMs,maxMove:0,secondTap:!!isSecond});
     joyState.maxMove=0;
@@ -9248,11 +9406,11 @@ document.addEventListener("pointerdown",e=>{
       callTap.holdTimer=setTimeout(()=>{
         const p=pointers.get(e.pointerId);
         if(p&&p.role==="joy"&&p.secondTap&&!callTap.consumed&&
-           (p.maxMove||0)<=42&&G.mode==="game"&&G.gameMode==="mapa"){
+           (p.maxMove||0)<=CALL_HOLD_PX&&G.mode==="game"&&G.gameMode==="mapa"){
           callTap.consumed=true;callTap.firstUpAt=0;
           callZombie(true); /* segurou: grito para o mais longe */
         }
-      },420);
+      },CALL_HOLD_MS);
     }
     return;
   }
@@ -9309,10 +9467,11 @@ function endPointer(e,cancelled){
     clearTimeout(callTap.holdTimer);
     if(!cancelled&&G.mode==="game"&&G.gameMode==="mapa"){
       const dur=performance.now()-p.t;
-      const tap=dur<=420&&(p.maxMove||0)<=38;
+      const tap=dur<=CALL_TAP_MS&&(p.maxMove||0)<=CALL_TAP_PX;
       if(p.secondTap&&callTap.consumed){callTap.firstUpAt=0;callTap.consumed=false;}
       else if(tap&&p.secondTap){callTap.firstUpAt=0;callZombie(false);}
-      else if(tap)callTap.firstUpAt=performance.now();
+      else if(tap){callTap.firstUpAt=performance.now();
+        callTap.firstX=p.sx;callTap.firstY=p.sy;}
       else callTap.firstUpAt=0; /* empurrou pra andar: não é toque */
     }else callTap.firstUpAt=0;
     if(![...pointers.values()].some(q=>q.role==="joy"))joyRelease();
@@ -9626,7 +9785,7 @@ function animate(nowMs){
   /* lanterna do personagem: foco à frente, enfraquece com bateria baixa */
   if(G.mode==="game"&&G.gameMode==="mapa"&&G.map&&G.map.flashOn&&
      (isTestRoom()||(profile.flashlight&&profile.flashBattery>0))){
-    const bat=isTestRoom()?100:profile.flashBattery;
+    const bat=isTestRoom()?(G.map.testBattery==null?55:G.map.testBattery):profile.flashBattery;
     let inten=115*clamp(bat/22,0.25,1);
     if(bat<12&&Math.random()<0.25)inten*=0.35; /* piscando no fim */
     flash.intensity=inten;
@@ -9671,7 +9830,7 @@ updateMenuRec();
 refreshMapSelect();
 updateSettingsUI();
 /* primeiro acesso: criação de personagem antes do menu (0.44) */
-if(needsCreation())openCreate(profile.pendingCreate?"comprar":profile.charCreated?"nome":"novo");
+if(needsCreation())openCreate("novo");
 else showScreen("menu");
 requestAnimationFrame(animate);
 
