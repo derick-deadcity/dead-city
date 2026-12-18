@@ -82,6 +82,21 @@
   .overlay h2.red{color:#ff4747;text-shadow:0 0 22px rgba(217,43,43,.7)}
   .overlay p{font-size:3.6vh;color:#d5dcea;margin:1.4vh 0;line-height:1.45}
   .overlay .btn{width:100%;text-align:center;margin-top:2vh}
+  /* 0.63: pop-up de confirmação de compra, por cima da loja/Mochila */
+  #buyConfirm{z-index:30}
+  #buyConfirm .card{width:min(620px,92vw);max-height:94vh;overflow-y:auto}
+  #buyConfirm h2{font-size:5.2vh;line-height:1.12}
+  #buyConfirm .buy-price{font-size:4.4vh;font-weight:900;color:#ffd27a}
+  #buyConfirm .buy-actions{display:flex;gap:2vw;margin-top:2.4vh}
+  #buyConfirm .buy-actions .btn{flex:1;margin:0;padding:2.4vh 1vw;font-size:4.2vh}
+  #buyConfirmYes{border-color:rgba(80,220,120,.85);
+    background:linear-gradient(180deg,rgba(24,96,48,.96),rgba(12,58,28,.97))}
+  @media (orientation:portrait){
+    #buyConfirm h2{font-size:4.4vh}
+    #buyConfirm p{font-size:3vh}
+    #buyConfirm .buy-actions{flex-direction:column}
+    #buyConfirm .buy-actions .btn{width:100%}
+  }
   #mapselect,#modes,#waves{align-items:center;justify-content:center;background:rgba(4,6,12,.72);z-index:12}
   #mapselect .card,#modes .card,#waves .card{background:rgba(12,16,28,.97);border:2px solid rgba(255,255,255,.22);
     border-radius:18px;padding:3.6vh 4.5vw;text-align:center;width:min(560px,86vw)}
@@ -669,7 +684,7 @@
       <li>👕 <b>Roupa vestida no personagem:</b> <b>Sobrevivente</b> (grátis, equilibrada), <b>Militar</b> (700 moedas: colete e capacete, aguenta mais dano e anda mais devagar) e <b>Motoqueiro</b> (700 moedas: jaqueta de couro, anda e recarrega mais rápido e aguenta menos dano) são <b>roupas de verdade</b>, vestidas na <b>skin</b> que você escolheu na criação — aparecem no <b>corpo do personagem</b> em terceira pessoa e na sala de treino. Compre na <b>loja, aba Roupas</b>, e <b>vista ou troque na Mochila</b>, aba Roupas e peças. As <b>peças</b> de cada roupa (colete, capacete, jaqueta...) só funcionam <b>vestindo aquela roupa</b>; botas, luvas e joelheira servem com qualquer roupa.</li>
       <li>🎒 <b>Loja compra, Mochila monta:</b> dentro da <b>🔫 Artilharia</b>, na <b>🛒 Loja</b> você só <b>compra</b> armas, roupas, peças e extras. Na <b>🎒 Mochila</b> ficam as <b>coisas que você tem</b>: lá você <b>monta o trio de armas</b> (um rifle, uma metralhadora e uma pistola), <b>veste a roupa</b>, <b>equipa ou guarda as peças</b>, vê seus <b>pedaços</b> e <b>aprimora</b> armas e roupas. Jogador novo começa com <b>1.000 moedas</b>; em <b>Configurações</b> dá para <b>resetar tudo</b> e recomeçar do início.</li>
       <li>🔫 <b>Artilharia:</b> no menu, o botão <b>🔫 Artilharia</b> junta seus equipamentos: a <b>🛒 Loja</b>, para <b>comprar</b> armas, roupas, peças e extras, e a <b>🎒 Mochila</b>, com as <b>coisas que você tem</b>, para <b>montar</b> o trio e as roupas e <b>aprimorar</b> gastando pedaços e moedas.</li>
-      <li>🛒 <b>Loja, dentro da Artilharia, só para comprar:</b> vitrine com <b>DESTAQUES</b> (só um contorno amarelo, mesmo tamanho dos outros) e <b>ITENS DO DIA</b> em cartões grandes e espaçados, com letra maior, coloridos por raridade, abas <b>LOJA, ARMAS, PEÇAS e EXTRAS</b> e suas moedas no canto. Toque num cartão pra ver os detalhes embaixo; com o leitor do seu celular, deslize pra ouvir e toque duas vezes pra escolher. São 2 rifles, 2 metralhadoras e 3 pistolas, peças <b>específicas</b> de cada roupa e <b>universais</b> (botas, luvas, joelheira), silenciadores, faca e lanterna — <b>tudo liberado pra testar</b> com preço aparecendo. Skin não se compra: o personagem é escolhido <b>uma vez só</b>, na criação. Para trocar de personagem, só <b>resetando o jogo</b> nas Configurações e começando do início. Comprou, o item vai para o sua <b>🎒 Mochila</b>: é lá que você <b>monta o trio</b> (só 3 armas, uma de cada alcance), <b>equipa as peças</b> e <b>aprimora</b>. O carrossel é <b>infinito</b> em todos os modos: deslizando pra qualquer lado sempre tem arma, do rifle chega na pistola e da pistola volta.</li>
+      <li>🛒 <b>Loja, dentro da Artilharia, só para comprar:</b> vitrine com <b>DESTAQUES</b> (só um contorno amarelo, mesmo tamanho dos outros) e <b>ITENS DO DIA</b> em cartões grandes e espaçados, com letra maior, coloridos por raridade, abas <b>LOJA, ARMAS, PEÇAS e EXTRAS</b> e suas moedas no canto. Toque num cartão pra ver os detalhes embaixo; com o leitor do seu celular, deslize pra ouvir e toque duas vezes pra escolher. Ao tocar em <b>comprar</b> ou <b>aprimorar</b>, abre um <b>pop-up de confirmação</b> com o nome do item e o preço, perguntando <b>“Você tem certeza que quer comprar?”</b> — toque em <b>✅ Sim, comprar</b> para confirmar ou em <b>❌ Não</b> para voltar sem gastar nada. São 2 rifles, 2 metralhadoras e 3 pistolas, peças <b>específicas</b> de cada roupa e <b>universais</b> (botas, luvas, joelheira), silenciadores, faca e lanterna — <b>tudo liberado pra testar</b> com preço aparecendo. Skin não se compra: o personagem é escolhido <b>uma vez só</b>, na criação. Para trocar de personagem, só <b>resetando o jogo</b> nas Configurações e começando do início. Comprou, o item vai para o sua <b>🎒 Mochila</b>: é lá que você <b>monta o trio</b> (só 3 armas, uma de cada alcance), <b>equipa as peças</b> e <b>aprimora</b>. O carrossel é <b>infinito</b> em todos os modos: deslizando pra qualquer lado sempre tem arma, do rifle chega na pistola e da pistola volta.</li>
       <li>🎒 <b>Upgrade de mochila (loja, aba EXTRAS, 5 mil moedas cada):</b> cada upgrade dá <b>+1 espaço na mochila</b>, para carregar <b>um item a mais</b> — 4, 5, até <b>6 itens</b> no máximo (3 upgrades). Monte as armas dos <b>espaços extras</b> na <b>🎒 Mochila, aba Armas</b>, onde dá para ver os <b>espaços usados e o total</b>. Com <b>espaço sobrando</b>, a <b>faca escondida do mapa</b> entra direto, <b>sem precisar trocar por uma arma</b>; mochila cheia, continua a troca de sempre, com a arma ficando no chão para buscar depois.</li>
       <li>🔊 <b>Sons que guiam:</b> nos mapas, a <b>chave escondida</b> faz som de <b>chaves penduradas balançando</b> — siga o som, ele fica <b>mais alto ao aproximar</b>. O <b>baú</b> fica <b>balançando com som de saquinho de moedas</b> até você abrir, e pegar <b>moedas</b> toca o saquinho. Na <b>loja</b>, comprar toca o <b>som de compra</b>; sem moedas ou pedaços para comprar/aprimorar, toca o <b>som de sem dinheiro</b>. E quando a <b>mira fica vermelha</b>, com zumbi na mira, o celular <b>vibra leve</b> (e repete de leve a cada segundo) — dá para <b>desligar a vibração nas Configurações</b>. <b>Pedaço de arma e peça de roupa</b> ficaram <b>mais raros</b> nos drops.</li>
       <li>🎵 <b>Gemidos pra dar medo e música tensa</b> durante o jogo: a música acelera com zumbi perto e pesa com a vida baixa, sempre abaixando quando a voz fala, pra não cobrir voz nem sonar.</li>
@@ -839,6 +854,19 @@
     <p id="scInfo"></p>
     <button class="btn primary" data-act="continue" aria-label="Continuar jogando ondas mais difíceis">▶ Continuar</button>
     <button class="btn" data-act="quit" aria-label="Voltar ao menu">Menu</button>
+  </div>
+</div>
+
+<div id="buyConfirm" class="screen overlay" role="dialog" aria-modal="true"
+     aria-labelledby="buyConfirmTitle" aria-describedby="buyConfirmText">
+  <div class="card">
+    <h2 id="buyConfirmTitle">Confirmar compra</h2>
+    <p class="buy-price" id="buyConfirmPrice"></p>
+    <p id="buyConfirmText">Você tem certeza que quer comprar?</p>
+    <div class="buy-actions">
+      <button class="btn" id="buyConfirmYes" aria-label="Sim, comprar">✅ Sim, comprar</button>
+      <button class="btn" id="buyConfirmNo" aria-label="Não. Não compra nada e volta para onde estava.">❌ Não</button>
+    </div>
   </div>
 </div>
 
@@ -4849,7 +4877,7 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 0.62-comprar-aprimoramentos`;
+    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 0.63-confirmar-compra`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -11250,8 +11278,148 @@ function renderShop(){
   renderShopDetail();
   tickShopClock();
 }
-function shopAction(act){
+
+/* ---------- 0.63: pop-up de confirmação de compra ----------
+   Pedido do Gael: clicou em comprar/aprimorar, abre um pop-up
+   perguntando se tem certeza, com Sim e Não. O foco inicial fica
+   no "Não" (seguro: um toque errado não compra nada). Fechar com
+   Não não cobra nada e devolve o foco para onde a pessoa estava.
+   Sem moedas/pedaços ou no nível máximo, NÃO abre pop-up inútil:
+   o fluxo original avisa com som de sem dinheiro e quanto falta. */
+let pendingBuyConfirm=null;
+function fmtCoins(n){return n.toLocaleString("pt-BR")+" moedas";}
+function askBuyConfirm(info,run){
+  if(pendingBuyConfirm)return;
+  pendingBuyConfirm={run:run,returnFocus:document.activeElement};
+  $("buyConfirmTitle").textContent=info.title;
+  $("buyConfirmPrice").textContent=info.price;
+  $("buyConfirmText").textContent="Você tem certeza que quer comprar?"+
+    (info.detail?" "+info.detail:"");
+  $("buyConfirmYes").setAttribute("aria-label",
+    "Sim, comprar "+info.title+" por "+info.price+".");
+  $("buyConfirm").classList.add("on");
+  const question=info.title+". "+info.price+
+    ". Você tem certeza que quer comprar? Toque em Sim, comprar, "+
+    "ou em Não para voltar sem gastar nada.";
+  speakAlways(question,1); /* voz de ajuda lê a pergunta */
+  toast(question,5200);
+  $("buyConfirmNo").focus({preventScroll:true});
+}
+function closeBuyConfirm(confirmed){
+  if(!pendingBuyConfirm)return;
+  const pending=pendingBuyConfirm;
+  pendingBuyConfirm=null;
+  $("buyConfirm").classList.remove("on");
+  if(confirmed){pending.run();return;}
+  shopSay("Compra cancelada. Nada foi cobrado.");
+  if(pending.returnFocus&&document.contains(pending.returnFocus))
+    pending.returnFocus.focus({preventScroll:true});
+}
+$("buyConfirmYes").addEventListener("pointerdown",unlockAudio);
+$("buyConfirmNo").addEventListener("pointerdown",unlockAudio);
+$("buyConfirmYes").addEventListener("click",()=>{
+  AudioSys.init();AudioSys.uiClick();closeBuyConfirm(true);});
+$("buyConfirmNo").addEventListener("click",()=>{
+  AudioSys.init();AudioSys.uiClick();closeBuyConfirm(false);});
+$("buyConfirm").addEventListener("click",e=>{
+  if(e.target===$("buyConfirm"))closeBuyConfirm(false);});
+$("buyConfirm").addEventListener("keydown",e=>{
+  if(e.key==="Escape"){e.preventDefault();closeBuyConfirm(false);}
+  else if(e.key==="Tab"){
+    /* foco preso entre Sim e Não enquanto o pop-up está aberto */
+    e.preventDefault();
+    const yes=$("buyConfirmYes"),no=$("buyConfirmNo");
+    (document.activeElement===yes?no:yes).focus({preventScroll:true});
+  }
+});
+const BUY_TEST_DETAIL="Liberado no teste: nada é cobrado das suas moedas.";
+function shopBuyConfirmInfo(act){
+  const parts=act.split(":");
+  if(parts[0]==="buy-clothing"){
+    const key=parts[1];
+    if(isOwned("clothing",key))return null;
+    return {title:clothingName(key),price:fmtCoins(OUTFITS[key].price),
+      detail:BUY_TEST_DETAIL};
+  }
+  if(parts[0]==="buy-weapon"||parts[0]==="buy-piece"){
+    const kind=parts[0]==="buy-weapon"?"weapon":"piece",key=parts[1];
+    if(isOwned(kind,key))return null;
+    const it=kind==="weapon"?WEAPONS[key]:PIECES[key];
+    return {title:it.name,price:fmtCoins(it.price),detail:BUY_TEST_DETAIL};
+  }
+  if(parts[0]==="silencer-comum"||parts[0]==="silencer-premium"){
+    const key=parts[1],premium=parts[0]==="silencer-premium";
+    if(key==="magnum"||key==="balestra")return null;
+    const cur=silencerOf(key);
+    if(cur&&cur.type==="premium"&&!premium)return null;
+    return {title:"Silenciador "+(premium?"premium":"comum")+" — "+WEAPONS[key].name,
+      price:fmtCoins(premium?60000:30000),detail:BUY_TEST_DETAIL};
+  }
+  if(parts[0]==="buy-darts")
+    return {title:"Pack de 50 dardos da balestra",price:fmtCoins(800),
+      detail:BUY_TEST_DETAIL+" Você tem "+profile.darts+" dardos."};
+  if(parts[0]==="buy-knife"){
+    if(profile.knives>=3)return null;
+    return {title:"Faca",price:fmtCoins(100),
+      detail:BUY_TEST_DETAIL+" Você tem "+profile.knives+" de 3 facas."};
+  }
+  if(parts[0]==="buy-bag-upgrade"){
+    if(profile.bagUpgrades>=BAG_MAX_UPGRADES)return null;
+    return {title:"Upgrade de mochila, nível "+profile.bagUpgrades+
+        " para "+(profile.bagUpgrades+1)+" de "+BAG_MAX_UPGRADES,
+      price:fmtCoins(5000),
+      detail:BUY_TEST_DETAIL+" Sua mochila passa a ter "+
+        (bagCapacity()+1)+" espaços."};
+  }
+  if(parts[0]==="buy-flash-upgrade"||parts[0]==="buy-knife-upgrade"){
+    const isFlash=parts[0]==="buy-flash-upgrade";
+    const lv=isFlash?flashUpgradeLevel():knifeUpgradeLevel();
+    const cost=gearUpgradeCost(lv);
+    if(!cost||profile.coins<cost)return null; /* original avisa sem dinheiro */
+    return {title:"Aprimoramento da "+(isFlash?"lanterna":"faca")+
+        ", nível "+lv+" para "+(lv+1)+" de 5",
+      price:fmtCoins(cost),
+      detail:"Cobrado de verdade. Você tem "+fmtCoins(profile.coins)+
+        "; depois da compra restam "+fmtCoins(profile.coins-cost)+"."};
+  }
+  if(parts[0]==="buy-flashlight")
+    return profile.flashlight?
+      {title:"Recarregar a bateria da lanterna",price:fmtCoins(200),
+       detail:BUY_TEST_DETAIL+" A bateria volta para 100%."}:
+      {title:"Lanterna",price:fmtCoins(200),detail:BUY_TEST_DETAIL};
+  return null;
+}
+function invBuyConfirmInfo(act){
+  const parts=act.split(":");
+  if(parts[0]==="upgrade"){
+    const key=parts[1],stat=parts[2];
+    if(key==="magnum"&&(stat==="damage"||stat==="mag"))return null;
+    const lv=upgradeLevel(key,stat),cost=weaponUpgradeCostFor(key,lv);
+    if(!cost||upgradeBlockReason(weaponParts(key),cost))return null;
+    const names={damage:"dano",mag:"pente",reload:"recarga",rate:"cadência"};
+    return {title:"Aprimorar "+names[stat]+" — "+WEAPONS[key].name+
+        ", nível "+lv+" para "+(lv+1)+" de 5",
+      price:cost.parts+" pedaços + "+fmtCoins(cost.coins),
+      detail:"Cobrado de verdade. Você tem "+weaponParts(key)+
+        " pedaços e "+fmtCoins(profile.coins)+"."};
+  }
+  if(parts[0]==="piece"){
+    const key=parts[1],pc=PIECES[key];
+    const lv=pieceLevel(key),cost=pieceUpgradeCost(lv);
+    if(!cost||upgradeBlockReason(clothParts(key),cost))return null;
+    return {title:"Aprimorar peça "+pc.name+", nível "+lv+" para "+(lv+1)+" de 3",
+      price:cost.parts+" pedaços + "+fmtCoins(cost.coins),
+      detail:"Cobrado de verdade. Você tem "+clothParts(key)+
+        " pedaços e "+fmtCoins(profile.coins)+"."};
+  }
+  return null;
+}
+function shopAction(act,confirmed){
   AudioSys.init();AudioSys.uiClick();
+  if(!confirmed){
+    const info=shopBuyConfirmInfo(act);
+    if(info){askBuyConfirm(info,()=>shopAction(act,true));return;}
+  }
   const parts=act.split(":");
   if(parts[0]==="tab"){
     if(parts[1]==="jogar"){menuAction("back");return;}
@@ -11705,8 +11873,12 @@ function renderInventory(){
      <div class="detail-actions"><button class="act-btn" data-inv="goto-shop:loja" aria-label="Abrir a loja para comprar.">🛒 IR PARA A LOJA</button></div>`;
   document.querySelectorAll("#invDetail [data-inv]").forEach(bindInvBtn);
 }
-function invAction(act){
+function invAction(act,confirmed){
   AudioSys.init();AudioSys.uiClick();
+  if(!confirmed){
+    const info=invBuyConfirmInfo(act);
+    if(info){askBuyConfirm(info,()=>invAction(act,true));return;}
+  }
   const parts=act.split(":");
   if(parts[0]==="tab"){
     invTab=parts[1];renderInventory();

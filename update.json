@@ -1,7 +1,7 @@
 {
-    "notes": "Correção da compra dos aprimoramentos da lanterna e da faca na loja, aba Extras: tocar no cartão abre o detalhe, a voz diz o próximo passo e o foco vai para o botão Comprar aprimoramento logo abaixo, com preço e nível visíveis e falados. Se faltar moeda, toca o som de sem dinheiro e a voz diz quanto falta; comprando, toca o som de compra e a voz confirma o nível novo. Limite de 5 upgrades mantido, preços 500, 1.000, 1.500, 2.000 e 2.500 moedas.",
-    "sha256": "67409b51234811e51d537f3b3f4cc94b9c0b35c7f8f7e2dcac427842fe374c38",
+    "notes": "Pop-up de confirmação de compra: ao tocar em comprar na loja (armas, roupas, peças, extras, aprimoramentos da lanterna e da faca, upgrade de mochila, pack de dardos, faca, lanterna e silenciadores) ou em aprimorar na Mochila, abre um pop-up com o nome do item e o preço perguntando 'Você tem certeza que quer comprar?', com botões grandes Sim, comprar e Não. O foco inicial fica no Não, a voz de ajuda lê a pergunta e o leitor de tela alcança os botões. Não volta para onde estava sem cobrar nada; Sim confirma com som de compra e voz. Sem moedas ou pedaços, não abre pop-up inútil: toca o som de sem dinheiro e o aviso diz quanto falta. Fluxo corrigido dos aprimoramentos da 0.62 mantido, com limite de 5 upgrades.",
+    "sha256": "68a4df6712bb17e1d29929d0f46acc2949c947ec63ffe140c266fcebff26a928",
     "url": "index.html",
-    "version": 56,
-    "versionName": "0.62-comprar-aprimoramentos"
+    "version": 57,
+    "versionName": "0.63-confirmar-compra"
 }
