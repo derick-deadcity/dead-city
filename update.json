@@ -1,7 +1,7 @@
 {
-    "notes": "Silenciador comum: 1.000 moedas, comprou e seu (fica na mochila mesmo quebrado), gasta em 60 tiros e repara na loja por 700. Premium desce para 20.000, vitalicio. Silenciador nao muda o dano.",
-    "sha256": "51bc40dc8bfe0b8700d8281cd5bfac1410d6b4dfe30b01df9db8d671cf626e7f",
+    "notes": "Pop-up direto ao tocar no cartao da loja/aprimoramentos, sem botao amarelo embaixo. Arma e silenciador escolhem a opcao no proprio pop-up e depois Sim/Nao. Toque curto ativa ao soltar o dedo. Sim aplica o aprimoramento de verdade e salva.",
+    "sha256": "92cd60fd4bb1c4be1d71d268f45f0629a95f07be35a7109da151fe302e6c9708",
     "url": "index.html",
-    "version": 72,
-    "versionName": "0.78-reparo"
+    "version": 73,
+    "versionName": "0.79-popup-faca"
 }

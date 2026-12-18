@@ -89,6 +89,9 @@
   #buyConfirm .buy-price{font-size:4.4vh;font-weight:900;color:#ffd27a}
   #buyConfirm .buy-actions{display:flex;gap:2vw;margin-top:2.4vh}
   #buyConfirm .buy-actions .btn{flex:1;margin:0;padding:2.4vh 1vw;font-size:4.2vh}
+  #buyConfirmChoices{display:none;flex-direction:column;gap:1.2vh;margin-top:2vh}
+  #buyConfirmChoices.on{display:flex}
+  #buyConfirmChoices .btn{width:100%;margin:0;text-align:center;font-size:3.4vh;padding:1.8vh 1vw}
   #buyConfirmYes{border-color:rgba(80,220,120,.85);
     background:linear-gradient(180deg,rgba(24,96,48,.96),rgba(12,58,28,.97))}
   @media (orientation:portrait){
@@ -686,7 +689,7 @@
       <li>👕 <b>Roupa vestida no personagem:</b> <b>Sobrevivente</b> (grátis, equilibrada), <b>Militar</b> (700 moedas: colete e capacete, aguenta mais dano e anda mais devagar) e <b>Motoqueiro</b> (700 moedas: jaqueta de couro, anda e recarrega mais rápido e aguenta menos dano) são <b>roupas de verdade</b>, vestidas na <b>skin</b> que você escolheu na criação — aparecem no <b>corpo do personagem</b> em terceira pessoa e na sala de treino. Compre na <b>loja, aba Roupas</b>, e <b>vista ou troque na Mochila</b>, aba Roupas e peças. As <b>peças</b> de cada roupa (colete, capacete, jaqueta...) só funcionam <b>vestindo aquela roupa</b>; botas, luvas e joelheira servem com qualquer roupa.</li>
       <li>🎒 <b>Loja compra, Mochila monta:</b> dentro da <b>🔫 Artilharia</b>, na <b>🛒 Loja</b> você só <b>compra</b> armas, roupas, peças e extras. Na <b>🎒 Mochila</b> ficam as <b>coisas que você tem</b>: lá você <b>monta o trio de armas</b> (um rifle, uma metralhadora e uma pistola), <b>veste a roupa</b>, <b>equipa ou guarda as peças</b>, vê seus <b>pedaços</b> e <b>aprimora</b> armas e roupas. Jogador novo começa com <b>1.000 moedas</b>; em <b>Configurações</b> dá para <b>resetar tudo</b> e recomeçar do início.</li>
       <li>🔫 <b>Artilharia:</b> no menu, o botão <b>🔫 Artilharia</b> junta seus equipamentos: a <b>🛒 Loja</b>, para <b>comprar</b> armas, roupas, peças e extras, e a <b>🎒 Mochila</b>, com as <b>coisas que você tem</b>, para <b>montar</b> o trio e as roupas e <b>aprimorar</b> gastando pedaços e moedas.</li>
-      <li>🛒 <b>Loja, dentro da Artilharia, só para comprar:</b> cartões grandes e espaçados, com letra maior, organizados em categorias: <b>ARMAS</b> (todas as armas da mais comum para a mais rara — <b>comum verde, média marrom, rara roxa e especial azul</b> — mais a munição, a faca, a lanterna e os silenciadores), <b>ROUPA</b> (roupas e peças) e <b>APRIMORAMENTOS</b> (dá para aprimorar tudo por essa aba: mochila, lanterna, faca, armas e peças — mas <b>arma e peça só aprimora se você tiver ela na mochila</b>; se ainda não tiver, o cartão leva você para comprar primeiro na categoria <b>Armas</b> ou <b>Roupa</b>) e suas moedas no canto. Toque num cartão e o <b>pop-up de confirmação</b> abre direto; com o leitor do seu celular, deslize pra ouvir e toque duas vezes pra escolher. O pop-up mostra o nome do item e o preço, perguntando <b>“Você tem certeza que quer comprar?”</b> — toque em <b>✅ Sim, comprar</b> para confirmar ou em <b>❌ Não</b> para voltar sem gastar nada. São 2 rifles, 2 metralhadoras e 3 pistolas, peças <b>específicas</b> de cada roupa e <b>universais</b> (botas, luvas, joelheira), silenciadores, faca e lanterna — <b>tudo liberado pra testar</b> com preço aparecendo. Skin não se compra: o personagem é escolhido <b>uma vez só</b>, na criação. Para trocar de personagem, só <b>resetando o jogo</b> nas Configurações e começando do início. Comprou, o item vai para o sua <b>🎒 Mochila</b>: é lá que você <b>monta o trio</b> (só 3 armas, uma de cada alcance) e <b>equipa as peças</b>; <b>aprimorar</b> é na loja, categoria <b>APRIMORAMENTOS</b>. O carrossel é <b>infinito</b> em todos os modos: deslizando pra qualquer lado sempre tem arma, do rifle chega na pistola e da pistola volta.</li>
+      <li>🛒 <b>Loja, dentro da Artilharia, só para comprar:</b> cartões grandes e espaçados, com letra maior, organizados em categorias: <b>ARMAS</b> (todas as armas da mais comum para a mais rara — <b>comum verde, média marrom, rara roxa e especial azul</b> — mais a munição, a faca, a lanterna e os silenciadores), <b>ROUPA</b> (roupas e peças) e <b>APRIMORAMENTOS</b> (dá para aprimorar tudo por essa aba: mochila, lanterna, faca, armas e peças — mas <b>arma e peça só aprimora se você tiver ela na mochila</b>; se ainda não tiver, o cartão leva você para comprar primeiro na categoria <b>Armas</b> ou <b>Roupa</b>) e suas moedas no canto. Toque num cartão e o <b>pop-up abre direto na tela</b> (sem botão lá embaixo): item com escolha, como qual parte da arma aprimorar ou silenciador comum/premium, mostra as <b>opções no próprio pop-up</b> e depois pede a confirmação; com o leitor do seu celular, deslize pra ouvir e toque duas vezes pra escolher. O pop-up mostra o nome do item e o preço, perguntando <b>“Você tem certeza que quer comprar?”</b> — toque em <b>✅ Sim, comprar</b> para confirmar ou em <b>❌ Não</b> para voltar sem gastar nada. São 2 rifles, 2 metralhadoras e 3 pistolas, peças <b>específicas</b> de cada roupa e <b>universais</b> (botas, luvas, joelheira), silenciadores, faca e lanterna — <b>tudo liberado pra testar</b> com preço aparecendo. Skin não se compra: o personagem é escolhido <b>uma vez só</b>, na criação. Para trocar de personagem, só <b>resetando o jogo</b> nas Configurações e começando do início. Comprou, o item vai para o sua <b>🎒 Mochila</b>: é lá que você <b>monta o trio</b> (só 3 armas, uma de cada alcance) e <b>equipa as peças</b>; <b>aprimorar</b> é na loja, categoria <b>APRIMORAMENTOS</b>. O carrossel é <b>infinito</b> em todos os modos: deslizando pra qualquer lado sempre tem arma, do rifle chega na pistola e da pistola volta.</li>
       <li>🎒 <b>Upgrade de mochila (loja, aba EXTRAS, 5 mil moedas cada):</b> cada upgrade dá <b>+1 espaço na mochila</b>, para carregar <b>um item a mais</b> — 4, 5, até <b>6 itens</b> no máximo (3 upgrades). Monte as armas dos <b>espaços extras</b> na <b>🎒 Mochila, aba Armas</b>, onde dá para ver os <b>espaços usados e o total</b>. Com <b>espaço sobrando</b>, a <b>faca escondida do mapa</b> entra direto, <b>sem precisar trocar por uma arma</b>; mochila cheia, continua a troca de sempre, com a arma ficando no chão para buscar depois.</li>
       <li>🔊 <b>Sons que guiam:</b> nos mapas, a <b>chave escondida</b> faz som de <b>chaves penduradas balançando</b> — siga o som, ele fica <b>mais alto ao aproximar</b>. O <b>baú</b> fica <b>balançando com som de saquinho de moedas</b> até você abrir, e pegar <b>moedas</b> toca o saquinho. Na <b>loja</b>, comprar toca o <b>som de compra</b>; sem moedas ou pedaços para comprar/aprimorar, toca o <b>som de sem dinheiro</b>. E quando a <b>mira fica vermelha</b>, com zumbi na mira, o celular <b>vibra leve</b> (e repete de leve a cada segundo) — dá para <b>desligar a vibração nas Configurações</b>. <b>Pedaço de arma e peça de roupa</b> ficaram <b>mais raros</b> nos drops.</li>
       <li>🎵 <b>Gemidos pra dar medo e música tensa</b> durante o jogo: a música acelera com zumbi perto e pesa com a vida baixa, sempre abaixando quando a voz fala, pra não cobrir voz nem sonar.</li>
@@ -865,6 +868,7 @@
     <h2 id="buyConfirmTitle">Confirmar compra</h2>
     <p class="buy-price" id="buyConfirmPrice"></p>
     <p id="buyConfirmText">Você tem certeza que quer comprar?</p>
+    <div id="buyConfirmChoices"></div>
     <div class="buy-actions">
       <button class="btn" id="buyConfirmYes" aria-label="Sim, comprar">✅ Sim, comprar</button>
       <button class="btn" id="buyConfirmNo" aria-label="Não. Não compra nada e volta para onde estava.">❌ Não</button>
@@ -4945,7 +4949,7 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 0.78-reparo`;
+    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 0.79-popup-faca`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -10945,7 +10949,7 @@ function shopItemInfo(kind,key){
       say:"Aprimorar "+w.say+", arma "+RARITY_NAME[WEAPON_RARITY[key]].toLowerCase()+". "+
         (own?"Níveis atuais: "+stats.map((st,i)=>({damage:"dano",mag:"pente",reload:"recarga",rate:"cadência"}[st])+" "+lvs[i]+" de 5").join(", ")+
           ". "+damageUpgradeText(key)+". Você tem "+weaponParts(key)+" pedaços e "+profile.coins+" moedas. "+
-          "Escolha abaixo qual aprimoramento quer."
+          "Toque no cartão e escolha no pop-up qual aprimoramento quer."
           :"Só dá para aprimorar arma que você tem na mochila. Você ainda não tem esta arma: compre primeiro na categoria Armas.")};
   }
   if(kind==="upgradePiece"){
@@ -11125,12 +11129,17 @@ function shopItemInfo(kind,key){
    (já tem o item) ou quando é preciso escolher uma opção no detalhe
    (qual estatística aprimorar; silenciador comum ou premium). */
 function shopCardAction(kind,key){
-  if(kind==="weapon")return isOwned(kind,key)?null:"buy-weapon:"+key;
-  if(kind==="clothing")return isOwned(kind,key)?null:"buy-clothing:"+key;
-  if(kind==="piece")return isOwned(kind,key)?null:"buy-piece:"+key;
+  /* 0.79 (bug do Gael): TODO cartão da loja age ao tocar e abre o
+     pop-up direto — comprar, aprimorar ou escolher a opção no pop-up.
+     Nada de selecionar e procurar botão amarelo lá embaixo. */
+  if(kind==="weapon")return isOwned(kind,key)?"owned-weapon:"+key:"buy-weapon:"+key;
+  if(kind==="clothing")return isOwned(kind,key)?"owned-clothing:"+key:"buy-clothing:"+key;
+  if(kind==="piece")return isOwned(kind,key)?"owned-piece:"+key:"buy-piece:"+key;
+  if(kind==="silencer")return "choose-silencer:"+key;
   /* 0.66: sem a arma/peça na mochila, tocar no cartão de aprimoramento
-     NÃO abre pop-up nenhum: leva para comprar na categoria certa. */
-  if(kind==="upgradeWeapon")return hasWeaponInBackpack(key)?null:"goto-armas:"+key;
+     NÃO abre pop-up de aprimoramento: leva para comprar na categoria certa. */
+  if(kind==="upgradeWeapon")return hasWeaponInBackpack(key)?
+    "choose-upgrade:"+key:"goto-armas:"+key;
   if(kind==="upgradePiece")return hasPieceInBackpack(key)?
     "shop-piece-upgrade:"+key:"goto-roupa:"+key;
   if(kind==="extra"){
@@ -11154,13 +11163,15 @@ function shopCardHTML(kind,key,feat){
     ariaExtra=". Você ainda não tem esta arma na mochila, então não dá para aprimorar. Toque para ir comprar na categoria Armas";
   else if(kind==="upgradePiece"&&!hasPieceInBackpack(key))
     ariaExtra=". Você ainda não tem esta peça na mochila, então não dá para aprimorar. Toque para ir comprar na categoria Roupa";
+  else if(kind==="upgradeWeapon"&&hasWeaponInBackpack(key))
+    ariaExtra=". Você tem esta arma na mochila. Toque para escolher o aprimoramento no pop-up";
+  else if(kind==="silencer")
+    ariaExtra=". Toque para abrir o pop-up do silenciador";
+  else if(directAct&&directAct.indexOf("owned-")===0)
+    ariaExtra=". Você já tem. Toque para abrir as opções no pop-up";
   else if(directAct)ariaExtra=". Toque para abrir a confirmação "+
     ((kind==="upgradePiece"||key==="aprimorarLanterna"||key==="aprimorarFaca"||
       key==="upgradeMochila")?"de aprimoramento":"de compra");
-  else if(kind==="upgradeWeapon"&&hasWeaponInBackpack(key))
-    ariaExtra=". Você tem esta arma na mochila. Toque para escolher o aprimoramento";
-  else if(kind==="silencer"&&!(silencerOf(key)&&silencerOf(key).type==="premium"))
-    ariaExtra=". Toque para escolher comum ou premium";
   if(kind==="extra"&&(key==="aprimorarLanterna"||key==="aprimorarFaca")){
     const lv=key==="aprimorarLanterna"?flashUpgradeLevel():knifeUpgradeLevel();
     const cost=gearUpgradeCost(lv);
@@ -11386,17 +11397,18 @@ function renderShopDetail(){
     actions=own?goInv("roupas","Equipe e aprimore")
       :`<button class="act-btn" data-shop="buy-piece:${key}" aria-label="Comprar a peça ${pc.name} por ${pc.price} moedas. Liberado no teste, nada é cobrado. Depois equipe e aprimore na Mochila.">COMPRAR • ${pc.price.toLocaleString("pt-BR")}</button>`;
   }
+  /* 0.79 (pedido do Gael): o painel de baixo é SÓ informação.
+     Sem botão amarelo de comprar/aprimorar: tocou no cartão,
+     o pop-up abre direto na tela. */
   $("shopDetail").innerHTML=
-    `<div class="detail-info"><div class="dn">${dn}</div><div class="dd">${dd}</div></div>
-     <div class="detail-actions">${actions}</div>`;
-  document.querySelectorAll("#shopDetail [data-shop]").forEach(bindShopBtn);
+    `<div class="detail-info"><div class="dn">${dn}</div><div class="dd">${dd}`+
+    `<br><b>Toque no cartão do item</b> para comprar ou aprimorar: `+
+    `o pop-up de confirmação abre direto.</div></div>`;
 }
 function focusGearBuyBtn(){
-  const btn=document.querySelector(
-    '#shopDetail [data-shop="buy-flash-upgrade"],'+
-    '#shopDetail [data-shop="buy-knife-upgrade"]');
-  if(btn)btn.focus({preventScroll:true});
-  return !!btn;
+  /* 0.79: não há mais botão no detalhe; o foco volta ao cartão */
+  refocusShopCard();
+  return false;
 }
 function selectShop(kind,key){
   shopConfirmNewChar=false;
@@ -11408,15 +11420,35 @@ function selectShop(kind,key){
   /* 0.65: sem voz guiando na loja. Quem lê é o leitor da pessoa. */
 }
 function bindShopBtn(btn){
-  btn.addEventListener("pointerdown",unlockAudio);
-  btn.addEventListener("click",()=>{
+  /* 0.79 (bug do Gael): o clique do cartão nem sempre chegava no
+     WebView (toque na lista que rola vira rolagem e o "click" é
+     cancelado; com leitor, um toque só foca). Agora o toque curto
+     no cartão ativa ao SOLTAR o dedo (pointerup com pouco
+     movimento), e o "click" continua valendo para leitor/teclado,
+     com trava para não ativar duas vezes pelo mesmo toque. */
+  let downAt=0,downX=0,downY=0,lastFire=0;
+  const fire=()=>{
+    const now=performance.now();
+    if(now-lastFire<700)return;
+    lastFire=now;
     const parts=btn.dataset.shop.split(":");
     if(parts[0]==="card"){AudioSys.init();AudioSys.uiClick();
       selectShop(parts[1],parts[2]);
       const act=shopCardAction(parts[1],parts[2]);
       if(act)shopAction(act,false,true);}
     else shopAction(btn.dataset.shop);
+  };
+  btn.addEventListener("pointerdown",e=>{
+    unlockAudio();downAt=performance.now();downX=e.clientX;downY=e.clientY;});
+  btn.addEventListener("pointerup",e=>{
+    if(!downAt)return;
+    const moved=Math.hypot(e.clientX-downX,e.clientY-downY);
+    const dur=performance.now()-downAt;
+    downAt=0;
+    if(moved<28&&dur<900)fire();
   });
+  btn.addEventListener("pointercancel",()=>{downAt=0;});
+  btn.addEventListener("click",fire);
 }
 function refocusShopCard(){
   if(!talkBackOn())return;
@@ -11469,14 +11501,20 @@ function renderShop(){
 let pendingBuyConfirm=null;
 function fmtCoins(n){return n.toLocaleString("pt-BR")+" moedas";}
 function askBuyConfirm(info,run){
-  if(pendingBuyConfirm)return;
+  /* 0.79: se um pop-up antigo ficou pendurado sem estar na tela,
+     ele não pode travar os próximos em silêncio */
+  if(pendingBuyConfirm&&$("buyConfirm").classList.contains("on"))return;
   pendingBuyConfirm={run:run,returnFocus:document.activeElement};
   $("buyConfirmTitle").textContent=info.title;
   $("buyConfirmPrice").textContent=info.price;
   $("buyConfirmText").textContent="Você tem certeza que quer comprar?"+
     (info.detail?" "+info.detail:"");
+  $("buyConfirmYes").style.display="";
+  $("buyConfirmYes").textContent="✅ Sim, comprar";
   $("buyConfirmYes").setAttribute("aria-label",
     "Sim, comprar "+info.title+" por "+info.price+".");
+  $("buyConfirmNo").textContent="❌ Não";
+  const ch=$("buyConfirmChoices");ch.innerHTML="";ch.classList.remove("on");
   $("buyConfirm").classList.add("on");
   /* 0.65: sem voz de ajuda no pop-up; o leitor da pessoa lê o
      diálogo pelos rótulos. Só um aviso visual curto. */
@@ -11488,10 +11526,51 @@ function closeBuyConfirm(confirmed){
   const pending=pendingBuyConfirm;
   pendingBuyConfirm=null;
   $("buyConfirm").classList.remove("on");
+  const ch=$("buyConfirmChoices");ch.innerHTML="";ch.classList.remove("on");
+  $("buyConfirmYes").style.display="";
   if(confirmed){pending.run();return;}
   toast("Compra cancelada.",2200);
   if(pending.returnFocus&&document.contains(pending.returnFocus))
     pending.returnFocus.focus({preventScroll:true});
+}
+/* 0.79: pop-up de ESCOLHA, para item com mais de uma opção
+   (qual estatística da arma aprimorar; silenciador comum, premium
+   ou reparo; item que já tem). Tocou no cartão, o pop-up abre com
+   as opções; escolher uma leva ao pop-up Sim/Não daquela opção.
+   Sem botão amarelo lá embaixo. */
+function askChoiceConfirm(info){
+  if(pendingBuyConfirm&&$("buyConfirm").classList.contains("on"))return;
+  pendingBuyConfirm={run:null,returnFocus:document.activeElement};
+  $("buyConfirmTitle").textContent=info.title;
+  $("buyConfirmPrice").textContent=info.price||"";
+  $("buyConfirmText").textContent=info.detail||"Escolha uma opção:";
+  $("buyConfirmYes").style.display="none";
+  $("buyConfirmNo").textContent="❌ Cancelar";
+  const ch=$("buyConfirmChoices");
+  ch.innerHTML="";
+  info.options.forEach(opt=>{
+    const b=document.createElement("button");
+    b.className="btn";b.textContent=opt.label;
+    b.setAttribute("aria-label",opt.aria||opt.label);
+    b.addEventListener("pointerdown",unlockAudio);
+    b.addEventListener("click",()=>{
+      AudioSys.init();AudioSys.uiClick();
+      const pending=pendingBuyConfirm;
+      pendingBuyConfirm=null;
+      $("buyConfirm").classList.remove("on");
+      ch.innerHTML="";ch.classList.remove("on");
+      $("buyConfirmYes").style.display="";
+      if(pending&&pending.returnFocus&&document.contains(pending.returnFocus))
+        pending.returnFocus.focus({preventScroll:true});
+      opt.run();
+    });
+    ch.appendChild(b);
+  });
+  ch.classList.add("on");
+  $("buyConfirm").classList.add("on");
+  toast(info.title,3000);
+  const first=ch.querySelector("button");
+  if(first)first.focus({preventScroll:true});
 }
 $("buyConfirmYes").addEventListener("pointerdown",unlockAudio);
 $("buyConfirmNo").addEventListener("pointerdown",unlockAudio);
@@ -11506,8 +11585,11 @@ $("buyConfirm").addEventListener("keydown",e=>{
   else if(e.key==="Tab"){
     /* foco preso entre Sim e Não enquanto o pop-up está aberto */
     e.preventDefault();
-    const yes=$("buyConfirmYes"),no=$("buyConfirmNo");
-    (document.activeElement===yes?no:yes).focus({preventScroll:true});
+    const btns=[...$("buyConfirm").querySelectorAll("button")]
+      .filter(b=>b.style.display!=="none");
+    if(!btns.length)return;
+    const i=btns.indexOf(document.activeElement);
+    btns[(i+1)%btns.length].focus({preventScroll:true});
   }
 });
 const BUY_TEST_DETAIL="Liberado no teste: nada é cobrado das suas moedas.";
@@ -11635,6 +11717,101 @@ function shopAction(act,confirmed,fromCard){
     shopTab=parts[0]==="goto-armas"?"armas":"roupa";
     shopSel={kind:parts[0]==="goto-armas"?"weapon":"piece",key:parts[1]};
     renderShop();refocusShopCard();
+    shopSay("Você ainda não tem este item na mochila. Compre primeiro aqui, tocando no cartão.");
+  }else if(parts[0]==="goto-aprimoramentos"){
+    shopTab="aprimoramentos";
+    shopSel={kind:parts[1],key:parts[2]};
+    renderShop();refocusShopCard();
+  }else if(parts[0]==="choose-upgrade"){
+    /* 0.79: tocou no cartão da arma em Aprimoramentos -> pop-up
+       com as estatísticas; escolher uma abre o Sim/Não dela */
+    const key=parts[1],w=WEAPONS[key];
+    shopSel={kind:"upgradeWeapon",key};
+    if(!hasWeaponInBackpack(key)){shopAction("goto-armas:"+key,true,true);return;}
+    const names={damage:"Dano",mag:"Pente",reload:"Recarga",rate:"Cadência"};
+    const stats=key==="magnum"?["reload","rate"]:["damage","mag","reload","rate"];
+    askChoiceConfirm({
+      title:"Aprimorar "+w.name,
+      price:"🧩 "+weaponParts(key)+" pedaços • "+fmtCoins(profile.coins),
+      detail:"Escolha o que aprimorar. Depois o pop-up pede a confirmação Sim ou Não.",
+      options:stats.map(st=>{
+        const lv=upgradeLevel(key,st),cost=weaponUpgradeCostFor(key,lv);
+        const reason=cost?upgradeBlockReason(weaponParts(key),cost):null;
+        return {label:cost?
+            "⬆ "+names[st]+" Nv "+lv+"→"+(lv+1)+
+            (st==="damage"?" • "+damageUpgradeText(key):"")+
+            " • 🧩 "+cost.parts+" + "+cost.coins+" moedas"+
+            (reason?" • "+reason:"")
+            :"✓ "+names[st]+" Nv 5/5 • MÁXIMO",
+          aria:"Aprimorar "+names[st].toLowerCase()+" do "+w.name.toLowerCase()+
+            ", do nível "+lv+" para "+(lv+1)+" de 5."+
+            (cost?" Precisa de "+cost.parts+" pedaços, você tem "+
+              weaponParts(key)+", e "+cost.coins+" moedas, você tem "+
+              profile.coins+"."+(reason?" "+reason+".":"")
+              :" Já está no nível máximo."),
+          run:()=>shopAction("shop-upgrade:"+key+":"+st,false,true)};
+      })});
+  }else if(parts[0]==="choose-silencer"){
+    const key=parts[1],w=WEAPONS[key],sl=silencerOf(key);
+    shopSel={kind:"silencer",key};
+    const opts=[];
+    if(sl&&sl.type==="comum"&&sl.shots<SILENCER_MAX_SHOTS)
+      opts.push({label:"🔧 Reparar comum • 700 moedas • "+sl.shots+"/60 tiros",
+        aria:"Reparar o silenciador comum da "+w.say+" por 700 moedas, cobradas de verdade. Volta aos 60 tiros.",
+        run:()=>shopAction("silencer-repair:"+key,false,true)});
+    if(!sl)
+      opts.push({label:"🤫 Comprar comum • 1.000 moedas • 60 tiros",
+        aria:"Comprar silenciador comum para "+w.say+", 1.000 moedas. Gasta depois de 60 tiros, continua na mochila mesmo quebrado e repara por 700.",
+        run:()=>shopAction("silencer-comum:"+key,false,true)});
+    if(!(sl&&sl.type==="premium"))
+      opts.push({label:"⭐ Comprar premium • 20.000 moedas • vitalício",
+        aria:"Comprar silenciador premium para "+w.say+", 20 mil moedas. Vitalício, nunca quebra.",
+        run:()=>shopAction("silencer-premium:"+key,false,true)});
+    if(sl)
+      opts.push({label:"🎒 Equipar ou guardar na Mochila",
+        aria:"Abrir a Mochila para equipar ou guardar o silenciador da "+w.say+".",
+        run:()=>shopAction("goto-inventory:extras:silencer:"+key,true,true)});
+    askChoiceConfirm({
+      title:"Silenciador — "+w.name,
+      price:sl?silencerLabel(key):"Sem silenciador",
+      detail:"Não muda o dano: só deixa o tiro silencioso, para o zumbi não detectar. Escolha uma opção; depois o pop-up pede Sim ou Não.",
+      options:opts});
+  }else if(parts[0]==="owned-weapon"||parts[0]==="owned-clothing"||parts[0]==="owned-piece"){
+    const key=parts[1];
+    if(parts[0]==="owned-weapon"){
+      shopSel={kind:"weapon",key};
+      askChoiceConfirm({title:WEAPONS[key].name,price:"Você já tem esta arma",
+        detail:"Quer aprimorar ou montar o trio na Mochila?",
+        options:[
+          {label:"⬆ Aprimorar na categoria Aprimoramentos",
+           aria:"Ir para a categoria Aprimoramentos para aprimorar "+WEAPONS[key].say+".",
+           run:()=>shopAction("goto-aprimoramentos:upgradeWeapon:"+key,true,true)},
+          {label:"🎒 Montar o trio na Mochila",
+           aria:"Abrir a Mochila para montar o trio com "+WEAPONS[key].say+".",
+           run:()=>shopAction("goto-inventory:armas:weapon:"+key,true,true)}]});
+    }else if(parts[0]==="owned-clothing"){
+      shopSel={kind:"clothing",key};
+      askChoiceConfirm({title:clothingName(key),price:"Você já tem esta roupa",
+        detail:"Vestir é na Mochila; aprimorar as peças é na categoria Aprimoramentos.",
+        options:[
+          {label:"🎒 Vestir na Mochila",
+           aria:"Abrir a Mochila para vestir a "+clothingName(key)+".",
+           run:()=>shopAction("goto-inventory:roupas:clothing:"+key,true,true)},
+          {label:"⬆ Ver aprimoramentos",
+           aria:"Ir para a categoria Aprimoramentos.",
+           run:()=>{shopTab="aprimoramentos";renderShop();refocusShopCard();}}]});
+    }else{
+      shopSel={kind:"piece",key};
+      askChoiceConfirm({title:PIECES[key].name,price:"Você já tem esta peça",
+        detail:"Quer aprimorar a peça ou equipar na Mochila?",
+        options:[
+          {label:"⬆ Aprimorar a peça",
+           aria:"Aprimorar a peça "+PIECES[key].name+". Abre a confirmação Sim ou Não.",
+           run:()=>shopAction("shop-piece-upgrade:"+key,false,true)},
+          {label:"🎒 Equipar na Mochila",
+           aria:"Abrir a Mochila para equipar a peça "+PIECES[key].name+".",
+           run:()=>shopAction("goto-inventory:roupas:piece:"+key,true,true)}]});
+    }
   }else if(parts[0]==="shop-upgrade"){
     const key=parts[1],stat=parts[2];
     shopSel={kind:"upgradeWeapon",key};
