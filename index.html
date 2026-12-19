@@ -2372,7 +2372,7 @@ const AudioSys={
       mochila:"drop",paraquedas1:"parachuteCall",
       paraquedas2:"parachuteCall"}[comp.id];
     const vol=clamp(2.5-(dist||20)*0.075,0.7,2.2)*fg;
-    if(name&&this.playSampleTo(name,vol,1,dest,
+    if(name&&this.playSampleTo(name,(name==="fuelCall"||name==="drop")?vol*0.5:vol,1,dest, /* 1.42 (Mabolinho): galao e mochila muito altos — metade; os outros componentes iguais */
       {dur:2.4,fadeIn:0.05,fadeOut:0.35}))return;
     this.keyCall(dest,dist,itemY);
   },
@@ -2400,7 +2400,7 @@ const AudioSys={
       floorGain:fg,at:performance.now()};
     if(fg<=0.001)return; /* outro andar: nao escuta de baixo */
     const vol=clamp(2.5-(dist||20)*0.075,0.7,2.2)*fg;
-    if(this.playSampleTo("coinSackCall",vol,1,dest,
+    if(this.playSampleTo("coinSackCall",vol*0.5,1,dest, /* 1.42 (Mabolinho): saquinho de moedinhas estava muito alto — metade do volume */
       {fadeIn:0.03,fadeOut:0.12}))return;
     this.coinBag(dest,clamp(1.2-(dist||20)*0.03,0.5,1.1)*fg);
   },
@@ -2408,7 +2408,7 @@ const AudioSys={
   /* pegar o saquinho passando por cima: mesmo tilintar aprovado */
   coinSackPickup(){
     this.lastCoinSackPickup=performance.now();
-    if(this.playSampleTo("coinSackCall",1.15,1,this.bodyDest(),
+    if(this.playSampleTo("coinSackCall",0.6,1,this.bodyDest(),
       {fadeIn:0.03,fadeOut:0.12}))return;
     this.coinBag(null,1.35);
   },
@@ -2425,13 +2425,13 @@ const AudioSys={
       floorGain:fg,at:performance.now()};
     if(fg<=0.001)return; /* outro andar: nao escuta de baixo */
     const vol=clamp(2.5-(dist||20)*0.075,0.7,2.2)*fg;
-    if(this.playSampleTo("parachuteCall",vol,1,dest,
+    if(this.playSampleTo("parachuteCall",vol*0.5,1,dest, /* 1.42 (Mabolinho): mochila estava muito alta — metade do volume */
       {dur:2.4,fadeIn:0.05,fadeOut:0.35}))return;
     this.dropCall(dest,"coinSack",itemY); /* fallback sem sample */
   },
   backpackPickup(){
     this.lastBackpackPickup=performance.now();
-    if(this.playSampleTo("parachuteCall",1.1,1,this.bodyDest(),
+    if(this.playSampleTo("parachuteCall",0.55,1,this.bodyDest(),
       {dur:2.4,fadeIn:0.03,fadeOut:0.35}))return;
     this.dropPickup("piece"); /* fallback: ziper existente */
   },
@@ -6841,7 +6841,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
     `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>`+
     (profile.arenaUnlocked?`🏟️ Arena: recorde ${formatArenaTime(profile.arenaBest||0)}<br>`:"")+
-    `Versão 1.41-troca-rapida`;
+    `Versão 1.42-sons-baixos`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
