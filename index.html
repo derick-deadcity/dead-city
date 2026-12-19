@@ -1098,7 +1098,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 "use strict";
-/* ================= Dead City — 1.29-arena ================= */
+/* ================= Dead City — 1.30-delegacia ================= */
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a,b)=>a+Math.random()*(b-a);
@@ -3268,6 +3268,24 @@ const AudioSys={
     const of=ctx.createBiquadFilter();of.type="lowpass";of.frequency.value=600;
     this.env(og,t,0.02,0.28,0.36);o.connect(of);of.connect(og);og.connect(this.bodyDest());
     o.start(t);o.stop(t+0.4);
+  },
+  /* 1.30 (Mabolinho): sobrevivente da Delegacia tomando dano faz
+     os MESMOS gemidos de quando voce joga com ele — gemidos do
+     sexo dele, alternando, espacializados na posicao dele. */
+  _survHurtIdx:0,_lastSurvHurtAt:-9,
+  survivorHurt(gender,dest){
+    if(!this.ctx||!dest)return false;
+    const names=gender==="homem"
+      ?["playerHurtM1","playerHurtM2"]:["playerHurt1","playerHurt2"];
+    const now=this.now();
+    if(now-this._lastSurvHurtAt<0.35)return false;
+    let name=names[this._survHurtIdx%2];
+    if(!this.samples[name])name=names[(this._survHurtIdx+1)%2];
+    if(this.samples[name]&&this.playSampleTo(name,0.95,1,dest,
+      {fadeIn:0.01,fadeOut:0.06})){
+      this._survHurtIdx++;this._lastSurvHurtAt=now;return true;
+    }
+    return false;
   },
   heartbeat(){
     if(!this.ctx)return;const ctx=this.ctx,t=ctx.currentTime;
@@ -6348,7 +6366,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
     `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>`+
     (profile.arenaUnlocked?`🏟️ Arena: recorde ${formatArenaTime(profile.arenaBest||0)}<br>`:"")+
-    `Versão 1.29-arena`;
+    `Versão 1.30-delegacia`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -6471,9 +6489,8 @@ function updateHUD(){
       " no mapa":"")+
       " • 🔑 "+(G.map.keysFound||0)+"/"+(G.map.keysNeeded||0)+
     (G.map.kind==="delegacia"&&G.map.rescue?
-      " • 🆘 "+(G.map.rescue.state==="escapou"?"salvo ✓":
-        G.map.rescue.state==="seguindo"?"escoltando":
-        Math.ceil(G.map.rescue.hp)+"%"):"")+
+      " • 🆘 sobrevivente "+Math.max(0,Math.ceil(G.map.rescue.hp))+"%"+
+        (G.map.rescue.state==="seguindo"?" • proteja!":""):"")+
       (G.map.hasKnife?" • 🔪×"+profile.knives:"")+
       (profile.flashlight?" • 🔦 "+Math.round(profile.flashBattery)+"%":"");
   }else{
@@ -6793,14 +6810,22 @@ function updateZombies(dt){
       if(z.screamT<=0&&z.aware)screamerShout(z);
     }
     const atrasZ=Math.abs(angDiff(Math.atan2(pp.x-p.x,pp.z-p.z),z.faceA))>2.0;
+    /* 1.30 (Mabolinho): escolta da Delegacia — zumbi que caca o
+       sobrevivente vai nele e ataca ELE (sem arma, pode morrer e
+       o jogador perde junto). Os outros continuam no jogador. */
+    const rescue=(G.map&&G.map.kind==="delegacia")?G.map.rescue:null;
+    const escort=rescue&&rescue.state==="seguindo"?rescue:null;
+    const huntSurv=!!(escort&&z.huntSurvivor);
+    const targetPos=huntSurv?{x:escort.x,z:escort.z}:pp;
+    const targetDist=huntSurv?Math.hypot(p.x-escort.x,p.z-escort.z):dist;
     /* zumbi desatento não ataca quem está atrás dele em silêncio */
-    const attacking=dist<(z.type==="cachorro"?1.5:1.75)&&
+    const attacking=targetDist<(z.type==="cachorro"?1.5:1.75)&&
       Math.abs((z.y||0)-playerY())<1.7&&
-      (z.aware||G.gameMode!=="mapa"||!atrasZ);
+      (huntSurv||z.aware||G.gameMode!=="mapa"||!atrasZ);
     const gritando=z.type==="gritador"&&(z.screamT>0||z.screaming>0);
     /* fases: vem até o jogador. Mapa: parado até perceber; depois
        persegue em velocidade moderada (mais lento que o jogador) */
-    const chasing=G.gameMode==="mapa"&&(z.aware||z.brideHunt);
+    const chasing=G.gameMode==="mapa"&&(z.aware||z.brideHunt||huntSurv);
     const inv=G.gameMode==="mapa"&&!z.aware&&!z.brideHunt?z.investigate:null;
     if(inv&&!inv.arrived&&Math.hypot(inv.x-p.x,inv.z-p.z)<1.6){
       inv.arrived=true;inv.search=difficulty().search; /* chegou: fica procurando */
@@ -6811,9 +6836,8 @@ function updateZombies(dt){
     }
     const investigating=!!inv&&!inv.arrived;
     if(!attacking&&!gritando&&G.mode==="game"&&(G.gameMode!=="mapa"||chasing||investigating)){
-      let tx=investigating?inv.x:pp.x,tz=investigating?inv.z:pp.z;
-      if(G.map&&G.map.kind==="delegacia"&&G.map.rescue&&
-         G.map.rescue.state==="preso"&&z.huntSurvivor&&!investigating){
+      let tx=investigating?inv.x:targetPos.x,tz=investigating?inv.z:targetPos.z;
+      if(rescue&&rescue.state==="preso"&&z.huntSurvivor&&!investigating){
         tx=-9;tz=-10.6; /* frente da cela do sobrevivente */
       }
       if(G.map&&G.map.kind==="navio"&&(z.floor||0)!==(G.map.floor||0)){
@@ -6896,13 +6920,13 @@ function updateZombies(dt){
         }
       }
     }
-    if(G.gameMode==="mapa"&&!z.aware&&!attacking){
+    if(G.gameMode==="mapa"&&!z.aware&&!attacking&&!huntSurv){
       /* parado ou investigando: olha para onde está indo/procurando */
       if(investigating)z.faceA=Math.atan2(inv.x-p.x,inv.z-p.z);
       z.mesh.rotation.set(0,z.faceA,0);
-    }else z.mesh.lookAt(pp.x,z.y||0,pp.z);
+    }else z.mesh.lookAt(targetPos.x,z.y||0,targetPos.z);
     const sw=Math.sin(z.animT*(z.type==="cachorro"?11:z.type==="corredor"?7.5:4.6));
-    const amp=attacking?0.12:(G.gameMode==="mapa"?((z.aware||z.brideHunt||investigating)?0.5:0.08):0.55);
+    const amp=attacking?0.12:(G.gameMode==="mapa"?((z.aware||z.brideHunt||huntSurv||investigating)?0.5:0.08):0.55);
     if(z.type==="cachorro"){
       const damp=(z.aware||investigating||G.gameMode!=="mapa")?0.75:0.06;
       z.parts.armL.rotation.x=sw*damp;z.parts.legR.rotation.x=sw*damp;
@@ -6983,7 +7007,7 @@ function updateZombies(dt){
       if(z.attackT<=0){
         z.attackT=z.type==="cachorro"?0.55:z.type==="corredor"?0.75:
           z.type==="cego"?0.9:z.type==="gritador"?1.2:isMapBossType(z.type)?0.95:1.05;
-        hurtPlayer(t.dmg,z);
+        if(huntSurv)hurtSurvivor(t.dmg,z);else hurtPlayer(t.dmg,z);
       }
     }
   }
@@ -8981,10 +9005,10 @@ const MAP_DEFS={
       {id:"fonte",name:"praça",say:"da água da fonte da praça",x:0,z:-20,every:5.4},
       {id:"semaforo",name:"semáforo",say:"do tique-taque do semáforo de pedestres",x:10,z:18,every:4.6})},
   delegacia:{name:"Delegacia",emoji:"🚓",keys:1,time:300, /* 1.28: missao redesenhada — varias chaves candidatas, so 1 certa sorteada; keys=1 e a chave certa */
-    zombies:{comum:0,corredor:28,grandao:34,cego:15,gritador:10,cachorro:13,max:5,spawn:1.25,label:"🦍🏃🦯📢🐕 grandões, corredores, cegos, gritadores e cachorros",warn:"Grandões, corredores, zumbis cegos, gritadores e cachorros zumbis na delegacia. E tem um sobrevivente preso numa cela chamando por ajuda sozinho: cada chamado dele atrai mais zumbis para a cela. As chaves aparecem uma de cada vez e só uma abre a cela: pegou, corre para testar. Cuidado com o tempo!"},
+    zombies:{comum:0,corredor:28,grandao:34,cego:15,gritador:10,cachorro:13,max:5,spawn:1.25,label:"🦍🏃🦯📢🐕 grandões, corredores, cegos, gritadores e cachorros",warn:"Grandões, corredores, zumbis cegos, gritadores e cachorros zumbis na delegacia. E tem um sobrevivente preso numa cela chamando por ajuda sozinho: cada chamado dele atrai mais zumbis para a cela. As chaves aparecem uma de cada vez e só uma abre a cela: pegou, corre para testar. Cuidado com o tempo! E depois de abrir a cela ele fica com você, sem arma: proteja o sobrevivente até o fim, se ele morrer você perde!"},
     bounds:{x:14,z:26},next:"aeroporto",indoor:true,wallH:5,
     floor:0x33383f,wall:0x232830,accent:0x4a8dff,sign:"🚓 DELEGACIA",
-    desc:"O prédio da polícia abandonado: recepção com balcão, celas com grades dos dois lados, sala de interrogatório com espelho, escritórios com mesas e arquivos, e viaturas paradas no pátio com a sirene quebrada piscando. Missão especial: o sobrevivente está trancado numa cela chamando ajuda, e cada chamado atrai mais zumbis. As chaves aparecem uma de cada vez, só uma é a certa: pegou uma, tem que ir testar na cela antes de aparecer outra. Salve ele dentro do tempo. Escuro: leve a lanterna.",
+    desc:"O prédio da polícia abandonado: recepção com balcão, celas com grades dos dois lados, sala de interrogatório com espelho, escritórios com mesas e arquivos, e viaturas paradas no pátio com a sirene quebrada piscando. Missão especial: o sobrevivente está trancado numa cela chamando ajuda, e cada chamado atrai mais zumbis. As chaves aparecem uma de cada vez, só uma é a certa: pegou uma, tem que ir testar na cela antes de aparecer outra. Abra a cela dentro do tempo e depois proteja o sobrevivente, sem arma, até o fim do mapa: se ele morrer, você perde também. Escuro: leve a lanterna.",
     landmarks:indoorLandmarks(
       {id:"grade",name:"celas",say:"das grades das celas rangendo",x:-9,z:-8,every:5.8},
       {id:"radio",name:"recepção",say:"do rádio da polícia chiando",x:0,z:16,every:6.6},
@@ -9942,27 +9966,71 @@ function buildIndoorMap(kind){
     cell(-9,-21,false);cell(9,-21,false);
     const cls=signSprite("⛓️ CELAS","#9fb4c8");
     cls.position.set(0,3.9,-10.5);grp.add(cls);
-    /* sobrevivente (visual trocado na entrada conforme o personagem) */
+    /* 1.30 (Mabolinho): sobrevivente SEM nome, com a skin do
+       personagem que o jogador nao escolheu — ele e o Cacador de
+       Zumbis (oculos pretos grandes, cabelo curto, camiseta preta,
+       mochila cinza), ela e a Sobrevivente de Preto (cabelo longo
+       preto, batom vermelho, top preto, colar de coracao dourado).
+       Sem arma nenhuma. Visual trocado na entrada (setupRescue). */
     const surv=new THREE.Group();
-    const sBody=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.42,1.05,12),
-      mat(0x7a4a5e));sBody.position.y=1.05;surv.add(sBody);
-    const sHead=new THREE.Mesh(new THREE.SphereGeometry(0.3,16,12),
-      mat(0xc98d64));sHead.position.y=1.92;surv.add(sHead);
-    const sHair=new THREE.Mesh(new THREE.SphereGeometry(0.33,16,12),
-      mat(0x2a1c14));sHair.position.set(0,2.02,-0.06);sHair.scale.y=0.85;
-    surv.add(sHair);
-    [-1,1].forEach(sd=>{
-      const arm=new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.1,0.85,8),
-        mat(0x7a4a5e));
-      arm.position.set(sd*0.48,1.25,0.15);arm.rotation.x=-0.7;surv.add(arm);
-      const leg=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.12,0.85,8),
-        mat(0x2c3440));
-      leg.position.set(sd*0.18,0.43,0);surv.add(leg);});
+    const sMat=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.9});
+    const sB=(w,h,d,m,x,y,z,parent)=>{const o=new THREE.Mesh(
+      new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);
+      (parent||surv).add(o);return o;};
+    const sS=(r,m,x,y,z,parent,sy)=>{const o=new THREE.Mesh(
+      new THREE.SphereGeometry(r,16,12),m);o.position.set(x,y,z);
+      if(sy)o.scale.y=sy;(parent||surv).add(o);return o;};
+    const sSkin=sMat(0xb98a68),sTop=sMat(0x141419),sPants=sMat(0x1d1d24);
+    const sBody=sB(0.52,0.62,0.3,sTop,0,1.18,0);          /* tronco preto */
+    sB(0.46,0.2,0.28,sPants,0,0.82,0);                    /* quadril */
+    sB(0.54,0.09,0.32,sMat(0x0d0d10),0,0.94,0);           /* cinto */
+    const sPack=sB(0.44,0.58,0.24,sMat(0x6b7280),0,1.2,0.28); /* mochila */
+    sB(0.09,0.5,0.03,sMat(0x6b7280),-0.17,1.22,-0.16);    /* alcas */
+    sB(0.09,0.5,0.03,sMat(0x6b7280),0.17,1.22,-0.16);
+    const sHeart=sS(0.055,sMat(0xd8a83c),0,1.38,-0.18);   /* colar dela */
+    sHeart.scale.set(1,1.15,0.45);
+    const sHeadG=new THREE.Group();sHeadG.position.set(0,1.72,0);surv.add(sHeadG);
+    const sHead=sS(0.21,sSkin,0,0,0,sHeadG,1.12);
+    sS(0.028,sMat(0x241a12),-0.075,0.03,-0.19,sHeadG);
+    sS(0.028,sMat(0x241a12),0.075,0.03,-0.19,sHeadG);
+    const sLip=sS(0.045,sMat(0xc2183f),0,-0.09,-0.185,sHeadG); /* batom dela */
+    sLip.scale.set(1.5,0.55,0.5);
+    const sHair=sS(0.225,sMat(0x1c1410),0,0.07,0.03,sHeadG,0.95);
+    const sHairBack=sB(0.4,0.62,0.16,sMat(0x0d0d10),0,-0.28,0.17,sHeadG);
+    const sHairL=sB(0.11,0.5,0.2,sMat(0x0d0d10),-0.22,-0.2,0.02,sHeadG);
+    const sHairR=sB(0.11,0.5,0.2,sMat(0x0d0d10),0.22,-0.2,0.02,sHeadG);
+    const sGlasses=new THREE.Group();                      /* oculos dele */
+    [-0.085,0.085].forEach(x=>{
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(0.062,0.014,8,20),
+        sMat(0x0c0c10));
+      ring.position.set(x,0.03,-0.2);sGlasses.add(ring);});
+    sB(0.05,0.02,0.02,sMat(0x0c0c10),0,0.05,-0.2,sGlasses);
+    sB(0.02,0.02,0.24,sMat(0x0c0c10),-0.2,0.06,-0.08,sGlasses);
+    sB(0.02,0.02,0.24,sMat(0x0c0c10),0.2,0.06,-0.08,sGlasses);
+    sHeadG.add(sGlasses);
+    const sArm=side=>{const sh=new THREE.Group();
+      sh.position.set(side*0.32,1.44,0);surv.add(sh);
+      const up=sB(0.15,0.34,0.17,sTop,0,-0.16,0,sh);
+      const el=new THREE.Group();el.position.y=-0.34;sh.add(el);
+      const fo=sB(0.13,0.32,0.15,sTop,0,-0.14,0,el);
+      sS(0.075,sSkin,0,-0.34,0,el);
+      sh.userData={elbow:el,upper:up,fore:fo};return sh;};
+    const sLeg=side=>{const hip=new THREE.Group();
+      hip.position.set(side*0.14,0.8,0);surv.add(hip);
+      sB(0.19,0.42,0.22,sPants,0,-0.2,0,hip);
+      const knee=new THREE.Group();knee.position.y=-0.42;hip.add(knee);
+      sB(0.16,0.36,0.19,sPants,0,-0.17,0,knee);
+      sB(0.17,0.1,0.3,sMat(0x141419),0,-0.38,-0.05,knee);
+      hip.userData={knee:knee};return hip;};
+    const sArmL=sArm(-1),sArmR=sArm(1),sLegL=sLeg(-1),sLegR=sLeg(1);
     const sSign=signSprite("🆘 SOCORRO!","#ffd21f");
     sSign.position.y=2.85;sSign.scale.set(3.4,0.78,1);surv.add(sSign);
     surv.position.set(-9,0,-13.2);grp.add(surv);
     grp.userData.survivor=surv;
-    grp.userData.survivorParts={body:sBody,hair:sHair,sign:sSign};
+    grp.userData.survivorParts={body:sBody,head:sHead,skin:sSkin,top:sTop,
+      pack:sPack,heart:sHeart,lip:sLip,hair:sHair,hairBack:sHairBack,
+      hairL:sHairL,hairR:sHairR,glasses:sGlasses,sign:sSign,
+      armL:sArmL,armR:sArmR,legL:sLegL,legR:sLegR};
     /* patio com viaturas no fundo */
     [[-5,-24.5],[5,-24.5]].forEach((pt,i)=>{
       const car=box(pt[0],pt[1],4.6,2,0.9,0xe8ecf2,"viatura");
@@ -12110,15 +12178,20 @@ function startMapGame(kind){
     intro+=" Missão especial: "+(r.gender==="mulher"?
       "é a sobrevivente que você não escolheu, presa na cela!":
       "é o sobrevivente que você não escolheu, preso na cela!")+
-      " O nome "+(r.gender==="mulher"?"dela é ":"dele é ")+r.name+
-      ". As chaves aparecem uma de cada vez, em lugares "+
+      " As chaves aparecem uma de cada vez, em lugares "+
       "diferentes, e só uma delas é a certa para abrir a cela, "+
       "sorteada pelo jogo. Pegou uma chave, corra para a cela do "+
       "fundo, do lado esquerdo, e teste: se não for a certa, outra "+
       "chave aparece em outro lugar. Você tem quatro minutos para "+
-      "salvar "+(r.gender==="mulher"?"ela":"ele")+
-      ": se o tempo acabar, é game over e o Aeroporto não "+
-      "desbloqueia. "+(r.gender==="mulher"?"Ela":"Ele")+
+      "abrir a cela: se o tempo acabar, é game over e o "+
+      "Aeroporto não desbloqueia. Abrindo a cela, "+
+      (r.gender==="mulher"?"ela":"ele")+" sai e fica com você, "+
+      "sem arma nenhuma: você tem que proteger "+
+      (r.gender==="mulher"?"ela":"ele")+" até o fim do mapa, "+
+      "porque os zumbis vão atacar "+
+      (r.gender==="mulher"?"ela":"ele")+" também — se "+
+      (r.gender==="mulher"?"ela":"ele")+" morrer, você perde "+
+      "também. "+(r.gender==="mulher"?"Ela":"Ele")+
       " chama ajuda sozinho, e cada chamado atrai mais zumbis "+
       "para a cela. Ouça os chamados para saber onde fica a cela.";
   }
@@ -12334,49 +12407,75 @@ function warnObstacleAhead(m,fx,fz){
   showDirection("⚠️ "+nome.toUpperCase()+" À FRENTE",true,2000);
   speakAlways(nome+" à frente"+dica+".",2);
 }
-/* ===== MISSAO ESPECIAL DA DELEGACIA (0.50; redesenhada 1.28) =====
+/* ===== MISSAO ESPECIAL DA DELEGACIA (0.50; 1.28/1.30) =====
    Regras exatas (Mabolinho):
    - O sobrevivente preso e o personagem que o jogador NAO escolheu
-     na criacao: o outro sexo, tambem o das fotos. Mulher = Lia,
-     homem = Rafa. Trancado numa das celas (fundo, lado esquerdo).
+     na criacao: o outro sexo, tambem o das fotos. SEM NOME: e so
+     "sobrevivente" (1.30, nada de nome proprio). Ele com a skin do
+     Cacador de Zumbis, ela com a da Sobrevivente de Preto.
+     Trancado numa das celas (fundo, lado esquerdo).
    - Ele chama "ei" (baixo/longo alcance, alternando, voz do sexo
      dele, binaural) e cada chamado atrai mais zumbis para a cela,
-     ate o jogador resgatar. Depois do resgate, para de chamar.
+     ate o jogador abrir a cela. Depois, para de chamar assim.
    - As chaves aparecem UMA DE CADA VEZ, em lugares diferentes.
      De todas, SO UMA e a certa para abrir a cela, escolhida pelo
      jogo de maneira aleatoria (a 3a a 7a chave que aparecer).
      Pegou uma chave, tem que ir testar na cela antes de aparecer
-     outra. Testou e nao e a certa: nasce a proxima em outro
-     lugar. A certa abre a cela e salva o sobrevivente.
-   - TEMPO LIMITE de 4 minutos (240s) para salvar, e a vida dele
-     tambem cai com zumbi encostado na cela (+5/s cada um).
-     Abriu a cela dentro do tempo: salvou (+250 no saque) e
-     libera o Modo Cooperativo (segredo ate concluir). Nao
-     conseguiu a tempo: GAME OVER, Aeroporto nao desbloqueia.
-   - Desbloqueio do Aeroporto: sobrevivente salvo + sobreviver
-     os 5 minutos do mapa. */
+     outra. Testou e nao e a certa: nasce a proxima em outro lugar.
+   - TEMPO LIMITE de 4 minutos (240s) para abrir a cela, e a vida
+     dele tambem cai com zumbi encostado na cela (+5/s cada um).
+     Nao abriu a tempo: GAME OVER, Aeroporto nao desbloqueia.
+   - 1.30: abrir a cela NAO acabou. O sobrevivente sai e fica com
+     o jogador, SEM ARMA, seguindo ele e correndo risco: zumbis
+     que cacam ele atacam ele de verdade (gemidos do sexo dele,
+     espacializados). O jogador tem que sobreviver E proteger ele
+     ate o fim do mapa. Se ele morrer, o jogador perde tambem
+     (game over, sem Aeroporto e sem Cooperativo).
+   - Concluir = abrir a cela E ele vivo no fim: +250 no saque,
+     desbloqueia Aeroporto e libera o Modo Cooperativo (segredo
+     ate concluir). */
+function applySurvivorSkin(parts,gender){
+  if(!parts)return;
+  const fem=gender==="mulher";
+  /* pele e cabelo das fotos, conforme o sexo nao escolhido */
+  if(parts.skin)parts.skin.color.setHex(fem?0xa9744f:0xb98a68);
+  if(parts.top)parts.top.color.setHex(0x141419); /* preto dos dois */
+  if(parts.pack)parts.pack.material.color.setHex(fem?0x7a4a2a:0x6b7280);
+  if(parts.heart)parts.heart.visible=fem;   /* colar dela */
+  if(parts.lip)parts.lip.visible=fem;       /* batom dela */
+  if(parts.glasses)parts.glasses.visible=!fem; /* oculos dele */
+  if(parts.hairBack)parts.hairBack.visible=fem;
+  if(parts.hairL)parts.hairL.visible=fem;
+  if(parts.hairR)parts.hairR.visible=fem;
+  if(parts.hair){parts.hair.scale.set(fem?1.05:1,fem?1.15:0.95,fem?1.05:1.02);
+    parts.hair.position.set(0,fem?0.05:0.07,fem?0.045:0.03);
+    parts.hair.material.color.setHex(fem?0x0d0d10:0x1c1410);}
+  /* bracos: pele no top preto dela, manga preta nele */
+  [parts.armL,parts.armR].forEach(arm=>{
+    if(!arm||!arm.userData)return;
+    const m=fem?parts.skin:parts.top;
+    if(arm.userData.upper)arm.userData.upper.material=m;
+    if(arm.userData.fore)arm.userData.fore.material=m;});
+}
 function setupRescue(){
   const gender=profile.gender==="homem"?"mulher":"homem";
   const skin="sobreviventes"; /* 1.07: só o personagem das fotos */
   G.map.rescue={gender:gender,skin:skin,
-    name:gender==="mulher"?"Lia":"Rafa",
-    hp:100,state:"preso", /* preso | escapou | morto */
-    timeLeft:240, /* tempo limite para salvar (1.28) */
+    hp:100,state:"preso", /* preso | seguindo | morto */
+    timeLeft:240, /* tempo limite para abrir a cela (1.28) */
     /* chave certa sorteada: e a 3a a 7a chave candidata */
     correctAt:3+Math.floor(Math.random()*5),
     hasCandidate:false,candidateTry:0,
     callT:3,callHigh:false,warn120:false,warn60:false,warn30:false,
+    warnHp50:false,warnHp25:false,animT:0,stuckT:0,
     x:-9,z:-13.2};
   G.map.candidateKeys=0;
   const grp=indoorGroups.delegacia;
   if(grp&&grp.userData.survivor){
     const sv=grp.userData.survivor,parts=grp.userData.survivorParts;
     sv.visible=true;sv.position.set(-9,0,-13.2);sv.rotation.set(0,0,0);
-    if(parts){
-      parts.body.material.color.setHex(gender==="mulher"?0x7a4a5e:0x3a4a6b);
-      parts.hair.material.color.setHex(0x1a120c); /* cabelo preto das fotos */
-      parts.sign.visible=true;
-    }
+    applySurvivorSkin(parts,gender);
+    if(parts&&parts.sign)parts.sign.visible=true;
     if(grp.userData.cellDoor)grp.userData.cellDoor.rotation.y=0;
   }
 }
@@ -12390,8 +12489,7 @@ function survivorCall(r,alto){
      o "ei" de longo alcance, alternando. O problema: cada
      chamado atrai mais zumbis para a cela — baixo alcance
      atrai os de perto, longo alcance atrai os de longe — ate
-     o jogador abrir a cela e resgatar ele. Depois do resgate
-     (seguindo/escapou) ele para de chamar assim. */
+     o jogador abrir a cela. Depois, para de chamar assim. */
   if(!r||r.state!=="preso")return 0;
   if(AudioSys.ctx){
     if(!r.callAudio)r.callAudio=AudioSys.makePanner();
@@ -12442,7 +12540,31 @@ function rescueDirectionText(r){
   const dist=d<6?"perto":d<14?"a uma distância média":"longe";
   return side+", "+dist;
 }
-function rescueFail(){
+function survivorHurtSound(r){
+  /* 1.30: gemidos do sexo dele, espacializados na posicao dele */
+  if(!AudioSys.ctx)return;
+  if(!r.callAudio)r.callAudio=AudioSys.makePanner();
+  if(r.callAudio){
+    r.callAudio.setPos(r.x,1.7,r.z);
+    AudioSys.survivorHurt(r.gender,r.callAudio.panner);
+  }
+}
+function hurtSurvivor(dmg,z){
+  const m=G.map,r=m&&m.rescue;
+  if(!r||r.state!=="seguindo"||G.mode!=="game")return;
+  r.hp-=dmg;
+  survivorHurtSound(r);
+  vibrate([45,30,45]);
+  if(r.hp<=50&&r.hp>25&&!r.warnHp50){r.warnHp50=true;
+    speakAlways("O sobrevivente está machucado! Proteja ele!",3);
+    banner("🆘 SOBREVIVENTE MACHUCADO","Proteja ele!",2600);}
+  if(r.hp<=25&&r.hp>0&&!r.warnHp25){r.warnHp25=true;
+    speakAlways("O sobrevivente está quase morrendo! Proteja ele!",3);
+    banner("🆘 SOBREVIVENTE QUASE MORRENDO","Proteja ele!",3000);}
+  updateHUD();
+  if(r.hp<=0){r.hp=0;rescueFail("escorta");}
+}
+function rescueFail(reason){
   const r=G.map.rescue;r.state="morto";
   const grp=indoorGroups.delegacia;
   if(grp&&grp.userData.survivor){
@@ -12455,23 +12577,80 @@ function rescueFail(){
   G.lootResult=lootTxt?{html:"🎒 <b>Você ficou com o saque: "+lootTxt+"</b>",
     say:"Você ficou com o saque: "+lootTxt+"."}:null;
   AudioSys.defeatSound();vibrate([160,70,220]);
+  const fem=r.gender==="mulher";
   mapSummary("💔 GAME OVER",
-    "Não deu tempo de salvar "+(r.gender==="mulher"?"a ":"o ")+r.name+
-    ": "+(r.gender==="mulher"?"ela":"ele")+
-    " morreu na cela. Game over: a missão falhou e o Aeroporto "+
-    "não desbloqueou. Tente de novo: pegue uma chave, corra para "+
-    "testar na cela do fundo, do lado esquerdo, e repita até "+
-    "achar a chave certa antes do tempo acabar.",
-    "💔 <b>"+r.name+" morreu.</b> O Aeroporto <b>não desbloqueou</b>.",
+    reason==="escorta"?
+      "O sobrevivente morreu depois de sair da cela: sem arma, "+
+      "os zumbis pegaram "+(fem?"ela":"ele")+". Game over: "+
+      "você perdeu também, a missão falhou e o Aeroporto não "+
+      "desbloqueou. Tente de novo: depois de abrir a cela, "+
+      "fique perto e proteja o sobrevivente até o fim do mapa.":
+      "Não deu tempo de abrir a cela: o sobrevivente morreu "+
+      "preso. Game over: a missão falhou e o Aeroporto não "+
+      "desbloqueou. Tente de novo: pegue uma chave, corra para "+
+      "testar na cela do fundo, do lado esquerdo, e repita até "+
+      "achar a chave certa antes do tempo acabar.",
+    "💔 <b>O sobrevivente morreu.</b> O Aeroporto <b>não desbloqueou</b>.",
     "O Aeroporto não desbloqueou.",true);
 }
 function updateRescue(dt){
   const m=G.map;if(!m||m.kind!=="delegacia"||!m.rescue)return;
   const r=m.rescue;
-  if(r.state==="morto"||r.state==="escapou")return;
+  if(r.state==="morto")return;
   const grp=indoorGroups.delegacia;
   const sv=grp&&grp.userData.survivor;
-  /* tempo limite + vida caindo com zumbi encostado na cela */
+  const parts=grp&&grp.userData.survivorParts;
+  if(r.state==="seguindo"){
+    /* 1.30: escolta — sai da cela e fica com o jogador, sem arma,
+       seguindo de perto. Zumbi que caca ele ataca ele (ver
+       updateZombies/hurtSurvivor). Ele vivo ate o fim do mapa
+       e que conclui a missao. */
+    const dx=m.x-r.x,dz=m.z-r.z;
+    const distP=Math.hypot(dx,dz);
+    /* ponto de seguimento: do lado do jogador, sem ficar em cima */
+    const sideX=Math.cos(G.yaw),sideZ=-Math.sin(G.yaw);
+    let tx=m.x+sideX*1.3,tz=m.z+sideZ*1.3;
+    if(mapPointBlocked(m.kind,tx,tz,0)){tx=m.x;tz=m.z;}
+    const ddx=tx-r.x,ddz=tz-r.z,dd=Math.hypot(ddx,ddz);
+    let moving=0;
+    if(dd>0.45&&distP>1.1){
+      const spd=distP>10?4.4:distP>5?3.9:3.55;
+      const step=Math.min(dd,spd*dt);
+      const nx=r.x+ddx/dd*step,nz=r.z+ddz/dd*step;
+      const ox=r.x,oz=r.z;
+      if(!mapPointBlocked(m.kind,nx,nz,0)){r.x=nx;r.z=nz;}
+      else if(!mapPointBlocked(m.kind,nx,r.z,0))r.x=nx;
+      else if(!mapPointBlocked(m.kind,r.x,nz,0))r.z=nz;
+      moving=Math.hypot(r.x-ox,r.z-oz);
+      /* anti-travamento da escolta: preso num movel longe do
+         jogador, alcanca ele pelo ponto livre mais perto */
+      if(moving<step*0.25&&distP>4){
+        r.stuckT=(r.stuckT||0)+dt;
+        if(r.stuckT>1.6){
+          r.stuckT=0;
+          for(let a=0;a<12;a++){
+            const px=m.x+Math.cos(a/12*TAU)*1.6,
+                  pz=m.z+Math.sin(a/12*TAU)*1.6;
+            if(!mapPointBlocked(m.kind,px,pz,0)){r.x=px;r.z=pz;break;}
+          }
+        }
+      }else r.stuckT=0;
+    }
+    r.animT=(r.animT||0)+dt*(moving>0.001?9:2.2);
+    if(sv){
+      sv.position.set(r.x,moving>0.001?Math.abs(Math.sin(r.animT))*0.05:0,r.z);
+      if(dd>0.3)sv.rotation.y=Math.atan2(ddx,ddz)+Math.PI;
+      const sw=moving>0.001?Math.sin(r.animT)*0.55:0;
+      if(parts){
+        if(parts.armL)parts.armL.rotation.x=-sw*0.8-0.15;
+        if(parts.armR)parts.armR.rotation.x=sw*0.8-0.15;
+        if(parts.legL)parts.legL.rotation.x=sw;
+        if(parts.legR)parts.legR.rotation.x=-sw;
+      }
+    }
+    return;
+  }
+  /* preso: tempo limite + vida caindo com zumbi encostado na cela */
   r.timeLeft-=dt;
   let attackers=0;
   G.zombies.forEach(z=>{
@@ -12479,33 +12658,34 @@ function updateRescue(dt){
     const d=Math.hypot(z.mesh.position.x-r.x,z.mesh.position.z-r.z);
     if(d<2.4)attackers++;
   });
-  r.hp-=attackers*5*dt;
+  if(attackers>0){
+    r.hp-=attackers*5*dt;
+    if(G.time-(r.hurtSayAt||-9)>1){r.hurtSayAt=G.time;survivorHurtSound(r);}
+  }
   if(attackers>0&&G.time-(r.atkSayAt||-9)>9){
     r.atkSayAt=G.time;
-    speakAlways("Os zumbis estão atacando "+
-      (r.gender==="mulher"?"a ":"o ")+r.name+" na cela! Corra!",3);
+    speakAlways("Os zumbis estão atacando o sobrevivente na cela! Corra!",3);
     banner("🆘 ZUMBIS NA CELA!","",2200);
   }
   /* voz enxuta: tempo acabando, so o essencial */
-  [[120,"warn120","Dois minutos para salvar!"],
-   [60,"warn60","Um minuto para salvar!"],
+  [[120,"warn120","Dois minutos para abrir a cela!"],
+   [60,"warn60","Um minuto para abrir a cela!"],
    [30,"warn30","Trinta segundos! Corre!"]].forEach(w=>{
     if(r.timeLeft<=w[0]&&r.timeLeft>0&&!r[w[1]]){r[w[1]]=true;
       speakAlways(w[2],3);
-      banner("⏱️ "+w[0]+" SEGUNDOS","Salve "+r.name+" a tempo!",2400);}
+      banner("⏱️ "+w[0]+" SEGUNDOS","Abra a cela a tempo!",2400);}
   });
-  if(r.hp<=0||r.timeLeft<=0){r.hp=0;rescueFail();return;}
+  if(r.hp<=0||r.timeLeft<=0){r.hp=0;rescueFail("cela");return;}
   /* preso, chama ajuda sozinho alternando "ei" baixo e "ei" alto,
-     atraindo zumbis para a cela. Resgatou, para de chamar. */
+     atraindo zumbis para a cela. Abriu a cela, para de chamar. */
   r.callT-=dt;
   if(r.callT<=0){
     r.callT=7;
     const alto=!!r.callHigh;r.callHigh=!alto;
     survivorCall(r,alto);
-    speakAlways((r.gender==="mulher"?"A ":"O ")+r.name+
-      " está chamando por socorro: "+rescueDirectionText(r)+
-      ". Tempo para salvar: "+Math.max(0,Math.ceil(r.timeLeft))+
-      " segundos.",1);
+    speakAlways("O sobrevivente está chamando por socorro: "+
+      rescueDirectionText(r)+". Tempo para abrir a cela: "+
+      Math.max(0,Math.ceil(r.timeLeft))+" segundos.",1);
   }
   if(sv){sv.position.set(r.x,Math.abs(Math.sin(G.time*5))*0.06,r.z);
     sv.lookAt(m.x,0,m.z);}
@@ -12514,21 +12694,25 @@ function updateRescue(dt){
   if(dCell<2.3){
     if(r.hasCandidate){
       if(r.candidateTry===r.correctAt){
-        /* chave certa: abriu dentro do tempo = salvou */
-        r.hasCandidate=false;r.state="escapou";
+        /* chave certa: abriu dentro do tempo — agora ESCOLTA.
+           O sobrevivente sai e fica com o jogador, sem arma;
+           so conclui com ele vivo no fim do mapa. */
+        r.hasCandidate=false;r.state="seguindo";
         m.keysFound=1;m.keySpawnT=null;
+        r.x=-9;r.z=-10.2; /* sai da cela, na frente das grades */
         if(grp&&grp.userData.cellDoor)grp.userData.cellDoor.rotation.y=-1.9;
-        if(sv)sv.visible=false;
+        if(parts&&parts.sign)parts.sign.visible=false;
+        if(sv){sv.visible=true;sv.position.set(r.x,0,r.z);}
+        /* quem ja cacava ele continua cacando, agora atras dele */
+        aliveZombies().forEach(z=>{
+          if(z.huntSurvivor){z.aware=true;z.loseT=0;}});
         lootAddCoins(250);AudioSys.coinBag(null,1.3);
-        const coopNovo=grantCoopUnlock();
-        m.coopJustUnlocked=coopNovo;
-        banner("🏆 SOBREVIVENTE SALVO!",
-          coopNovo?"👥 Modo Cooperativo desbloqueado!":"+250 moedas no saque",4600);
-        speakAlways("Chave certa! Você abriu a cela e salvou "+
-          (r.gender==="mulher"?"a ":"o ")+r.name+
-          ": mais 250 ouros no saque."+
-          (coopNovo?" Modo Cooperativo desbloqueado, em breve!":"")+
-          " Sobreviva o tempo todo para desbloquear o Aeroporto.",3);
+        banner("🆘 CELA ABERTA!","Proteja o sobrevivente até o fim!",4600);
+        speakAlways("Chave certa! Você abriu a cela: mais 250 "+
+          "ouros no saque. Agora o sobrevivente fica com você, "+
+          "sem arma nenhuma. Proteja ele até o fim do mapa: "+
+          "os zumbis vão atacar ele também, e se ele morrer "+
+          "você perde também.",3);
         AudioSys.success();vibrate([80,50,80,50,180]);
         updateHUD();
       }else{
@@ -12708,7 +12892,9 @@ function updateMap(dt){
     const def=MAP_DEFS[m.kind];
     let extraHtml,extraSay;
     const rescueOk=m.kind!=="delegacia"||
-      (m.rescue&&m.rescue.state==="escapou");
+      (m.rescue&&m.rescue.state==="seguindo"&&m.rescue.hp>0);
+    if(m.kind==="delegacia"&&rescueOk&&m.keysFound>=m.keysNeeded)
+      m.coopJustUnlocked=grantCoopUnlock(); /* 1.30: so no fim, ele vivo */
     if(m.keysFound>=m.keysNeeded&&rescueOk){
       if(def.next){
         const nextDef=MAP_DEFS[def.next];
@@ -12733,9 +12919,9 @@ function updateMap(dt){
       }
       AudioSys.success();vibrate([80,50,80,50,180]);
     }else if(m.kind==="delegacia"&&!rescueOk){
-      extraHtml="💔 <b>O sobrevivente não escapou.</b> "+
+      extraHtml="💔 <b>O sobrevivente não sobreviveu.</b> "+
         "O Aeroporto <b>não desbloqueou</b>.";
-      extraSay="Mas o sobrevivente não escapou: o Aeroporto não desbloqueou.";
+      extraSay="Mas o sobrevivente não sobreviveu: o Aeroporto não desbloqueou.";
     }else{
       extraHtml="🔒 Faltou chave: você achou "+m.keysFound+" de "+
         m.keysNeeded+". <b>Não desbloqueou</b> o próximo mapa.";
@@ -12959,14 +13145,14 @@ function updateMap(dt){
      vem até o jogador, mesmo desatento. Continuou parado, depois
      de mais 90s chama o próximo. Só nos mapas com chaves: não
      vale na sala de treino nem nas fases/ondas. Na Delegacia só
-     depois do sobrevivente escapar, para não atrapalhar o resgate. */
+     depois de abrir a cela, para não atrapalhar o resgate. */
   if(!isTestRoom()&&m.kind!=="arena"){
     const movedIdle=m.idlePrevX==null||
       Math.hypot(m.x-m.idlePrevX,m.z-m.idlePrevZ)>0.001||
       Math.abs(angDiff(G.yaw,m.idlePrevYaw))>0.001;
     m.idlePrevX=m.x;m.idlePrevZ=m.z;m.idlePrevYaw=G.yaw;
     const rescueDone=m.kind!=="delegacia"||
-      (m.rescue&&m.rescue.state==="escapou");
+      (m.rescue&&m.rescue.state==="seguindo");
     if(movedIdle||m.keysFound<m.keysNeeded||!rescueDone)m.idleT=0;
     else{
       m.idleT=(m.idleT||0)+dt;
@@ -16674,7 +16860,7 @@ window.__DC={
   spawnPickup,clearPickups,collectPickup,menuAction,setSpeechRate,
   profile,saveProfile,carriedWeapons,OUTFITS,PIECES,outfitStats,refreshWeaponStats,
   vestOwned,vestLevel,vestEquipped,vestDefense,shopItemInfo,shopSections,invItems,invAction,renderShopDetail,renderInvDetail,clothingLevel,clothingAttrs,clothingUpgradeCost,clothingAttrText,charAttributes,charAttrsText,OUTFITS,
-  startMapGame,startTestRoom,exitTestRoom,testMark,TEST_COMMANDS,spawnDrop,clearDrops,collectDrop,openChest,nearChest,maybeDrop,updateMap,
+  startMapGame,startTestRoom,exitTestRoom,testMark,TEST_COMMANDS,updateRescue,hurtSurvivor,setupRescue,applySurvivorSkin,spawnDrop,clearDrops,collectDrop,openChest,nearChest,maybeDrop,updateMap,
   arenaUnlocked,grantArenaUnlock,formatArenaTime,arenaSpawnInterval,arenaBossCount,arenaAliveCap,arenaGrandaoChance,arenaLightLevel,arenaLightLabel,arenaNextMilestone,arenaRecordBonus,claimArenaMilestones,finalizeArenaRun,arenaSummary,spawnArenaZombie,updateArena,updateArenaLight,ARENA_MILESTONES,ARENA_BOSS_TYPES,isArena,
   mapUnlock,refreshMapSelect,nearestMissionKey,attractByNoise,MAP_DEFS,MAP_ORDER,mapUnlocked,indoorGroups,silencerActive,setFlashlight,wearKnife,
   renderShop,shopAction,openShop,selectShop,openCreate,confirmCreate,needsCreation,DIFFICULTIES,difficulty,difficultyLabel,isAccessibleDifficulty,needsDifficulty,openDifficulty,chooseDifficulty,accessibleCanSpawn,accessibleAliveCounts,shopState(){return{tab:shopTab,sel:Object.assign({},shopSel)};},nearestLandmark,relativeDirTo,playerPos,mapGroup,forestGroup,FOREST_TREES,mapDisplayName,
