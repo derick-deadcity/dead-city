@@ -750,6 +750,7 @@
     <button class="btn primary" data-act="mapa" aria-label="Modo de mapa. Missão das chaves: ache as chaves escondidas e sobreviva o tempo do mapa para desbloquear o próximo. Todos os mapas ficam aqui, em cadeia. Os zumbis ficam parados, mas se virem você ou ouvirem barulho, vão atrás de você.">🗺️ Modo de mapa<small>Missão das chaves • desbloquear mapas</small></button>
     <button class="btn" data-act="test-character" aria-label="Sala de treino. Sala vazia e segura, em terceira pessoa, sem zumbis e sem tempo, para testar os comandos: avançar, voltar, girar, giro de cento e oitenta graus, chamar, gritar, atirar, recarregar e trocar de arma. Não gasta munição, faca nem bateria.">🧪 Sala de treino<small>Testar comandos • sem perigo</small></button>
     <button class="btn" data-act="train" aria-label="Treino de sons. Aprenda a virar para o lado que a voz falar: na sua esquerda, na sua direita, na sua frente ou atrás de você.">🎧 Treino de sons<small>Esquerda, direita, frente, atrás</small></button>
+    <button class="btn" data-act="coop" id="coopBtn" aria-label="Modo Cooperativo. Bloqueado.">🔒 Modo Cooperativo<small>Bloqueado</small></button>
     <button class="btn" data-act="back" aria-label="Voltar ao menu principal">Voltar</button>
   </div>
 </div>
@@ -844,7 +845,7 @@
       <li>🎁 <b>Drops no mapa:</b> zumbi morto pode deixar <b>munição por tipo</b> (bala de rifle <b>20%</b>, pistola <b>15%</b>, metralhadora <b>15%</b>, Magnum <b>6%</b>, flecha <b>1%</b> com 10 flechas), <b>vida</b>, <b>moedas</b> ou um <b>baú</b> raro, e o baú sorteia o mesmo tipo de munição, em quantidade maior. Cada um tem som chamando no binaural e a voz <b>não avisa que apareceu</b>: passou por cima, ela diz <b>quanto pegou</b> — valor em <b>ouros</b>, quantidade de <b>munição</b> e quanto a <b>bateria recarregou</b>. Vida e moedas pega <b>passando por cima</b>. O <b>baú</b> também pega <b>passando por cima</b>. No mapa, os <b>zumbis ficam parados</b> espalhados pela rua e <b>só atacam se você esbarrar neles</b> — ouça o sonar e a voz para achar cada um.</li>
       <li>⬆ <b>Aprimorar é só na loja, aba Aprimoramentos:</b> <b>arma aprimora um aprimoramento só, até 5 vezes, custando só moedas</b> (500, 1.000, 1.500, 2.000 e 2.500) — <b>sem pedaços de arma</b>, eles saíram do jogo e não dropam mais em modo nenhum. Cada vez melhora <b>tudo junto</b>: <b>dano</b> (comum <b>+3%</b>, média <b>+5%</b>, rara <b>+10%</b> por nível, sobre o dano base), <b>pente maior</b> (rifle +1, pistola +3, metralhadora +8, balestra +5 flechas por nível), <b>cadência mais rápida</b> (atira mais rápido) e <b>recarga mais rápida</b> (troca o pente mais rápido). A <b>Magnum</b> melhora só recarga e cadência: o dano já mata zumbi comum com um tiro (chefão em no máximo 10 tiros) e o tambor é sempre de 6. <b>Roupa</b> aprimora <b>só com moedas</b> também, <b>até 10 vezes</b>, cada nível <b>+5% nos atributos</b> — <b>pedaços e peças de roupa saíram do jogo</b>, não dropam mais em modo nenhum (saldo antigo de pedaços virou moedas, 100 por pedaço; peça comprada foi reembolsada pelo valor dela). E a <b>faca</b> sobe <b>+1% de dano</b> e <b>+6 golpes</b> de resistência por nível. Toque no cartão do item e confirme no pop-up Sim ou Não.</li>
       <li>👕 <b>Roupa vestida no personagem:</b> são <b>roupas de verdade</b>, vestidas no <b>personagem das fotos</b> — aparecem no <b>corpo do personagem</b> em terceira pessoa e na sala de treino. <b>Vista ou troque na Mochila</b>, aba Roupas. Cada roupa tem <b>atributos</b> (vida, defesa e velocidade ou recarga) que <b>somam com o colete</b> e com a característica do sexo. Na tela <b>Personagem</b>, os <b>atributos</b> ficam <b>ao lado do personagem, sempre visíveis</b>, tudo somado: vida total, defesa total, velocidade, recarga, dano da arma principal e o <b>Poder total</b>.</li>
-      <li>🎒 <b>Loja compra, Mochila monta:</b> dentro da <b>🔫 Artilharia</b>, na <b>🛒 Loja</b> você só <b>compra</b> armas, roupas e extras. Na <b>🎒 Mochila</b> ficam as <b>coisas que você tem</b>: lá você <b>monta o trio de armas</b> (um rifle, uma metralhadora e uma pistola), <b>veste a roupa</b>, <b>equipa o colete de defesa</b> e <b>equipa o silenciador</b> na arma. <b>Aprimorar não é na Mochila</b>: é só na loja, aba Aprimoramentos. Jogador novo começa com <b>1.000 moedas</b>; em <b>Configurações</b> dá para <b>resetar tudo</b> e recomeçar do início.</li>
+      <li>🎒 <b>Loja compra, Mochila monta:</b> dentro da <b>🔫 Artilharia</b>, na <b>🛒 Loja</b> você só <b>compra</b> armas, roupas e extras. Na <b>🎒 Mochila</b> ficam as <b>coisas que você tem</b>: lá você <b>monta o trio de armas</b> (um rifle, uma metralhadora e uma pistola), <b>veste a roupa</b>, <b>equipa o colete de defesa</b> e <b>equipa o silenciador</b> na arma. <b>Um toque no item mostra a prévia embaixo</b> (potência, balas do pente e nível); <b>tocando de novo no mesmo item</b> abrem as <b>opções</b>. <b>Aprimorar não é na Mochila</b>: é só na loja, aba Aprimoramentos. Jogador novo começa com <b>1.000 moedas</b>; em <b>Configurações</b> dá para <b>resetar tudo</b> e recomeçar do início.</li>
       <li>🛡️ <b>Colete de defesa:</b> na loja, categoria <b>Roupa</b>, por <b>3.000 moedas</b>. Comprou, é só ir na <b>Mochila</b> e <b>equipar</b>: você toma <b>20% menos dano</b> de zumbi, com qualquer roupa. <b>Aprimorar</b> é na aba <b>Aprimoramentos</b>: <b>1.000 moedas</b> cada upgrade, <b>+4% de defesa</b> por nível, até <b>5 upgrades</b>, chegando a <b>40% de defesa</b>. Guardado na Mochila, ele não protege.</li>
       <li>🔫 <b>Artilharia:</b> no menu, o botão <b>🔫 Artilharia</b> junta seus equipamentos: a <b>🛒 Loja</b>, para <b>comprar</b> armas, roupas e extras, e a <b>🎒 Mochila</b>, com as <b>coisas que você tem</b>, para <b>montar</b> o trio, vestir roupas e equipar o silenciador. Aprimorar é na Loja, aba Aprimoramentos.</li>
       <li>🛒 <b>Loja, dentro da Artilharia, só para comprar:</b> cartões grandes e espaçados, com letra maior, organizados em categorias: <b>ARMAS</b> (todas as armas da mais comum para a mais rara — <b>comum verde, média marrom, rara roxa e especial azul</b> — mais a munição, a faca, a lanterna e os silenciadores), <b>ROUPA</b> (só as skins de roupa, com atributos, e o colete de defesa) e <b>APRIMORAMENTOS</b> (dá para aprimorar tudo por essa aba: mochila, lanterna, faca, colete, armas e roupas — mas <b>arma e roupa só aprimora se você tiver ela</b>; se ainda não tiver, o cartão leva você para comprar primeiro na categoria <b>Armas</b> ou <b>Roupa</b>) e suas moedas no canto. Toque num cartão e o <b>pop-up abre direto na tela</b> (sem botão lá embaixo): item com escolha, como qual parte da arma aprimorar ou silenciador comum/premium, mostra as <b>opções no próprio pop-up</b> e depois pede a confirmação; com o leitor do seu celular, deslize pra ouvir e toque duas vezes pra escolher. O pop-up mostra o nome do item e o preço, perguntando <b>“Você tem certeza que quer comprar?”</b> — toque em <b>✅ Sim, comprar</b> para confirmar ou em <b>❌ Não</b> para voltar sem gastar nada. São 2 rifles, 2 metralhadoras e 3 pistolas, as roupas com atributos, o colete de defesa, silenciadores, faca e lanterna — <b>tudo liberado pra testar</b> com preço aparecendo. O personagem é o <b>das fotos</b> (mulher de preto ou homem o Caçador de Zumbis, conforme o sexo) e é criado <b>uma vez só</b>. Para trocar de personagem, só <b>resetando o jogo</b> nas Configurações e começando do início. Comprou, o item vai para a sua <b>🎒 Mochila</b>: <b>clicou em cima da arma, abre um pop-upzinho de opções</b> — <b>ir para a loja para upar ela</b>, <b>colocar ou tirar o silenciador</b> e <b>montar o trio</b> (só 3 armas, uma de cada alcance). Embaixo da tela fica só a <b>descrição da arma</b>, com nível e características, <b>sem botão nenhum</b>. <b>Aprimorar</b> é na loja, categoria <b>APRIMORAMENTOS</b>. O carrossel é <b>infinito</b> em todos os modos: deslizando pra qualquer lado sempre tem arma, do rifle chega na pistola e da pistola volta.</li>
@@ -1095,7 +1096,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 "use strict";
-/* ================= Dead City — 1.27-personagem ================= */
+/* ================= Dead City — 1.28-perseguidor ================= */
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a,b)=>a+Math.random()*(b-a);
@@ -1136,7 +1137,7 @@ const PROFILE_DEFAULT={coins:1000,loadout:{rifle:"rifle",mg:"mg",pistol:"pistol"
   pieceEquipped:{},
   weaponParts:{},clothParts:{},vest:{owned:false,equipped:false,level:0}, /* colete de defesa */
   clothingLevels:{sobrevivente:0,motoqueiro:0,militar:0},piecesRefunded126:true,clothingLevelsFixed127:true, /* 1.26: nivel da roupa; pecas fora. 1.27: roupa/arma comprada comeca nivel 0 */
-  silencers:{},darts:0,shotgunShells:0,knives:0,knifeWear:12,flashlight:false,flashBattery:100,flashUpgrade:0,knifeUpgrade:0, /* 0.61: aprimoramentos da lanterna e da faca */menuMusic:true,turnSens:"medio",tutorialSeen:false,difficulty:null,difficultyRechoose99:false};
+  silencers:{},darts:0,shotgunShells:0,knives:0,knifeWear:12,flashlight:false,flashBattery:100,flashUpgrade:0,knifeUpgrade:0, /* 0.61: aprimoramentos da lanterna e da faca */menuMusic:true,turnSens:"medio",coopUnlocked:false,tutorialSeen:false,difficulty:null,difficultyRechoose99:false};
 const rawProfile=store.get("profile",null);
 let profile=Object.assign({},PROFILE_DEFAULT,rawProfile||{});
 profile.loadout=Object.assign({},PROFILE_DEFAULT.loadout,profile.loadout||{});
@@ -1231,6 +1232,32 @@ if(!mapUnlock.mapMig55){
   if(jaJogava)mapUnlock.rua=true;
   mapUnlock.mapMig55=true;saveMapUnlock();
 }
+/* 1.28 (Mabolinho): concluir a missao da Delegacia (salvar o
+   sobrevivente) libera o Modo Cooperativo, que comeca bloqueado
+   e por enquanto e "em breve" (desenvolve depois). Segredo:
+   nao contar como libera antes de concluir. Quem ja tinha
+   concluido a Delegacia antes (Aeroporto desbloqueado, que so
+   abre salvando e sobrevivendo) ja conta como liberado. */
+profile.coopUnlocked=!!profile.coopUnlocked;
+if(mapUnlock.aeroporto&&!profile.coopUnlocked){
+  profile.coopUnlocked=true;saveProfile();
+}
+function coopUnlocked(){return !!profile.coopUnlocked;}
+function refreshModesUI(){
+  const b=document.getElementById("coopBtn");if(!b)return;
+  if(coopUnlocked()){
+    b.innerHTML="👥 Modo Cooperativo<small>Desbloqueado • em breve</small>";
+    b.setAttribute("aria-label","Modo Cooperativo. Desbloqueado, em breve, ainda em desenvolvimento.");
+  }else{
+    b.innerHTML="🔒 Modo Cooperativo<small>Bloqueado</small>";
+    b.setAttribute("aria-label","Modo Cooperativo. Bloqueado.");
+  }
+}
+function grantCoopUnlock(){
+  if(profile.coopUnlocked)return false;
+  profile.coopUnlocked=true;saveProfile();refreshModesUI();
+  return true;
+}
 /* criação de personagem (0.44/0.45): quem ainda não escolheu sexo
    e nome vê a criação COMPLETA uma vez, mesmo já tendo progresso
    (o Gael só tinha escrito o nome na 0.44). Nada do progresso, moedas
@@ -1277,7 +1304,7 @@ function needsDifficulty(){return profile.createFull&&(!profile.difficulty||!pro
    SEGREDO: nenhuma dica antes de vencer; so aparece na tela final.
    Os campos bridePhase/brideReturnAt/brideDefeated da partida
    valem para o boss do mapa atual, seja ele qual for. */
-const BOSS_TYPES=["noiva","fugitivo","palhaco","chorona","operador"];
+const BOSS_TYPES=["noiva","fugitivo","palhaco","chorona","operador","perseguidor"];
 const MAP_BOSSES={
   igreja:{type:"noiva",name:"Noiva zumbi",emoji:"👰",art:"A",bossWord:"chefona",
     placePrep:"da igreja",hidden:"escondida",pron:"dela"},
@@ -1293,7 +1320,13 @@ const MAP_BOSSES={
      novo, o Operador de Maquina Zumbi, mesmo padrao dos outros.
      1.13: voz e som de dano proprios, gravados pelo Mabolinho. */
   porto:{type:"operador",name:"Operador de Máquina Zumbi",emoji:"🏗️",art:"O",bossWord:"chefão",
-    placePrep:"do porto",hidden:"escondido",pron:"dele"}
+    placePrep:"do porto",hidden:"escondido",pron:"dele"},
+  /* 1.28 (Mabolinho): boss novo da Cidade Grande, o
+     Perseguidor — capa escura com capuz, olhos vermelhos,
+     persegue sem parar e um pouco mais rapido que os outros
+     boss. Mesmo audio do Operador do Porto (pedido dele). */
+  cidade:{type:"perseguidor",name:"Perseguidor",emoji:"🧥",art:"O",bossWord:"chefão",
+    placePrep:"da cidade grande",hidden:"escondido",pron:"dele"}
 };
 function isMapBossType(type){return BOSS_TYPES.includes(type);}
 function isBossZombieType(type){return type==="grandao"||isMapBossType(type);}
@@ -2051,9 +2084,10 @@ const AudioSys={
     if(!this.ctx||!dest)return;
     const sample=type==="noiva"?"brideVoice":
       type==="chorona"?"choronaVoice":
-      type==="operador"?"operadorVoice":"fugitiveVoice";
+      /* 1.28: Perseguidor usa o mesmo audio do Operador (Mabolinho) */
+      (type==="operador"||type==="perseguidor")?"operadorVoice":"fugitiveVoice";
     const gap=type==="chorona"?11.1:type==="noiva"?7.6:
-      type==="operador"?8.6:6.8;
+      (type==="operador"||type==="perseguidor")?8.6:6.8;
     if(this.samples[sample]){
       const nowV=this.now();
       this._lastBossVoiceAt=this._lastBossVoiceAt||{};
@@ -2258,7 +2292,7 @@ const AudioSys={
   bossHurtSound(dest,type,vol){
     if(!this.ctx||!dest)return;
     const sample=type==="chorona"?"choronaHurt":
-      type==="operador"?"operadorHurt":"brideHurt";
+      (type==="operador"||type==="perseguidor")?"operadorHurt":"brideHurt";
     const nowB=this.now();
     this._lastBossHurtAt=this._lastBossHurtAt||{};
     if(nowB-(this._lastBossHurtAt[type]||-9)<1.4)return;
@@ -2269,7 +2303,7 @@ const AudioSys={
       return;}
     this._lastBossHurtAt[type]=nowB;
     if(type==="noiva")this._lastBrideHurtAt=nowB;
-    if(type==="operador")this.groanSynth(dest,"grandao",0.9);
+    if(type==="operador"||type==="perseguidor")this.groanSynth(dest,"grandao",0.9);
     else this.brideCrySynth(dest,0.75);
   },
   brideHurtSound(dest,vol){this.bossHurtSound(dest,"noiva",vol);},
@@ -2278,7 +2312,7 @@ const AudioSys={
      rajada de metralhadora não empilhar o som. Sem sample, sintetizado. */
   hurtGrunt(dest,type){
     if(!this.ctx||!dest)return;
-    if(type==="noiva"||type==="chorona"||type==="operador"){ /* som de dano proprio do boss */
+    if(type==="noiva"||type==="chorona"||type==="operador"||type==="perseguidor"){ /* som de dano proprio do boss */
       this.bossHurtSound(dest,type,0.95);return;
     }
     /* cachorro tomando dano: ganido escolhido pelo Gael (o mesmo da
@@ -2348,6 +2382,7 @@ const AudioSys={
              palhaco:{f0:82,dur:1.9,vol:1.0,thud:1.1,thudF:46,cut:760},
              chorona:{f0:210,dur:2.1,vol:1.0,thud:1.0,thudF:52,cut:1500},
              operador:{f0:82,dur:1.9,vol:1.0,thud:1.1,thudF:46,cut:760},
+             perseguidor:{f0:82,dur:1.9,vol:1.0,thud:1.1,thudF:46,cut:760},
              cachorro:{f0:210,dur:0.55,vol:0.8,thud:0.55,thudF:90,cut:1500}}[type]||
             {f0:98,dur:1.15,vol:0.85,thud:0.9,thudF:64,cut:720};
     const P=Object.assign({},P0,{vol:P0.vol*boost,
@@ -3195,6 +3230,18 @@ const AudioSys={
       (alto?"callMascHigh":"callMascLow");
     if(this.playSample(name,alto?0.95:0.8,1,0,this.bodyDest()))return true;
     this.click(alto?980:760,0.25,0.18,0); /* fallback se não decodificou */
+    return false;
+  },
+  /* 1.28 (Mabolinho): sobrevivente preso na Delegacia chamando
+     por conta propria com o "ei" de baixo/longo alcance, na voz
+     do sexo DELE (o personagem que a pessoa nao escolheu),
+     espacializado em binaural na cela. */
+  survivorCallSound(alto,gender,dest){
+    const fem=gender!=="homem";
+    const name=fem?(alto?"callFemHigh":"callFemLow"):
+      (alto?"callMascHigh":"callMascLow");
+    if(dest&&this.playSampleTo(name,alto?1.05:0.9,1,dest,
+      {fadeIn:0.02,fadeOut:0.15}))return true;
     return false;
   },
   /* música do menu escolhida pelo Gael: loop de fundo enquanto a pessoa
@@ -4278,7 +4325,14 @@ const ZTYPES={
   chorona:{hp:2000,speed:1.05,dmg:26,score:1500,scale:1.08,groanEvery:[2.8,4.6],stepEvery:0.66,
     skin:0xb4a894,eye:0x140a18,shirt:0x2c3448,pants:0x222838,hair:0x0e0c10,lean:0.16,bulk:0.9},
   operador:{hp:2000,speed:1.05,dmg:26,score:1500,scale:1.08,groanEvery:[2.8,4.6],stepEvery:0.66,
-    skin:0xb09a7c,eye:0x1c1208,shirt:0x2a4a6a,pants:0x3a3f46,hair:0x241a12,lean:0.1,bulk:1.0}
+    skin:0xb09a7c,eye:0x1c1208,shirt:0x2a4a6a,pants:0x3a3f46,hair:0x241a12,lean:0.1,bulk:1.0},
+  /* 1.28 (Mabolinho): Perseguidor, boss da Cidade Grande.
+     Mesmo padrao (2.000 de vida, golpe 26), mas um pouco mais
+     rapido que os outros boss (1.22 contra 1.05, teto de
+     perseguicao 1.55 contra 1.35): persegue sem parar, sem
+     ficar impossivel de fugir por um tempo. */
+  perseguidor:{hp:2000,speed:1.22,dmg:26,score:1500,scale:1.08,groanEvery:[2.8,4.6],stepEvery:0.58,
+    skin:0x9a8a74,eye:0xff2020,shirt:0x17181f,pants:0x101116,hair:0x0c0c10,lean:0.14,bulk:0.98}
 };
 /* MAGNUM CONTRA CHEFÃO (0.91, regra do Gael): a Magnum é headshot
    e mata zumbi comum com UM tiro, MENOS contra boss. Contra chefão
@@ -4595,6 +4649,35 @@ function buildZombieMesh(type){
         stripe.scale.set(5.4,1.5,0.7);
         stripe.position.set(0,y,z+(z>0?0.055:-0.055));body.add(stripe);});});
     headGrp.rotation.z=-0.14; /* cabeca torta de operador zumbi */
+  }
+  if(type==="perseguidor"){ /* 1.28: capa escura com capuz e
+       olhos vermelhos bem visiveis no escuro da cidade */
+    const capeMat=mat(0x12131a,1,0.02),capeMat2=mat(0x1d1f2a,1,0.02);
+    const cape=new THREE.Mesh(
+      new THREE.CylinderGeometry(0.27,0.58,1.35,18,1,true),capeMat);
+    cape.position.set(0,0.82,-0.1);cape.rotation.x=0.1;body.add(cape);
+    const capeIn=new THREE.Mesh(
+      new THREE.CylinderGeometry(0.23,0.5,1.24,14,1,true),capeMat2);
+    capeIn.position.set(0,0.8,-0.08);capeIn.rotation.x=0.1;body.add(capeIn);
+    for(let i=0;i<7;i++){ /* barra rasgada da capa */
+      const a=i/7*Math.PI*2,rag=new THREE.Mesh(zGeo.wound,i%2?capeMat2:capeMat);
+      rag.scale.set(0.5,1.4,0.28);
+      rag.position.set(Math.sin(a)*0.54,0.16,Math.cos(a)*0.54-0.1);
+      rag.rotation.z=Math.sin(a)*0.45;body.add(rag);}
+    [0.2,-0.2].forEach(z=>{ /* manto sobre os ombros, frente e costas */
+      const mantle=new THREE.Mesh(zGeo.torso,capeMat);
+      mantle.scale.set(1.12,0.62,0.34);mantle.position.set(0,1.42,z);
+      body.add(mantle);});
+    const hood=new THREE.Mesh(
+      new THREE.SphereGeometry(0.21,18,12,0,Math.PI*2,0,2.15),capeMat);
+    hood.scale.set(1.02,1.12,1.08);hood.position.set(0,0.05,-0.035);
+    hood.rotation.x=0.22;headGrp.add(hood);
+    const hoodPeak=new THREE.Mesh(zGeo.wound,capeMat2); /* ponta do capuz */
+    hoodPeak.scale.set(0.7,1.5,0.7);hoodPeak.position.set(0,0.24,-0.12);
+    hoodPeak.rotation.x=-0.5;headGrp.add(hoodPeak);
+    headGrp.children.forEach(ch=>{ /* olhos vermelhos maiores */
+      if(ch.material===eyeMat)ch.scale.set(1.9,1.9,1.3);});
+    headGrp.rotation.z=0.1;headGrp.rotation.x=0.3; /* cabeca baixa, cacando */
   }
   function arm(side){
     const sh=new THREE.Group();sh.position.set(side*0.245*bulk,1.44,0);body.add(sh);
@@ -5692,14 +5775,14 @@ function balestraDamageText(w){
     w.damage+" ("+c[1]+"%, a maioria) e headshot "+(w.damage*2)+
     " ("+c[2]+"%)";
 }
-const ZNAMES={comum:"Zumbi",corredor:"Corredor",grandao:"Grandão",cego:"Zumbi cego",gritador:"Gritador",cachorro:"Cachorro zumbi",noiva:"Noiva zumbi",fugitivo:"Fugitivo do Manicômio",palhaco:"Zumbi Palhaço",chorona:"Zumbi Chorona",operador:"Operador de Máquina Zumbi"};
+const ZNAMES={comum:"Zumbi",corredor:"Corredor",grandao:"Grandão",cego:"Zumbi cego",gritador:"Gritador",cachorro:"Cachorro zumbi",noiva:"Noiva zumbi",fugitivo:"Fugitivo do Manicômio",palhaco:"Zumbi Palhaço",chorona:"Zumbi Chorona",operador:"Operador de Máquina Zumbi",perseguidor:"Perseguidor"};
 /* 1.21/1.24 (Mabolinho): zumbi que ENTRA NA MIRA (mira vermelha),
    a voz diz SO o que e,
    com "zumbi" antes do tipo — "Zumbi grandao", "Zumbi cego",
    "Zumbi corredor", "Zumbi gritador" (so "Cego" fica estranho);
    boss continua pelo nome: "Noiva", "Chorona", "Fugitivo",
    "Palhaco", "Operador". Sem frase nem metros. */
-const ZSHORT={comum:"Zumbi comum",corredor:"Zumbi corredor",grandao:"Zumbi grandão",cego:"Zumbi cego",gritador:"Zumbi gritador",cachorro:"Cachorro zumbi",noiva:"Noiva",fugitivo:"Fugitivo",palhaco:"Palhaço",chorona:"Chorona",operador:"Operador"};
+const ZSHORT={comum:"Zumbi comum",corredor:"Zumbi corredor",grandao:"Zumbi grandão",cego:"Zumbi cego",gritador:"Zumbi gritador",cachorro:"Cachorro zumbi",noiva:"Noiva",fugitivo:"Fugitivo",palhaco:"Palhaço",chorona:"Chorona",operador:"Operador",perseguidor:"Perseguidor"};
 /* ===== SONAR DE DISTÂNCIA — 3 faixas casadas com o alcance das armas =====
    LONGE  (20m ou mais): apito grave (620Hz) a cada 1,45s -> RIFLE (11-46m)
    MÉDIO  (10 a 20m):    apito médio (980Hz) a cada 0,95s -> METRALHADORA (5-32m)
@@ -5992,7 +6075,7 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 1.27-personagem`;
+    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 1.28-perseguidor`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -6256,7 +6339,7 @@ function zombiePerceive(z,how){
      matar antes). Grito de outro gritador não dispara o dele. */
   if(z.type==="gritador"&&how!=="grito"&&z.screamCd<=0&&z.screamT<=0)
     z.screamT=0.9;
-  if(m&&z.type==="cego"&&how==="barulho"&&G.time-(m.cegoWarnAt||-9)>8){
+  if(m&&z.type==="cego"&&how==="barulho"&&G.time-(m.cegoWarnAt||-9)>8){ /* socorro do sobrevivente nao usa este aviso */
     /* 1.21: a voz nao avisa que ouviu/te viu — o binaural conta */
     m.cegoWarnAt=G.time;
     showDirection("🦯 O ZUMBI CEGO OUVIU VOCÊ!",true,3000);vibrate([50,35,50]);
@@ -6467,7 +6550,8 @@ function updateZombies(dt){
       if(z.brideHunt&&!z.aware)z.faceA=Math.atan2(tx-p.x,tz-p.z);
       const dir=Math.atan2(p.x-tx,p.z-tz);
       const cap=z.type==="cachorro"?2.9:z.type==="corredor"?2.45:
-        z.type==="cego"?1.9:z.type==="grandao"?0.85:isMapBossType(z.type)?1.35:1.5;
+        z.type==="cego"?1.9:z.type==="grandao"?0.85:
+        z.type==="perseguidor"?1.55:isMapBossType(z.type)?1.35:1.5;
       const spd=G.gameMode==="mapa"?Math.min(z.speed*(investigating?1.15:1.35),
         (investigating?cap*0.85:cap)*difficulty().speed):z.speed;
       const zox=p.x,zoz=p.z;
@@ -7890,6 +7974,24 @@ function trainSoundDemo(){
       AudioSys.bossHurtSound(p.panner,"operador",1);
       setTimeout(()=>p.dispose(),4200);
     },wait:3600},
+    {say:"A voz do Perseguidor, o chefão da Cidade Grande. "+
+      "Capa escura com capuz e olhos vermelhos. É o mesmo áudio do "+
+      "Operador do Porto. Se ouvir essa voz no mapa, ele está por "+
+      "perto e vem atrás de você sem parar. Ouça:"},
+    {sound:()=>{
+      if(!AudioSys.ctx)return;
+      const p=AudioSys.makePanner();p.setPos(0,1.4,-7);
+      AudioSys.bossVoice(p.panner,"perseguidor",1,true);
+      setTimeout(()=>p.dispose(),9400);
+    },wait:8800},
+    {say:"E esse é o som do Perseguidor quando ele toma dano. Ouça:"},
+    {sound:()=>{
+      if(!AudioSys.ctx)return;
+      const p=AudioSys.makePanner();p.setPos(0,1.4,-7);
+      AudioSys._lastBossHurtAt={};
+      AudioSys.bossHurtSound(p.panner,"perseguidor",1);
+      setTimeout(()=>p.dispose(),4200);
+    },wait:3600},
     {say:"Música tensa do jogo. Ela acelera com zumbi perto e abaixa quando a voz fala. Ouça:"},
     {sound:()=>{AudioSys.musicBeat(0.35,false);
       setTimeout(()=>AudioSys.musicBeat(0.85,false),650);},wait:1600},
@@ -7993,7 +8095,7 @@ function trainSoundDemo(){
   ];
   $("trainMsg").textContent="👂 Ouça os sons: virando para os lados, o 🔄 giro de 180° dela e dele com voz e pezinhos, "+
     "o 🧟 gemido de morte, o 📡 sonar (LONGE rifle • MÉDIO metralhadora • CURTO pistola), "+
-    "o 👰 voz da noiva zumbi e o som dela tomando dano, o ⛓️ voz do Fugitivo do Manicômio, o 🤡 voz do Zumbi Palhaço, o 😭 voz da Zumbi Chorona e o som dela tomando dano, o 🏗️ voz do Operador de Máquina Zumbi, o 🔫 estrondo da Magnum, a 🔫 rajada da metralhadora (toque curto: 3 balas; segurar: rajada longa), o 🏹 disparo silencioso da balestra, o 🧟 gemido de medo e a 🎵 música tensa. Mapa: joystick anda/vira/ré, "+
+    "o 👰 voz da noiva zumbi e o som dela tomando dano, o ⛓️ voz do Fugitivo do Manicômio, o 🤡 voz do Zumbi Palhaço, o 😭 voz da Zumbi Chorona e o som dela tomando dano, o 🏗️ voz do Operador de Máquina Zumbi, o 🧥 voz do Perseguidor, o 🔫 estrondo da Magnum, a 🔫 rajada da metralhadora (toque curto: 3 balas; segurar: rajada longa), o 🏹 disparo silencioso da balestra, o 🧟 gemido de medo e a 🎵 música tensa. Mapa: joystick anda/vira/ré, "+
     "comprar na loja, sem dinheiro, clique de arma sem munição, chaves balançando guiando até a chave, baú com saquinho de moedas balançando, faca escondida chamando, bateria da lanterna chamando, lanterna escondida chamando, som binaural 3D da partida inteira, passos pisando na neve seus e dos zumbis, passos em tapete no Trem, passos em madeira no Casarão e na Igreja, água e barco de fundo no Porto e no Navio, trem andando de fundo no Trem, nevasca de fundo nas Montanhas de Neve, zumbis parados, baú passando por cima, carrossel infinito…";
   let delay=150;
   steps.forEach(st=>{
@@ -8539,21 +8641,21 @@ const MAP_DEFS={
       {id:"metalnavio",name:"sala de máquinas",say:"da sala de máquinas, com o metal rangendo",x:6,z:-6,every:5.8},
       {id:"apitonvio",name:"ponte de comando",say:"da ponte de comando, com o apito distante do navio",x:0,z:-25,every:7.6},
       {id:"gaivota",name:"convés da popa",say:"do convés da popa, com gaivotas longe sobre o mar",x:8,z:25,every:6.6}]},
-  cidade:{name:"Cidade Grande",emoji:"🏙️",keys:14,time:300,
-    zombies:{comum:0,corredor:30,grandao:32,cego:14,gritador:10,cachorro:14,max:6,spawn:1.2,label:"🦍🏃🦯📢🐕 grandões, corredores, cegos, gritadores e cachorros",warn:"Grandões, corredores, zumbis cegos, gritadores e cachorros zumbis nas avenidas. É espaço aberto: eles vêm de todos os lados. Cuidado!"},
+  cidade:{name:"Cidade Grande",emoji:"🏙️",keys:10,time:300, /* 1.28 (Mabolinho): ganhou boss (Perseguidor), mapa com boss e sempre 10 chaves; era 14 */
+    zombies:{comum:0,corredor:30,grandao:32,cego:14,gritador:10,cachorro:14,max:6,spawn:1.2,label:"🦍🏃🦯📢🐕 grandões, corredores, cegos, gritadores e cachorros",warn:"Grandões, corredores, zumbis cegos, gritadores e cachorros zumbis nas avenidas. É espaço aberto: eles vêm de todos os lados. E cuidado: o Perseguidor, o chefão da cidade grande, está escondido em algum lugar, com 2.000 de vida, e persegue você sem parar desde que aparece, mais rápido que os outros chefões: ele aguenta muito tiro e bate forte!"},
     bounds:{x:22,z:30},next:"delegacia",indoor:true,wallH:9,
     floor:0x2a2d33,wall:0x1a1e26,accent:0x6fd3ff,sign:"🏙️ CIDADE GRANDE",
-    desc:"Uma cidade bem maior que a Rua Fechada: avenidas largas, prédios altos com janelas acesas, praças com fonte e bancos, carros abandonados e semáforos piscando. Muito espaço aberto e escuro: leve a lanterna e ouça de onde eles vêm.",
+    desc:"Uma cidade bem maior que a Rua Fechada: avenidas largas, prédios altos com janelas acesas, praças com fonte e bancos, carros abandonados e semáforos piscando. Muito espaço aberto e escuro: leve a lanterna e ouça de onde eles vêm. Escondido em algum lugar espera o Perseguidor, o chefão do mapa, de capa escura com capuz e olhos vermelhos — cada vez num lugar sorteado.",
     landmarks:indoorLandmarks(
       {id:"transito",name:"avenida",say:"de um carro passando longe na avenida",x:-14,z:12,every:6.2},
       {id:"sireneLonge",name:"sirene",say:"de uma sirene bem longe",x:14,z:-14,every:8.4},
       {id:"fonte",name:"praça",say:"da água da fonte da praça",x:0,z:-20,every:5.4},
       {id:"semaforo",name:"semáforo",say:"do tique-taque do semáforo de pedestres",x:10,z:18,every:4.6})},
-  delegacia:{name:"Delegacia",emoji:"🚓",keys:15,time:300,
-    zombies:{comum:0,corredor:28,grandao:34,cego:15,gritador:10,cachorro:13,max:5,spawn:1.25,label:"🦍🏃🦯📢🐕 grandões, corredores, cegos, gritadores e cachorros",warn:"Grandões, corredores, zumbis cegos, gritadores e cachorros zumbis na delegacia. E tem um sobrevivente preso numa cela chamando por ajuda: os zumbis também vão atrás dele. Cuidado!"},
+  delegacia:{name:"Delegacia",emoji:"🚓",keys:1,time:300, /* 1.28: missao redesenhada — varias chaves candidatas, so 1 certa sorteada; keys=1 e a chave certa */
+    zombies:{comum:0,corredor:28,grandao:34,cego:15,gritador:10,cachorro:13,max:5,spawn:1.25,label:"🦍🏃🦯📢🐕 grandões, corredores, cegos, gritadores e cachorros",warn:"Grandões, corredores, zumbis cegos, gritadores e cachorros zumbis na delegacia. E tem um sobrevivente preso numa cela chamando por ajuda sozinho: cada chamado dele atrai mais zumbis para a cela. As chaves aparecem uma de cada vez e só uma abre a cela: pegou, corre para testar. Cuidado com o tempo!"},
     bounds:{x:14,z:26},next:"aeroporto",indoor:true,wallH:5,
     floor:0x33383f,wall:0x232830,accent:0x4a8dff,sign:"🚓 DELEGACIA",
-    desc:"O prédio da polícia abandonado: recepção com balcão, celas com grades dos dois lados, sala de interrogatório com espelho, escritórios com mesas e arquivos, e viaturas paradas no pátio com a sirene quebrada piscando. Missão especial: salvar o sobrevivente preso na cela e fugir com ele. Escuro: leve a lanterna.",
+    desc:"O prédio da polícia abandonado: recepção com balcão, celas com grades dos dois lados, sala de interrogatório com espelho, escritórios com mesas e arquivos, e viaturas paradas no pátio com a sirene quebrada piscando. Missão especial: o sobrevivente está trancado numa cela chamando ajuda, e cada chamado atrai mais zumbis. As chaves aparecem uma de cada vez, só uma é a certa: pegou uma, tem que ir testar na cela antes de aparecer outra. Salve ele dentro do tempo. Escuro: leve a lanterna.",
     landmarks:indoorLandmarks(
       {id:"grade",name:"celas",say:"das grades das celas rangendo",x:-9,z:-8,every:5.8},
       {id:"radio",name:"recepção",say:"do rádio da polícia chiando",x:0,z:16,every:6.6},
@@ -10660,6 +10762,14 @@ function spawnMissionKeys(kind){
 function spawnNextMissionKey(kind){
   const m=G.map;
   if(!m||m.keys.length||m.keysFound>=m.keysNeeded)return false;
+  /* 1.28 Delegacia: chave candidata so nasce com o sobrevivente
+     preso e sem chave na mao — pegou uma, tem que ir testar na
+     cela antes de aparecer outra. */
+  if(kind==="delegacia"){
+    const r=m.rescue;
+    if(!r||r.state!=="preso"||r.hasCandidate)return false;
+    m.candidateKeys=(m.candidateKeys||0)+1;
+  }
   const k=m.keysFound,need=m.keysNeeded;
   /* igreja: alterna os andares; navio: 1 em cada 3 no convés de cima */
   const kFloor=kind==="igreja"?(k%2?1:0):kind==="navio"?(k%3===0?1:0):0;
@@ -10721,7 +10831,20 @@ function updateMissionKeys(dt){
     }
     if(Math.hypot(p.x-pp.x,p.z-pp.z)<=1.6&&sameFloorY(ky.baseY)){
       scene.remove(ky.mesh);if(ky.audio)ky.audio.dispose();
-      m.keys.splice(i,1);m.keysFound++;
+      m.keys.splice(i,1);
+      if(m.kind==="delegacia"&&m.rescue&&m.rescue.state==="preso"){
+        /* 1.28: pegou a chave candidata — agora testa na cela.
+           Nenhuma outra chave aparece enquanto estiver com ela. */
+        m.rescue.hasCandidate=true;
+        m.rescue.candidateTry=m.candidateKeys||1;
+        m.keySpawnT=null;
+        AudioSys.success();vibrate([50,40,90]);
+        speakAlways("Pegou uma chave. Teste na cela.",3);
+        banner("🗝️ CHAVE NA MÃO","Corra para a cela e teste",3000);
+        toast("🗝️ Chave na mão — teste na cela",3200);
+        updateHUD();continue;
+      }
+      m.keysFound++;
       AudioSys.success();vibrate([50,40,90]);
       const falta=m.keysNeeded-m.keysFound;
       if(falta>0){
@@ -11486,10 +11609,10 @@ function startMapGame(kind){
       }
     if(best){G.map.x=best.x;G.map.z=best.z;}
   }
+  if(kind==="delegacia")setupRescue(); /* antes das chaves: a candidata depende do resgate */
   spawnMissionKeys(kind);
   spawnKnife(kind);
   spawnFlashItems(kind);
-  if(kind==="delegacia")setupRescue();
   if(mapBossDef(kind))spawnBride(1); /* 0.90/0.98: primeira aparição
        do boss do mapa em lugar sorteado. Ele volta no meio e mais
        para o fim da partida, cada vez em outro lugar; só na terceira
@@ -11514,10 +11637,14 @@ function startMapGame(kind){
   const tempo=mins+" minutos"+(secs?" e "+secs+" segundos":"");
   const next=def.next?MAP_DEFS[def.next].name:null;
   banner(def.emoji+" "+def.name.toUpperCase(),
+    kind==="delegacia"?"🆘 Salve o sobrevivente da cela a tempo!":
     "🔑 Ache "+def.keys+(def.keys>1?" chaves":" chave")+" e sobreviva "+tempo,3400);
   /* intro curta (0.45): missão, perigo e lanterna — sem repetir o
      tutorial de comandos em todo mapa */
-  let intro="Mapa "+def.name+". Ache "+def.keys+
+  let intro=kind==="delegacia"?
+    "Mapa "+def.name+". Salve o sobrevivente da cela dentro do "+
+    "tempo e sobreviva "+tempo+" para desbloquear: "+next+". ":
+    "Mapa "+def.name+". Ache "+def.keys+
     (def.keys>1?" chaves":" chave")+" e sobreviva "+tempo+
     (next?" para desbloquear: "+next+".":", o último mapa.")+
     (def.keys>1?" As chaves aparecem uma de cada vez: pegou uma, "+
@@ -11552,16 +11679,16 @@ function startMapGame(kind){
       "é a sobrevivente que você não escolheu, presa na cela!":
       "é o sobrevivente que você não escolheu, preso na cela!")+
       " O nome "+(r.gender==="mulher"?"dela é ":"dele é ")+r.name+
-      ". Ache a chave da cela na sala de interrogatório, abra a cela "+
-      "do fundo, do lado esquerdo, e escolte "+
-      (r.gender==="mulher"?"ela":"ele")+
-      " até a saída, aqui na recepção. A vida "+
-      (r.gender==="mulher"?"dela":"dele")+
-      " está acabando: você tem uns quatro minutos, e alguns zumbis "+
-      "vão atrás "+(r.gender==="mulher"?"dela":"dele")+
-      ". Se "+(r.gender==="mulher"?"ela":"ele")+
-      " morrer, a missão falha e o Aeroporto não desbloqueia. "+
-      "Ouça os gritos de socorro para saber onde fica a cela.";
+      ". As chaves aparecem uma de cada vez, em lugares "+
+      "diferentes, e só uma delas é a certa para abrir a cela, "+
+      "sorteada pelo jogo. Pegou uma chave, corra para a cela do "+
+      "fundo, do lado esquerdo, e teste: se não for a certa, outra "+
+      "chave aparece em outro lugar. Você tem quatro minutos para "+
+      "salvar "+(r.gender==="mulher"?"ela":"ele")+
+      ": se o tempo acabar, é game over e o Aeroporto não "+
+      "desbloqueia. "+(r.gender==="mulher"?"Ela":"Ele")+
+      " chama ajuda sozinho, e cada chamado atrai mais zumbis "+
+      "para a cela. Ouça os chamados para saber onde fica a cela.";
   }
   if(kind==="cidade")intro+=" Você está na avenida central. A praça "+
     "com a fonte fica no fundo; os prédios altos estão dos lados.";
@@ -11775,35 +11902,40 @@ function warnObstacleAhead(m,fx,fz){
   showDirection("⚠️ "+nome.toUpperCase()+" À FRENTE",true,2000);
   speakAlways(nome+" à frente"+dica+".",2);
 }
-/* ===== MISSAO ESPECIAL DA DELEGACIA (0.50) =====
-   Regras exatas:
+/* ===== MISSAO ESPECIAL DA DELEGACIA (0.50; redesenhada 1.28) =====
+   Regras exatas (Mabolinho):
    - O sobrevivente preso e o personagem que o jogador NAO escolheu
-     na criacao: o outro sexo, tambem o das fotos (mulher de preto
-     ou homem de oculos). Mulher = Lia, homem = Rafa.
-   - Ele comeca com 100 de vida, que cai sozinha em ~4 minutos
-     (240s) de ferimento/medo; zumbi encostado na cela tira mais
-     5 de vida por segundo cada um. Avisos em 75/50/25%.
-   - A chave da cela nasce SEMPRE na sala de interrogatorio
-     (mesa, x=8.6,z=-8), com som chamando; pegar passando por cima.
-   - Abrir: chegar perto da cela (-9,-11.4) com a chave.
-   - Escolta: ele segue o jogador (anda 2.6 m/s, para a 2m) e
-     tambem perde vida se zumbi encostar nele; a queda lenta para
-     quando a cela abre. Chegar com ele na saida (0,24) = escapou.
-   - Recompensa por salvar: +250 moedas no saque (so fica seu
-     sobrevivendo o tempo, regra normal).
-   - Se ele morrer: missao falha na hora, tela final explica, o
-     saque fica com o jogador (ele nao morreu), mas o Aeroporto
-     NAO desbloqueia.
-   - Desbloqueio do Aeroporto: chaves (15) + sobrevivente salvo +
-     sobreviver os 5 minutos. */
+     na criacao: o outro sexo, tambem o das fotos. Mulher = Lia,
+     homem = Rafa. Trancado numa das celas (fundo, lado esquerdo).
+   - Ele chama "ei" (baixo/longo alcance, alternando, voz do sexo
+     dele, binaural) e cada chamado atrai mais zumbis para a cela,
+     ate o jogador resgatar. Depois do resgate, para de chamar.
+   - As chaves aparecem UMA DE CADA VEZ, em lugares diferentes.
+     De todas, SO UMA e a certa para abrir a cela, escolhida pelo
+     jogo de maneira aleatoria (a 3a a 7a chave que aparecer).
+     Pegou uma chave, tem que ir testar na cela antes de aparecer
+     outra. Testou e nao e a certa: nasce a proxima em outro
+     lugar. A certa abre a cela e salva o sobrevivente.
+   - TEMPO LIMITE de 4 minutos (240s) para salvar, e a vida dele
+     tambem cai com zumbi encostado na cela (+5/s cada um).
+     Abriu a cela dentro do tempo: salvou (+250 no saque) e
+     libera o Modo Cooperativo (segredo ate concluir). Nao
+     conseguiu a tempo: GAME OVER, Aeroporto nao desbloqueia.
+   - Desbloqueio do Aeroporto: sobrevivente salvo + sobreviver
+     os 5 minutos do mapa. */
 function setupRescue(){
   const gender=profile.gender==="homem"?"mulher":"homem";
   const skin="sobreviventes"; /* 1.07: só o personagem das fotos */
   G.map.rescue={gender:gender,skin:skin,
     name:gender==="mulher"?"Lia":"Rafa",
-    hp:100,state:"preso", /* preso | seguindo | escapou | morto */
-    hasCellKey:false,callT:3,warn75:false,warn50:false,warn25:false,
+    hp:100,state:"preso", /* preso | escapou | morto */
+    timeLeft:240, /* tempo limite para salvar (1.28) */
+    /* chave certa sorteada: e a 3a a 7a chave candidata */
+    correctAt:3+Math.floor(Math.random()*5),
+    hasCandidate:false,candidateTry:0,
+    callT:3,callHigh:false,warn120:false,warn60:false,warn30:false,
     x:-9,z:-13.2};
+  G.map.candidateKeys=0;
   const grp=indoorGroups.delegacia;
   if(grp&&grp.userData.survivor){
     const sv=grp.userData.survivor,parts=grp.userData.survivorParts;
@@ -11815,45 +11947,58 @@ function setupRescue(){
     }
     if(grp.userData.cellDoor)grp.userData.cellDoor.rotation.y=0;
   }
-  /* chave da cela no interrogatorio, com brilho e som chamando */
-  const keyGrp=new THREE.Group();
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(0.22,0.06,8,18),
-    new THREE.MeshBasicMaterial({color:0xffd21f}));
-  keyGrp.add(ring);
-  const stem=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.55,0.09),
-    new THREE.MeshBasicMaterial({color:0xffd21f}));
-  stem.position.y=-0.42;keyGrp.add(stem);
-  const glow=new THREE.PointLight(0xffd21f,0.9,7);keyGrp.add(glow);
-  const kSign=signSprite("🗝️ CHAVE DA CELA","#ffd21f");
-  kSign.position.y=1.1;kSign.scale.set(3.6,0.8,1);keyGrp.add(kSign);
-  keyGrp.position.set(8.6,1.5,-8);
-  scene.add(keyGrp);
-  G.map.rescue.keyMesh=keyGrp;
 }
 function clearRescue(){
-  if(G.map&&G.map.rescue&&G.map.rescue.keyMesh){
-    scene.remove(G.map.rescue.keyMesh);G.map.rescue.keyMesh=null;
-    if(G.map.rescue.keyAudio){G.map.rescue.keyAudio.dispose();
-      G.map.rescue.keyAudio=null;}}
+  if(G.map&&G.map.rescue&&G.map.rescue.callAudio){
+    G.map.rescue.callAudio.dispose();G.map.rescue.callAudio=null;}
 }
-function survivorCall(r){
-  /* grito de socorro direcional, sintetizado, voz conforme o sexo */
-  if(!AudioSys.ctx)return;
-  const ctx=AudioSys.ctx,t=ctx.currentTime;
-  const dest=AudioSys.makePanner?AudioSys.makePanner():null;
-  let out=AudioSys.master;
-  if(dest){dest.setPos(r.x,1.7,r.z);out=dest.input||dest;}
-  const f0=r.gender==="mulher"?620:340;
-  [0,0.38].forEach(off=>{
-    const o=ctx.createOscillator(),g=ctx.createGain();
-    o.type="triangle";
-    o.frequency.setValueAtTime(f0,t+off);
-    o.frequency.linearRampToValueAtTime(f0*1.35,t+off+0.12);
-    o.frequency.linearRampToValueAtTime(f0*0.8,t+off+0.3);
-    g.gain.setValueAtTime(0,t+off);
-    g.gain.linearRampToValueAtTime(0.16,t+off+0.06);
-    g.gain.exponentialRampToValueAtTime(0.001,t+off+0.34);
-    o.connect(g);g.connect(out);o.start(t+off);o.stop(t+off+0.38);});
+function survivorCall(r,alto){
+  /* 1.28 (Mabolinho): o sobrevivente preso chama atencao por
+     conta propria, pedindo ajuda com o "ei" de baixo alcance e
+     o "ei" de longo alcance, alternando. O problema: cada
+     chamado atrai mais zumbis para a cela — baixo alcance
+     atrai os de perto, longo alcance atrai os de longe — ate
+     o jogador abrir a cela e resgatar ele. Depois do resgate
+     (seguindo/escapou) ele para de chamar assim. */
+  if(!r||r.state!=="preso")return 0;
+  if(AudioSys.ctx){
+    if(!r.callAudio)r.callAudio=AudioSys.makePanner();
+    if(r.callAudio)r.callAudio.setPos(r.x,1.7,r.z);
+    const played=AudioSys.survivorCallSound(alto,r.gender,
+      r.callAudio?r.callAudio.panner:null);
+    if(!played){ /* fallback sintetizado se o sample nao decodificou */
+      const ctx=AudioSys.ctx,t=ctx.currentTime;
+      const out=r.callAudio?(r.callAudio.input||r.callAudio.panner):AudioSys.master;
+      const f0=r.gender==="mulher"?620:340;
+      [0,0.38].forEach(off=>{
+        const o=ctx.createOscillator(),g=ctx.createGain();
+        o.type="triangle";
+        o.frequency.setValueAtTime(f0,t+off);
+        o.frequency.linearRampToValueAtTime(f0*1.35,t+off+0.12);
+        o.frequency.linearRampToValueAtTime(f0*0.8,t+off+0.3);
+        g.gain.setValueAtTime(0,t+off);
+        g.gain.linearRampToValueAtTime(alto?0.2:0.16,t+off+0.06);
+        g.gain.exponentialRampToValueAtTime(0.001,t+off+0.34);
+        o.connect(g);g.connect(out);o.start(t+off);o.stop(t+off+0.38);});
+    }
+  }
+  const radius=(alto?28:14)*difficulty().hear;
+  let novos=0;
+  aliveZombies().forEach(z=>{
+    const p=z.mesh.position;
+    const d=Math.hypot(p.x-r.x,p.z-r.z);
+    const reach=z.type==="cego"?radius*1.8:radius;
+    if(d>reach)return;
+    z.huntSurvivor=true; /* vai para a frente da cela */
+    if(!z.aware&&zombiePerceive(z,"socorro"))novos++;
+    else if(z.aware)z.loseT=0;
+  });
+  if(novos>0&&G.time-(r.callWarnAt||-9)>10){
+    r.callWarnAt=G.time;
+    showDirection("🆘 O CHAMADO ATRAIU ZUMBIS PARA A CELA!",true,3000);
+    vibrate([50,35,50]);
+  }
+  return novos;
 }
 function rescueDirectionText(r){
   const dx=r.x-G.map.x,dz=r.z-G.map.z;
@@ -11878,12 +12023,13 @@ function rescueFail(){
   G.lootResult=lootTxt?{html:"🎒 <b>Você ficou com o saque: "+lootTxt+"</b>",
     say:"Você ficou com o saque: "+lootTxt+"."}:null;
   AudioSys.defeatSound();vibrate([160,70,220]);
-  mapSummary("💔 MISSÃO FALHOU",
-    (r.gender==="mulher"?"A ":"O ")+r.name+" não aguentou e morreu "+
-    (r.hasCellKey?"antes de você abrir a cela.":"preso na cela.")+
-    " A missão de resgate falhou e o Aeroporto não desbloqueou. "+
-    "Tente de novo: pegue a chave da cela no interrogatório e corra "+
-    "para a cela do fundo, do lado esquerdo.",
+  mapSummary("💔 GAME OVER",
+    "Não deu tempo de salvar "+(r.gender==="mulher"?"a ":"o ")+r.name+
+    ": "+(r.gender==="mulher"?"ela":"ele")+
+    " morreu na cela. Game over: a missão falhou e o Aeroporto "+
+    "não desbloqueou. Tente de novo: pegue uma chave, corra para "+
+    "testar na cela do fundo, do lado esquerdo, e repita até "+
+    "achar a chave certa antes do tempo acabar.",
     "💔 <b>"+r.name+" morreu.</b> O Aeroporto <b>não desbloqueou</b>.",
     "O Aeroporto não desbloqueou.",true);
 }
@@ -11893,103 +12039,79 @@ function updateRescue(dt){
   if(r.state==="morto"||r.state==="escapou")return;
   const grp=indoorGroups.delegacia;
   const sv=grp&&grp.userData.survivor;
-  /* chave da cela: girando, chamando e pegavel */
-  if(r.keyMesh){
-    r.keyMesh.rotation.y+=dt*2.2;
-    r.keyMesh.position.y=1.5+Math.sin(G.time*3)*0.12;
-    r.keyCallT=(r.keyCallT==null?0.6:r.keyCallT)-dt;
-    if(r.keyCallT<=0){ /* chave da cela chamando: chaves balançando */
-      if(!r.keyAudio&&AudioSys.ctx){r.keyAudio=AudioSys.makePanner();
-        r.keyAudio.setPos(8.6,1.5,-8);}
-      const kd=Math.hypot(m.x-8.6,m.z+8);
-      AudioSys.keyCall(r.keyAudio?r.keyAudio.panner:null,kd);
-      r.keyCallT=clamp(2.6+kd*0.06,2.6,4.2);
-    }
-    if(Math.hypot(m.x-8.6,m.z+8)<1.7){
-      r.hasCellKey=true;clearRescue();
-      banner("🗝️ CHAVE DA CELA!","Corra para a cela do fundo, à esquerda",3200);
-      speakAlways("Você pegou a chave da cela! Corra para o fundo da "+
-        "delegacia, do lado esquerdo, e abra a cela "+
-        (r.gender==="mulher"?"da ":"do ")+r.name+".",3);
-      AudioSys.success();vibrate([50,40,90]);
-    }
-  }
-  /* vida caindo + zumbis encostados */
-  let drain=r.state==="preso"?100/240:0;
+  /* tempo limite + vida caindo com zumbi encostado na cela */
+  r.timeLeft-=dt;
   let attackers=0;
   G.zombies.forEach(z=>{
     if(z.state==="dead")return;
     const d=Math.hypot(z.mesh.position.x-r.x,z.mesh.position.z-r.z);
     if(d<2.4)attackers++;
   });
-  drain+=attackers*5;
-  if(attackers>0&&r.state==="preso"&&G.time-(r.atkSayAt||-9)>9){
+  r.hp-=attackers*5*dt;
+  if(attackers>0&&G.time-(r.atkSayAt||-9)>9){
     r.atkSayAt=G.time;
     speakAlways("Os zumbis estão atacando "+
       (r.gender==="mulher"?"a ":"o ")+r.name+" na cela! Corra!",3);
     banner("🆘 ZUMBIS NA CELA!","",2200);
   }
-  r.hp-=drain*dt;
-  [[75,"warn75"],[50,"warn50"],[25,"warn25"]].forEach(w=>{
-    if(r.hp<=w[0]&&!r[w[1]]){r[w[1]]=true;
-      speakAlways("A vida "+(r.gender==="mulher"?"da ":"do ")+r.name+
-        " está em "+w[0]+" por cento! "+
-        (w[0]===25?"Corre, ela não aguenta muito mais!":""),3);
-      banner("🆘 VIDA "+(r.gender==="mulher"?"DELA":"DELE")+": "+w[0]+"%","",2400);}
+  /* voz enxuta: tempo acabando, so o essencial */
+  [[120,"warn120","Dois minutos para salvar!"],
+   [60,"warn60","Um minuto para salvar!"],
+   [30,"warn30","Trinta segundos! Corre!"]].forEach(w=>{
+    if(r.timeLeft<=w[0]&&r.timeLeft>0&&!r[w[1]]){r[w[1]]=true;
+      speakAlways(w[2],3);
+      banner("⏱️ "+w[0]+" SEGUNDOS","Salve "+r.name+" a tempo!",2400);}
   });
-  if(r.hp<=0){r.hp=0;rescueFail();return;}
-  /* gritos de socorro direcionais */
+  if(r.hp<=0||r.timeLeft<=0){r.hp=0;rescueFail();return;}
+  /* preso, chama ajuda sozinho alternando "ei" baixo e "ei" alto,
+     atraindo zumbis para a cela. Resgatou, para de chamar. */
   r.callT-=dt;
   if(r.callT<=0){
-    r.callT=r.state==="preso"?6.5:9;
-    survivorCall(r);
-    if(r.state==="preso")
-      speakAlways((r.gender==="mulher"?"A ":"O ")+r.name+
-        " está chamando por socorro: "+rescueDirectionText(r)+
-        ". Vida "+(r.gender==="mulher"?"dela":"dele")+": "+
-        Math.ceil(r.hp)+" por cento.",1);
+    r.callT=7;
+    const alto=!!r.callHigh;r.callHigh=!alto;
+    survivorCall(r,alto);
+    speakAlways((r.gender==="mulher"?"A ":"O ")+r.name+
+      " está chamando por socorro: "+rescueDirectionText(r)+
+      ". Tempo para salvar: "+Math.max(0,Math.ceil(r.timeLeft))+
+      " segundos.",1);
   }
-  if(r.state==="preso"){
-    if(sv){sv.position.set(r.x,Math.abs(Math.sin(G.time*5))*0.06,r.z);
-      sv.lookAt(m.x,0,m.z);}
-    const dCell=Math.hypot(m.x+9,m.z+11.4);
-    if(dCell<2.3){
-      if(r.hasCellKey){
-        r.state="seguindo";
+  if(sv){sv.position.set(r.x,Math.abs(Math.sin(G.time*5))*0.06,r.z);
+    sv.lookAt(m.x,0,m.z);}
+  /* testar a chave na cela */
+  const dCell=Math.hypot(m.x+9,m.z+11.4);
+  if(dCell<2.3){
+    if(r.hasCandidate){
+      if(r.candidateTry===r.correctAt){
+        /* chave certa: abriu dentro do tempo = salvou */
+        r.hasCandidate=false;r.state="escapou";
+        m.keysFound=1;m.keySpawnT=null;
         if(grp&&grp.userData.cellDoor)grp.userData.cellDoor.rotation.y=-1.9;
-        banner("🔓 CELA ABERTA!","Escolte até a saída, na recepção",3600);
-        speakAlways("Você abriu a cela! "+
-          (r.gender==="mulher"?"A ":"O ")+r.name+
-          " vai seguir você. Escolte "+
-          (r.gender==="mulher"?"ela":"ele")+
-          " até a saída, na recepção, e proteja "+
-          (r.gender==="mulher"?"ela":"ele")+" dos zumbis.",3);
-        AudioSys.success();vibrate([60,50,60,50,140]);
-      }else if(G.time-(r.lockSayAt||-9)>8){
-        r.lockSayAt=G.time;
-        speakAlways("A cela está trancada! A chave da cela está na "+
-          "sala de interrogatório, do lado direito. Corre!",3);
-        banner("🔒 CELA TRANCADA","A chave está no interrogatório",2800);
+        if(sv)sv.visible=false;
+        lootAddCoins(250);AudioSys.coinBag(null,1.3);
+        const coopNovo=grantCoopUnlock();
+        m.coopJustUnlocked=coopNovo;
+        banner("🏆 SOBREVIVENTE SALVO!",
+          coopNovo?"👥 Modo Cooperativo desbloqueado!":"+250 moedas no saque",4600);
+        speakAlways("Chave certa! Você abriu a cela e salvou "+
+          (r.gender==="mulher"?"a ":"o ")+r.name+
+          ": mais 250 ouros no saque."+
+          (coopNovo?" Modo Cooperativo desbloqueado, em breve!":"")+
+          " Sobreviva o tempo todo para desbloquear o Aeroporto.",3);
+        AudioSys.success();vibrate([80,50,80,50,180]);
+        updateHUD();
+      }else{
+        /* chave errada: descarta e nasce a proxima em outro lugar */
+        r.hasCandidate=false;r.candidateTry=0;
+        m.keySpawnT=2.5;
+        AudioSys.noMoney();vibrate([70,40,70]);
+        speakAlways("Chave errada. Outra chave vai aparecer.",3);
+        banner("🗝️ CHAVE ERRADA","Outra chave vai aparecer em outro lugar",3000);
+        toast("🗝️ Chave errada — ache a próxima",3200);
       }
-    }
-  }else if(r.state==="seguindo"){
-    const dx=m.x-r.x,dz=m.z-r.z,d=Math.hypot(dx,dz);
-    if(d>2){
-      const sp=2.6*dt;
-      r.x+=dx/d*Math.min(sp,d-1.6);r.z+=dz/d*Math.min(sp,d-1.6);
-    }
-    if(sv){sv.position.set(r.x,Math.abs(Math.sin(G.time*7))*0.07,r.z);
-      sv.lookAt(m.x,0,m.z);}
-    if(Math.hypot(r.x,r.z-24)<3.2){
-      r.state="escapou";
-      if(sv)sv.visible=false;
-      lootAddCoins(250);AudioSys.coinBag(null,1.3);
-      banner("🏆 SOBREVIVENTE SALVO!","+250 moedas no saque",4200);
-      speakAlways((r.gender==="mulher"?"A ":"O ")+r.name+
-        " escapou! Você salvou o sobrevivente: mais 250 ouros "+
-        "no saque. Agora ache as chaves que faltam e "+
-        "sobreviva o tempo todo para desbloquear o Aeroporto.",3);
-      AudioSys.success();vibrate([80,50,80,50,180]);
+    }else if(G.time-(r.lockSayAt||-9)>8){
+      r.lockSayAt=G.time;
+      speakAlways("Cela trancada. Ache uma chave e teste aqui.",3);
+      banner("🔒 CELA TRANCADA","Ache uma chave e teste aqui",2600);
     }
   }
 }
@@ -12103,6 +12225,13 @@ function grantBossBonus(kind){
        ", guardado esperando você ganhar a shotgun."),
       say:"Bônus! Silenciador premium da shotgun, permanente, que nunca quebra. Guardado na sua mochila."};
   }
+  if(kind==="cidade"){ /* 1.28 (Mabolinho): recompensa do
+       Perseguidor e 5.000 de ouro. Como o bau de ouro do
+       Hospital, repetir a facanha rende de novo. */
+    profile.coins+=5000;saveProfile();
+    return {html:"🎁🧥 <b>BÔNUS: 5.000 de ouro!</b> Você derrubou o Perseguidor três vezes, pegou todas as chaves e sobreviveu: <b>+5.000 moedas</b> são suas.",
+      say:"Bônus! Cinco mil de ouro. Mais cinco mil moedas são suas."};
+  }
   return null;
 }
 function brideFinalDeath(){
@@ -12157,6 +12286,10 @@ function updateMap(dt){
       }else{
         extraHtml="🏆 <b>Parabéns! Você completou todos os mapas!</b>";
         extraSay="Parabéns! Você completou todos os mapas do Dead City!";
+      }
+      if(m.kind==="delegacia"&&m.coopJustUnlocked){
+        extraHtml+="<br>👥 <b>Modo Cooperativo desbloqueado!</b> Em breve, no Modo de jogo.";
+        extraSay+=" Modo Cooperativo desbloqueado, em breve.";
       }
       if(mapBossDef(m.kind)&&m.brideDefeated){ /* bônus secreto do boss */
         const bonus=grantBossBonus(m.kind);
@@ -14272,7 +14405,7 @@ function invSay(kind,key){
         :"Não está carregando. Espaços da mochila: "+bagUsed()+" de "+
           bagCapacity()+" usados. ")+
       "Você tem "+profile.coins+
-      " moedas. Aprimoramento: "+lvls+". "+weaponUpgradeSummary(key)+". Aprimorar é só na loja, aba Aprimoramentos, só com moedas. Toque no cartão para abrir o pop-up de opções."+
+      " moedas. Aprimoramento: "+lvls+". "+weaponUpgradeSummary(key)+". Aprimorar é só na loja, aba Aprimoramentos, só com moedas."+
       ((key!=="magnum"&&key!=="balestra")?" Silenciador: "+silencerLabel(key)+".":"");
   }
   if(kind==="clothing"){
@@ -14333,7 +14466,7 @@ function invCardHTML(kind,key){
   const it=shopItemInfo(kind,key),st=invStatus(kind,key);
   const sel=invSel.kind===kind&&invSel.key===key;
   const eq=st.badge==="🤫 SILENCIADOR"||st.badge==="NO TRIO"||st.badge==="EXTRA"||st.badge==="EQUIPADO"||st.badge==="VESTINDO";
-  return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${eq?" equipped":""}${sel?" selected":""}" data-inv="card:${kind}:${key}" aria-label="${invSay(kind,key)} Toque para abrir o pop-up de opções.">
+  return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${eq?" equipped":""}${sel?" selected":""}" data-inv="card:${kind}:${key}" aria-label="${invSay(kind,key)} Toque para ver a prévia embaixo; toque de novo no mesmo item para abrir o pop-up de opções.">
     <span class="art">${it.art}</span>
     <span class="meta"><span class="nm">${it.name}</span>${st.badge?`<br><span class="tp">${st.badge}</span>`:""}</span>
     <span class="price">${st.foot}</span>
@@ -14498,6 +14631,29 @@ function selectInv(kind,key){
   });
   renderInvDetail();
 }
+/* 1.28 (Mabolinho): prévia na Mochila — um toque no item só
+   seleciona e mostra a prévia embaixo (potência, balas do pente,
+   nível; roupa: vida, defesa, nível), SEM abrir pop-up. Toque de
+   novo no MESMO item abre o pop-up de opções. Com leitor de tela,
+   o foco no cartão já mostra a prévia e ativar de novo abre as
+   opções. Vale para armas, roupas e extras. */
+let invPreviewKey="";
+function invPreviewText(kind,key){
+  const it=shopItemInfo(kind,key);
+  const stats=itemDetailStats(kind,key)
+    .map(st=>st[0]+" "+st[1]).join(", ");
+  return it.name+(stats?": "+stats:"")+
+    ". Toque de novo para abrir as opções.";
+}
+function previewInv(kind,key,announce){
+  selectInv(kind,key);
+  invPreviewKey=kind+":"+key;
+  if(announce){
+    const text=invPreviewText(kind,key);
+    if(talkBackOn())announceLive(text);
+    toast(text,2600);
+  }
+}
 function bindInvBtn(btn){/* 0.86: handlers por delegação, ver abaixo */ }
 function refocusInvCard(){
   if(!talkBackOn())return;
@@ -14505,9 +14661,9 @@ function refocusInvCard(){
     '#inventory .card-item[data-inv="card:'+invSel.kind+':'+invSel.key+'"]');
   if(el)el.focus({preventScroll:true});
 }
-const INV_TABS=[["armas","ARMAS","Suas armas","Toque numa arma para abrir as opções: ir para a loja upar, silenciador e montar no trio"],
-  ["roupas","ROUPAS","Suas roupas e o colete","Vista a roupa e equipe o colete; aprimorar é na loja"],
-  ["extras","EXTRAS","Seus extras","Silenciadores, faca e lanterna"]];
+const INV_TABS=[["armas","ARMAS","Suas armas","Toque numa arma para ver a prévia embaixo: potência, balas do pente e nível. Toque de novo na mesma arma para abrir as opções: ir para a loja upar, silenciador e montar no trio"],
+  ["roupas","ROUPAS","Suas roupas e o colete","Toque numa roupa para ver a prévia embaixo; toque de novo para vestir ou equipar o colete. Aprimorar é na loja"],
+  ["extras","EXTRAS","Seus extras","Toque num item para ver a prévia embaixo; toque de novo para abrir as opções. Silenciadores, faca e lanterna"]];
 function renderInventory(){
   refreshWeaponStats();
   $("invCoins").innerHTML=coinSVG()+"<span>"+profile.coins.toLocaleString("pt-BR")+"</span>";
@@ -14538,7 +14694,7 @@ function invAction(act,confirmed){
   }
   const parts=act.split(":");
   if(parts[0]==="tab"){
-    invTab=parts[1];renderInventory();
+    invTab=parts[1];invPreviewKey="";renderInventory();
     const tab=INV_TABS.find(t=>t[0]===invTab);
     shopSay("Mochila, aba "+tab[1]+". "+tab[2]+". "+tab[3]+".");
     if(talkBackOn()){
@@ -14636,7 +14792,8 @@ function invAction(act,confirmed){
 }
 
 /* ---------- 0.86: pop-up de opções da Mochila (pedido do Gael) ----------
-   Clicou em cima do item, abre um pop-upzinho com as opções.
+   1.28: primeiro toque só prévia embaixo; tocou de novo no mesmo
+   item, abre um pop-upzinho com as opções.
    Embaixo da tela fica SÓ a descrição, nenhum botão de ação.
    Reaproveita o pop-up de escolha da loja (askChoiceConfirm), com
    a mesma trava de 700ms contra o click sintetizado do toque
@@ -14759,20 +14916,33 @@ function openInvPopup(kind,key){
    ativam, com trava para o mesmo toque não ativar duas vezes; o
    click sintetizado que cai no pop-up recém-aberto já é engolido
    pela trava global do buyConfirm. */
-let invTapDown=null,lastInvFireAt=0,lastInvFireKey="";
+let invTapDown=null,invFireBurst={key:"",at:0,types:{}};
 function invElFromEvent(e){
   var t=e.target;
   if(!t||!t.closest)return null;
   return t.closest("#inventory [data-inv]")||null;
 }
-function invFire(el){
+function invFire(el,type){
   if(!el)return;
   var key=el.dataset.inv,now=Date.now();
-  if(key===lastInvFireKey&&now-lastInvFireAt<800)return;
-  lastInvFireKey=key;lastInvFireAt=now;
+  type=type||"click";
+  /* um toque físico gera pointerup+touchend+click: os eventos
+     seguintes do MESMO toque são engolidos; um tipo repetido é
+     toque novo de verdade (o 2º toque da prévia pode ser rápido) */
+  if(invFireBurst.key===key&&now-invFireBurst.at<800){
+    if(invFireBurst.types[type])
+      invFireBurst={key:key,at:now,types:{}};
+    else{invFireBurst.types[type]=1;return;}
+  }else invFireBurst={key:key,at:now,types:{}};
+  invFireBurst.types[type]=1;
   try{AudioSys.init();AudioSys.uiClick();}catch(e){}
   var parts=key.split(":");
-  if(parts[0]==="card")openInvPopup(parts[1],parts[2]);
+  if(parts[0]==="card"){
+    if(invPreviewKey===parts[1]+":"+parts[2]&&
+       invSel.kind===parts[1]&&invSel.key===parts[2])
+      openInvPopup(parts[1],parts[2]);
+    else previewInv(parts[1],parts[2],true);
+  }
   else invAction(key);
 }
 function invTapStart(e){
@@ -14793,7 +14963,7 @@ function invTapEnd(e){
   if(!el||!down||down.el!==el)return;
   var pt=(e.changedTouches&&e.changedTouches[0])||e;
   var moved=Math.hypot((pt.clientX||0)-down.x,(pt.clientY||0)-down.y);
-  if(moved<64)invFire(el);
+  if(moved<64)invFire(el,e.type);
 }
 (function(){
   var inv=$("inventory");
@@ -14807,11 +14977,30 @@ function invTapEnd(e){
   inv.addEventListener("touchcancel",function(){invTapDown=null;},true);
   inv.addEventListener("click",function(e){
     var el=invElFromEvent(e);
-    if(el)invFire(el);
+    if(el)invFire(el,"click");
+  },true);
+  /* 1.28: foco (leitor de tela explorando / teclado) mostra a
+     prévia embaixo sem abrir pop-up; ativar de novo abre opções.
+     Toque comum foca o botão ao encostar, por isso o foco só
+     conta com leitor ligado ou navegação por teclado. */
+  var invKeyboardNav=false;
+  inv.addEventListener("keydown",function(e){
+    if(e.key==="Tab")invKeyboardNav=true;
+  },true);
+  inv.addEventListener("pointerdown",function(){
+    invKeyboardNav=false;
+  },true);
+  inv.addEventListener("focusin",function(e){
+    if(!talkBackOn()&&!invKeyboardNav)return;
+    var el=invElFromEvent(e);
+    if(!el)return;
+    var parts=(el.dataset.inv||"").split(":");
+    if(parts[0]==="card")previewInv(parts[1],parts[2],false);
   },true);
 })();
 function openInventory(tab,kind,key){
   G.mode="inventory";
+  invPreviewKey="";
   if(tab)invTab=tab;
   if(kind&&key)invSel={kind,key};
   renderInventory();showScreen("inventory");
@@ -15067,7 +15256,7 @@ function resetAllProgress(){
   best={wave:0,score:0};store.set("best",best);
   resetLoot();refreshWeaponStats();
   $("resetConfirm").classList.remove("on");
-  updateSettingsUI();updateMenuRec();renderCharacter();
+  updateSettingsUI();updateMenuRec();renderCharacter();refreshModesUI();
   const msg="Tudo resetado. Você recomeçou do início, com mil moedas. Crie seu personagem: escolha sexo e nome. Depois escolha a dificuldade de novo.";
   speakSetting(msg);toast(msg,5200);
   openCreate("novo");
@@ -15640,7 +15829,7 @@ document.addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false;
 /* ---------- menus: toque normal; quem lê é o leitor da pessoa ---------- */
 function menuAction(act){
   AudioSys.init();AudioSys.uiClick();
-  if(act==="modes"){G.mode="modes";showScreen("modes");}
+  if(act==="modes"){G.mode="modes";refreshModesUI();showScreen("modes");}
   else if(act==="waves"){G.mode="waves";refreshStageSelect();showScreen("waves");
     const wc=document.querySelector("#waves .card");if(wc)wc.scrollTop=0;
     const fb=document.querySelector('#stageGrid [data-fase="1"]');
@@ -15672,6 +15861,15 @@ function menuAction(act){
   else if(act==="camera-primeira")setCamera("primeira");
   else if(act==="camera-terceira")setCamera("terceira");
   else if(act==="train")startTraining();
+  else if(act==="coop"){ /* 1.28: cooperativo em breve; bloqueado nao entra e nao conta como libera */
+    if(coopUnlocked()){
+      toast("👥 Modo Cooperativo desbloqueado — em breve!",3800);
+      speakSetting("Modo Cooperativo desbloqueado, em breve. Ainda está sendo desenvolvido.");
+    }else{
+      toast("🔒 Modo Cooperativo bloqueado",3200);
+      speakSetting("Modo Cooperativo bloqueado.");
+    }
+  }
   else if(act==="howto"){G.mode="howto";showScreen("howto");const hs=$("howtoShotgun");if(hs)hs.style.display=hasShotgun()?"":"none"; /* 0.95: segredo até ganhar */}
   else if(act==="settings"){
     G.settingsReturn=(G.mode==="pause")?"pause":"menu";
@@ -16000,7 +16198,7 @@ setAlleys(3);
 updateCarousel();
 updateMenuRec();
 refreshStageSelect();
-refreshMapSelect();
+refreshMapSelect();refreshModesUI();
 updateSettingsUI();
 /* primeiro acesso: criação de personagem antes do menu (0.44) */
 if(needsCreation())openCreate("novo");
