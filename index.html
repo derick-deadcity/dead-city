@@ -222,7 +222,13 @@
   #hudAmmo.low{color:#ff5a4e}
   #hudReserve{font-size:2.7vh;font-weight:800;color:#ffd27a}
   #hudReserve.empty{color:#ff5a4e}
-  #srLive{position:absolute;width:1px;height:1px;overflow:hidden;
+  /* 1.17: botoes da partida so para o leitor de tela (TalkBack):
+      invisiveis na tela, alcancaveis deslizando o foco e ativados
+      com toque duplo. So ficam ativos no modo Acessivel. */
+   #accControls{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden}
+   .accBtn{position:absolute;left:0;top:0;width:1px;height:1px;padding:0;
+     overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;background:transparent;color:transparent}
+   #srLive{position:absolute;width:1px;height:1px;overflow:hidden;
     clip:rect(0 0 0 0);white-space:nowrap}
   #toast{position:fixed;left:50%;bottom:34vh;transform:translateX(-50%);z-index:20;
     background:rgba(6,9,16,.85);border:1px solid rgba(255,210,122,.6);color:#ffe9bb;
@@ -585,6 +591,16 @@
   <div id="banner" aria-hidden="true"></div>
   <button id="pauseBtn" aria-label="Pausar">❚❚</button>
   <button id="flashBtn" aria-label="Lanterna desligada. Toque para ligar.">🔦 Lanterna</button>
+   <div id="accControls" role="group" aria-label="Controles acessíveis da partida" aria-hidden="true">
+     <button class="accBtn" data-acc="frente" aria-pressed="false" disabled>Andar para frente</button>
+     <button class="accBtn" data-acc="tras" aria-pressed="false" disabled>Andar para trás</button>
+     <button class="accBtn" data-acc="esquerda" aria-pressed="false" disabled>Girar para a esquerda</button>
+     <button class="accBtn" data-acc="direita" aria-pressed="false" disabled>Girar para a direita</button>
+     <button class="accBtn" data-acc="atirar" disabled>Atirar</button>
+     <button class="accBtn" data-acc="recarregar" disabled>Recarregar</button>
+     <button class="accBtn" data-acc="trocar" disabled>Trocar de arma</button>
+     <button class="accBtn" data-acc="posicao" disabled>Ouvir onde está o zumbi mais perigoso</button>
+   </div>
   <div id="testPanel" aria-hidden="true">
     <div class="tp-title">🧪 Testar comandos <span id="testCount"></span></div>
     <ul id="testList"></ul>
@@ -686,6 +702,7 @@
       <li>🕹️ <b>Joystick no canto esquerdo:</b> ouviu <b>“na sua esquerda”</b>, <b>puxe firme</b> o polegar para a <b>esquerda</b>; ouviu <b>“na sua direita”</b>, puxe firme para a <b>direita</b>. <b>Um puxão = um passo</b>: para virar de novo, volte o polegar ao centro e puxe outra vez (ou levante e puxe de novo). Ele é <b>firme</b>: tremidinha não vira, e segurar na borda não fica virando sozinho. <b>Cada virada tem som</b>: o corpo girando, a roupa roçando e a bota arrastando, <b>varrendo para o lado que você virou</b> — virou para a esquerda, o som termina no ouvido esquerdo; para a direita, no direito. Quando o zumbi ficar bem na sua frente, você ouve o <b>tique da mira</b> e a voz confirma <b>“Na sua frente!”</b> — aí é atirar. Se ouvir <b>“atrás de você”</b>, puxe para qualquer lado, volte ao centro e puxe de novo até ouvir “Na sua frente!”. Nas primeiras ondas eles vêm de 3 lados, depois de 4 e de 5.</li>
       <li>🔫 <b>Carrossel de armas (3 bolinhas, canto direito):</b> a bolinha do <b>meio, maior</b>, é a arma em uso. Da esquerda pra direita: <b>LONGO</b> rifle, <b>MÉDIO</b> metralhadora, <b>CURTO</b> pistola. <b>Deslize o dedo para a direita</b> no lado direito para ir à arma de menor alcance (rifle → metralhadora → pistola); <b>deslize para a esquerda</b> para voltar à de maior alcance. A voz fala a arma.</li>
       <li>➡️ <b>Lado direito:</b> <b>toque do lado direito atira na hora</b> — encostou o dedo, atirou, sem esperar soltar e sem toque duplo. <b>Segure</b> para continuar atirando. Na <b>metralhadora</b>, <b>toque curto dá uma rajada curta, gastando 3 balas de uma vez</b>; <b>segurar dá rajada longa</b>, gastando de 3 em 3 até soltar o dedo ou acabar o pente — a munição no cantinho desce de 3 em 3. Deslize para <b>cima</b> para <b>recarregar</b> e para <b>baixo</b> para repetir <b>por voz e por escrito</b> de que lado o zumbi mais perigoso está e se está perto ou longe — deslize não gasta bala.</li>
+      <li>♿ <b>Modo Acessível (fácil, médio e difícil): comando em cruz.</b> Empurrar o analógico <b>para frente anda reto para frente</b>, mesmo com uma inclinadinha — <b>nada de diagonal</b>. Empurrar <b>para o lado gira no próprio eixo</b> e <b>para trás anda reto de ré</b>. Para trocar de direção, volte o dedo ao <b>centro</b> e empurre para o outro lado. <b>Com o TalkBack ligado</b>, na partida o arrastar de <b>um dedo</b> no lado esquerdo comanda o analógico do mesmo jeito; <b>toque duplo no lado direito atira</b> e <b>toque duplo no lado esquerdo chama o zumbi</b> nos mapas. Deslizando o foco do TalkBack você também encontra botões de <b>andar, girar, atirar, recarregar, trocar de arma e ouvir a posição</b>, ativados com toque duplo. Nos menus, o TalkBack continua lendo tudo normalmente.</li>
       <li>📡 <b>Sonar da distância:</b> um apito vindo do lado do zumbi diz o alcance dele. <b>Grave e devagar = LONGE</b>, use o <b>rifle</b>. <b>Apito médio = MÉDIO</b>, use a <b>metralhadora</b>. <b>Agudo e rápido = CURTO, perto</b>, use a <b>pistola</b>. Quando ele cruza de faixa, o apito muda na hora — e o aviso escrito mostra junto: <b>“← ZUMBI NA SUA ESQUERDA · LONGE”</b>. Cada arma acerta no alcance dela; fora do alcance, o jogo avisa pra trocar. No alcance, você ouve o <b>tique da mira</b>.</li>
       <li>🧰 <b>A munição acaba — ela NÃO é infinita!</b> Pente e <b>reserva</b> aparecem junto das bolinhas: atirar gasta o pente, <b>recarregar tira da reserva</b> e, <b>sem reserva, não recarrega</b>. Munição nova vem de <b>drop, por tipo</b>: zumbi morto no mapa e baú sorteiam <b>bala de rifle 20%</b>, <b>bala de pistola 15%</b>, <b>bala de metralhadora 15%</b>, <b>bala de Magnum 6%</b> e <b>flecha de balestra 1%</b> (vem com <b>10 flechas</b>) — pegue <b>passando por cima</b> e a voz fala <b>o tipo e a quantidade</b>. Armas do mesmo tipo usam a <b>mesma munição</b>: bala de rifle serve no rifle comum e no de precisão, bala de pistola na comum e na rápida, bala de metralhadora na comum e na pesada. Nas <b>ondas/fases</b>, <b>20% das caixas</b> são de munição. Economize bala!</li>
       <li>🧟 Eles vêm <b>um de cada vez, com pausa</b>, e aceleram aos poucos. <b>Corredor</b> é rápido. <b>Grandão</b> tem passos pesados e aguenta muito tiro. <b>Quando um zumbi morre</b>, toca o <b>gemido dele bem alto</b> e o <b>baque do corpo caindo no chão</b>, do lado onde ele estava. Ouviu a medalhinha, <b>morreu!</b> Nas ondas mais adiantadas, o <b>comum e o corredor ficam mais duros</b> e gastam mais bala; o grandão continua o tanque.</li>
@@ -810,7 +827,7 @@
 <div id="difficulty" class="screen">
   <div class="card">
     <h2>🎚️ Escolha a dificuldade</h2>
-    <p class="char-sub">Escolha <b>uma vez só</b>: depois, só muda <b>zerando o jogo do início</b>. A <b>voz de ajuda</b> fica ativa na partida em todos os modos (dá para desativar nas Configurações). No <b>Acessível</b>, vêm menos zumbis, mais lentos. Em todos os modos, os zumbis <b>não escutam faca, balestra nem arma com silenciador</b>.</p>
+    <p class="char-sub">Escolha <b>uma vez só</b>: depois, só muda <b>zerando o jogo do início</b>. A <b>voz de ajuda</b> fica ativa na partida em todos os modos (dá para desativar nas Configurações). No <b>Acessível</b>, vêm menos zumbis, mais lentos, o comando é <b>em cruz</b> (frente anda reto, lado gira no próprio eixo, nada de diagonal) e dá para jogar <b>com o TalkBack ligado</b>. Em todos os modos, os zumbis <b>não escutam faca, balestra nem arma com silenciador</b>.</p>
     <div class="diff-list" role="group" aria-label="Escolher a dificuldade do jogo">
       <button class="btn diff-opt" data-act="difficulty-facil" id="diffFacilBtn" aria-label="Dificuldade fácil. Zumbis mais lentos, escutam menos e enxergam menos. A escolha é uma vez só; depois só muda zerando o jogo do início.">🟢 Fácil<small>zumbis mais lentos, escutam e enxergam menos</small></button>
       <button class="btn diff-opt" data-act="difficulty-medio" id="diffMedioBtn" aria-label="Dificuldade média. Zumbis enxergam e escutam um pouco mais, são mais rápidos e mais inteligentes. A escolha é uma vez só; depois só muda zerando o jogo do início.">🟡 Médio<small>enxergam e escutam um pouco mais, mais rápidos e inteligentes</small></button>
@@ -941,7 +958,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 "use strict";
-/* ================= Dead City — 1.16-musica ================= */
+/* ================= Dead City — 1.17-acessivel ================= */
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a,b)=>a+Math.random()*(b-a);
@@ -5646,11 +5663,12 @@ function showScreen(id){
   document.body.classList.toggle("training",id==="train");
   document.body.classList.toggle("shop-open",id==="shop");
   document.body.classList.toggle("inv-open",id==="inventory");
+  if(typeof applyAccessibleHud==="function")applyAccessibleHud();
 }
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 1.16-musica`;
+    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 1.17-acessivel`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -11657,6 +11675,13 @@ function updateMap(dt){
     return;}
   /* movimento proporcional pelo joystick esquerdo */
   const os=outfitStats();
+  /* 1.17 (Mabolinho): comando em CRUZ no Acessivel — nunca os
+     dois eixos juntos: frente/re anda reto (inclinadinha nao
+     vira diagonal), lado gira no proprio eixo. Fora do
+     Acessivel, nada muda. */
+  if(isAccessibleDifficulty()){
+    if(Math.abs(m.joyY)>=Math.abs(m.joyX)*0.84)m.joyX=0;else m.joyY=0;
+  }
   let fwd=-m.joyY;
   if(m.quickTurn){ /* giro de 180° animado em ~0,25s */
     m.quickTurn.t+=dt;
@@ -14413,7 +14438,196 @@ function joyActivatePx(){
   return Math.round(clamp(window.innerHeight*0.14,48,64));
 }
 const joyState={active:false,pointerId:null,ox:0,oy:0,dx:0,dy:0,
-  armed:true,latched:0,centerSince:0,maxTravel:34};
+  armed:true,latched:0,centerSince:0,maxTravel:34,crossAxis:null};
+/* ================= 1.17 ACESSIVEL: CRUZ + TALKBACK =================
+   Pedido do Mabolinho, SO no modo Acessivel (facil/medio/dificil
+   dele), em todos os modos de jogo. Fora do Acessivel, nada muda.
+
+   1) COMANDO EM CRUZ: empurrar pra frente anda RETO pra frente,
+      mesmo com inclinadinha (cone generoso de +-50 graus da
+      vertical); pro lado gira no proprio eixo; pra tras, re reta.
+      O eixo escolhido TRAVA enquanto o dedo estiver empurrando:
+      pra trocar de direcao, volta ao centro e empurra de novo.
+      Nada de diagonal.
+   2) JOGAR COM TALKBACK LIGADO: o HTML nao consegue desligar a
+      exploracao por toque do TalkBack (quem intercepta o dedo de
+      um toque e o Android, antes da pagina). O que a pagina
+      recebe desse arrastar sao eventos de hover/mouse (o dedo
+      explorando vira "mouse" sobre a tela no WebView). Entao, no
+      Acessivel com TalkBack, esse hover no lado esquerdo comanda
+      o analogico como se fosse o dedo empurrando. Toque duplo
+      (que o TalkBack entrega como clique) no lado direito atira
+      e no esquerdo chama o zumbi nos mapas. E deslizando o foco
+      do TalkBack aparecem botoes da partida (andar/girar/atirar/
+      recarregar/trocar/posicao), caso o hover nao chegue em
+      algum aparelho. Nos menus o TalkBack le tudo como sempre:
+      a limpeza de rotulos abaixo vale so durante a partida. */
+function crossSnap(dx,dy,lockedAxis){
+  const ax=Math.abs(dx),ay=Math.abs(dy);
+  if(Math.hypot(dx,dy)<14)return{x:0,y:0,axis:null}; /* centro */
+  let axis=lockedAxis;
+  if(!axis)axis=ay>=ax*0.84?"v":"h"; /* frente/re vence a inclinadinha */
+  if(axis==="v")return{x:0,y:clamp(dy/64,-1,1),axis:axis};
+  return{x:clamp(dx/64,-1,1),y:0,axis:axis};
+}
+let accToggle=null; /* botao do TalkBack andando/girando (mapa) */
+function clearAccToggle(stop){
+  if(accToggle&&stop&&G.map){G.map.joyX=0;G.map.joyY=0;}
+  if(accToggle){accToggle=null;applyAccessibleHud._k=null;applyAccessibleHud();}
+}
+function accPlay(){return isAccessibleDifficulty()&&inGameTouch();}
+function accTalkBackPlay(){return accPlay()&&talkBackOn();}
+function applyAccessibleHud(){
+  if(!window.__dcAccReady)return; /* controles ainda carregando */
+  const on=accPlay();
+  const key=(on?"1":"0")+"|"+G.gameMode+"|"+(accToggle||"");
+  if(applyAccessibleHud._k===key)return;
+  applyAccessibleHud._k=key;
+  const setHidden=(id,hide)=>{
+    const el=$(id);if(!el)return;
+    if(hide)el.setAttribute("aria-hidden","true");
+    else el.removeAttribute("aria-hidden");
+  };
+  /* durante a partida acessivel, o dedo explorando nao fica
+     ouvindo rotulo de enfeite a cada movimento; pausa, lanterna
+     e armas continuam com rotulo claro */
+  setHidden("joy",on);setHidden("lifeTop",on);
+  setHidden("hudTL",on);setHidden("ammoBox",on);
+  const car=$("carousel");
+  if(car){
+    if(on)car.removeAttribute("aria-label");
+    else car.setAttribute("aria-label",
+      "Armas: deslize para a direita ou esquerda para trocar");
+  }
+  const box=$("accControls");if(!box)return;
+  box.setAttribute("aria-hidden",on?"false":"true");
+  const mapa=G.gameMode==="mapa";
+  box.querySelectorAll(".accBtn").forEach(btn=>{
+    const act=btn.dataset.acc;
+    let label="",disabled=!on,pressed=null;
+    if(act==="frente"||act==="tras"){
+      disabled=!on||!mapa;
+      const nome=act==="frente"?"Andar para frente":"Andar para trás";
+      pressed=accToggle===act;
+      label=nome+(pressed?". Andando. Toque duas vezes para parar."
+        :". Toque duas vezes para começar a andar reto.");
+    }else if(act==="esquerda"||act==="direita"){
+      const lado=act==="esquerda"?"esquerda":"direita";
+      if(mapa){
+        pressed=accToggle===act;
+        label="Girar para a "+lado+(pressed?
+          ". Girando. Toque duas vezes para parar."
+          :". Toque duas vezes para começar a girar no próprio eixo.");
+      }else label="Virar para o beco da "+lado+". Toque duas vezes.";
+    }else if(act==="atirar")
+      label=G.mode==="train"?"Confirmar comando do treino. Toque duas vezes."
+        :"Atirar. Toque duas vezes.";
+    else if(act==="recarregar")label="Recarregar. Toque duas vezes.";
+    else if(act==="trocar")label="Trocar de arma. Toque duas vezes.";
+    else if(act==="posicao")
+      label="Ouvir onde está o zumbi mais perigoso. Toque duas vezes.";
+    btn.disabled=disabled;
+    if(label)btn.setAttribute("aria-label",label);
+    if(pressed===null)btn.removeAttribute("aria-pressed");
+    else btn.setAttribute("aria-pressed",pressed?"true":"false");
+  });
+}
+function accAction(act){
+  if(!accPlay())return;
+  unlockAudio();
+  const mapa=G.gameMode==="mapa"&&G.map;
+  if(act==="frente"||act==="tras"||((act==="esquerda"||act==="direita")&&mapa)){
+    if(!mapa)return;
+    if(accToggle===act){clearAccToggle(true);
+      speakAlways("Parou.",2);return;}
+    accToggle=act;
+    G.map.joyX=act==="esquerda"?-0.75:act==="direita"?0.75:0;
+    G.map.joyY=act==="frente"?-1:act==="tras"?1:0;
+    applyAccessibleHud._k=null;applyAccessibleHud();
+    speakAlways(act==="frente"?"Andando para frente, reto.":
+      act==="tras"?"Andando para trás, reto.":
+      act==="esquerda"?"Girando para a esquerda.":
+      "Girando para a direita.",2);
+    return;
+  }
+  if(act==="esquerda"||act==="direita"){switchAlley(act==="esquerda"?-1:1);return;}
+  if(act==="atirar"){
+    if(G.mode==="train")trainConfirm();else shoot(true);
+    return;
+  }
+  if(act==="recarregar"){
+    if(startReload(true))speakAlways("Recarregando.",2);
+    return;
+  }
+  if(act==="trocar"){cycleWeapon(1);return;}
+  if(act==="posicao"){repeatPosition();return;}
+}
+document.addEventListener("click",e=>{
+  const btn=e.target&&e.target.closest?e.target.closest(".accBtn"):null;
+  if(btn){accAction(btn.dataset.acc);return;}
+  /* toque duplo do TalkBack = clique. Se o toque de verdade ja
+     passou pelo pointerdown (dedo sem TalkBack, ou o clique
+     sintetizado com pointer), ele ja atirou/selecionou: nao
+     repete. So o clique "puro" do leitor age aqui. */
+  if(!accTalkBackPlay())return;
+  const pdAt=window.__dcPointerDownAt||0;
+  if(pdAt&&performance.now()-pdAt<800)return;
+  const slotEl=e.target&&e.target.closest?e.target.closest(".wslot"):null;
+  if(slotEl){selectWeapon(slotEl.dataset.weapon);return;}
+  if(e.target&&e.target.closest&&e.target.closest("button"))return;
+  if(e.clientX>=window.innerWidth*0.42){
+    if(G.mode==="train")trainConfirm();else shoot(true);
+  }else if(G.mode==="game"&&G.gameMode==="mapa"){
+    callZombie(false); /* toque duplo no esquerdo: chamado baixo */
+  }
+});
+window.__dcAccReady=true;
+/* hover do TalkBack explorando = dedo no analogico (lado esquerdo) */
+const hoverJoy={active:false,lastAt:0,lastX:-999,lastY:-999};
+function hoverRelease(){
+  if(!hoverJoy.active)return;
+  hoverJoy.active=false;
+  if(!pointers.size)joyRelease();
+}
+function hoverMove(e){
+  if(!accTalkBackPlay())return;
+  if(e.buttons||pointers.size)return; /* toque de verdade manda */
+  const x=e.clientX,y=e.clientY;
+  if(x==null||y==null)return;
+  const now=performance.now();
+  if(Math.abs(x-hoverJoy.lastX)<1&&Math.abs(y-hoverJoy.lastY)<1&&
+     now-hoverJoy.lastAt<60)return; /* pointermove+mousemove juntos */
+  hoverJoy.lastX=x;hoverJoy.lastY=y;hoverJoy.lastAt=now;
+  if(x>=window.innerWidth*0.5){hoverRelease();return;}
+  if(!hoverJoy.active){
+    hoverJoy.active=true;
+    joyStart({clientX:x,clientY:y,pointerId:"hover"});
+    return;
+  }
+  if(Math.hypot(x-joyState.ox,y-joyState.oy)>window.innerWidth*0.45){
+    /* levantou e encostou em outro lugar sem sair o hover:
+       analogico flutuante nasce de novo onde o dedo esta */
+    joyStart({clientX:x,clientY:y,pointerId:"hover"});
+    return;
+  }
+  joyMove(x,y);
+}
+document.addEventListener("pointermove",hoverMove,{passive:true});
+document.addEventListener("mousemove",hoverMove,{passive:true});
+document.addEventListener("mouseout",e=>{
+  if(!e.relatedTarget)hoverRelease();
+},{passive:true});
+document.addEventListener("pointerout",e=>{
+  if(!e.relatedTarget)hoverRelease();
+},{passive:true});
+/* vigia: fora da partida acessivel, nada fica andando sozinho;
+   hover parado por muito tempo (levantou sem avisar) solta */
+setInterval(()=>{
+  if(!accPlay()){hoverRelease();clearAccToggle(true);return;}
+  applyAccessibleHud();
+  if(hoverJoy.active&&performance.now()-hoverJoy.lastAt>12000)
+    hoverRelease();
+},500);
 /* dois toques rápidos no joystick = chamar zumbi perto/médio na mira;
    dois toques e segurar = grito para o mais longe (só nos mapas).
    BUG corrigido (0.45): a janela era larga demais (toque de até 420ms
@@ -14452,6 +14666,8 @@ function joyStart(e){
   joyState.active=true;joyState.pointerId=e.pointerId;
   joyState.ox=cx;joyState.oy=cy;
   joyState.armed=true;joyState.latched=0;joyState.centerSince=0;
+  joyState.crossAxis=null;
+  clearAccToggle(true);
   joyState.fwdStrongAt=0;joyState.qtPrevDy=0;joyState.qtPrevAt=0;
   joyState.maxTravel=size*0.30;
   $("joyKnob").style.transition="";
@@ -14459,11 +14675,22 @@ function joyStart(e){
 }
 function joyMove(clientX,clientY){
   const dx=clientX-joyState.ox,dy=clientY-joyState.oy;
-  setKnob(dx,dy);
-  if(G.gameMode==="mapa"&&G.map){
+  if(G.gameMode==="mapa"&&G.map&&isAccessibleDifficulty()){
+    /* 1.17 CRUZ: um eixo so, travado ate voltar ao centro;
+       a bolinha tambem anda em cruz */
+    const cs=crossSnap(dx,dy,joyState.crossAxis);
+    joyState.crossAxis=cs.axis;
+    setKnob(cs.x*64,cs.y*64);
+    G.map.joyX=cs.x;G.map.joyY=cs.y;
+  }else{
+    setKnob(dx,dy);
+    if(G.gameMode==="mapa"&&G.map){
     /* mapa: proporcional — cima anda, lados viram, baixo ré */
     G.map.joyX=clamp(dx/64,-1,1);
     G.map.joyY=clamp(dy/64,-1,1);
+    }
+  }
+  if(G.gameMode==="mapa"&&G.map){
     joyState.maxMove=Math.max(joyState.maxMove||0,Math.hypot(dx,dy));
     /* giro rápido 180°: puxar para cima e para baixo rápido.
        Limiar baixo (36px ≈ 0,55 do joystick) e janela generosa
@@ -14498,7 +14725,11 @@ function joyMove(clientX,clientY){
     if(!joyState.armed)return;
   }
   const TH=joyActivatePx();
-  if(Math.abs(dx)>=TH&&Math.abs(dx)>Math.abs(dy)*0.9){
+  /* 1.17 CRUZ nas ondas/treino acessivel: puxao tem que ser bem
+     de lado (dentro de ~35 graus da horizontal); inclinado pra
+     cima/baixo nao vira de beco sem querer */
+  const crossK=isAccessibleDifficulty()?1.43:0.9;
+  if(Math.abs(dx)>=TH&&Math.abs(dx)>Math.abs(dy)*crossK){
     const dir=dx>0?1:-1;
     joyState.armed=false;joyState.latched=dir;joyState.centerSince=0;
     switchAlley(dir); /* um puxão firme = exatamente um passo */
@@ -14508,6 +14739,8 @@ function joyRelease(){
   if(G.map){G.map.joyX=0;G.map.joyY=0;}
   joyState.active=false;joyState.pointerId=null;
   joyState.armed=true;joyState.latched=0;joyState.centerSince=0;
+  joyState.crossAxis=null;
+  clearAccToggle(false);
   const joy=$("joy"),size=joySize();
   $("joyKnob").style.transition="transform .18s";
   setKnob(0,0);
@@ -14538,6 +14771,8 @@ const FIRE_CANCEL_PX=14;     /* mexeu mais que isso na janelinha = deslize */
 const SWIPE_X_PX=52,SWIPE_Y_PX=60; /* 0.97: gesto um pouco menos sensivel */
 document.addEventListener("pointerdown",e=>{
   unlockAudio();
+  window.__dcPointerDownAt=performance.now();
+  hoverJoy.active=false; /* toque de verdade assume o analogico */
   if(!inGameTouch())return;
   const joyEl=e.target&&e.target.closest?e.target.closest("#joy"):null;
   const slotEl=e.target&&e.target.closest?e.target.closest(".wslot"):null;
@@ -15085,7 +15320,7 @@ window.__DC={
   startGame,startTraining,shoot,selectWeapon,cycleWeapon,updateCarousel,showDirection,startReload,repeatPosition,
   switchAlley,spawnZombie,clearZombies,aimTargetNow,currentAlleyKey,
   relativeDir,REL_DIR,announceSpawn,refreshDirBanner,mostThreatening,
-  joyState,joyActivatePx,JOY_REARM_PX,JOY_REARM_MS,pointers,FIRE_GRACE_MS,FIRE_CANCEL_PX,SWIPE_X_PX,SWIPE_Y_PX,
+  joyState,joyActivatePx,JOY_REARM_PX,JOY_REARM_MS,pointers,crossSnap,accAction,applyAccessibleHud,hoverMove,hoverRelease,joyStart,joyMove,joyRelease,FIRE_GRACE_MS,FIRE_CANCEL_PX,SWIPE_X_PX,SWIPE_Y_PX,
   startWave,setAlleys,alleyCountForWave,hurtPlayer,gameOver,trainConfirm,
   killZombie,trainSoundDemo,knifeAttack,stealthTarget,chooseKnife,cancelKnife,triggerQuickTurn,callZombie,pickupGroundWeapon,refreshMenuMusic,
   spawnPickup,clearPickups,collectPickup,menuAction,setSpeechRate,
