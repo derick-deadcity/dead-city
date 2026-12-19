@@ -504,6 +504,98 @@
   #character .attr-row b{color:#fff;text-align:right}
   #character .attr-power{border-top:2px solid #33415e;margin-top:1vh;padding-top:1vh;font-size:3.2vh}
   #character .attr-power b{color:#ffd27a}
+  /* 1.27 PERSONAGEM compacta (pedido do Mabolinho, pelo print em
+     paisagem): tudo numa tela so, sem arrastar/rolar, em paisagem
+     E retrato. Foto + nome a esquerda, atributos SEMPRE visiveis
+     do lado direito da personagem (sem o botao Atributos gigante
+     e sem a lista embaixo), textos explicativos so para o leitor
+     de tela (.sr-only) e botoes de baixo menores, numa fileira.
+     So apresentacao: nenhum atributo/regra/preco muda. */
+  #character{padding:8px}
+  #character .card{display:flex;flex-direction:column;width:min(960px,100%);
+    height:100%;max-height:100%;overflow:hidden;padding:10px 14px}
+  #character h2{flex:none;font-size:clamp(18px,5.5vh,26px);line-height:1.15;margin-bottom:6px}
+  #character .char-main{flex:1 1 auto;min-height:0;display:flex;gap:14px;align-items:stretch}
+  #character .char-hero{flex:1 1 52%;min-width:0;display:flex;gap:12px;align-items:center;margin:0}
+  #character .char-hero .art{flex:none;width:min(46vh,30vw);max-height:100%;
+    display:flex;align-items:center;justify-content:center}
+  #character .char-hero .art img{width:100%;height:auto;max-height:100%;
+    object-fit:contain;border-radius:12px}
+  #character .char-hero .who{flex:1 1 auto;min-width:0}
+  #character .char-hero .pname{font-size:clamp(19px,6vh,30px)}
+  #character .char-hero .pskin{font-size:clamp(13.5px,4vh,17px);line-height:1.3}
+  #character .char-diff{font-size:clamp(13px,3.8vh,16px);color:#c4d5ee;
+    line-height:1.3;margin-top:6px}
+  #character .char-attrs{flex:1 1 42%;min-width:0;margin:0;padding:10px 12px;
+    display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+  #character .char-attrs h3{font-size:clamp(15px,4.5vh,19px);margin:0 0 6px}
+  #character .attr-row{font-size:clamp(14px,4.4vh,17px);line-height:1.3;
+    padding:2.5px 0;gap:10px}
+  #character .attr-row span{min-width:0}
+  #character .attr-row b{flex:0 1 auto}
+  #character .attr-power{font-size:clamp(16px,5vh,20px)}
+  #character .char-actions{flex:none;display:flex;gap:8px;margin-top:8px;align-items:stretch}
+  #character .char-actions .cam-row{flex:1.6 1 0;display:flex;gap:8px;margin:0;min-width:0}
+  #character .char-actions .btn{flex:1 1 0;min-width:0;width:auto;margin:0;
+    min-height:44px;padding:6px 10px;border-radius:12px;text-align:center;
+    font-size:clamp(14px,4.2vh,17px);line-height:1.2}
+  #character .char-actions .testbtn{flex:1.1 1 0}
+  #character .char-actions .backbtn{flex:.7 1 0}
+  #character .btn:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+  /* paisagem baixa (celular deitado, ex. 800x360 e menores) */
+  @media (orientation:landscape) and (max-height:380px){
+    #character .card{padding:8px 12px}
+    #character h2{font-size:18px;margin-bottom:4px}
+    #character .char-hero .pname{font-size:clamp(18px,6vh,22px)}
+    #character .char-hero .pskin{font-size:13.5px}
+    #character .char-diff{font-size:13px;margin-top:4px}
+    #character .char-hero{flex:1 1 46%}
+    #character .char-attrs{flex:1 1 54%;padding:7px 10px}
+    #character .char-attrs h3{font-size:14.5px;margin-bottom:4px}
+    #character .attr-row{font-size:clamp(13px,4.4vh,16px);padding:1px 0}
+    #character .attr-power{font-size:16px}
+    #character .char-actions{gap:6px;margin-top:6px}
+    #character .char-actions .cam-row{gap:6px}
+    #character .char-actions .btn{min-height:42px;font-size:14px;padding:5px 8px}
+  }
+  /* paisagem estreita: foto menor para o nome/titulo respirarem */
+  @media (orientation:landscape) and (max-width:700px){
+    #character .char-hero .art{width:min(38vh,24vw)}
+  }
+  /* retrato (ex. 360x800 e menores): atributos continuam a direita
+     da personagem; botoes em 2 fileiras. Espaco no topo para o
+     aviso de virar o celular nao cobrir o titulo. */
+  @media (orientation:portrait){
+    #character{padding:54px 8px 8px}
+    #character .card{padding:12px}
+    #character h2{font-size:22px}
+    #character .char-main{gap:10px}
+    #character .char-hero{flex:1 1 40%;flex-direction:column;align-items:flex-start;
+      justify-content:center;gap:8px}
+    #character .char-hero .art{width:min(33vw,160px)}
+    #character .char-hero .art img{max-height:44vh}
+    #character .char-hero .pname{font-size:clamp(19px,5.6vw,26px)}
+    #character .char-hero .pskin{font-size:clamp(13.5px,3.9vw,16px)}
+    #character .char-diff{font-size:clamp(13px,3.8vw,15.5px)}
+    #character .char-attrs{flex:1 1 60%;padding:10px 12px;justify-content:space-evenly}
+    #character .char-attrs h3{font-size:17px}
+    #character .attr-row{font-size:clamp(13.5px,4.2vw,16.5px);padding:4px 0}
+    #character .attr-power{font-size:clamp(15px,4.6vw,19px)}
+    #character .char-actions{flex-wrap:wrap}
+    #character .char-actions .cam-row{flex:1 1 100%}
+    #character .char-actions .btn{min-height:48px;font-size:16px}
+    #character .char-actions .testbtn,#character .char-actions .backbtn{flex:1 1 40%}
+  }
+  /* retrato estreito/baixa altura: aperta mais um pouco */
+  @media (orientation:portrait) and (max-width:380px){
+    #character{padding-top:50px}
+    #character .card{padding:10px}
+    #character .char-hero .art{width:min(30vw,140px)}
+    #character .char-hero .pname{font-size:18px}
+    #character .char-hero .pskin{font-size:13px}
+    #character .char-diff{font-size:12.5px}
+    #character .char-actions .btn{min-height:46px;font-size:15px}
+  }
   @media (orientation:portrait){
     #create h2,#difficulty h2{font-size:3.2vh}
     #create .char-sub,#create .locked-note,#difficulty .char-sub{font-size:1.9vh}
@@ -723,7 +815,7 @@
       <li>🎯 <b>Sensibilidade do giro (Configurações):</b> mexe só na <b>visão, na direção que o personagem está olhando</b> — <b>Sensível</b> gira fácil, <b>Médio</b> é um pouco mais resistente (é o padrão) e <b>Duro</b> gira mais duro. O <b>andar continua igual</b> nos três, e a escolha fica salva.</li>
       <li>♿ <b>Modo Acessível (fácil, médio e difícil): comando em cruz.</b> Empurrar o analógico <b>para frente anda reto para frente</b>, mesmo com uma inclinadinha — <b>nada de diagonal</b>. Empurrar <b>para o lado gira no próprio eixo</b> e <b>para trás anda reto de ré</b>. Para trocar de direção, volte o dedo ao <b>centro</b> e empurre para o outro lado. <b>Com o TalkBack ligado</b>, na partida o arrastar de <b>um dedo</b> no lado esquerdo comanda o analógico do mesmo jeito; <b>toque duplo no lado direito atira</b> e <b>toque duplo no lado esquerdo chama o zumbi</b> nos mapas. Deslizando o foco do TalkBack você também encontra botões de <b>andar, girar, atirar, recarregar, trocar de arma e ouvir a posição</b>, ativados com toque duplo. Nos menus, o TalkBack continua lendo tudo normalmente.</li>
       <li>📡 <b>Sonar da distância:</b> um apito vindo do lado do zumbi diz o alcance dele. <b>Grave e devagar = LONGE</b>, use o <b>rifle</b>. <b>Apito médio = MÉDIO</b>, use a <b>metralhadora</b>. <b>Agudo e rápido = CURTO, perto</b>, use a <b>pistola</b>. Quando ele cruza de faixa, o apito muda na hora — e o aviso escrito mostra junto: <b>“← ZUMBI NA SUA ESQUERDA · LONGE”</b>. Cada arma acerta no alcance dela; fora do alcance, o jogo avisa pra trocar. No alcance, você ouve o <b>tique da mira</b>.</li>
-      <li>🧰 <b>A munição acaba — ela NÃO é infinita!</b> Pente e <b>reserva</b> aparecem junto das bolinhas: atirar gasta o pente, <b>recarregar tira da reserva</b> e, <b>sem reserva, não recarrega</b>. Munição nova vem de <b>drop, por tipo</b>: zumbi morto no mapa e baú sorteiam <b>bala de rifle 20%</b>, <b>bala de pistola 15%</b>, <b>bala de metralhadora 15%</b>, <b>bala de Magnum 6%</b> e <b>flecha de balestra 1%</b> (vem com <b>10 flechas</b>) — pegue <b>passando por cima</b> e a voz fala <b>só o nome do que pegou</b> — ela <b>não avisa</b> que um item apareceu nem onde: ache pelo <b>som chamando</b> no fone. Armas do mesmo tipo usam a <b>mesma munição</b>: bala de rifle serve no rifle comum e no de precisão, bala de pistola na comum e na rápida, bala de metralhadora na comum e na pesada. Nas <b>ondas/fases</b>, <b>20% das caixas</b> são de munição. Economize bala!</li>
+      <li>🧰 <b>A munição acaba — ela NÃO é infinita!</b> Pente e <b>reserva</b> aparecem junto das bolinhas: atirar gasta o pente, <b>recarregar tira da reserva</b> e, <b>sem reserva, não recarrega</b>. Munição nova vem de <b>drop, por tipo</b>: zumbi morto no mapa e baú sorteiam <b>bala de rifle 20%</b>, <b>bala de pistola 15%</b>, <b>bala de metralhadora 15%</b>, <b>bala de Magnum 6%</b> e <b>flecha de balestra 1%</b> (vem com <b>10 flechas</b>) — pegue <b>passando por cima</b> e a voz fala <b>quanto pegou</b> — por exemplo <b>“12 balas de pistola”</b>, <b>“800 ouros”</b> e quanto a <b>bateria recarregou</b> — ela <b>não avisa</b> que um item apareceu nem onde: ache pelo <b>som chamando</b> no fone. Armas do mesmo tipo usam a <b>mesma munição</b>: bala de rifle serve no rifle comum e no de precisão, bala de pistola na comum e na rápida, bala de metralhadora na comum e na pesada. Nas <b>ondas/fases</b>, <b>20% das caixas</b> são de munição. Economize bala!</li>
       <li>🧟 Eles vêm <b>um de cada vez, com pausa</b>, e aceleram aos poucos. <b>Corredor</b> é rápido. <b>Grandão</b> tem passos pesados e aguenta muito tiro. <b>Quando um zumbi morre</b>, toca o <b>gemido dele bem alto</b> e o <b>baque do corpo caindo no chão</b>, do lado onde ele estava. Ouviu a medalhinha, <b>morreu!</b> Nas ondas mais adiantadas, o <b>comum e o corredor ficam mais duros</b> e gastam mais bala; o grandão continua o tanque. Conforme as ondas avançam, entram também os <b>zumbis novos</b>: o <b>cachorro zumbi</b> (baixo, rápido, morde em sequência — ouça o rosnado), o <b>gritador</b> (grita alto ao se aproximar, chamando os outros) e o <b>zumbi cego</b> (não enxerga, mas ouve muito bem: tiro sem silenciador, recarga e corrida atraem ele). <b>Chefão não entra nas ondas.</b></li>
       <li>🏚️ <b>Mapa Casarão (3 minutos, o primeiro mapa):</b> a mesma casa grande abandonada da fase 1, agora para <b>explorar andando</b>: salão com <b>lareira acesa</b>, <b>relógio de pêndulo</b>, piano, quadros tortos, escada, porta do porão e sótão. Ache <b>1 chave escondida</b> e sobreviva <b>3 minutos</b> para desbloquear a Rua Fechada. É <b>escuro</b>: ache a <b>lanterna escondida</b> pelo som chamando (ou entre com a sua ligada). Tem <b>faca escondida garantida</b> e baterias espalhadas. Os zumbis ficam parados e só vão atrás se virem você ou ouvirem barulho.</li>
       <li>🗺️ <b>Mapa Rua Fechada (3 minutos):</b> rua curta e larga, fechada dos dois lados por barricadas. No meio, um <b>carro virado com alarme</b> é a referência principal; de um lado, uma <b>loja destruída com gerador falhando</b>; do outro, um <b>beco com vento forte</b>. <b>Joystick esquerdo:</b> pra <b>cima anda pra frente</b>, pros <b>lados vira o boneco</b>, pra <b>baixo anda de ré</b> — quanto mais empurrar, mais rápido. Encostou em barricada ou no carro: <b>som de batida e vibração</b>. Os zumbis nascem nas pontas da rua e vêm até você; a voz, o aviso escrito e o sonar continuam relativos a você. Nos mapas, a voz <b>só fala o nome do zumbi quando ele entrar na sua mira</b> (a <b>mira fica vermelha</b>), e diz <b>só o que ele é</b> — <b>“Zumbi grandão”</b>, <b>“Zumbi corredor”</b>, <b>“Zumbi cego”</b>, <b>“Zumbi gritador”</b> e o chefão pelo nome, <b>“Noiva”</b>; ela também <b>não avisa</b> “o zumbi te viu” nem que o barulho chamou atenção: pelo <b>áudio binaural</b> você já sabe; deslize pra baixo no lado direito pra ouvir a <b>reserva da arma</b>.</li>
@@ -749,9 +841,9 @@
       <li>🧑 <b>Característica por sexo:</b> <b>homem é resistência</b> — <b>+10 de vida máxima</b> e recebe <b>12% menos dano</b>. <b>Mulher é velocidade e agilidade</b> — anda e corre <b>12% mais rápido</b>, gira <b>18% mais rápido</b> e recarrega <b>6% mais rápido</b>. Nenhum é melhor que o outro: ele aguenta mais, ela se move e reage mais rápido. Soma com os bônus da roupa.</li>
       <li>🦯📢🐕 <b>Inimigos novos nos últimos mapas:</b> o <b>zumbi cego</b> (olhos brancos, cabeça inclinada) <b>não enxerga nada</b> — a lanterna não chama a atenção dele — mas <b>ouve muito bem</b>: tiro sem silenciador, recarga, corrida e chamado atraem ele de longe, e ele bate forte. Contra ele: <b>silenciador, andar devagar e faca furtiva</b>. Reconheça pelo som: respiração pesada e estalidos. O <b>gritador</b> (boca bem aberta) para e <b>grita alto</b> quando percebe você, <b>acordando os zumbis próximos</b> — mate ele rápido, antes do grito, ou chegue por trás com a faca. O <b>cachorro zumbi</b> é <b>baixo, rápido e morde em sequência</b>, mas aguenta pouco tiro: <b>ouça o latido</b> para saber de onde ele vem.</li>
       <li>🎒 <b>Morreu, perdeu o saque:</b> as moedas pegas na partida ficam no <b>saque</b> e <b>só são seus de verdade</b> se você <b>sobreviver o tempo todo do mapa</b> ou <b>passar de fase</b>. Nas <b>ondas infinitas</b>, o saque é depositado <b>a cada onda vencida</b>. <b>Se morrer, perde tudo que pegou naquela partida</b> — o que você já tinha antes continua seu.</li>
-      <li>🎁 <b>Drops no mapa:</b> zumbi morto pode deixar <b>munição por tipo</b> (bala de rifle <b>20%</b>, pistola <b>15%</b>, metralhadora <b>15%</b>, Magnum <b>6%</b>, flecha <b>1%</b> com 10 flechas), <b>vida</b>, <b>moedas</b> ou um <b>baú</b> raro, e o baú sorteia o mesmo tipo de munição, em quantidade maior. Cada um tem som chamando no binaural e a voz <b>não avisa que apareceu</b>: passou por cima, ela diz <b>só o nome do que pegou</b>. Vida e moedas pega <b>passando por cima</b>. O <b>baú</b> também pega <b>passando por cima</b>. No mapa, os <b>zumbis ficam parados</b> espalhados pela rua e <b>só atacam se você esbarrar neles</b> — ouça o sonar e a voz para achar cada um.</li>
+      <li>🎁 <b>Drops no mapa:</b> zumbi morto pode deixar <b>munição por tipo</b> (bala de rifle <b>20%</b>, pistola <b>15%</b>, metralhadora <b>15%</b>, Magnum <b>6%</b>, flecha <b>1%</b> com 10 flechas), <b>vida</b>, <b>moedas</b> ou um <b>baú</b> raro, e o baú sorteia o mesmo tipo de munição, em quantidade maior. Cada um tem som chamando no binaural e a voz <b>não avisa que apareceu</b>: passou por cima, ela diz <b>quanto pegou</b> — valor em <b>ouros</b>, quantidade de <b>munição</b> e quanto a <b>bateria recarregou</b>. Vida e moedas pega <b>passando por cima</b>. O <b>baú</b> também pega <b>passando por cima</b>. No mapa, os <b>zumbis ficam parados</b> espalhados pela rua e <b>só atacam se você esbarrar neles</b> — ouça o sonar e a voz para achar cada um.</li>
       <li>⬆ <b>Aprimorar é só na loja, aba Aprimoramentos:</b> <b>arma aprimora um aprimoramento só, até 5 vezes, custando só moedas</b> (500, 1.000, 1.500, 2.000 e 2.500) — <b>sem pedaços de arma</b>, eles saíram do jogo e não dropam mais em modo nenhum. Cada vez melhora <b>tudo junto</b>: <b>dano</b> (comum <b>+3%</b>, média <b>+5%</b>, rara <b>+10%</b> por nível, sobre o dano base), <b>pente maior</b> (rifle +1, pistola +3, metralhadora +8, balestra +5 flechas por nível), <b>cadência mais rápida</b> (atira mais rápido) e <b>recarga mais rápida</b> (troca o pente mais rápido). A <b>Magnum</b> melhora só recarga e cadência: o dano já mata zumbi comum com um tiro (chefão em no máximo 10 tiros) e o tambor é sempre de 6. <b>Roupa</b> aprimora <b>só com moedas</b> também, <b>até 10 vezes</b>, cada nível <b>+5% nos atributos</b> — <b>pedaços e peças de roupa saíram do jogo</b>, não dropam mais em modo nenhum (saldo antigo de pedaços virou moedas, 100 por pedaço; peça comprada foi reembolsada pelo valor dela). E a <b>faca</b> sobe <b>+1% de dano</b> e <b>+6 golpes</b> de resistência por nível. Toque no cartão do item e confirme no pop-up Sim ou Não.</li>
-      <li>👕 <b>Roupa vestida no personagem:</b> são <b>roupas de verdade</b>, vestidas no <b>personagem das fotos</b> — aparecem no <b>corpo do personagem</b> em terceira pessoa e na sala de treino. <b>Vista ou troque na Mochila</b>, aba Roupas. Cada roupa tem <b>atributos</b> (vida, defesa e velocidade ou recarga) que <b>somam com o colete</b> e com a característica do sexo. Na tela <b>Personagem</b>, o botão <b>Atributos</b> mostra tudo somado: vida total, defesa total, velocidade, recarga, dano da arma principal e o <b>Poder total</b>.</li>
+      <li>👕 <b>Roupa vestida no personagem:</b> são <b>roupas de verdade</b>, vestidas no <b>personagem das fotos</b> — aparecem no <b>corpo do personagem</b> em terceira pessoa e na sala de treino. <b>Vista ou troque na Mochila</b>, aba Roupas. Cada roupa tem <b>atributos</b> (vida, defesa e velocidade ou recarga) que <b>somam com o colete</b> e com a característica do sexo. Na tela <b>Personagem</b>, os <b>atributos</b> ficam <b>ao lado do personagem, sempre visíveis</b>, tudo somado: vida total, defesa total, velocidade, recarga, dano da arma principal e o <b>Poder total</b>.</li>
       <li>🎒 <b>Loja compra, Mochila monta:</b> dentro da <b>🔫 Artilharia</b>, na <b>🛒 Loja</b> você só <b>compra</b> armas, roupas e extras. Na <b>🎒 Mochila</b> ficam as <b>coisas que você tem</b>: lá você <b>monta o trio de armas</b> (um rifle, uma metralhadora e uma pistola), <b>veste a roupa</b>, <b>equipa o colete de defesa</b> e <b>equipa o silenciador</b> na arma. <b>Aprimorar não é na Mochila</b>: é só na loja, aba Aprimoramentos. Jogador novo começa com <b>1.000 moedas</b>; em <b>Configurações</b> dá para <b>resetar tudo</b> e recomeçar do início.</li>
       <li>🛡️ <b>Colete de defesa:</b> na loja, categoria <b>Roupa</b>, por <b>3.000 moedas</b>. Comprou, é só ir na <b>Mochila</b> e <b>equipar</b>: você toma <b>20% menos dano</b> de zumbi, com qualquer roupa. <b>Aprimorar</b> é na aba <b>Aprimoramentos</b>: <b>1.000 moedas</b> cada upgrade, <b>+4% de defesa</b> por nível, até <b>5 upgrades</b>, chegando a <b>40% de defesa</b>. Guardado na Mochila, ele não protege.</li>
       <li>🔫 <b>Artilharia:</b> no menu, o botão <b>🔫 Artilharia</b> junta seus equipamentos: a <b>🛒 Loja</b>, para <b>comprar</b> armas, roupas e extras, e a <b>🎒 Mochila</b>, com as <b>coisas que você tem</b>, para <b>montar</b> o trio, vestir roupas e equipar o silenciador. Aprimorar é na Loja, aba Aprimoramentos.</li>
@@ -803,25 +895,28 @@
 <div id="character" class="screen">
   <div class="card">
     <h2>🧑 Personagem</h2>
-    <div class="char-hero">
-      <span class="art" id="charArt" aria-hidden="true"></span>
-      <div class="who">
-        <div class="pname" id="charName"></div>
-        <div class="pskin" id="charSkin"></div>
-        <div class="pdesc sr-only" id="charDesc"></div>
+    <div class="char-main">
+      <div class="char-hero">
+        <span class="art" id="charArt" aria-hidden="true"></span>
+        <div class="who">
+          <div class="pname" id="charName"></div>
+          <div class="pskin" id="charSkin"></div>
+          <p class="char-diff" id="charDifficulty"></p>
+          <div class="pdesc sr-only" id="charDesc"></div>
+        </div>
       </div>
+      <div class="char-attrs" id="charAttrs" role="region" aria-label="Atributos do personagem, tudo somado"></div>
     </div>
-    <p class="char-sub">O <b>personagem das fotos</b> é criado <b>uma vez só</b> — para trocar de personagem ou de gênero, só <b>resetando o jogo</b>. A <b>roupa</b> (Sobrevivente, Militar ou Motoqueiro) você compra na <b>loja, aba Roupas</b>, e <b>veste ou troca na Mochila</b>, no corpo do personagem.</p>
-    <button class="btn primary" id="charAttrsBtn" data-act="attributes" aria-expanded="false" aria-controls="charAttrs" aria-label="Atributos. Mostra tudo somado: vida total, defesa total, velocidade, recarga, dano da arma principal e Poder total.">📊 Atributos<small>Vida • defesa • velocidade • recarga • Poder total</small></button>
-    <div class="char-attrs" id="charAttrs" style="display:none" role="region" aria-label="Atributos do personagem, tudo somado"></div>
-    <p class="char-sub" id="charDifficulty"></p>
-    <p class="char-sub cam-sub">📷 <b>Câmera nos mapas:</b> jogue <b>pelos olhos</b> do personagem ou <b>vendo ele inteiro</b>, com a câmera atrás. Vale só nos mapas de exploração; nas fases continua em primeira pessoa e a sala de treino é sempre em terceira pessoa.</p>
-    <div class="gender-row cam-row" role="group" aria-label="Câmera nos mapas: primeira pessoa ou terceira pessoa">
-      <button class="btn gender-opt cam-opt" id="camPrimeiraBtn" data-act="camera-primeira" aria-pressed="true">👁️ Primeira pessoa<small>pelos olhos do personagem</small></button>
-      <button class="btn gender-opt cam-opt" id="camTerceiraBtn" data-act="camera-terceira" aria-pressed="false">📷 Terceira pessoa<small>vendo o personagem inteiro</small></button>
+    <p class="sr-only">O personagem das fotos é criado uma vez só — para trocar de personagem ou de gênero, só resetando o jogo. A roupa (Sobrevivente, Militar ou Motoqueiro) você compra na loja, aba Roupas, e veste ou troca na Mochila, no corpo do personagem.</p>
+    <p class="sr-only">Câmera nos mapas: jogue pelos olhos do personagem ou vendo ele inteiro, com a câmera atrás. Vale só nos mapas de exploração; nas fases continua em primeira pessoa e a sala de treino é sempre em terceira pessoa.</p>
+    <div class="char-actions">
+      <div class="gender-row cam-row" role="group" aria-label="Câmera nos mapas: primeira pessoa ou terceira pessoa">
+        <button class="btn gender-opt cam-opt" id="camPrimeiraBtn" data-act="camera-primeira" aria-pressed="true">👁️ Primeira pessoa</button>
+        <button class="btn gender-opt cam-opt" id="camTerceiraBtn" data-act="camera-terceira" aria-pressed="false">📷 Terceira pessoa</button>
+      </div>
+      <button class="btn primary testbtn" data-act="test-character" aria-label="Testar personagem. Abre uma sala vazia e segura, sem zumbis e sem tempo, para testar os comandos: avançar, voltar, girar, giro de cento e oitenta graus, chamar, gritar, atirar, recarregar e trocar de arma. Não gasta munição, faca nem bateria.">▶ Testar personagem</button>
+      <button class="btn primary backbtn" data-act="back" aria-label="Voltar ao menu">Voltar</button>
     </div>
-    <button class="btn primary testbtn" data-act="test-character" aria-label="Testar personagem. Abre uma sala vazia e segura, sem zumbis e sem tempo, para testar os comandos: avançar, voltar, girar, giro de cento e oitenta graus, chamar, gritar, atirar, recarregar e trocar de arma. Não gasta munição, faca nem bateria.">▶ Testar personagem<small>Sala vazia • testar todos os comandos</small></button>
-    <button class="btn primary backbtn" data-act="back" aria-label="Voltar ao menu">Voltar</button>
   </div>
 </div>
 
@@ -1000,7 +1095,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 "use strict";
-/* ================= Dead City — 1.26-roupas ================= */
+/* ================= Dead City — 1.27-personagem ================= */
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a,b)=>a+Math.random()*(b-a);
@@ -1040,7 +1135,7 @@ const PROFILE_DEFAULT={coins:1000,loadout:{rifle:"rifle",mg:"mg",pistol:"pistol"
   outfit:"sobrevivente",skin:"sobreviventes",clothing:"sobrevivente",gender:"mulher",name:"",charCreated:false,pendingCreate:false,camera:"primeira",upgrades:{},dropUpgrades:{},pieces:{},owned:{},
   pieceEquipped:{},
   weaponParts:{},clothParts:{},vest:{owned:false,equipped:false,level:0}, /* colete de defesa */
-  clothingLevels:{sobrevivente:0,motoqueiro:0,militar:0},piecesRefunded126:true, /* 1.26: nivel da roupa; pecas fora */
+  clothingLevels:{sobrevivente:0,motoqueiro:0,militar:0},piecesRefunded126:true,clothingLevelsFixed127:true, /* 1.26: nivel da roupa; pecas fora. 1.27: roupa/arma comprada comeca nivel 0 */
   silencers:{},darts:0,shotgunShells:0,knives:0,knifeWear:12,flashlight:false,flashBattery:100,flashUpgrade:0,knifeUpgrade:0, /* 0.61: aprimoramentos da lanterna e da faca */menuMusic:true,turnSens:"medio",tutorialSeen:false,difficulty:null,difficultyRechoose99:false};
 const rawProfile=store.get("profile",null);
 let profile=Object.assign({},PROFILE_DEFAULT,rawProfile||{});
@@ -5252,8 +5347,9 @@ if(!OUTFITS[profile.clothing])profile.clothing="sobrevivente";
 profile.outfit=profile.clothing;
 /* 1.26: peças de roupa SAÍRAM do jogo (loja, Mochila, drops e bônus).
    Esta tabela fica só para o reembolso único de quem já tinha peça
-   comprada e para migrar o nível das peças específicas para o nível
-   da roupa. Nada aqui é vendido nem equipado. */
+   comprada. Nada aqui é vendido nem equipado. 1.27 (Mabolinho):
+   nível de peça NÃO vira nível de roupa — roupa comprada começa
+   nível 0 e só sobe comprando aprimoramento na loja. */
 const PIECES={
   mochila:{name:"Mochila reforçada",outfit:"sobrevivente",price:300,desc:"+reserva de munição"},
   jaquetaRemendada:{name:"Jaqueta remendada",outfit:"sobrevivente",price:300,desc:"aguenta mais dano"},
@@ -5317,10 +5413,12 @@ function clothingAttrText(key,lv){
   return parts.join(", ");
 }
 /* 1.26 MIGRAÇÃO das peças (uma única vez, só save antigo sem a marca):
-   quem tinha peça comprada recebe o valor dela de volta em moedas;
-   o nível das peças específicas vira nível da roupa (soma, teto 10),
+   quem tinha peça comprada recebe o valor dela de volta em moedas,
    sem apagar roupa nem progresso. Save novo/reset já nasce com a
-   marca no padrão e não recebe nada. */
+   marca no padrão e não recebe nada.
+   1.27 (correção do Mabolinho): o nível das peças NÃO soma ao nível
+   da roupa. Roupa (e arma) comprada começa nível 0, zerada, e só
+   sobe comprando aprimoramento na loja. */
 profile.clothingLevels=Object.assign(
   {sobrevivente:0,motoqueiro:0,militar:0},profile.clothingLevels||{});
 CLOTHES.forEach(k=>{profile.clothingLevels[k]=clothingLevel(k);});
@@ -5330,19 +5428,39 @@ if(rawProfile&&!rawProfile.piecesRefunded126){ /* save antigo: o padrao nao pode
     const pc=PIECES[k],lv=Math.min(3,profile.pieces[k]|0);
     const owned=!!profile.owned[ownedKey("piece",k)]||lv>0;
     if(owned)_refund+=pc.price;
-    if(pc.outfit&&lv>0)
-      profile.clothingLevels[pc.outfit]=Math.min(CLOTHING_MAX_LEVEL,
-        Math.max(profile.clothingLevels[pc.outfit]|0,
-          (profile.clothingLevels[pc.outfit]|0)+lv));
     delete profile.owned[ownedKey("piece",k)];
   });
-  CLOTHES.forEach(k=>{profile.clothingLevels[k]=
-    clamp(profile.clothingLevels[k]|0,0,CLOTHING_MAX_LEVEL);});
+  /* antes da 1.26 roupa não tinha nível nem aprimoramento próprio:
+     toda roupa entra zerada, sem nível fantasma vindo das peças */
+  CLOTHES.forEach(k=>{profile.clothingLevels[k]=0;});
   if(_refund>0)profile.coins=(profile.coins|0)+_refund;
   profile.pieces={};profile.pieceEquipped={};
   profile.piecesRefunded126=true;
+  profile.clothingLevelsFixed127=true;
   saveProfile();
-}else profile.piecesRefunded126=true;
+}else{
+  profile.piecesRefunded126=true;
+  /* 1.27 CORREÇÃO do save que já migrou na 1.26: lá, o nível das
+     peças específicas foi SOMADO ao nível da roupa (ex.: Sobrevivente
+     apareceu nível 6/10 sem a pessoa ter aprimorado a roupa) e os
+     dados das peças foram apagados na migração. Não dá para separar
+     o que veio das peças do que a pessoa pagou de verdade em
+     aprimoramento de roupa depois da 1.26. Decisão: zera o nível das
+     roupas uma única vez e devolve em moedas o preço de todos os
+     níveis removidos — quem pagou de verdade recompra sem perder
+     nada, e ninguém fica com nível que não comprou. */
+  if(rawProfile&&!rawProfile.clothingLevelsFixed127){
+    let _back=0;
+    CLOTHES.forEach(k=>{
+      const lv=clothingLevel(k);
+      for(let i=0;i<lv;i++)_back+=clothingUpgradeCost(k,i)||0;
+      profile.clothingLevels[k]=0;
+    });
+    if(_back>0)profile.coins=(profile.coins|0)+_back;
+    profile.clothingLevelsFixed127=true;
+    saveProfile();
+  }else profile.clothingLevelsFixed127=true;
+}
 /* ===== LOJA COMPRA, MOCHILA MONTA (0.38) =====
    A loja só vende; o mochila mostra o que a pessoa TEM (comprado
    ou já conquistado), monta o trio, veste roupa e equipa o colete.
@@ -5393,10 +5511,10 @@ function hasWeaponInBackpack(key){
    +5% nos atributos por nível). Peças não existem mais. */
 function clothingHpBonus(key){return clothingAttrs(key).hp;}
 function clothingHpText(key){
-  const a=clothingAttrs(key);
+  const a=clothingAttrs(key,isOwned("clothing",key)?clothingLevel(key):0);
   return "Atributos da roupa, nível "+a.level+" de 10: "+
-    clothingAttrText(key)+". Vida máxima com esta roupa: "+
-    maxHpWith(key)+" (base 100 + "+a.hp+" da roupa"+
+    clothingAttrText(key,a.level)+". Vida máxima com esta roupa: "+
+    (100+a.hp+(profile.gender==="homem"?10:0))+" (base 100 + "+a.hp+" da roupa"+
     (profile.gender==="homem"?" + 10 do homem":"")+"). "+
     "Aprimorar a roupa é na loja, aba Aprimoramentos, só com moedas: "+
     "cada nível soma +5% nos atributos, até 10 vezes.";
@@ -5874,7 +5992,7 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 1.26-roupas`;
+    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 1.27-personagem`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -6536,7 +6654,7 @@ function killZombie(z){
         " DERROTADO!","+300 moedas no saque • baú",4200);
       speakAlways("Você derrotou "+(bd?bd.art.toLowerCase()+" "+bd.name:"o boss")+
         (bd?", "+bd.bossWord+" "+bd.placePrep:"")+"! "+
-        "Recompensa: 300 moedas no saque e um baú."+
+        "Recompensa: 300 ouros no saque e um baú."+
         " Sobreviva até o fim para ficar com tudo.",3);
       vibrate([80,50,80,50,200]);
     }
@@ -7260,6 +7378,22 @@ function grantAmmoType(typeKey,qty){
   }
   return {type:t,n:qty,reserve:G.reserve[t.weapons[0]]};
 }
+/* 1.27 (Mabolinho): ao coletar, a voz diz a informacao completa —
+   valor em ouros, quantidade de municao e quanto a bateria
+   recarregou. O resto da voz continua enxuto. */
+function goldSay(n){return n+(n===1?" ouro.":" ouros.");}
+function ammoSay(got){
+  const plural=got.type.say.replace(/^bala /,"balas ")
+    .replace(/^flecha /,"flechas ");
+  return got.n+" "+(got.n===1?got.type.say:plural)+".";
+}
+function batterySay(before,after){
+  const gained=Math.round(after-before);
+  if(gained<=0)return "Bateria. Lanterna cheia.";
+  return "Bateria. Recarregou "+gained+" por cento."+
+    (after>=100?" Lanterna cheia.":
+     " Lanterna com "+Math.round(after)+" por cento.");
+}
 const WAVE_AMMO_CHANCE=0.20;  /* ondas/fases: 20% da caixa ser munição */
 function initMatchAmmo(keys){
   /* só as armas levadas para a partida começam com pente/reserva;
@@ -7425,15 +7559,15 @@ function collectPickup(pk){
     const got=grantAmmoType(t.key,t.chestQty);
     AudioSys.dropPickup("ammo");vibrate([35,30,60]);
     if(got){
-      speakAlways(got.type.say.charAt(0).toUpperCase()+
-        got.type.say.slice(1)+".",2); /* 1.21: so o nome do que pegou */
+      speakAlways(ammoSay(got),2); /* quantidade + tipo */
       toast("🧰 +"+got.n+" "+got.type.say+" • reserva "+got.reserve,3000);
     }
     G.lowAmmoWarned=false;
   }else if(pk.type==="battery"){
+    const battBefore=profile.flashBattery;
     profile.flashBattery=clamp(profile.flashBattery+55,0,100);saveProfile();
     AudioSys.success();vibrate([40,30,70]);
-    speakAlways("Bateria.",3);
+    speakAlways(batterySay(battBefore,profile.flashBattery),3);
     toast("🔋 Bateria — lanterna com "+Math.round(profile.flashBattery)+"%",2800);
   }else{
     G.hp=clamp(G.hp+PICKUP_HEAL,0,100);
@@ -10336,7 +10470,7 @@ function collectDrop(dr){
   if(type==="coins"){
     const n=Math.round(rand(18,38));lootAddCoins(n);
     AudioSys.dropPickup("coins");vibrate(35);
-    speakAlways("Moedas.",2);
+    speakAlways(goldSay(n),2);
     toast("🎒 +"+n+" moedas no saque — saque "+G.loot.coins,2600);
   }else if(type==="life"){
     G.hp=clamp(G.hp+35,0,maxPlayerHp());if(G.hp>maxPlayerHp()*0.4)G.lowHpWarned=false;
@@ -10348,8 +10482,7 @@ function collectDrop(dr){
     const got=grantAmmoType(t.key,t.dropQty);
     AudioSys.dropPickup("ammo");vibrate([35,30,60]);
     if(got){
-      speakAlways(got.type.say.charAt(0).toUpperCase()+
-        got.type.say.slice(1)+".",2);
+      speakAlways(ammoSay(got),2);
       toast("🧰 +"+got.n+" "+got.type.say+" • reserva "+got.reserve,3000);
     }
   }
@@ -10378,7 +10511,9 @@ function openChest(dr){
   const ammoMsg=chestAmmo?(" Munição: mais "+chestAmmo.n+" "+
     chestAmmo.type.say+", reserva "+chestAmmo.reserve+"."):"";
   const msg="Baú aberto! "+coins+" moedas no saque e vida."+ammoMsg+" "+extra;
-  speakAlways("Baú.",3);toast("🧰 "+msg,4200); /* 1.21: so o nome */
+  speakAlways("Baú. "+goldSay(coins+60)+
+    (chestAmmo?" "+ammoSay(chestAmmo):""),3);
+  toast("🧰 "+msg,4200);
   banner("🧰 BAÚ ABERTO!","+"+coins+" moedas no saque • vida"+
     (chestAmmo?" • +"+chestAmmo.n+" "+chestAmmo.type.say:""),2600);
   updateHUD();refreshDirBanner(true);
@@ -11154,13 +11289,14 @@ function updateFlashlight(dt){
       if(Math.hypot(p.x-pp.x,p.z-pp.z)<=1.6&&G.mode==="game"){
         scene.remove(b.mesh);if(b.audio)b.audio.dispose();
         m.batteries.splice(i,1);
+        const battBefore=m.testBattery;
         m.testBattery=clamp(m.testBattery+55,0,100);
         /* 0.59: bateria nova reacende a lanterna sozinha */
         const relitTest=!m.flashOn;m.flashOn=true;
         AudioSys.success();vibrate([40,30,70]);
         banner(relitTest?"🔦 LANTERNA REACENDEU!":"🔋 BATERIA!",
           "Lanterna com "+Math.round(m.testBattery)+"%",2800);
-        speakAlways("Bateria.",3);
+        speakAlways(batterySay(battBefore,m.testBattery),3);
         testMark("bateria");updateHUD();
       }
     }
@@ -11209,6 +11345,7 @@ function updateFlashlight(dt){
     if(Math.hypot(p.x-pp.x,p.z-pp.z)<=1.6&&sameFloorY(b.baseY)&&G.mode==="game"){
       scene.remove(b.mesh);if(b.audio)b.audio.dispose();
       m.batteries.splice(i,1);
+      const battBefore=profile.flashBattery;
       profile.flashBattery=clamp(profile.flashBattery+55,0,100);saveProfile();
       /* 0.59 (bug do Gael): quem já tem lanterna — comprada ou
          achada — reacende sozinha ao pegar bateria nova, mesmo se
@@ -11219,7 +11356,7 @@ function updateFlashlight(dt){
       AudioSys.success();vibrate([40,30,70]);
       banner(relit?"🔦 LANTERNA REACENDEU!":"🔋 BATERIA!",
         "Lanterna com "+Math.round(profile.flashBattery)+"%",2800);
-      speakAlways("Bateria.",3);
+      speakAlways(batterySay(battBefore,profile.flashBattery),3);
       updateHUD();
     }
   }
@@ -11849,7 +11986,7 @@ function updateRescue(dt){
       lootAddCoins(250);AudioSys.coinBag(null,1.3);
       banner("🏆 SOBREVIVENTE SALVO!","+250 moedas no saque",4200);
       speakAlways((r.gender==="mulher"?"A ":"O ")+r.name+
-        " escapou! Você salvou o sobrevivente: mais 250 moedas "+
+        " escapou! Você salvou o sobrevivente: mais 250 ouros "+
         "no saque. Agora ache as chaves que faltam e "+
         "sobreviva o tempo todo para desbloquear o Aeroporto.",3);
       AudioSys.success();vibrate([80,50,80,50,180]);
@@ -12650,14 +12787,14 @@ function shopItemInfo(kind,key){
           "Só dá para aprimorar arma que você tem na mochila. Você ainda não tem esta arma: compre primeiro na categoria Armas.")};
   }
   if(kind==="upgradeClothing"){
-    const own=isOwned("clothing",key),lv=clothingLevel(key);
+    const own=isOwned("clothing",key),lv=own?clothingLevel(key):0;
     const cost=clothingUpgradeCost(key,lv);
     return {name:"Aprimorar "+clothingName(key),
-      type:"Aprimoramento de roupa • nível "+lv+"/10 • "+clothingAttrText(key)+(own?" • na mochila":" • você não tem"),
+      type:"Aprimoramento de roupa • nível "+lv+"/10 • "+clothingAttrText(key,lv)+(own?" • na mochila":" • você não tem"),
       price:cost==null?0:cost,art:clothingArt(key),equipped:own,
       badge:own?(cost==null?"MÁXIMO":"Nv "+lv+"/10"):"SEM ROUPA",
       say:"Aprimorar a "+clothingName(key)+", nível "+lv+" de 10. "+
-        "Atributos agora: "+clothingAttrText(key)+". "+
+        "Atributos agora: "+clothingAttrText(key,lv)+". "+
         (own?(cost==null?"Já está no nível máximo. "
           :"Cada nível soma +5% nos atributos. Comprando o nível "+(lv+1)+
            " por "+cost+" moedas, cobradas de verdade, os atributos passam a: "+
@@ -12803,8 +12940,8 @@ function shopItemInfo(kind,key){
     const w=WEAPONS[key],carrying=carriedWeapons().indexOf(key)>=0;
     const own=isOwned(kind,key);
     return {name:w.name,type:"Arma • "+w.rangeLabel+" • "+damageUpgradeText(key)+(own?" • você já tem":""),
-      price:w.price,art:weaponArt(key),
-      equipped:own,badge:carrying?(extraWeapons().indexOf(key)>=0?"EXTRA":"NO TRIO"):own?"SUA":"",
+      price:own?0:w.price,priceLabel:own?"✓ Você já tem":null,art:weaponArt(key),
+      equipped:own,badge:carrying?(extraWeapons().indexOf(key)>=0?"✓ EXTRA":"✓ NO TRIO"):own?"✓ VOCÊ JÁ TEM":"",
       say:key==="mg"?
         w.say+". "+w.desc+". Dano "+w.damage+" por bala, pente "+w.mag+
         ". Toque curto no lado direito dá uma rajada curta "+
@@ -12843,13 +12980,13 @@ function shopItemInfo(kind,key){
   }
   if(kind==="clothing"){
     const o=OUTFITS[key],wearing=profile.clothing===key,own=isOwned(kind,key);
-    const lv=clothingLevel(key);
+    const lv=own?clothingLevel(key):0;
     return {name:clothingName(key),
-      type:"Roupa do personagem • nível "+lv+"/10 • "+clothingAttrText(key)+
+      type:"Roupa do personagem • nível "+lv+"/10 • "+clothingAttrText(key,lv)+
         (wearing?" • vestindo agora":own?" • você já tem"
         :key==="sobrevivente"?" • roupa inicial":""),
-      price:o.price,art:clothingArt(key),
-      equipped:own,badge:wearing?"VESTINDO":own?"SUA":"",
+      price:own?0:o.price,priceLabel:own?"✓ Você já tem":null,art:clothingArt(key),
+      equipped:own,badge:wearing?"✓ VESTINDO":own?"✓ VOCÊ JÁ TEM":"",
       say:clothingName(key)+". "+clothingDesc(key)+". "+clothingHpText(key)+" "+
         "É roupa de verdade, vestida no seu personagem. "+
         (wearing?"Você está vestindo esta roupa agora. "
@@ -12922,7 +13059,7 @@ function shopCardHTML(kind,key,feat){
       :". Nível máximo, 5 de 5";
   }
   const rar=(kind==="weapon"||kind==="upgradeWeapon")?WEAPON_RARITY[key]:null;
-  return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${feat?" feat-item":""}${it.equipped?" equipped":""}${sel?" selected":""}" data-shop="card:${kind}:${key}" aria-label="${it.name}${rar?", raridade "+RARITY_NAME[rar]:""}, ${it.type}, ${it.price} moedas${it.equipped?", equipado":""}${ariaExtra}">
+  return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${feat?" feat-item":""}${it.equipped?" equipped":""}${sel?" selected":""}" data-shop="card:${kind}:${key}" aria-label="${it.name}${rar?", raridade "+RARITY_NAME[rar]:""}, ${it.type}, ${it.priceLabel?it.priceLabel:it.price+" moedas"}${it.equipped?", equipado":""}${ariaExtra}">
     <span class="art">${it.art}</span>
     <span class="meta"><span class="nm">${it.name}</span>${it.badge?`<br><span class="tp">${it.badge}</span>`:""}</span>
     <span class="price">${it.priceLabel?it.priceLabel:coinSVG()+it.price.toLocaleString("pt-BR")}</span>
@@ -12970,7 +13107,7 @@ function weaponDetailStats(key){
 function itemDetailStats(kind,key){
   if(kind==="weapon"||kind==="upgradeWeapon")return weaponDetailStats(key);
   if(kind==="upgradeClothing"){
-    const lv=clothingLevel(key),own=isOwned("clothing",key);
+    const own=isOwned("clothing",key),lv=own?clothingLevel(key):0;
     const cost=clothingUpgradeCost(key,lv);
     return [["Nível",lv+"/10"],
       ["Aprimorar",cost==null?"Máximo":cost+" moedas"],
@@ -12982,7 +13119,7 @@ function itemDetailStats(kind,key){
       ["Estado",vestEquipped()?"Equipado":vestOwned()?"Guardado":"Não tem"]];
   if(kind==="clothing"){
     const wearing=profile.clothing===key,own=isOwned(kind,key);
-    const a=clothingAttrs(key);
+    const a=clothingAttrs(key,own?clothingLevel(key):0);
     return [["Vida máxima",String(maxHpWith(key))],
       ["Defesa da roupa",fmtPct(a.defense)+"%"],
       ["Nível",a.level+"/10"+(wearing?" • vestindo":own?" • sua":"")]];
@@ -13071,8 +13208,9 @@ function renderShopDetail(){
       "<b>Pack de 50 flechas por 800 moedas</b> (categoria Armas); no drop, flecha raríssima: <b>1%</b>, vindo com <b>10 flechas</b>. "+
       "Não acha na arena, nos mapas nem nas ondas; caixa de munição e baú não repõem. "+
       "Você tem <b>"+profile.darts+" dardos</b>.<br>"+
-      "40.000 moedas — cobrado de verdade das suas moedas, e já vem com 20 flechas.<br>"+
-      (own?"Você já tem esta arma. <b>Montar o trio é na 🎒 Mochila e aprimorar é na categoria Aprimoramentos</b> "+
+      (own?"✓ <b>Você já tem</b> esta arma — não dá para comprar de novo.<br>"
+          :"40.000 moedas — cobrado de verdade das suas moedas, e já vem com 20 flechas.<br>")+
+      (own?"<b>Montar o trio é na 🎒 Mochila e aprimorar é na categoria Aprimoramentos</b> "+
           "(um aprimoramento só, até 5 vezes, só com moedas: dano com chances melhores, pente +5, cadência e recarga mais rápidas, tudo junto)."
           :"Comprar é aqui. Depois, <b>montar o trio é na 🎒 Mochila</b>."):
       key==="magnum"?
@@ -13082,13 +13220,15 @@ function renderShopDetail(){
       "Começa a partida com o tambor cheio e <b>reserva zero</b>, "+
       "<b>bala rara no drop</b>: <b>6%</b> de chance. "+
       "<b>Sem silenciador</b> e o estrondo atrai zumbi de longe.<br>"+
-      "10.000 moedas — cobrado de verdade das suas moedas.<br>"+
-      (own?"Você já tem esta arma. <b>Montar o trio é na 🎒 Mochila e aprimorar recarga e cadência é na categoria Aprimoramentos.</b>"
+      (own?"✓ <b>Você já tem</b> esta arma — não dá para comprar de novo.<br>"
+          :"10.000 moedas — cobrado de verdade das suas moedas.<br>")+
+      (own?"<b>Montar o trio é na 🎒 Mochila e aprimorar recarga e cadência é na categoria Aprimoramentos.</b>"
           :"Comprar é aqui. Depois, <b>montar o trio é na 🎒 Mochila</b>."):
       w.desc+" • "+w.rangeLabel+" alcance • Dano "+w.damage+(w.burst?" por bala":"")+" • Pente "+w.mag+
       " • Recarga "+w.reload.toFixed(1).replace(".",",")+"s<br>"+
-      w.price.toLocaleString("pt-BR")+" moedas — cobrado de verdade das suas moedas.<br>"+
-      (own?"Você já tem esta arma. <b>Montar o trio é na 🎒 Mochila; aprimorar é na loja, aba Aprimoramentos.</b>"
+      (own?"✓ <b>Você já tem</b> esta arma — não dá para comprar de novo.<br>"
+          :w.price.toLocaleString("pt-BR")+" moedas — cobrado de verdade das suas moedas.<br>")+
+      (own?"<b>Montar o trio é na 🎒 Mochila; aprimorar é na loja, aba Aprimoramentos.</b>"
           :"Comprar é aqui. Depois, <b>montar o trio é na 🎒 Mochila e aprimorar é na categoria Aprimoramentos</b>.");
     actions=own?goInv("armas","Monte o trio e aprimore")
       :`<button class="act-btn" data-shop="buy-weapon:${key}" aria-label="Comprar ${w.say} por ${w.price} moedas. Cobrado de verdade das suas moedas. Depois monte o trio na Mochila; aprimorar é na loja, aba Aprimoramentos.">COMPRAR • ${w.price.toLocaleString("pt-BR")}</button>`;
@@ -13233,7 +13373,8 @@ function renderShopDetail(){
       "👕 Roupa <b>vestida no seu personagem</b> — aparece no corpo em "+
       "<b>terceira pessoa</b> e na sala de treino.<br>"+
       (wearing?"✓ Você está <b>vestindo esta roupa</b> agora.<br>":"")+
-      (key==="sobrevivente"?"<b>Roupa inicial</b>: já vem com o seu "+
+      (own?"✓ <b>Você já tem</b> esta roupa — não dá para comprar de novo.<br>"
+        :key==="sobrevivente"?"<b>Roupa inicial</b>: já vem com o seu "+
             "personagem, não precisa comprar.<br>"
           :o.price.toLocaleString("pt-BR")+" moedas — cobrado de verdade das suas moedas.<br>")+
       (own?"<b>Vestir é na 🎒 Mochila, aba Roupas, e aprimorar a roupa é na categoria Aprimoramentos, só com moedas, até 10 vezes.</b>"
@@ -13891,6 +14032,7 @@ function shopAction(act,confirmed,fromCard){
     if(isOwned("clothing",key)){shopSay("Você já tem esta roupa.");return;}
     if(!shopCharge(OUTFITS[key].price))return;
     try{AudioSys.shopBuy();}catch(e){}
+    profile.clothingLevels[key]=0; /* 1.27: comprou zerada, aprimora depois */
     markOwned("clothing",key);markOwned("outfit",key);
     saveProfile();renderShop();refocusShopCard();
     shopSay(clothingName(key)+" comprada. Atributos: "+clothingAttrText(key)+
@@ -13902,6 +14044,8 @@ function shopAction(act,confirmed,fromCard){
     if(wasOwned){shopSay("Você já tem este item.");return;}
     if(!shopCharge(WEAPONS[key].price))return;
     try{AudioSys.shopBuy();}catch(e){}
+    profile.upgrades[key]={damage:0,mag:0,reload:0,rate:0}; /* 1.27: comprou zerada */
+    if(profile.dropUpgrades)profile.dropUpgrades[key]=0;
     markOwned("weapon",key);
     if(key==="balestra"&&!wasOwned)profile.darts+=20;
     saveProfile();renderShop();refocusShopCard();
@@ -14809,7 +14953,7 @@ function chooseDifficulty(key){
    defesa real (roupa, skin, sexo e colete empilhados, com o piso
    de resistência), velocidade, tempo de recarga, dano da arma
    principal (o rifle do trio) e um Poder total que sobe junto. */
-let charAttrsOpen=false;
+/* 1.27: atributos sempre visiveis ao lado da personagem, sem botao */
 function charAttributes(){
   refreshWeaponStats();
   const os=outfitStats(),at=clothingAttrs(profile.clothing);
@@ -14838,30 +14982,28 @@ function charAttrsText(a){
     ". Poder total "+a.power+".";
 }
 function renderCharAttrs(){
-  const box=$("charAttrs"),btn=$("charAttrsBtn");
-  if(!box||!btn)return;
+  const box=$("charAttrs");
+  if(!box)return;
   const a=charAttributes();
   const row=(label,val)=>'<div class="attr-row"><span>'+label+'</span><b>'+val+'</b></div>';
-  box.innerHTML="<h3>📊 Atributos — "+clothingName(a.clothing)+
-    " (nível "+a.level+"/10)</h3>"+
+  /* 1.27: titulo e defesa curtos na tela (roupa/nivel ja estao ao
+     lado do nome; o colete entra no resumo do leitor abaixo) */
+  box.innerHTML="<h3>📊 Atributos</h3>"+
     row("❤️ Vida total",a.hp)+
-    row("🛡️ Defesa total",a.defPct+"% menos dano"+
-      (a.vestDef?" (colete +"+a.vestDef+"%)":""))+
+    row("🛡️ Defesa total",a.defPct+"% menos dano")+
     row("👟 Velocidade",(a.speedPct>=0?"+":"")+a.speedPct+"%")+
     row("🔄 Recarga (tempo)",(a.reloadPct>=0?"-":"+")+Math.abs(a.reloadPct)+"%")+
     row("🔫 "+a.mainName+" (dano)",
       a.mainKey==="magnum"?"1 tiro":a.dmg)+
     '<div class="attr-row attr-power"><span>⭐ Poder total</span><b>'+a.power+"</b></div>"+
     '<span class="sr-only">'+charAttrsText(a)+"</span>";
-  box.style.display=charAttrsOpen?"":"none";
-  btn.setAttribute("aria-expanded",charAttrsOpen?"true":"false");
-  btn.setAttribute("aria-label","Atributos. "+charAttrsText(a)+
-    (charAttrsOpen?" Toque duas vezes para esconder.":" Toque duas vezes para mostrar na tela."));
+  /* 1.27: painel sempre na tela, ao lado da personagem; o leitor
+     le as linhas e o resumo .sr-only acima */
 }
 function toggleCharAttrs(){
-  charAttrsOpen=!charAttrsOpen;
+  /* 1.27: sem botao Atributos; mantido so para anunciar no leitor */
   renderCharAttrs();
-  if(talkBackOn())announceLive(charAttrsOpen?charAttrsText():"Atributos escondidos.");
+  if(talkBackOn())announceLive(charAttrsText());
 }
 function renderCharacter(){
   $("charArt").innerHTML=clothingArt(profile.clothing);
@@ -14872,13 +15014,15 @@ function renderCharacter(){
     " • vestindo "+clothingName(profile.clothing)+
     " (nível "+clothingLevel(profile.clothing)+" de 10)";
   const cd=$("charDifficulty");
+  /* 1.27: na tela so "Dificuldade: X"; o detalhe fica no leitor */
   if(cd)cd.innerHTML="🎚️ <b>Dificuldade: "+difficultyLabel()+"</b>"+
+    '<span class="sr-only">'+
     (profile.difficulty?
       (isAccessibleDifficulty()?
         " — menos zumbis e mais lentos (no máximo 5 vivos, 6 com um chefão).":
         ".")+
-      " Só muda <b>zerando o jogo do início</b>.":
-      " — escolha ao entrar no jogo.");
+      " Só muda zerando o jogo do início.":
+      " — escolha ao entrar no jogo.")+"</span>";
   $("charDesc").textContent=skinName(profile.skin)+". "+skinDesc(profile.skin)+". "+
     clothingDesc(profile.clothing)+". "+genderTraitText(profile.gender)+
     " "+clothingHpText(profile.clothing)+
