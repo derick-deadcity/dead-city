@@ -750,6 +750,7 @@
     <button class="btn primary" data-act="mapa" aria-label="Modo de mapa. Missão das chaves: ache as chaves escondidas e sobreviva o tempo do mapa para desbloquear o próximo. Todos os mapas ficam aqui, em cadeia. Os zumbis ficam parados, mas se virem você ou ouvirem barulho, vão atrás de você.">🗺️ Modo de mapa<small>Missão das chaves • desbloquear mapas</small></button>
     <button class="btn" data-act="test-character" aria-label="Sala de treino. Sala vazia e segura, em terceira pessoa, sem zumbis e sem tempo, para testar os comandos: avançar, voltar, girar, giro de cento e oitenta graus, chamar, gritar, atirar, recarregar e trocar de arma. Não gasta munição, faca nem bateria.">🧪 Sala de treino<small>Testar comandos • sem perigo</small></button>
     <button class="btn" data-act="train" aria-label="Treino de sons. Aprenda a virar para o lado que a voz falar: na sua esquerda, na sua direita, na sua frente ou atrás de você.">🎧 Treino de sons<small>Esquerda, direita, frente, atrás</small></button>
+    <button class="btn" data-act="arena" id="arenaBtn" aria-label="Sobrevivência na Arena. Bloqueado.">🔒 Sobrevivência na Arena<small>Bloqueado</small></button>
     <button class="btn" data-act="coop" id="coopBtn" aria-label="Modo Cooperativo. Bloqueado.">🔒 Modo Cooperativo<small>Bloqueado</small></button>
     <button class="btn" data-act="back" aria-label="Voltar ao menu principal">Voltar</button>
   </div>
@@ -832,6 +833,7 @@
       <li>🔑 <b>Chaves uma de cada vez:</b> nos mapas, as chaves <b>não aparecem todas juntas</b>. Aparece <b>uma chave</b>; pegou ela, dá um <b>espaço bem curto</b> e <b>outra chave aparece em outro lugar</b>, e assim por diante até completar o total do mapa. Ao pegar uma chave, a voz só diz <b>quantas faltam</b> — ela não avisa que a próxima vai nascer nem que nasceu; siga o <b>som das chaves balançando</b>, que só toca na chave que está no mapa. Na <b>Delegacia</b>, a <b>chave da cela</b> continua sendo a missão especial do resgate, separada das chaves do mapa. <b>Depois de pegar todas as chaves, não fique parado:</b> se o personagem ficar <b>mais de 90 segundos sem se mexer</b>, o <b>zumbi mais próximo acorda e vem até você</b>, mesmo que estivesse desatento — a voz avisa. Continuou parado, depois de <b>mais 90 segundos</b> vem outro. <b>Andar ou girar zera a contagem.</b></li>
       <li>🧟 <b>Os mapas vão ficando mais difíceis, misturando aos poucos:</b> <b>Casarão: quase só zumbis normais</b>, bem tranquilo para explorar. <b>Rua Fechada: só zumbis normais</b>. Floresta: normais e corredores. Supermercado: entra um grandão bem raro. Hospital: menos normais, mais corredores e grandões. <b>Fábrica: só corredores</b>. Escola: corredores e grandão raro. <b>Shopping: só grandões</b> — são poucos, mas aguentam muito tiro e batem forte, então prefira a <b>faca furtiva</b> e o <b>silenciador</b>. Parque: grandões e poucos corredores. Praça e Cemitério: grandões, corredores e <b>cachorros zumbis</b>. <b>Mina e Montanhas de Neve: grandões, corredores, zumbis cegos, gritadores e cachorros</b>; <b>Igreja: grandões, corredores, cegos e gritadores, sem cachorro</b> — não faz sentido cachorro dentro da igreja. Zero zumbi normal nesses mapas. E o <b>Estacionamento é só de cachorros zumbis</b> — rápidos e baixos, ouça o rosnado. A tela de escolha mostra o perigo de cada mapa e a voz avisa ao entrar.</li>
       <li>⛪🅿️🚂 <b>Igreja, Estacionamento e Trem:</b> a <b>Igreja</b> é bem grandona, bonita e detonada, com <b>dois andares</b>: bancos quebrados, altar com cruz, vitrais coloridos quebrados, sino, órgão e velas. Cada chave aparece <b>uma de cada vez</b>, podendo vir <b>nos dois andares</b> — suba a <b>escada larga do lado esquerdo</b> até o <b>mezanino/coro</b>; a voz avisa quando você sobe e quando desce, e ao pegar uma chave ela só diz <b>quantas faltam</b>. No <b>Navio Abandonado</b> é o mesmo: a escada do lado direito é <b>aberta, com a abertura livre no teto</b>, então você enxerga a ponte de comando subindo e o convés de baixo descendo, sem piso tampando a visão. No <b>Estacionamento</b> de um prédio bem grande tem fileiras de carros abandonados, pilares, rampa, guarita com cancela quebrada e luzes piscando — e <b>só cachorros zumbis</b>. No <b>Trem</b>, o último mapa, você joga <b>dentro de um trem bem grande, com 10 vagões</b> ligados em <b>linha reta</b>: bancos dos lados, bagageiros, janelas com a paisagem escura passando, portas entre os vagões e a <b>locomotiva no fim</b>, com apito distante. Na tela <b>Modo de mapa</b>, os mapas ficam em <b>quadradinhos lado a lado</b>, cada um com uma <b>miniatura do lugar</b>, nome, cadeado, chaves e tempo.</li>
+      <li>🏟️ <b>Sobrevivência na Arena:</b> só desbloqueia depois de <b>zerar todos os mapas do modo mapa</b>. Arena fechada e <b>bem clarinha no começo</b>, com baterias espalhadas: por volta de <b>2 minutos a luz começa a piscar</b>, aos <b>4 fica bem fraquinha</b> e aos <b>6 apaga de vez</b> — aí a lanterna importa. Só vem inimigo forte: <b>corredor, grandão e boss</b> revezando, um boss a cada minuto e, com o tempo, dois e depois três juntos. Quase nada de recurso lá dentro: equipe-se na loja antes. Marcos de tempo pagam ouros <b>só na primeira vez</b> (1 min: 2.000 • 2 min: 5.000 • 3 min: 10.000 • 5 min: 20.000 • 7 min: 35.000 • 10 min: 60.000) e bater seu recorde dá bônus pelo tempo a mais. Pode entrar sem estar no máximo — só morre rápido.</li>
       <li id="howtoShotgun" style="display:none">🔫 <b>Shotgun:</b> ela tem <b>12 balas no pente</b> e <b>48 de poder</b>: o tiro é <b>espalhado</b> e acerta <b>aglomerado de zumbis, até 5 de uma vez</b>, <b>jogando eles para longe</b> para afastar. Monte ela no trio na Mochila (ocupa o espaço da arma longa) e aprimore na loja como as outras. A bala dela dropa no mapa com <b>12 balas</b> (<b>10% de chance</b>) e o <b>pack de 50 balas por 500 moedas</b> está na loja.</li>
       <li>👰 <b>Noiva zumbi, a chefona da Igreja:</b> escondida em algum lugar da igreja espera a <b>noiva zumbi</b> — vestido branco sujo e rasgado, véu e buquê murcho. Ela tem <b>2.000 de vida</b> (bem mais que o grandão), bate <b>muito forte</b> e tem uma <b>voz própria</b> que você ouve de longe. Ela <b>não fica parada</b>: <b>persegue você desde que aparece</b>, inclusive entre o térreo e o mezanino, sem esperar ver ou ouvir você. Se conseguir chegar <b>por trás sem ela perceber</b>, a <b>facada nas costas tira muita vida dela, mas não mata de uma vez</b>, porque ela é chefona. Ela <b>volta três vezes</b>: aparece no começo, no meio e mais para o fim da partida, com <b>2.000 de vida cada vez</b>, e <b>cada vez ela aparece num lugar sorteado</b> da igreja, no térreo ou no mezanino — a voz <b>não diz onde ela está</b>, para não acabar com o mistério. Só na <b>terceira morte</b> ela morre de vez e rende <b>300 moedas e um baú</b> no saque. Nem a <b>Magnum</b> mata ela com um tiro só: contra chefão, a Magnum leva <b>no máximo 10 tiros</b> — e o tambor só tem 6 balas.</li>
       <li>⛓️🤡😭 <b>Boss novos em outros mapas:</b> no <b>Hospital</b> espera o <b>Fugitivo do Manicômio</b> — <b>corrente nos pés</b>, vestido <b>todo de branco e sujo</b>. No <b>Parque de Diversões</b>, o <b>Zumbi Palhaço</b> — rosto branco, nariz vermelho e cabelo colorido. No <b>Cemitério</b>, a <b>Zumbi Chorona</b> — vestido escuro e cabelo comprido cobrindo o rosto, chorando sem parar. No <b>Porto</b>, o <b>Operador de Máquina Zumbi</b> — capacete de obra e colete refletivo de quem trabalhava com as máquinas do cais. Igual à noiva: cada um tem <b>2.000 de vida</b>, bate <b>muito forte</b> (sem matar de um golpe só), tem <b>voz própria</b> que você ouve de longe, <b>persegue você desde que aparece</b> e <b>volta três vezes</b> — começo, meio e mais para o fim, <b>cada vez num lugar sorteado</b>, e a voz <b>não diz onde ele está</b>. A <b>facada nas costas tira muita vida, mas não mata de uma vez</b>, e nem a <b>Magnum</b> mata com um tiro só: contra boss, no máximo <b>10 tiros</b>. Só na <b>terceira morte</b> ele morre de vez e rende <b>300 moedas e um baú</b> no saque.</li>
@@ -1096,7 +1098,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 "use strict";
-/* ================= Dead City — 1.28-perseguidor ================= */
+/* ================= Dead City — 1.29-arena ================= */
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a,b)=>a+Math.random()*(b-a);
@@ -1137,7 +1139,7 @@ const PROFILE_DEFAULT={coins:1000,loadout:{rifle:"rifle",mg:"mg",pistol:"pistol"
   pieceEquipped:{},
   weaponParts:{},clothParts:{},vest:{owned:false,equipped:false,level:0}, /* colete de defesa */
   clothingLevels:{sobrevivente:0,motoqueiro:0,militar:0},piecesRefunded126:true,clothingLevelsFixed127:true, /* 1.26: nivel da roupa; pecas fora. 1.27: roupa/arma comprada comeca nivel 0 */
-  silencers:{},darts:0,shotgunShells:0,knives:0,knifeWear:12,flashlight:false,flashBattery:100,flashUpgrade:0,knifeUpgrade:0, /* 0.61: aprimoramentos da lanterna e da faca */menuMusic:true,turnSens:"medio",coopUnlocked:false,tutorialSeen:false,difficulty:null,difficultyRechoose99:false};
+  silencers:{},darts:0,shotgunShells:0,knives:0,knifeWear:12,flashlight:false,flashBattery:100,flashUpgrade:0,knifeUpgrade:0, /* 0.61: aprimoramentos da lanterna e da faca */menuMusic:true,turnSens:"medio",coopUnlocked:false,arenaUnlocked:false,arenaBest:0,arenaMilestones:{},tutorialSeen:false,difficulty:null,difficultyRechoose99:false};
 const rawProfile=store.get("profile",null);
 let profile=Object.assign({},PROFILE_DEFAULT,rawProfile||{});
 profile.loadout=Object.assign({},PROFILE_DEFAULT.loadout,profile.loadout||{});
@@ -1239,11 +1241,32 @@ if(!mapUnlock.mapMig55){
    concluido a Delegacia antes (Aeroporto desbloqueado, que so
    abre salvando e sobrevivendo) ja conta como liberado. */
 profile.coopUnlocked=!!profile.coopUnlocked;
+/* 1.29 Arena: desbloqueio/recorde/marcos no perfil (reset volta
+   ao padrao). Nao ha prova no save antigo de que o Aeroporto foi
+   zerado antes da 1.29 (mapUnlock.aeroporto so diz que a
+   Delegacia foi concluida), entao quem zerou antes precisa
+   concluir o Aeroporto uma vez para a flag nascer. */
+profile.arenaUnlocked=!!profile.arenaUnlocked;
+profile.arenaBest=Math.max(0,Math.floor(profile.arenaBest||0));
+profile.arenaMilestones=(profile.arenaMilestones&&
+  typeof profile.arenaMilestones==="object")?profile.arenaMilestones:{};
 if(mapUnlock.aeroporto&&!profile.coopUnlocked){
   profile.coopUnlocked=true;saveProfile();
 }
 function coopUnlocked(){return !!profile.coopUnlocked;}
 function refreshModesUI(){
+  const ab=document.getElementById("arenaBtn");
+  if(ab){
+    if(arenaUnlocked()){
+      ab.innerHTML="🏟️ Sobrevivência na Arena<small>Recorde "+formatArenaTime(profile.arenaBest||0)+" • só inimigo forte</small>";
+      ab.setAttribute("aria-label","Sobrevivência na Arena. Desbloqueada. Recorde "+formatArenaTime(profile.arenaBest||0)+". Só corredor, grandão e boss, cada vez mais rápido. A luz falha com o tempo. Toque para jogar.");
+      ab.classList.add("primary");
+    }else{
+      ab.innerHTML="🔒 Sobrevivência na Arena<small>Bloqueado • zere todos os mapas</small>";
+      ab.setAttribute("aria-label","Sobrevivência na Arena. Bloqueado. Zere todos os mapas do modo mapa para desbloquear.");
+      ab.classList.remove("primary");
+    }
+  }
   const b=document.getElementById("coopBtn");if(!b)return;
   if(coopUnlocked()){
     b.innerHTML="👥 Modo Cooperativo<small>Desbloqueado • em breve</small>";
@@ -1344,6 +1367,254 @@ function accessibleCanSpawn(type){
   if(isBossZombieType(type))return c.bosses<1&&c.alive<6;
   return c.regular<5&&c.alive<(c.bosses?6:5);
 }
+
+/* ===== SOBREVIVENCIA NA ARENA (1.29, Mabolinho) =====
+   So desbloqueia zerando TODOS os mapas (concluir o Aeroporto).
+   Pode entrar sem personagem no maximo — so morre rapido.
+   Ambiente fechado e bem clarinho no comeco; ~2min a luz pisca,
+   ~4min bem fraquinha, ~6min apaga de vez (lanterna/baterias).
+   So inimigo forte: corredor, grandao e boss revezando TODOS os
+   boss do jogo (inclusive o Perseguidor). Spawn comum 1 a cada
+   8s, 1s mais rapido por minuto ate 1 a cada 3s; nao matou,
+   acumula. Boss a cada 1 minuto; aos 4min vem 2 juntos, aos
+   8min 3 juntos. Teto de vivos: 12 (Acessivel: 6, o teto dele);
+   cheio, espera morrer antes de mandar mais (boss fica na fila).
+   Recursos escassos: sem saque comum; medicamento de vez em
+   quando, municao raramente, baterias espalhadas. Marcos pagam
+   so na primeira vez; bater o recorde paga 100 ouros por segundo
+   acima do recorde anterior. */
+const ARENA_MILESTONES=[
+  {sec:60,coins:2000},{sec:120,coins:5000},{sec:180,coins:10000},
+  {sec:300,coins:20000},{sec:420,coins:35000},{sec:600,coins:60000}];
+const ARENA_BOSS_TYPES=BOSS_TYPES.slice(); /* inclui perseguidor */
+function isArena(){return !!(G.map&&G.map.kind==="arena");}
+function arenaUnlocked(){return !!profile.arenaUnlocked;}
+function grantArenaUnlock(){
+  if(profile.arenaUnlocked)return false;
+  profile.arenaUnlocked=true;saveProfile();refreshModesUI();
+  return true;
+}
+function formatArenaTime(sec){
+  sec=Math.max(0,Math.floor(sec||0));
+  return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");
+}
+function arenaSpawnInterval(elapsed){
+  return Math.max(3,8-Math.floor(Math.max(0,elapsed||0)/60));
+}
+function arenaBossCount(elapsed){
+  return elapsed>=480?3:elapsed>=240?2:1;
+}
+function arenaAliveCap(){return isAccessibleDifficulty()?6:12;}
+function arenaGrandaoChance(elapsed){
+  return Math.min(0.65,0.30+Math.floor(Math.max(0,elapsed||0)/60)*0.05);
+}
+function arenaLightLevel(elapsed,time){
+  const e=Math.max(0,elapsed||0),t=time||0;
+  if(e<120)return 1; /* bem clarinha */
+  if(e<240){ /* comeca a piscar */
+    const base=1-(e-120)/120*0.45;
+    const bucket=Math.floor(t*3.1);
+    const drop=((bucket*2654435761)>>>8)%100<18;
+    const flick=0.72+0.28*Math.sin(t*23)+0.12*Math.sin(t*7.3);
+    return clamp(base*(drop?0.12:flick),0,1);
+  }
+  if(e<360){ /* bem fraquinha, falhando */
+    const base=0.30-(e-240)/120*0.20;
+    const bucket=Math.floor(t*2.3);
+    const drop=((bucket*2654435761)>>>8)%100<30;
+    const flick=0.65+0.35*Math.sin(t*17);
+    return clamp(base*(drop?0.08:flick),0,1);
+  }
+  return 0; /* apagou de vez: lanterna */
+}
+function arenaLightLabel(elapsed){
+  return elapsed>=360?"apagada":elapsed>=240?"bem fraquinha":
+    elapsed>=120?"piscando":"acesa";
+}
+function arenaNextMilestone(elapsed){
+  return ARENA_MILESTONES.find(ms=>elapsed<ms.sec&&
+    !profile.arenaMilestones[ms.sec])||null;
+}
+function arenaRecordBonus(elapsed,prevBest){
+  if(!(prevBest>0)||elapsed<=prevBest)return 0;
+  return Math.floor(elapsed-prevBest)*100;
+}
+function claimArenaMilestones(announce){
+  const m=G.map;if(!m||m.kind!=="arena")return [];
+  const hit=[];
+  ARENA_MILESTONES.forEach(ms=>{
+    if(m.elapsed>=ms.sec&&!profile.arenaMilestones[ms.sec]){
+      profile.arenaMilestones[ms.sec]=true;
+      profile.coins=(profile.coins|0)+ms.coins;
+      m.arenaMilestoneCoins=(m.arenaMilestoneCoins||0)+ms.coins;
+      m.arenaMilestonesHit=m.arenaMilestonesHit||[];
+      m.arenaMilestonesHit.push(ms.sec);
+      hit.push(ms);
+      if(announce){
+        banner("🏟️ "+formatArenaTime(ms.sec)+" NA ARENA!",
+          "+"+ms.coins.toLocaleString("pt-BR")+" ouros",3600);
+        speakAlways(formatArenaTime(ms.sec)+". Mais "+
+          ms.coins.toLocaleString("pt-BR")+" ouros.",3);
+        vibrate([60,40,60,40,140]);
+      }
+    }
+  });
+  if(hit.length){saveProfile();updateHUD();}
+  return hit;
+}
+function finalizeArenaRun(){
+  const m=G.map;
+  if(!m||m.kind!=="arena"||m.arenaFinalized)return m?m.arenaResult:null;
+  m.arenaFinalized=true;
+  claimArenaMilestones(false);
+  const elapsed=Math.floor(m.elapsed||0);
+  const prevBest=m.arenaPrevBest||0;
+  const bonus=arenaRecordBonus(elapsed,prevBest);
+  if(bonus>0)profile.coins=(profile.coins|0)+bonus;
+  const isRecord=elapsed>prevBest;
+  if(isRecord)profile.arenaBest=elapsed;
+  saveProfile();refreshModesUI();
+  m.arenaResult={elapsed:elapsed,prevBest:prevBest,
+    best:profile.arenaBest||0,isRecord:isRecord,bonus:bonus,
+    milestoneCoins:m.arenaMilestoneCoins||0,
+    milestonesHit:(m.arenaMilestonesHit||[]).slice(),
+    total:(m.arenaMilestoneCoins||0)+bonus,kills:G.kills,score:G.score};
+  return m.arenaResult;
+}
+function arenaSummary(){
+  const r=finalizeArenaRun()||{elapsed:0,best:profile.arenaBest||0,
+    isRecord:false,bonus:0,milestoneCoins:0,total:0};
+  setEndButtons(true);
+  clearGroundWeapon();
+  AudioSys.stopPlayerSteps();
+  G.mode="over";
+  const prize=r.total>0?
+    "🪙 <b>Prêmio: +"+r.total.toLocaleString("pt-BR")+" ouros</b>"+
+    (r.milestoneCoins?" (marcos "+r.milestoneCoins.toLocaleString("pt-BR")+")":"")+
+    (r.bonus?" (recorde +"+r.bonus.toLocaleString("pt-BR")+")":"")+
+    " • total "+profile.coins.toLocaleString("pt-BR"):
+    "🪙 Sem prêmio desta vez • total "+profile.coins.toLocaleString("pt-BR");
+  $("scInfo").innerHTML=
+    "<b>💀 VOCÊ MORREU NA ARENA</b><br>"+
+    "<span style=\"font-size:1.25em\">⏱️ Tempo: <b>"+formatArenaTime(r.elapsed)+
+    "</b> • 🏆 Recorde: <b>"+formatArenaTime(r.best)+"</b>"+
+    (r.isRecord?" <b>Novo recorde!</b>":"")+"</span><br>"+
+    "🧟 "+G.kills+" zumbis mortos • <b>"+G.score+" pontos</b><br>"+prize;
+  document.querySelector("#stageclear h2").textContent="💀 VOCÊ MORREU NA ARENA";
+  showScreen("stageclear");updateMenuRec();refreshModesUI();
+  speakAlways("Você morreu na Arena. Tempo "+formatArenaTime(r.elapsed)+
+    ". Recorde "+formatArenaTime(r.best)+"."+
+    (r.isRecord?" Novo recorde!":"")+" "+G.kills+" zumbis mortos. "+
+    (r.total>0?"Prêmio: mais "+r.total.toLocaleString("pt-BR")+
+      " ouros. Total "+profile.coins.toLocaleString("pt-BR")+" ouros.":
+      "Sem prêmio desta vez.")+
+    " Toque em Tentar novamente para entrar na Arena de novo, ou volte ao menu.",3);
+}
+function spawnArenaZombie(type){
+  const pos=randomMapPos("arena",1.1,11,0);
+  const z=spawnZombie(type,null,null,{x:pos.x,z:pos.z,floor:0,y:0});
+  z.aware=false;
+  z.brideHunt=true; /* persegue desde que aparece, sem desistir */
+  z.arena=true;
+  return z;
+}
+const ARENA_BOSS_NAMES={noiva:"Noiva zumbi",fugitivo:"Fugitivo do Manicômio",
+  palhaco:"Zumbi Palhaço",chorona:"Zumbi Chorona",
+  operador:"Operador de Máquina Zumbi",perseguidor:"Perseguidor"};
+function updateArena(dt){
+  const m=G.map;if(!m||m.kind!=="arena")return;
+  claimArenaMilestones(true);
+  /* avisos da luz, uma vez cada, voz enxuta */
+  [[120,"A luz da Arena está piscando."],
+   [240,"A luz está bem fraquinha."],
+   [360,"A luz apagou. Lanterna."]].forEach(w=>{
+    if(m.elapsed>=w[0]&&!m.arenaLightWarned[w[0]]){
+      m.arenaLightWarned[w[0]]=true;
+      speakAlways(w[1],3);
+      banner("💡 "+w[1].toUpperCase(),"",3000);
+      vibrate([50,35,50]);
+      if(w[0]===360&&profile.flashlight&&profile.flashBattery>0)
+        m.flashOn=true; /* apagou: lanterna acende sozinha */
+    }
+  });
+  const cap=arenaAliveCap();
+  /* boss a cada 1 minuto (2 juntos aos 4min, 3 aos 8min);
+     teto cheio: fica na fila e entra quando abrir vaga */
+  if(m.elapsed>=m.arenaBossAt){
+    m.arenaBossQueue=(m.arenaBossQueue||0)+arenaBossCount(m.elapsed);
+    m.arenaBossAt+=60;
+  }
+  if(m.arenaBossQueue>0&&aliveZombies().length<cap){
+    const names=[];
+    while(m.arenaBossQueue>0&&aliveZombies().length<cap){
+      const type=ARENA_BOSS_TYPES[m.arenaBossIdx%ARENA_BOSS_TYPES.length];
+      m.arenaBossIdx++;
+      spawnArenaZombie(type);
+      names.push(ARENA_BOSS_NAMES[type]||type);
+      m.arenaBossQueue--;
+    }
+    if(names.length){
+      banner("👑 BOSS NA ARENA!",names.join(" + "),4200);
+      speakAlways(names.join(". ")+".",3);
+      vibrate([80,50,80,50,200]);
+      updateHUD();
+    }
+  }
+  /* spawn comum forte: 8s -> 3s, acumula se nao matar */
+  m.spawnT-=dt;
+  if(m.spawnT<=0){
+    if(aliveZombies().length>=cap){
+      m.spawnT=1; /* espera alguns morrerem */
+    }else{
+      const type=Math.random()<arenaGrandaoChance(m.elapsed)?
+        "grandao":"corredor";
+      spawnArenaZombie(type);
+      m.spawnT=arenaSpawnInterval(m.elapsed);
+      updateHUD();
+    }
+  }
+  /* recursos escassos: medicamento de vez em quando (so se
+     machucado), municao raramente — equipar e na loja antes */
+  m.arenaMedT-=dt;
+  if(m.arenaMedT<=0){
+    m.arenaMedT=rand(75,105);
+    if(G.hp<maxPlayerHp()*0.75&&
+       !G.drops.some(d=>d.type==="life")){
+      const pos=randomMapPos("arena",1.2,8,0);
+      spawnDrop("life",pos.x,pos.z,false,0);
+    }
+  }
+  m.arenaAmmoT-=dt;
+  if(m.arenaAmmoT<=0){
+    m.arenaAmmoT=rand(90,130);
+    const pools=[...new Set((m.loadout||[])
+      .map(k=>ammoPoolOfWeapon(k)).filter(Boolean))]
+      .filter(k=>k!=="shotgun"||hasShotgun());
+    if(pools.length&&!G.drops.some(d=>d.type.indexOf("ammo")===0)){
+      const key=pools[Math.floor(Math.random()*pools.length)];
+      const type="ammo"+key.charAt(0).toUpperCase()+key.slice(1);
+      const pos=randomMapPos("arena",1.2,8,0);
+      spawnDrop(type,pos.x,pos.z,false,0,key);
+    }
+  }
+}
+function updateArenaLight(){
+  if(!isArena())return 1;
+  const lvl=arenaLightLevel(G.map.elapsed,G.time);
+  const grp=indoorGroups.arena;
+  if(grp&&grp.userData.arenaLights)
+    grp.userData.arenaLights.forEach(L=>{L.intensity=2.4*lvl;});
+  if(grp&&grp.userData.arenaLamps)
+    grp.userData.arenaLamps.forEach(lamp=>{
+      lamp.material.color.setHex(lvl>0.03?0xfff6da:0x2c3036);});
+  const bright=new THREE.Color(0xbfd4e6),dark=new THREE.Color(0x07080c);
+  scene.background=bright.clone().lerp(dark,1-lvl);
+  scene.fog.color.copy(new THREE.Color(0xc8d8e4)
+    .lerp(new THREE.Color(0x0b0d12),1-lvl));
+  scene.fog.density=0.008+(1-lvl)*0.014;
+  return lvl;
+}
+
 /* voz sem tutorial repetido (0.45): explicações de como usa/para que
    serve só na primeira fase, primeira vez, e no treino de sons.
    Quem já tinha progresso conta como já viu. */
@@ -6075,7 +6346,9 @@ function showScreen(id){
 function updateMenuRec(){
   $("menuRec").textContent=(best.score>0?
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
-    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>Versão 1.28-perseguidor`;
+    `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>`+
+    (profile.arenaUnlocked?`🏟️ Arena: recorde ${formatArenaTime(profile.arenaBest||0)}<br>`:"")+
+    `Versão 1.29-arena`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -6169,6 +6442,22 @@ function updateHUD(){
     $("hudWave").textContent="🧪 SALA DE TESTE";
     $("hudScore").textContent=(profile.name||skinName(profile.skin))+" vestindo "+clothingName(profile.clothing)+" • sem zumbis, sem tempo";
     $("hudLeft").textContent="✓ "+done+" de "+TEST_COMMANDS.length+" comandos testados";
+  }else if(G.gameMode==="mapa"&&G.map&&G.map.kind==="arena"){
+    const m=G.map,elapsed=Math.floor(m.elapsed||0);
+    const next=arenaNextMilestone(elapsed);
+    $("hudWave").textContent="🏟️ ARENA • "+formatArenaTime(elapsed)+
+      " • 🏆 "+formatArenaTime(Math.max(profile.arenaBest||0,elapsed));
+    $("hudScore").textContent=G.score+" pontos • 🪙 marcos "+
+      (m.arenaMilestoneCoins||0).toLocaleString("pt-BR")+
+      (next?" • próximo marco "+formatArenaTime(next.sec)+" (+"+
+        next.coins.toLocaleString("pt-BR")+")":"");
+    const alive=aliveZombies();
+    const bosses=alive.filter(z=>isMapBossType(z.type)).length;
+    $("hudLeft").textContent="🧟 "+G.kills+" mortos • "+alive.length+
+      " vivos"+(bosses?" • 👑 "+bosses+" boss":"")+
+      " • 💡 luz "+arenaLightLabel(elapsed)+
+      (m.hasKnife?" • 🔪×"+profile.knives:"")+
+      (profile.flashlight?" • 🔦 "+Math.round(profile.flashBattery)+"%":"");
   }else if(G.gameMode==="mapa"&&G.map){
     const t=Math.max(0,Math.ceil(G.map.timeLeft));
     const def=MAP_DEFS[G.map.kind];
@@ -6716,7 +7005,10 @@ function killZombie(z){
   z.state="dead";z.deadT=0;
   const brideFinal=!isMapBossType(z.type)||brideFinalDeath();
   if(!isTestRoom()){G.kills++;if(brideFinal)G.score+=ZTYPES[z.type].score;}
-  if(G.mode==="game"&&!isTestRoom()){
+  if(G.mode==="game"&&!isTestRoom()&&isArena()){
+    /* Arena: sem moeda de saque, sem bau, sem retorno de boss,
+       sem drop comum — so marcos/recorde pagam. */
+  }else if(G.mode==="game"&&!isTestRoom()){
     const coins=isMapBossType(z.type)?(brideFinal?300:0):z.type==="grandao"?45:z.type==="gritador"?30:
       z.type==="cego"?22:z.type==="corredor"?18:z.type==="cachorro"?16:12;
     lootAddCoins(coins); /* moedas da morte vão pro saque */
@@ -7316,6 +7608,27 @@ function repeatPosition(){
     showDirection(rel.arrow+" 🎯 ALVO "+rel.banner,false,3200);
     return;
   }
+  if(isArena()){
+    const m=G.map,zA=mostThreatening();
+    let msg="Arena. Tempo "+formatArenaTime(m.elapsed)+
+      ". Recorde "+formatArenaTime(profile.arenaBest||0)+
+      ". "+aliveZombies().length+" vivos. Luz "+
+      arenaLightLabel(m.elapsed)+".";
+    if(zA)msg+=" "+(aimTargetNow()===zA?
+      (ZSHORT[zA.type]||ZNAMES[zA.type])+".":"Nenhum zumbi na mira.");
+    if(profile.flashlight)msg+=" Lanterna com "+
+      Math.round(profile.flashBattery)+" por cento.";
+    if(profile.flashBattery<55&&(m.batteries||[]).length){
+      const bb=m.batteries.slice().sort((a,b)=>
+        Math.hypot(a.mesh.position.x-playerPos().x,a.mesh.position.z-playerPos().z)-
+        Math.hypot(b.mesh.position.x-playerPos().x,b.mesh.position.z-playerPos().z))[0];
+      msg+=" Bateria mais perto "+
+        relativeDirTo(bb.mesh.position.x,bb.mesh.position.z).say+".";
+    }
+    speakAlways(msg,3);
+    showDirection("🏟️ ARENA "+formatArenaTime(m.elapsed),false,3200);
+    return;
+  }
   const z=mostThreatening();
   if(!z&&G.gameMode==="mapa"){
     const dr=G.drops[0];
@@ -7759,6 +8072,7 @@ function gameOver(){
   AudioSys.forestAmbience(false);AudioSys.waterAmbience(false);AudioSys.trainAmbience(false);AudioSys.blizzardAmbience(false);
   AudioSys.defeatSound();
   vibrate([160,70,220]);
+  if(G.gameMode==="mapa"&&isArena()){arenaSummary();return;}
   if(G.gameMode==="mapa"){
     const mk=G.map||{keysFound:0,keysNeeded:1};
     mapSummary("💀 VOCÊ MORREU — "+mapDisplayName().toUpperCase(),
@@ -7784,6 +8098,9 @@ function gameOver(){
     " Toque em Tentar novamente para começar do começo, ou volte ao menu.",3);
 }
 function toMenu(){
+  /* Arena: sair no meio recebe marcos/recorde ja alcancados */
+  const arenaQuit=(G.mode==="game"||G.mode==="pause")&&isArena()&&
+    !(G.map&&G.map.arenaFinalized)?finalizeArenaRun():null;
   const quitLoot=(G.mode==="game"||G.mode==="pause")&&!isTestRoom()?
     discardLoot():""; /* sair no meio também perde o saque */
   clearZombies();clearPickups();clearDrops();clearMissionKeys();clearKnife();clearGroundWeapon();
@@ -7794,7 +8111,15 @@ function toMenu(){
   camera.position.set(0,1.65,0);
   setAlleys(3);
   showScreen("menu");updateMenuRec();
-  if(quitLoot){toast("💀 Você saiu e perdeu o saque: "+quitLoot,4200);
+  if(arenaQuit&&(arenaQuit.total>0||arenaQuit.isRecord)){
+    toast("🏟️ Arena: "+formatArenaTime(arenaQuit.elapsed)+
+      " • recorde "+formatArenaTime(arenaQuit.best)+
+      (arenaQuit.total>0?" • +"+arenaQuit.total.toLocaleString("pt-BR")+" ouros":""),4600);
+    speakAlways("Arena encerrada. Tempo "+formatArenaTime(arenaQuit.elapsed)+
+      ". Recorde "+formatArenaTime(arenaQuit.best)+"."+
+      (arenaQuit.total>0?" Prêmio: mais "+
+        arenaQuit.total.toLocaleString("pt-BR")+" ouros.":""),3);
+  }else if(quitLoot){toast("💀 Você saiu e perdeu o saque: "+quitLoot,4200);
     speakAlways("Você saiu da partida e perdeu o saque: "+quitLoot+".",3);}
 }
 function pauseGame(){
@@ -7802,7 +8127,9 @@ function pauseGame(){
   G.mode="pause";
   AudioSys.stopZombieSteps();AudioSys.stopPlayerSteps();
   AudioSys.forestAmbience(false);AudioSys.waterAmbience(false);AudioSys.trainAmbience(false);AudioSys.blizzardAmbience(false);
-  $("pauseInfo").textContent=G.gameMode==="mapa"&&G.map?
+  $("pauseInfo").textContent=G.gameMode==="mapa"&&isArena()?
+    `🏟️ Arena • ${formatArenaTime(G.map.elapsed)} • recorde ${formatArenaTime(profile.arenaBest||0)} • ${G.score} pontos • Vida ${Math.ceil(G.hp)}`:
+    G.gameMode==="mapa"&&G.map?
     `${mapDisplayName()} • ${Math.ceil(G.map.timeLeft)}s • ${G.score} pontos • Vida ${Math.ceil(G.hp)} • Saque: ${lootText()||"vazio"}`:
     `Onda ${G.wave} • ${G.score} pontos • Vida ${Math.ceil(G.hp)} • Saque: ${lootText()||"vazio"}`;
   showScreen("pause");
@@ -8183,6 +8510,8 @@ function nearestLandmark(){
 }
 function mapWaveEquivalent(){
   if(!G.map)return 1;
+  if(G.map.kind==="arena")
+    return Math.min(12,1+Math.floor((G.map.elapsed||0)/60));
   return 1+Math.floor((180-G.map.timeLeft)/36); /* 1..6 ao longo dos 3 min */
 }
 const mapGroup=new THREE.Group();mapGroup.visible=false;scene.add(mapGroup);
@@ -8671,6 +9000,16 @@ const MAP_DEFS={
       {id:"esteira",name:"esteiras de bagagem",say:"da esteira de bagagem rodando sozinha",x:-12,z:-4,every:5.6},
       {id:"aviao",name:"pista",say:"do vento na fuselagem do avião abandonado",x:10,z:-24,every:6.8},
       {id:"portao",name:"portões de embarque",say:"da campainha de um portão de embarque",x:13,z:8,every:8.2})},
+  /* 1.29 Arena: fora da cadeia; so apos zerar todos os mapas */
+  arena:{name:"Arena",emoji:"🏟️",keys:0,time:999999,
+    zombies:{comum:0,corredor:60,grandao:40,max:12,spawn:1,label:"🏃🦍👑 só corredor, grandão e boss",warn:"Só inimigo forte: corredor, grandão e boss revezando. A luz falha com o tempo."},
+    bounds:{x:16,z:20},next:null,indoor:true,wallH:5.5,
+    floor:0xb8bec6,wall:0xd8dde2,accent:0xffb02a,sign:"🏟️ ARENA",
+    desc:"Arena fechada, bem clarinha no começo, com arquibancada, portões dos lados, pilares e baterias espalhadas. Sobreviva o máximo que conseguir.",
+    landmarks:indoorLandmarks(
+      {id:"cancela",name:"portão",say:"do portão da arena, no fundo",x:0,z:-18,every:6.2},
+      {id:"gerador",name:"refletores",say:"dos refletores da arena, de um lado",x:-14,z:0,every:7.0},
+      {id:"vento",name:"arquibancada",say:"da arquibancada, do outro lado",x:14,z:8,every:7.6})},
   /* sala de teste do personagem: fora da cadeia de desbloqueio */
   teste:{name:"Sala de teste",emoji:"🧪",keys:0,time:999999,
     bounds:{x:10,z:14},landmarks:[],next:null,
@@ -8679,6 +9018,7 @@ const MAP_DEFS={
 const MAP_ORDER=["casarao","rua","floresta","supermercado","hospital","fabrica","escola","shopping","parque","praca","cemiterio","mina","montanha","igreja","estacionamento","trem","porto","navio","cidade","delegacia","aeroporto"];
 function mapUnlocked(kind){
   if(kind==="casarao"||kind==="teste")return true;
+  if(kind==="arena")return arenaUnlocked();
   return !!mapUnlock[kind];
 }
 /* ---------- dois andares (Igreja) ----------
@@ -9646,6 +9986,42 @@ function buildIndoorMap(kind){
       pl.position.set(pt[0],4.4,pt[1]);grp.add(pl);
       (grp.userData.flicker=grp.userData.flicker||[]).push(
         {light:pl,base:0.7,phase:rand(0,9)});});
+  }else if(kind==="arena"){
+    /* arquibancada atras das paredes, subindo em degraus */
+    for(let i=0;i<4;i++){
+      const h=6.2+i*1.1,c=i%2?0x8a94a2:0x6e7a88;
+      box(0,-B.z-4.2-i*2.1,B.x*2+10,2,h,c,"arquibancada",true);
+      box(0,B.z+4.2+i*2.1,B.x*2+10,2,h,c,"arquibancada",true);
+      box(-B.x-4.2-i*2.1,0,2,B.z*2+10,h,c,"arquibancada",true);
+      box(B.x+4.2+i*2.1,0,2,B.z*2+10,h,c,"arquibancada",true);
+    }
+    /* portoes de onde os fortes entram (visual, nas paredes) */
+    [[0,-B.z-0.9,0],[0,B.z+0.9,0],[-B.x-0.9,0,1],[B.x+0.9,0,1]]
+      .forEach(g=>{
+        const gate=box(g[0],g[1],g[2]?0.5:5.2,g[2]?5.2:0.5,3.6,
+          0x2c3036,"portão",true);
+        gate.material.emissive=new THREE.Color(0xffb02a);
+        gate.material.emissiveIntensity=0.10;
+      });
+    /* pilares de cobertura, poucos e largos */
+    [[-10,-12],[10,-12],[-10,12],[10,12]].forEach(pt=>{
+      cyl(pt[0],2.75,pt[1],0.85,5.5,0x9aa2ac,14);
+      obs.push({x:pt[0],z:pt[1],hw:0.85,hd:0.85,label:"pilar da arena",floor:0});
+    });
+    /* circulo central pintado no chao */
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(4.6,0.09,8,48),
+      new THREE.MeshBasicMaterial({color:0xffb02a}));
+    ring.rotation.x=Math.PI/2;ring.position.y=0.09;grp.add(ring);
+    const disc=new THREE.Mesh(new THREE.CircleGeometry(1.15,32),
+      new THREE.MeshBasicMaterial({color:0xc22e2e}));
+    disc.rotation.x=-Math.PI/2;disc.position.y=0.085;grp.add(disc);
+    /* torres de refletor nos cantos */
+    [[-B.x-2.6,-B.z-2.6],[B.x+2.6,-B.z-2.6],
+     [-B.x-2.6,B.z+2.6],[B.x+2.6,B.z+2.6]].forEach(pt=>{
+      cyl(pt[0],4.5,pt[1],0.16,9,0x4a5058,8);
+      box(pt[0],pt[1],1.9,0.5,0.9,0xfff6da,"refletor",true)
+        .position.y=9.2;
+    });
   }else if(kind==="aeroporto"){
     /* AEROPORTO (0.50): saguao, check-in, esteiras, portões e
        janeloes para a pista com aviao abandonado. Centro livre. */
@@ -10055,18 +10431,26 @@ function buildIndoorMap(kind){
   (kind==="trem"||kind==="navio"?[]:
    (kind==="porto"||kind==="cidade"||kind==="delegacia"||kind==="aeroporto")?
    [[-7,0],[7,0]]:[[-7,-16],[7,-16],[-7,0],[7,0],[-7,16],[7,16]]).forEach(pt=>{
-    const L=new THREE.PointLight(0xfff0d8,def.outdoor?0.75:1.6,20,1.55); /* luz fraca de referência, não ilumina o mapa */
+    const L=new THREE.PointLight(0xfff0d8,kind==="arena"?2.4:def.outdoor?0.75:1.6,20,1.55); /* luz fraca de referência, não ilumina o mapa */
     L.position.set(pt[0],4.3,pt[1]);grp.add(L);
+    if(kind==="arena"){
+      grp.userData.arenaLights=grp.userData.arenaLights||[];
+      grp.userData.arenaLights.push(L);
+    }
     /* 1.22: sem luminaria pendurada na saida da escada da igreja
        (x=-7,z=16 ficava bem na boca de cima, tampando a visao) */
     if(!def.outdoor&&!(kind==="igreja"&&pt[0]<0&&pt[1]===16)){ /* luminária de teto só nos mapas fechados */
       const lamp=new THREE.Mesh(new THREE.BoxGeometry(1.7,0.14,0.5),
         new THREE.MeshBasicMaterial({color:0xfff6da}));
-      lamp.position.set(pt[0],4.45,pt[1]);grp.add(lamp);}
+      lamp.position.set(pt[0],4.45,pt[1]);grp.add(lamp);
+      if(kind==="arena"){
+        grp.userData.arenaLamps=grp.userData.arenaLamps||[];
+        grp.userData.arenaLamps.push(lamp);
+      }}
   });
   return grp;
 }
-["supermercado","hospital","fabrica","escola","shopping","parque","praca","cemiterio","mina","montanha","igreja","estacionamento","trem","porto","navio","cidade","delegacia","aeroporto"].forEach(buildIndoorMap);
+["supermercado","hospital","fabrica","escola","shopping","parque","praca","cemiterio","mina","montanha","igreja","estacionamento","trem","porto","navio","cidade","delegacia","aeroporto","arena"].forEach(buildIndoorMap);
 /* sala de teste: ambiente simples e CLARO, alvo parado à frente */
 const testGroup=new THREE.Group();testGroup.visible=false;scene.add(testGroup);
 (function buildTestRoom(){
@@ -10292,13 +10676,19 @@ function setMapAmbience(kind){
   AudioSys.trainAmbience(kind==="trem");
   AudioSys.blizzardAmbience(kind==="montanha");
   forestNight=kind==="floresta";
-  mapDark=!!kind&&kind!=="teste"&&!(kind==="casarao"&&G.gameMode!=="mapa"); /* TODOS os mapas escuros: precisa de
-     lanterna (inclusive o casarão explorável). Sala de teste é CLARA. */
+  mapDark=!!kind&&kind!=="teste"&&kind!=="arena"&&!(kind==="casarao"&&G.gameMode!=="mapa"); /* TODOS os mapas escuros: precisa de
+     lanterna (inclusive o casarão explorável). Sala de teste é CLARA.
+     Arena comeca CLARA e escurece com o tempo (updateArenaLight). */
   nightScene=!kind||(kind==="casarao"&&G.gameMode!=="mapa");
   const hideCity=kind==="floresta"||kind==="teste"||kind==="casarao"||
     (kind&&MAP_DEFS[kind]&&MAP_DEFS[kind].indoor);
   cityBaseObjects.forEach(e=>{e.o.visible=hideCity?false:e.visible;});
-  if(kind==="teste"){ /* sala clara para enxergar e testar */
+  if(kind==="arena"){ /* bem clarinha no comeco, diferente do resto */
+    scene.background=new THREE.Color(0xbfd4e6);
+    scene.fog.color.setHex(0xc8d8e4);scene.fog.density=0.008;
+    moonLight.color.setHex(0xfff2da);
+    hemi.color.setHex(0xe8f2ff);hemi.groundColor.setHex(0x9aa88e);
+  }else if(kind==="teste"){ /* sala clara para enxergar e testar */
     scene.background=new THREE.Color(0xbfd4e6);
     scene.fog.color.setHex(0xc8d8e4);scene.fog.density=0.008;
     moonLight.color.setHex(0xfff2da);
@@ -10529,6 +10919,7 @@ function spawnDrop(type,x,z,quiet,floor,ammoType){
   return dr;
 }
 function maybeDrop(z){
+  if(isArena())return null; /* Arena: sem drop comum farmavel */
   /* 0.91 (Gael): sorteio único por zumbi morto no mapa. Primeiro as
      faixas de munição por tipo (rifle 20%, pistola 15%,
      metralhadora 15%, Magnum 6%, flecha 1% = 57% algum tipo);
@@ -10596,6 +10987,7 @@ function nearChest(){
     Math.hypot(dr.mesh.position.x-pp.x,dr.mesh.position.z-pp.z)<=3.4)||null;
 }
 function openChest(dr){
+  if(isArena())return false;
   if(!dr||dr.type!=="chest")return false;
   removeDrop(dr);
   const coins=Math.round(rand(120,220));
@@ -11350,6 +11742,11 @@ function spawnBattery(kind,rare){
 }
 function spawnFlashItems(kind){
   const m=G.map;m.flashPickup=null;m.batteries=[];
+  if(kind==="arena"&&profile.flashlight){
+    /* Arena: ja tem lanterna, so baterias espalhadas (4) */
+    for(let i=0;i<4;i++)spawnBattery(kind,false);
+    return;
+  }
   /* lanterna escondida + baterias em TODOS os mapas (escuros) */
   const pos=randomMapPos(kind,1.4,7,0);
   const mesh=buildFlashPickupMesh("lanterna");
@@ -11360,7 +11757,7 @@ function spawnFlashItems(kind){
     floor:pos.floor||0,baseY:pos.y||0};
   /* 2 baterias no começo; outras aparecem espalhadas durante a
      partida como drop raro (updateRareDrops), pra nunca ficar sem */
-  for(let i=0;i<2;i++)spawnBattery(kind,false);
+  for(let i=0;i<(kind==="arena"?4:2);i++)spawnBattery(kind,false);
 }
 function clearFlashItems(){
   const m=G.map;if(!m)return;
@@ -11520,6 +11917,16 @@ function announceRareDrop(label,pos){
 function updateRareDrops(dt){
   const m=G.map;
   if(!m||isTestRoom()||G.mode!=="game")return;
+  if(m.kind==="arena"){
+    /* sem faca rara; bateria rara de vez em quando (teto 4) */
+    m.rareBatteryT-=dt;
+    if(m.rareBatteryT<=0){
+      m.rareBatteryT=rand(50,70);
+      if((m.batteries||[]).length<4&&Math.random()<0.65)
+        spawnBattery(m.kind,true);
+    }
+    return;
+  }
   m.rareKnifeT-=dt;
   if(m.rareKnifeT<=0){
     m.rareKnifeT=rand(45,60);
@@ -11560,6 +11967,11 @@ function startMapGame(kind){
   if(!MAP_DEFS[kind])kind="rua";
   const def=MAP_DEFS[kind];
   if(!mapUnlocked(kind)){
+    if(kind==="arena"){
+      toast("🔒 Sobrevivência na Arena bloqueada — zere todos os mapas do modo mapa.",4200);
+      speakAlways("Sobrevivência na Arena bloqueada. Zere todos os mapas do modo mapa.",3);
+      G.mode="modes";refreshModesUI();showScreen("modes");return;
+    }
     toast("🔒 "+def.name+" bloqueado — complete o mapa "+mapPrevName(kind)+
       " achando todas as chaves e sobrevivendo o tempo todo.",3800);
     G.mode="mapselect";refreshMapSelect();showScreen("mapselect");return;
@@ -11592,7 +12004,12 @@ function startMapGame(kind){
     knifeHintAt:-9,stealthWarnAt:-9,stealthInside:false,groundWeapon:null,callAt:-9,
     flashPickup:null,batteries:[],flashOn:false,
     quickTurn:null,quickTurnAt:-9,turnLatch:false,obstacleWarnAt:-9,obstacleWarnLabel:"",
-    bridePhase:0,brideReturnAt:null}; /* 0.87: noiva volta 3x na Igreja */
+    bridePhase:0,brideReturnAt:null, /* 0.87: noiva volta 3x na Igreja */
+    arenaPrevBest:profile.arenaBest||0,arenaMilestoneCoins:0,
+    arenaMilestonesHit:[],arenaBossAt:60,arenaBossQueue:0,
+    arenaBossIdx:Math.floor(Math.random()*ARENA_BOSS_TYPES.length),
+    arenaMedT:rand(75,105),arenaAmmoT:rand(90,130),
+    arenaLightWarned:{},arenaFinalized:false,arenaResult:null};
   /* 1.10 (Mabolinho: Porto travado, sem conseguir se mexer, e
      reentrando no meio da cidade): nascimento SEMPRE em ponto
      livre conferido (se o ponto padrao estiver bloqueado por
@@ -11610,9 +12027,15 @@ function startMapGame(kind){
     if(best){G.map.x=best.x;G.map.z=best.z;}
   }
   if(kind==="delegacia")setupRescue(); /* antes das chaves: a candidata depende do resgate */
-  spawnMissionKeys(kind);
-  spawnKnife(kind);
-  spawnFlashItems(kind);
+  if(kind==="arena"){
+    G.map.spawnT=3; /* primeiro forte aos 3s */
+    G.map.keysNeeded=0;G.map.keysFound=0;G.map.keys=[];
+    spawnFlashItems(kind); /* baterias espalhadas; lanterna se nao tiver */
+  }else{
+    spawnMissionKeys(kind);
+    spawnKnife(kind);
+    spawnFlashItems(kind);
+  }
   if(mapBossDef(kind))spawnBride(1); /* 0.90/0.98: primeira aparição
        do boss do mapa em lugar sorteado. Ele volta no meio e mais
        para o fim da partida, cada vez em outro lugar; só na terceira
@@ -11636,12 +12059,21 @@ function startMapGame(kind){
   const mins=Math.floor(def.time/60),secs=def.time%60;
   const tempo=mins+" minutos"+(secs?" e "+secs+" segundos":"");
   const next=def.next?MAP_DEFS[def.next].name:null;
-  banner(def.emoji+" "+def.name.toUpperCase(),
+  banner(def.emoji+" "+(kind==="arena"?"SOBREVIVÊNCIA NA ARENA":def.name.toUpperCase()),
+    kind==="arena"?"🏃🦍👑 Só forte • recorde "+formatArenaTime(profile.arenaBest||0):
     kind==="delegacia"?"🆘 Salve o sobrevivente da cela a tempo!":
     "🔑 Ache "+def.keys+(def.keys>1?" chaves":" chave")+" e sobreviva "+tempo,3400);
   /* intro curta (0.45): missão, perigo e lanterna — sem repetir o
      tutorial de comandos em todo mapa */
-  let intro=kind==="delegacia"?
+  let intro=kind==="arena"?
+    "Sobrevivência na Arena. Recorde "+formatArenaTime(profile.arenaBest||0)+
+    ". Só corredor, grandão e boss, cada vez mais rápido, boss a cada minuto. "+
+    "A Arena começa bem clarinha: a luz pisca aos dois minutos, fica fraquinha "+
+    "aos quatro e apaga aos seis. Baterias espalhadas. "+
+    (profile.flashlight?"Lanterna desligada para economizar bateria, "+
+      Math.round(profile.flashBattery)+" por cento.":
+      "Ache a lanterna escondida, pelo som chamando.")+" Sobreviva.":
+    kind==="delegacia"?
     "Mapa "+def.name+". Salve o sobrevivente da cela dentro do "+
     "tempo e sobreviva "+tempo+" para desbloquear: "+next+". ":
     "Mapa "+def.name+". Ache "+def.keys+
@@ -11703,8 +12135,8 @@ function startMapGame(kind){
     "em linha reta, vagão por vagão, até a locomotiva no fim.";
   if(hasKnife)intro+=" Você entrou com faca da mochila.";
   speakAlways(intro,3);
-  if(profile.flashlight&&profile.flashBattery>0)
-    G.map.flashOn=true;
+  if(kind!=="arena"&&profile.flashlight&&profile.flashBattery>0)
+    G.map.flashOn=true; /* Arena clara: nao gasta bateria a toa */
   AudioSys.waveSting(2.4); /* som de onda ao entrar no mapa */
   updateHUD();refreshDirBanner(true);
 }
@@ -12240,7 +12672,7 @@ function brideFinalDeath(){
 function updateMap(dt){
   if(G.mode!=="game"||G.gameMode!=="mapa"||!G.map)return;
   const m=G.map;m.elapsed+=dt;
-  if(!isTestRoom())m.timeLeft-=dt; /* sala de teste: sem tempo */
+  if(!isTestRoom()&&m.kind!=="arena")m.timeLeft-=dt; /* teste/Arena: sem contagem regressiva */
   /* 1.19 (Mabolinho): na sala de teste, o alvo (0,-8) faz som
      de zumbi rosnando, espacializado (HRTF) vindo da direcao
      dele e repetindo de tempos em tempos, para localizar o
@@ -12286,6 +12718,10 @@ function updateMap(dt){
       }else{
         extraHtml="🏆 <b>Parabéns! Você completou todos os mapas!</b>";
         extraSay="Parabéns! Você completou todos os mapas do Dead City!";
+        if(grantArenaUnlock()){
+          extraHtml+="<br>🏟️ <b>Sobrevivência na Arena desbloqueada!</b> No Modo de jogo.";
+          extraSay+=" Sobrevivência na Arena desbloqueada, no Modo de jogo!";
+        }
       }
       if(m.kind==="delegacia"&&m.coopJustUnlocked){
         extraHtml+="<br>👥 <b>Modo Cooperativo desbloqueado!</b> Em breve, no Modo de jogo.";
@@ -12524,7 +12960,7 @@ function updateMap(dt){
      de mais 90s chama o próximo. Só nos mapas com chaves: não
      vale na sala de treino nem nas fases/ondas. Na Delegacia só
      depois do sobrevivente escapar, para não atrapalhar o resgate. */
-  if(!isTestRoom()){
+  if(!isTestRoom()&&m.kind!=="arena"){
     const movedIdle=m.idlePrevX==null||
       Math.hypot(m.x-m.idlePrevX,m.z-m.idlePrevZ)>0.001||
       Math.abs(angDiff(G.yaw,m.idlePrevYaw))>0.001;
@@ -12559,6 +12995,7 @@ function updateMap(dt){
       updateMap._tick=Math.floor(G.time*2);updateHUD();}
     return;
   }
+  if(m.kind==="arena"){updateArena(dt);}else{
   m.spawnT-=dt;
   const zt=(MAP_DEFS[m.kind]&&MAP_DEFS[m.kind].zombies)||{};
   const ztMax=zt.max||6;
@@ -12609,6 +13046,7 @@ function updateMap(dt){
     updateHUD();
     }
   }
+  } /* fim do spawn comum (Arena tem o dela) */
   /* pontos de som */
   currentLandmarks().forEach(lm=>{
     G.landmarkT[lm.id]=(G.landmarkT[lm.id]||rand(0.5,2))-dt;
@@ -15835,7 +16273,14 @@ function menuAction(act){
     const fb=document.querySelector('#stageGrid [data-fase="1"]');
     if(fb&&talkBackOn())setTimeout(()=>fb.focus(),60);
     speakSetting("Modo de ondas. A fase um é o casarão. A fase dois é a rua e os becos.");}
-  else if(act==="back-modes"){G.mode="modes";showScreen("modes");}
+  else if(act==="back-modes"){G.mode="modes";refreshModesUI();showScreen("modes");}
+  else if(act==="arena"){
+    if(arenaUnlocked())startGame("mapa","arena");
+    else{
+      toast("🔒 Sobrevivência na Arena bloqueada — zere todos os mapas do modo mapa.",4200);
+      speakSetting("Sobrevivência na Arena bloqueada. Zere todos os mapas do modo mapa para desbloquear.");
+    }
+  }
   else if(act.indexOf("fase-")===0){
     const n=parseInt(act.slice(5),10)||1;
     if(n>profile.stageUnlocked)
@@ -16131,15 +16576,19 @@ function animate(nowMs){
   });
   const darkAmb=(G.map&&G.map.kind==="montanha")?0.14:0.07;
   const darkMoon=(G.map&&G.map.kind==="montanha")?0.28:0.14;
-  const baseAmb=mapDark?darkAmb:nightScene?0.3:1.05;
-  const baseMoon=mapDark?darkMoon:nightScene?0.55:2.7;
+  const arenaLvl=isArena()?updateArenaLight():null;
+  const baseAmb=arenaLvl!=null?darkAmb+(1.05-darkAmb)*arenaLvl:
+    mapDark?darkAmb:nightScene?0.3:1.05;
+  const baseMoon=arenaLvl!=null?darkMoon+(2.7-darkMoon)*arenaLvl:
+    mapDark?darkMoon:nightScene?0.55:2.7;
   if(lightningT>0){
     lightningT-=dt;
     const f=Math.max(0,lightningT)*1.6*(Math.random()<0.6?1:0.3);
     hemi.intensity=baseAmb+f*0.3;
     moonLight.intensity=baseMoon+f*0.4;
   }else{hemi.intensity=baseAmb;moonLight.intensity=baseMoon;}
-  fill.intensity=mapDark?0.22:nightScene?0.85:2.6; /* luzinha da câmera não substitui a lanterna */
+  fill.intensity=arenaLvl!=null?0.22+(2.6-0.22)*arenaLvl:
+    mapDark?0.22:nightScene?0.85:2.6; /* luzinha da câmera não substitui a lanterna */
   /* lanterna do personagem: foco à frente, enfraquece com bateria baixa */
   if(G.mode==="game"&&G.gameMode==="mapa"&&G.map&&G.map.flashOn&&
      (isTestRoom()||(profile.flashlight&&profile.flashBattery>0))){
@@ -16225,7 +16674,8 @@ window.__DC={
   spawnPickup,clearPickups,collectPickup,menuAction,setSpeechRate,
   profile,saveProfile,carriedWeapons,OUTFITS,PIECES,outfitStats,refreshWeaponStats,
   vestOwned,vestLevel,vestEquipped,vestDefense,shopItemInfo,shopSections,invItems,invAction,renderShopDetail,renderInvDetail,clothingLevel,clothingAttrs,clothingUpgradeCost,clothingAttrText,charAttributes,charAttrsText,OUTFITS,
-  startMapGame,startTestRoom,exitTestRoom,testMark,TEST_COMMANDS,spawnDrop,clearDrops,collectDrop,openChest,nearChest,updateMap,
+  startMapGame,startTestRoom,exitTestRoom,testMark,TEST_COMMANDS,spawnDrop,clearDrops,collectDrop,openChest,nearChest,maybeDrop,updateMap,
+  arenaUnlocked,grantArenaUnlock,formatArenaTime,arenaSpawnInterval,arenaBossCount,arenaAliveCap,arenaGrandaoChance,arenaLightLevel,arenaLightLabel,arenaNextMilestone,arenaRecordBonus,claimArenaMilestones,finalizeArenaRun,arenaSummary,spawnArenaZombie,updateArena,updateArenaLight,ARENA_MILESTONES,ARENA_BOSS_TYPES,isArena,
   mapUnlock,refreshMapSelect,nearestMissionKey,attractByNoise,MAP_DEFS,MAP_ORDER,mapUnlocked,indoorGroups,silencerActive,setFlashlight,wearKnife,
   renderShop,shopAction,openShop,selectShop,openCreate,confirmCreate,needsCreation,DIFFICULTIES,difficulty,difficultyLabel,isAccessibleDifficulty,needsDifficulty,openDifficulty,chooseDifficulty,accessibleCanSpawn,accessibleAliveCounts,shopState(){return{tab:shopTab,sel:Object.assign({},shopSel)};},nearestLandmark,relativeDirTo,playerPos,mapGroup,forestGroup,FOREST_TREES,mapDisplayName,
   spawnIntervalForWave,maxAliveForWave,zombieSpeedMul,waveComposition,houseComposition,setMapAmbience,renderCharacter,toggleCharAttrs,maxPlayerHp,isOwned,updateZombies,
@@ -16248,7 +16698,7 @@ window.__DC={
     vest:Object.assign({},profile.vest),defense:outfitStats().defense,
     upgrades:JSON.parse(JSON.stringify(profile.upgrades)),
     dropUpgrades:Object.assign({},profile.dropUpgrades),
-    map:G.map?{kind:G.map.kind,x:G.map.x,z:G.map.z,timeLeft:G.map.timeLeft,joyX:G.map.joyX,joyY:G.map.joyY,keysFound:G.map.keysFound,keysNeeded:G.map.keysNeeded,keys:(G.map.keys||[]).map(k=>({x:k.mesh.position.x,z:k.mesh.position.z})),loadout:(G.map.loadout||[]).slice(),hasKnife:!!G.map.hasKnife,knife:(()=>{const kd=nearestKnifeDrop();return kd?{x:kd.mesh.position.x,z:kd.mesh.position.z}:null;})(),knifeDrops:(G.map.knifeDrops||[]).length,batteries:(G.map.batteries||[]).length,quickTurn:!!G.map.quickTurn}:null,
+    map:G.map?{kind:G.map.kind,x:G.map.x,z:G.map.z,timeLeft:G.map.timeLeft,elapsed:G.map.elapsed,arenaBest:profile.arenaBest,arenaUnlocked:profile.arenaUnlocked,joyX:G.map.joyX,joyY:G.map.joyY,keysFound:G.map.keysFound,keysNeeded:G.map.keysNeeded,keys:(G.map.keys||[]).map(k=>({x:k.mesh.position.x,z:k.mesh.position.z})),loadout:(G.map.loadout||[]).slice(),hasKnife:!!G.map.hasKnife,knife:(()=>{const kd=nearestKnifeDrop();return kd?{x:kd.mesh.position.x,z:kd.mesh.position.z}:null;})(),knifeDrops:(G.map.knifeDrops||[]).length,batteries:(G.map.batteries||[]).length,quickTurn:!!G.map.quickTurn}:null,
     mapUnlock:Object.assign({},mapUnlock),forestNight:forestNight,
     drops:G.drops.map(dr=>({type:dr.type,x:dr.mesh.position.x,z:dr.mesh.position.z})),
     zombies:G.zombies.map(z=>({type:z.type,alley:z.alley,hp:z.hp,maxHp:z.maxHp,
