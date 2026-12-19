@@ -394,11 +394,23 @@
   .trio-highlight .inv-grid{grid-template-columns:repeat(3,minmax(0,32vh));
     grid-auto-rows:24vh;gap:1.2vh 1.2vw}
   #invGrid{flex:none;overflow:visible;
-    grid-template-columns:repeat(auto-fill,minmax(30vh,1fr));
-    grid-auto-rows:27vh;gap:1.6vh 1.2vw;padding-bottom:.6vh}
-  #inventory .card-item .nm{font-size:2.7vh}
-  #inventory .card-item .tp{font-size:2.1vh}
-  #inventory .card-item .price{font-size:2.5vh;padding:.6vh 0}
+    grid-template-columns:repeat(auto-fill,minmax(34vh,1fr));
+    grid-auto-rows:30vh;gap:2vh 1.6vw;padding-bottom:.6vh}
+  /* 1.40 (Mabolinho, pela foto): cartao limpo — imagem grande,
+     nome embaixo e so um status curtinho. Sem texto espremido
+     em cima do item; detalhe na previa de baixo e no leitor. */
+  #inventory .card-item .art{padding:1.6vh 6% .4vh}
+  #inventory .card-item .meta{padding:.7vh .8vw .5vh}
+  #inventory .card-item .nm{font-size:2.9vh;line-height:1.08}
+  #inventory .card-item .price{font-size:2.6vh;padding:.7vh 0;
+    text-transform:uppercase;letter-spacing:.04em}
+  .feat-row,.daily-grid{gap:2.4vh 1.8vw;
+    grid-template-columns:repeat(auto-fill,minmax(38vh,1fr));
+    grid-auto-rows:38vh}
+  #shop .card-item .art{padding:2vh 7% .4vh}
+  #shop .card-item .meta{padding:.8vh .8vw .5vh}
+  #shop .card-item .nm{font-size:3.2vh;line-height:1.08}
+  #shop .card-item .price{font-size:2.9vh;padding:.9vh 0}
   .shop-detail{max-height:none;overflow:visible;padding:.7vh 1.2vw}
   .detail-info{display:flex;align-items:center;gap:1.2vw}
   .detail-info .dn{flex:0 1 30%;min-width:0;
@@ -6829,7 +6841,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
     `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>`+
     (profile.arenaUnlocked?`🏟️ Arena: recorde ${formatArenaTime(profile.arenaBest||0)}<br>`:"")+
-    `Versão 1.39-mochila`;
+    `Versão 1.40-cartoes`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -7548,9 +7560,10 @@ function killZombie(z){
         "Mais 300 ouros e um saquinho de moedas.",3);
       vibrate([80,50,80,50,200]);
     }
-    if(G.gameMode==="mapa"&&brideFinal)maybeDrop(z);
+    if(G.gameMode==="mapa"&&brideFinal){maybeDrop(z);
+      speakWaveZombieDead();} /* 1.40: no mapa, so no acessivel */
     else{maybeWaveKillDrop(z); /* 1.33: ondas dropam ao matar */
-      speakWaveZombieDead();} /* 1.33: voz confirma "zumbi morto" so nas ondas */
+      speakWaveZombieDead();} /* voz confirma "zumbi morto" */
   }
   const d=zombieDist(z);
   if(z.audio)AudioSys.deathGroan(z.audio.panner,z.type,d);
@@ -8408,12 +8421,26 @@ let lastWaveKillDropAt=-1e9;
    Arena e treino nao falam nada. */
 let lastWaveDeadVoiceAt=-1e9;
 function speakWaveZombieDead(){
-  if(G.mode!=="game"||
-     (G.gameMode!=="fases"&&G.gameMode!=="infinito"))return false;
+  /* 1.40 (bug relatado pelo Mabolinho): nas ondas a voz NAO
+     avisava "zumbi morto". Causa: prioridade 0 no SpeechQ so
+     fala com a voz livre, e nas ondas a voz quase sempre esta
+     ocupada (anuncio de spawn "Perto!" prioridade 3, nome na
+     mira, onda nova) — a confirmacao era descartada sempre, e
+     o respiro ainda contava a partir da fala descartada.
+     Agora prioridade 2: entra na fila atras da fala importante
+     atual e fala em seguida, sem empilhar (sem duplicar se ja
+     esta falando/na fila, respiro de 1,1s entre confirmacoes).
+     Vale nas ondas/fases sempre e no mapa das chaves SO no
+     modo acessivel; no mapa comum continua sem anunciar. */
+  const waves=G.gameMode==="fases"||G.gameMode==="infinito";
+  const mapAccessible=G.gameMode==="mapa"&&isAccessibleDifficulty();
+  if(G.mode!=="game"||(!waves&&!mapAccessible))return false;
   const now=performance.now();
   if(now-lastWaveDeadVoiceAt<1100)return false;
+  if(SpeechQ.current&&SpeechQ.current.text==="zumbi morto")return false;
+  if(SpeechQ.queue.some(q=>q.text==="zumbi morto"))return false;
   lastWaveDeadVoiceAt=now;
-  speakAlways("zumbi morto",0);
+  speakAlways("zumbi morto",2);
   return true;
 }
 function maybeWaveKillDrop(z){
@@ -15423,8 +15450,8 @@ function shopCardHTML(kind,key,feat){
   const rar=(kind==="weapon"||kind==="upgradeWeapon")?WEAPON_RARITY[key]:null;
   return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${feat?" feat-item":""}${it.equipped?" equipped":""}${sel?" selected":""}" data-shop="card:${kind}:${key}" aria-label="${it.name}${rar?", raridade "+RARITY_NAME[rar]:""}, ${it.type}, ${it.priceLabel?it.priceLabel:it.price+" moedas"}${it.equipped?", equipado":""}${ariaExtra}">
     <span class="art">${it.art}</span>
-    <span class="meta"><span class="nm">${it.name}</span>${it.badge?`<br><span class="tp">${it.badge}</span>`:""}</span>
-    <span class="price">${it.priceLabel?it.priceLabel:coinSVG()+it.price.toLocaleString("pt-BR")}</span>
+    <span class="meta"><span class="nm">${it.name}</span></span>
+    <span class="price">${it.priceLabel?it.priceLabel:(it.badge?it.badge+" • ":"")+coinSVG()+it.price.toLocaleString("pt-BR")}</span>
   </button>`;
 }
 function shopSections(){
@@ -16626,37 +16653,46 @@ function invItems(){
   return ex;
 }
 function invStatus(kind,key){
+  /* 1.40 (Mabolinho, pela foto): cartao LIMPO — imagem, nome e
+     so um status curtinho embaixo. Todo o detalhe (tiros
+     restantes, repare por 700, duracao, golpes/dano,
+     quantidades) fica na previa de baixo ao selecionar e no
+     rotulo do leitor de tela (invSay). */
   if(kind==="weapon"){
     const carrying=carriedWeapons().indexOf(key)>=0;
     const sl=(key!=="magnum"&&key!=="balestra")?silencerOf(key):null;
-    return {foot:(carrying?"✓ NO TRIO":"⬆ Nv "+weaponUpgradeLevel(key)+"/5")+
-        (sl?(silencerActive(key)?" • 🤫 silenciador":" • 🤫 "+(sl.type==="comum"&&sl.shots<=0?"quebrado":"guardado")):""),
+    const broken=sl&&sl.type==="comum"&&sl.shots<=0;
+    return {foot:broken?"🤫 quebrado":
+        (carrying?"✓ no trio":"guardada")+(silencerActive(key)?" 🤫":""),
       badge:silencerActive(key)?"🤫 SILENCIADOR":carrying?"NO TRIO":"NA MOCHILA"};
   }
   if(kind==="clothing"){
     const wearing=profile.clothing===key;
-    return {foot:(wearing?"👕 VESTINDO":"👕 SUA ROUPA")+" • Nv "+clothingLevel(key)+"/10",
+    return {foot:wearing?"✓ vestindo":"guardada",
       badge:wearing?"VESTINDO":""};
   }
   if(key==="coleteDefesa"){
-    return {foot:"🛡️ defesa "+vestDefense()+"% • Nv "+vestLevel()+"/"+VEST_MAX_UPGRADES+
-        (vestEquipped()?" • equipado":" • guardado"),
+    return {foot:vestEquipped()?"✓ equipado":"guardado",
       badge:vestEquipped()?"EQUIPADO":""};
   }
   if(kind==="silencer"){
     const sl=silencerOf(key);
-    return {foot:silencerLabel(key),badge:sl&&sl.equipped?"EQUIPADO":""};
+    return {foot:!sl?"sem silenciador":
+        sl.type==="comum"&&sl.shots<=0?"quebrado":
+        sl.equipped?"✓ equipado":
+        sl.type==="premium"?"premium":"guardado",
+      badge:sl&&sl.equipped?"EQUIPADO":""};
   }
-  if(key==="facaLoja")return {foot:"×"+profile.knives+"/"+knifeCapacity()+" facas",badge:"×"+profile.knives};
-  if(key==="upgradeMochila")return {foot:"facas "+bagUsed()+"/"+bagCapacity(),
+  if(key==="facaLoja")return {foot:"×"+profile.knives,badge:"×"+profile.knives};
+  if(key==="upgradeMochila")return {foot:"Nv "+profile.bagUpgrades+"/"+BAG_MAX_UPGRADES,
     badge:"Nv "+profile.bagUpgrades+"/"+BAG_MAX_UPGRADES};
-  if(key==="balasShotgun")return {foot:"🔫 "+profile.shotgunShells+" balas",
+  if(key==="balasShotgun")return {foot:"×"+profile.shotgunShells,
     badge:"×"+profile.shotgunShells};
-  if(key==="dardosBalestra")return {foot:"🏹 "+profile.darts+" dardos",
+  if(key==="dardosBalestra")return {foot:"×"+profile.darts,
     badge:"×"+profile.darts};
-  if(key==="aprimorarLanterna")return {foot:"🔋 dura uns "+Math.round(flashDuration())+"s",
+  if(key==="aprimorarLanterna")return {foot:"Nv "+flashUpgradeLevel()+"/5",
     badge:"Nv "+flashUpgradeLevel()+"/5"};
-  if(key==="aprimorarFaca")return {foot:"🔪 "+knifeMaxWear()+" golpes • dano "+knifeDamageText(knifeUpgradeLevel()),
+  if(key==="aprimorarFaca")return {foot:"Nv "+knifeUpgradeLevel()+"/5",
     badge:"Nv "+knifeUpgradeLevel()+"/5"};
   return {foot:"bateria "+Math.round(profile.flashBattery)+"%",badge:"SUA"};
 }
@@ -16746,7 +16782,7 @@ function invCardHTML(kind,key){
   const eq=st.badge==="🤫 SILENCIADOR"||st.badge==="NO TRIO"||st.badge==="EQUIPADO"||st.badge==="VESTINDO";
   return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${eq?" equipped":""}${sel?" selected":""}" data-inv="card:${kind}:${key}" aria-label="${invSay(kind,key)} Toque para ver a prévia embaixo; toque de novo no mesmo item para abrir o pop-up de opções.">
     <span class="art">${it.art}</span>
-    <span class="meta"><span class="nm">${it.name}</span>${st.badge?`<br><span class="tp">${st.badge}</span>`:""}</span>
+    <span class="meta"><span class="nm">${it.name}</span></span>
     <span class="price">${st.foot}</span>
   </button>`;
 }
