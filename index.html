@@ -6841,7 +6841,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
     `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>`+
     (profile.arenaUnlocked?`🏟️ Arena: recorde ${formatArenaTime(profile.arenaBest||0)}<br>`:"")+
-    `Versão 1.40-cartoes`;
+    `Versão 1.41-troca-rapida`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -17881,7 +17881,7 @@ function joyMove(clientX,clientY){
     }
     if(!joyState.armed)return;
   }
-  const TH=joyActivatePx();
+  const TH=isAccessibleDifficulty()?34:joyActivatePx(); /* 1.41 (Mabolinho): nas ondas acessivel, arrastar pro lado muda de beco/posicao mais rapido — puxao mais curto; fora dela continua igual */
   /* 1.17 CRUZ nas ondas/treino acessivel: puxao tem que ser bem
      de lado (dentro de ~35 graus da horizontal); inclinado pra
      cima/baixo nao vira de beco sem querer */
@@ -17971,7 +17971,7 @@ document.addEventListener("pointerdown",e=>{
       p.shotTimer=0;
       if(p.gestured||p.moved>FIRE_CANCEL_PX)return; /* virou deslize */
       p.shotDone=true;shoot(true);
-    },FIRE_GRACE_MS);
+    },isAccessibleDifficulty()?70:FIRE_GRACE_MS); /* 1.41 (Mabolinho): no modo acessibilidade o tiro no toque estava demorando — janela bem menor, dispara quase na hora; deslize continua cancelando o tiro */
   }
 },{passive:true});
 document.addEventListener("pointermove",e=>{
@@ -17987,7 +17987,7 @@ document.addEventListener("pointermove",e=>{
   if(p.shotTimer&&p.moved>FIRE_CANCEL_PX){
     clearTimeout(p.shotTimer);p.shotTimer=0; /* virou deslize: sem tiro */
   }
-  if(Math.abs(dx)>SWIPE_X_PX&&Math.abs(dx)>Math.abs(dy)*1.1){
+  if(Math.abs(dx)>(isAccessibleDifficulty()?30:SWIPE_X_PX)&&Math.abs(dx)>Math.abs(dy)*1.1){ /* 1.41 (Mabolinho): no modo acessibilidade trocar de arma estava duro — deslize mais curto e rapido (30px); fora dele continua 52px */
     /* deslizar direita = pistola (menor alcance); esquerda = rifle (maior) */
     if(p.shotTimer){clearTimeout(p.shotTimer);p.shotTimer=0;}
     if(G.mode==="game")cycleWeapon(dx>0?1:-1);
