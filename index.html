@@ -321,24 +321,24 @@
   .card-item.tapped{outline:5px solid #ffd21f;outline-offset:-5px;filter:brightness(1.35)}
   .card-item.focused{border-color:#fff;z-index:3;
     box-shadow:0 0 0 3px #fff,0 0 24px rgba(255,255,255,.75)}
-  .shop-detail{flex:none;min-height:15vh;max-height:42vh;overflow-y:auto;margin:0 1.6vw 1.6vh;
+  .shop-detail{flex:none;min-height:0;max-height:36vh;overflow-y:auto;margin:0 1.6vw 1.6vh;
     background:linear-gradient(180deg,rgba(17,30,58,.97),rgba(7,13,28,.98));
     border:2px solid rgba(120,180,255,.45);
-    display:flex;align-items:center;gap:1.4vw;padding:1.2vh 1.5vw}
+    display:flex;align-items:center;gap:1vw;padding:.8vh 1.2vw}
   .detail-info{flex:1;min-width:0}
-  .detail-info .dn{font-size:clamp(22px,4vh,42px);font-weight:900;text-transform:uppercase;
+  .detail-info .dn{font-size:clamp(18px,3vh,32px);font-weight:900;text-transform:uppercase;
     letter-spacing:.03em;line-height:1.05}
-  .detail-info .dd{font-size:2.7vh;color:#c4d5ee;line-height:1.28;margin-top:.4vh}
+  .detail-info .dd{font-size:2.1vh;color:#c4d5ee;line-height:1.18;margin-top:.3vh}
   /* 1.14 (pedido do Mabolinho): embaixo SÓ o importante, em letra
      grande e legível — potência, balas e nível, em caixinhas.
      O texto completo continua só para o leitor de tela (.sr-only). */
-  .detail-stats{display:flex;gap:1.2vw;flex-wrap:wrap;margin-top:1vh}
+  .detail-stats{display:flex;gap:.8vw;flex-wrap:wrap;margin-top:.6vh}
   .detail-stat{flex:1 1 0;min-width:22vw;background:rgba(255,255,255,.07);
     border:2px solid rgba(120,180,255,.35);border-radius:1.2vh;
-    padding:.8vh 1.2vw;text-align:center}
-  .detail-stat .ds-label{display:block;font-size:clamp(13px,2vh,20px);
+    padding:.5vh .8vw;text-align:center}
+  .detail-stat .ds-label{display:block;font-size:clamp(11px,1.6vh,16px);
     font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9fc2ee}
-  .detail-stat .ds-value{display:block;font-size:clamp(26px,4.6vh,48px);
+  .detail-stat .ds-value{display:block;font-size:clamp(20px,3.4vh,36px);
     font-weight:900;line-height:1.1;color:#fff}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
     overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -346,7 +346,7 @@
     align-content:center;max-width:63%}
   .act-btn{appearance:none;border:none;cursor:pointer;font-family:inherit;
     background:linear-gradient(180deg,#ffd21f,#f5a623);color:#241a00;
-    font-weight:900;font-size:2.9vh;padding:1.6vh 1.8vw;border-radius:.9vh;
+    font-weight:900;font-size:2.3vh;padding:1.1vh 1.4vw;border-radius:.9vh;
     box-shadow:0 4px 12px rgba(0,0,0,.45)}
   .act-btn.up{background:linear-gradient(180deg,#1d7fd1,#0b4d91);color:#eaf6ff;
     font-size:2.15vh;padding:1.1vh 1vw}
@@ -370,6 +370,12 @@
     text-align:center;font-size:3vh;font-weight:800;color:#c4d5ee;
     border:2px dashed rgba(120,180,255,.4);border-radius:1.4vh;padding:3vh 4vw}
   .inv-head-hint{font-size:2.4vh;color:#c4d5ee;font-weight:700}
+  /* 1.36: trio em uso destacado em cima da Mochila */
+  .trio-highlight{margin:4px 0 10px;padding:1.2vh 1.6vw 1.6vh;
+    border:3px solid #ffe600;border-radius:1.6vh;
+    background:rgba(255,230,0,.10);box-shadow:0 0 18px rgba(255,230,0,.35)}
+  .trio-highlight .sec-head h3{color:#ffe600}
+  .trio-highlight .inv-grid{flex:none;overflow:visible}
   @media (orientation:portrait){
     .inv-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:32vh}
     .inv-empty{font-size:2.2vh}
@@ -386,10 +392,10 @@
     .card-item .price{font-size:2.6vh}
     .shop-detail{height:auto;flex-wrap:wrap}
     .detail-info{flex-basis:100%}
-    .detail-info .dn{font-size:clamp(21px,3.2vh,34px)}.detail-info .dd{font-size:2vh}
+    .detail-info .dn{font-size:clamp(17px,2.6vh,28px)}.detail-info .dd{font-size:1.7vh}
     .detail-stat{min-width:26vw;padding:.7vh 1vw}
     .detail-stat .ds-label{font-size:clamp(12px,1.7vh,17px)}
-    .detail-stat .ds-value{font-size:clamp(24px,3.8vh,40px)}
+    .detail-stat .ds-value{font-size:clamp(18px,3vh,32px)}
     .detail-actions{max-width:100%;justify-content:flex-start}
     .act-btn{font-size:2.1vh}.act-btn.up{font-size:1.9vh}
   }
@@ -1100,7 +1106,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 "use strict";
-/* ================= Dead City — 1.35-loja ================= */
+/* ================= Dead City — 1.36-mochila ================= */
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a,b)=>a+Math.random()*(b-a);
@@ -6591,7 +6597,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
     `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>`+
     (profile.arenaUnlocked?`🏟️ Arena: recorde ${formatArenaTime(profile.arenaBest||0)}<br>`:"")+
-    `Versão 1.35-loja`;
+    `Versão 1.36-mochila`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -16493,19 +16499,19 @@ function renderInventory(){
     " • 🪙 "+profile.coins.toLocaleString("pt-BR");
   /* 1.35: trio em uso dentro da Mochila, no topo da aba Armas */
   $("invTrio").innerHTML=invTab==="armas"?
-    `<div role="group" aria-label="Armas em uso, o trio: ${trioWeapons().map(k=>WEAPONS[k].name).join(", ")}. Para trocar, selecione outra arma da Mochila abaixo e toque de novo para substituir a do mesmo alcance." style="margin:4px 0 8px"><div class="sec-head"><h3>EM USO — TRIO</h3><span class="inv-head-hint">selecione uma arma abaixo para substituir</span></div><div class="inv-grid">${trioWeapons().map(k=>invCardHTML("weapon",k)).join("")}</div></div>`:"";
+    `<div class="trio-highlight" role="group" aria-label="Armas em uso, o trio destacado em cima: ${trioWeapons().map(k=>WEAPONS[k].name).join(", ")}. Embaixo estão todas as armas compradas da sua Mochila. Para trocar, toque numa arma de baixo para ver os atributos e toque de novo para equipar: ela substitui a arma fixada em cima do mesmo alcance."><div class="sec-head"><h3>⭐ EM USO — TRIO</h3><span class="inv-head-hint">fixadas em cima • equipe embaixo para trocar</span></div><div class="inv-grid">${trioWeapons().map(k=>invCardHTML("weapon",k)).join("")}</div></div>`:"";
   const items=invItems();
   if(!items.some(it=>it[0]===invSel.kind&&it[1]===invSel.key)&&items.length)
     invSel={kind:items[0][0],key:items[0][1]};
-  /* 1.35: secoes claras sem aba separada — trio em uso no topo e
-     armas guardadas abaixo, para substituir. Um toque ve os
-     atributos embaixo; segundo toque abre o pop-up (equipar e
-     ir direto a loja aprimorar ficam dentro do pop-up). */
-  const gridItems=invTab==="armas"?items.filter(it=>trioWeapons().indexOf(it[1])<0):items;
+  /* 1.36: em cima o trio em uso destacado; embaixo TODAS as
+     armas compradas da Mochila. Um toque ve os atributos;
+     segundo toque abre o pop-up e equipar ali troca a arma
+     fixada em cima (mesmo alcance). */
+  const gridItems=items; /* 1.36: embaixo, TODAS as armas compradas */
   $("invStored").innerHTML=invTab==="armas"?
-    `<div class="sec-head"><h3>GUARDADAS — PARA SUBSTITUIR</h3><span class="inv-head-hint">um toque vê os atributos • toque de novo abre as opções</span></div>`:"";
+    `<div class="sec-head"><h3>TODAS AS ARMAS COMPRADAS</h3><span class="inv-head-hint">um toque vê os atributos • toque de novo equipa e troca a fixada em cima</span></div>`:"";
   $("invGrid").innerHTML=gridItems.length?gridItems.map(it=>invCardHTML(it[0],it[1])).join("")
-    :invTab==="armas"?`<div class="inv-empty">Nenhuma arma guardada para substituir.<br>Compre outra arma na 🛒 Loja e ela aparece aqui.</div>`
+    :invTab==="armas"?`<div class="inv-empty">Nenhuma arma comprada ainda.<br>Compre na 🛒 Loja e ela aparece aqui, embaixo do trio.</div>`
     :`<div class="inv-empty">Nada aqui ainda.<br>Compre na 🛒 Loja e o item aparece na sua Mochila.</div>`;
   document.querySelectorAll("#invTabs [data-inv], #invGrid [data-inv]").forEach(bindInvBtn);
   if(items.length){renderInvDetail();return;}
