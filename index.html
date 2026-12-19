@@ -1098,7 +1098,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 "use strict";
-/* ================= Dead City — 1.33-ondas ================= */
+/* ================= Dead City — 1.34-aeroporto ================= */
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a,b)=>a+Math.random()*(b-a);
@@ -2264,6 +2264,25 @@ const AudioSys={
   chestCall(dest,dist){
     if(!dest)return;
     this.coinBag(dest,clamp(1.2-(dist||20)*0.03,0.5,1.1));
+  },
+  /* 1.34 (Mabolinho): helicoptero chamando no Aeroporto — rotor
+     abafado espacializado nele, para achar o caminho da entrega
+     pelo ouvido. Carregando componente chama mais seguido/alto. */
+  heliCall(dest,dist,carrying){
+    if(!this.ctx||!dest)return;
+    const ctx=this.ctx,t=ctx.currentTime;
+    const vol=clamp((carrying?0.55:0.3)-(dist||20)*0.008,0.12,0.55);
+    for(let i=0;i<5;i++){
+      const o=ctx.createOscillator(),g=ctx.createGain(),
+        f=ctx.createBiquadFilter();
+      o.type="triangle";
+      o.frequency.setValueAtTime(96,t+i*0.16);
+      o.frequency.exponentialRampToValueAtTime(58,t+i*0.16+0.13);
+      f.type="lowpass";f.frequency.value=420;
+      this.env(g,t+i*0.16,0.015,vol,0.14);
+      o.connect(f);f.connect(g);g.connect(dest);
+      o.start(t+i*0.16);o.stop(t+i*0.16+0.17);
+    }
   },
   noiseSrc(loop){const s=this.ctx.createBufferSource();s.buffer=this.noiseBuf;s.loop=!!loop;
     s.playbackRate.value=rand(0.85,1.15);return s;},
@@ -6525,7 +6544,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
     `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>`+
     (profile.arenaUnlocked?`🏟️ Arena: recorde ${formatArenaTime(profile.arenaBest||0)}<br>`:"")+
-    `Versão 1.33-ondas`;
+    `Versão 1.34-aeroporto`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -6648,9 +6667,15 @@ function updateHUD(){
       " no mapa":"")+
       (G.map.kind==="aeroporto"?" • 🧩 ":" • 🔑 ")+
       (G.map.keysFound||0)+"/"+(G.map.keysNeeded||0)+
+      (G.map.kind==="aeroporto"&&G.map.carryingComp?
+        " • 🎒 levando "+G.map.carryingComp.emoji:"")+
     (G.map.kind==="aeroporto"&&G.map.rescue?
       " • 🆘 sobrevivente "+Math.max(0,Math.ceil(G.map.rescue.hp))+"%"+
-      " • 🔫 "+(G.map.rescue.pistolAmmo||0)+" balas dele":"")+
+      (G.map.rescue.state==="pronto"?" • 🚁 PRONTO — corra!":
+       G.map.rescue.state==="reparando"?" • 🔧 reparando":
+       " • 🔫 "+(G.map.rescue.pistolAmmo||0)+" balas dele")+
+      ((G.map.rescue.pistolAmmo||0)<=0&&G.map.rescue.knife?
+        " • 🔪"+G.map.rescue.knifeWear:""):"")+
     (G.map.kind==="delegacia"&&G.map.rescue?
       " • 🆘 sobrevivente "+Math.max(0,Math.ceil(G.map.rescue.hp))+"%"+
         (G.map.rescue.state==="seguindo"?" • proteja!"+
@@ -6982,7 +7007,8 @@ function updateZombies(dt){
        o jogador perde junto). Os outros continuam no jogador. */
     const rescue=(G.map&&(G.map.kind==="delegacia"||
       G.map.kind==="aeroporto"))?G.map.rescue:null;
-    const escort=rescue&&rescue.state==="seguindo"?rescue:null;
+    const escort=rescue&&(rescue.state==="seguindo"||
+      rescue.state==="reparando")?rescue:null;
     const huntSurv=!!(escort&&z.huntSurvivor);
     const targetPos=huntSurv?{x:escort.x,z:escort.z}:pp;
     const targetDist=huntSurv?Math.hypot(p.x-escort.x,p.z-escort.z):dist;
@@ -7924,16 +7950,32 @@ function repeatPosition(){
     const ky=nearestMissionKey();
     if(G.map.kind==="igreja")msg+=" Você está "+(G.map.floor?"no segundo andar":"no térreo")+".";
     if(G.map.kind==="aeroporto"){
-      if(ky&&ky.comp)msg+=" "+ky.comp.name+" "+
+      if(G.map.carryingComp)msg+=" Levando "+G.map.carryingComp.name+
+        " ao helicóptero "+relativeDirTo(G.map.heli.x,G.map.heli.z).say+
+        ", "+distanceWord(Math.hypot(G.map.heli.x-playerPos().x,
+          G.map.heli.z-playerPos().z))+".";
+      else if(ky&&ky.comp)msg+=" "+ky.comp.name+" "+
         relativeDirTo(ky.mesh.position.x,ky.mesh.position.z).say+
         ", "+distanceWord(Math.hypot(ky.mesh.position.x-playerPos().x,
           ky.mesh.position.z-playerPos().z))+".";
       if(G.map.keysFound>=G.map.keysNeeded)
         msg+=" Componentes completos.";
-      else msg+=" Falta: "+componentRemainingNames()+".";
-      if(G.map.rescue)msg+=" Sobrevivente com "+
+      else if(componentRemainingNames())
+        msg+=" Falta: "+componentRemainingNames()+".";
+      if(G.map.rescue&&G.map.rescue.state==="pronto")
+        msg+=" Helicóptero pronto "+
+          relativeDirTo(G.map.heli.x,G.map.heli.z).say+", "+
+          Math.max(0,Math.ceil(G.map.timeLeft))+" segundos.";
+      else if(G.map.rescue&&G.map.rescue.state==="reparando")
+        msg+=" Sobrevivente reparando o helicóptero "+
+          relativeDirTo(G.map.heli.x,G.map.heli.z).say+", com "+
+          Math.max(0,Math.ceil(G.map.rescue.hp))+" por cento.";
+      else if(G.map.rescue)msg+=" Sobrevivente com "+
         Math.max(0,Math.ceil(G.map.rescue.hp))+" por cento, "+
-        (G.map.rescue.pistolAmmo||0)+" balas.";
+        (G.map.rescue.pistolAmmo||0)+" balas."+
+        ((G.map.rescue.pistolAmmo||0)<=0&&G.map.rescue.knife?
+          " Sem bala, ele está de faca, "+G.map.rescue.knifeWear+
+          " golpes.":"");
       const faltaBoss=AIRPORT_BOSSES.filter(b=>
         !(G.map.bossState&&G.map.bossState[b.type]&&
           G.map.bossState[b.type].defeated)).map(b=>b.name);
@@ -8404,7 +8446,7 @@ function gameOver(){
         "Você morreu no Aeroporto.",
         "🧩 Componentes: "+mk.keysFound+" de "+mk.keysNeeded+
         " — não escapou.",
-        "Você achou "+mk.keysFound+" de "+mk.keysNeeded+
+        "Você entregou "+mk.keysFound+" de "+mk.keysNeeded+
         " componentes. Não escapou de helicóptero.",true);
       return;
     }
@@ -9359,10 +9401,10 @@ const MAP_DEFS={
       {id:"sireneQuebrada",name:"pátio",say:"da sirene quebrada da viatura, falhando",x:8,z:-20,every:7.4},
       {id:"telefone",name:"escritórios",say:"de um telefone tocando sozinho",x:9,z:6,every:8.8})},
   aeroporto:{name:"Aeroporto",emoji:"✈️",keys:10,time:480, /* 1.32 (Mabolinho): 10 componentes do helicoptero (mapa com boss = 10) e 8 minutos, porque sao DOIS boss */
-    zombies:{comum:0,corredor:26,grandao:36,cego:15,gritador:11,cachorro:12,max:6,spawn:1.3,label:"🦍🏃🦯📢🐕 grandões, corredores, cegos, gritadores e cachorros",warn:"O mapa mais difícil de todos: muitos grandões, corredores, zumbis cegos, gritadores e cachorros zumbis no terminal, e dois boss, o Capitão e a Co-piloto zumbi. O sobrevivente vai com você, com uma pistola: munição de pistola comum no chão vai direto para ele. Ache os dez componentes do helicóptero e sobreviva até o fim com ele vivo para escapar."},
+    zombies:{comum:0,corredor:26,grandao:36,cego:15,gritador:11,cachorro:12,max:6,spawn:1.3,label:"🦍🏃🦯📢🐕 grandões, corredores, cegos, gritadores e cachorros",warn:"O mapa mais difícil de todos: muitos grandões, corredores, zumbis cegos, gritadores e cachorros zumbis no terminal, e dois boss, o Capitão e a Co-piloto zumbi. O sobrevivente vai com você, com uma pistola: munição de pistola comum no chão vai direto para ele; se ficar sem bala, ele pega faca do chão para se defender, igual na Delegacia. Ache os dez componentes, leve um de cada vez até o helicóptero no fundo da pista e sobreviva até o fim com ele vivo para escapar."},
     bounds:{x:20,z:30},next:null,indoor:true,wallH:8,
     floor:0x2e3238,wall:0x1d222b,accent:0xffd21f,sign:"✈️ AEROPORTO",
-    desc:"O último mapa: o terminal do aeroporto no escuro, com saguão enorme, balcões de check-in, esteiras de bagagem com malas, portões de embarque com placas, janelões para a pista e um avião abandonado lá fora. Missão de fuga: ache os dez componentes do helicóptero, um de cada vez, proteja o sobrevivente, que atira de pistola, e sobreviva os oito minutos com ele vivo. Dois boss esperam: o Capitão e a Co-piloto zumbi.",
+    desc:"O último mapa: o terminal do aeroporto no escuro, com saguão enorme, balcões de check-in, esteiras de bagagem com malas, portões de embarque com placas, janelões para a pista e um avião abandonado lá fora. Missão de fuga: ache os dez componentes do helicóptero, um de cada vez, entregue cada um no helicóptero no fundo da pista, proteja o sobrevivente, que atira de pistola; com tudo entregue ele repara o helicóptero e você defende ele até o fim dos oito minutos. Dois boss esperam: o Capitão e a Co-piloto zumbi.",
     landmarks:indoorLandmarks(
       {id:"anuncio",name:"saguão",say:"do aviso sonoro do aeroporto, ecoando vazio",x:0,z:14,every:7.2},
       {id:"esteira",name:"esteiras de bagagem",say:"da esteira de bagagem rodando sozinha",x:-12,z:-4,every:5.6},
@@ -10525,6 +10567,44 @@ function buildIndoorMap(kind){
       win.position.set(-11+i*2.3,3.8,-37.95);grp.add(win);}
     const as2=signSprite("✈️ PISTA • AVIÃO ABANDONADO","#ffd21f");
     as2.position.set(0,6.2,-28.4);as2.scale.set(7,1.55,1);grp.add(as2);
+    /* 1.34 (Mabolinho): HELICOPTERO no fundo da pista, bem
+       visivel — e nele que cada componente e entregue; so
+       depois de entregar o componente conta para a missao. */
+    const heli=new THREE.Group();heli.position.set(0,0,-23);grp.add(heli);
+    const heliBody=new THREE.Mesh(new THREE.SphereGeometry(1.55,20,14),
+      mat(0x2e6db0));heliBody.scale.set(1.15,0.92,1.7);
+    heliBody.position.y=1.75;heli.add(heliBody);
+    const heliGlass=new THREE.Mesh(new THREE.SphereGeometry(1.05,18,12),
+      new THREE.MeshBasicMaterial({color:0x9fd4ff,transparent:true,opacity:0.75}));
+    heliGlass.scale.set(1.05,0.8,1);heliGlass.position.set(0,2.05,1.35);
+    heli.add(heliGlass);
+    const heliTail=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.42,4.6,10),
+      mat(0x2e6db0));heliTail.rotation.x=Math.PI/2;
+    heliTail.position.set(0,2.05,-4.2);heli.add(heliTail);
+    const heliFin=new THREE.Mesh(new THREE.BoxGeometry(0.14,1.5,0.9),
+      mat(0xffd21f));heliFin.position.set(0,2.7,-6.3);heli.add(heliFin);
+    const heliRotor=new THREE.Group();heliRotor.position.y=3.35;heli.add(heliRotor);
+    [0,Math.PI/2].forEach(a=>{
+      const blade=new THREE.Mesh(new THREE.BoxGeometry(8.6,0.07,0.42),
+        mat(0x22262c));blade.rotation.y=a;heliRotor.add(blade);});
+    const heliMast=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,0.7,8),
+      mat(0x39424e));heliMast.position.y=3.05;heli.add(heliMast);
+    [-1.05,1.05].forEach(x=>{
+      const skid=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,4.4,8),
+        mat(0x39424e));skid.rotation.x=Math.PI/2;
+      skid.position.set(x,0.28,0);heli.add(skid);
+      [-1.2,1.2].forEach(z=>{
+        const leg=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,1.1,8),
+          mat(0x39424e));leg.position.set(x,0.8,z);heli.add(leg);});});
+    const heliSign=signSprite("🚁 HELICÓPTERO","#ffd21f");
+    heliSign.position.set(0,5.1,0);heliSign.scale.set(6.8,1.5,1);
+    heli.add(heliSign);
+    const heliGlow=new THREE.Sprite(new THREE.SpriteMaterial({
+      map:lampGlowTex,color:0xffd21f,transparent:true,opacity:0.55,
+      depthWrite:false,blending:THREE.AdditiveBlending}));
+    heliGlow.scale.set(9,5,1);heliGlow.position.y=2.2;heli.add(heliGlow);
+    grp.userData.heliRotor=heliRotor;
+    obs.push({x:0,z:-23,hw:2.2,hd:3.0,label:"helicóptero"});
     /* 1.32 (Mabolinho): o sobrevivente continua com voce no
        Aeroporto, de pistola na mao (escolta igual a Delegacia) */
     const smA=buildSurvivorModel({sign:"🔫 SOBREVIVENTE",pistol:true});
@@ -11582,7 +11662,7 @@ function refreshMapSelect(){
         (next?"<br>desbloqueia: "+next:"<br>último mapa")+"</span></span>";
       b.setAttribute("aria-label",def.name+" desbloqueado. "+
         (kind==="aeroporto"?
-          "Missão: ache os dez componentes do helicóptero, proteja o sobrevivente e sobreviva "+tempo+" com ele vivo para escapar. Dois boss: o Capitão e a Co-piloto zumbi. ":
+          "Missão: ache os dez componentes do helicóptero, entregue cada um no helicóptero, proteja o sobrevivente e sobreviva "+tempo+" com ele vivo para escapar. Dois boss: o Capitão e a Co-piloto zumbi. ":
          kind==="delegacia"?
           "Missão: ache a chave certa da cela, solte o sobrevivente e proteja ele até o fim. ":
           "Missão: encontre "+def.keys+
@@ -11735,7 +11815,8 @@ function buildComponentMesh(comp){
 function componentRemainingNames(){
   const m=G.map;
   if(!m||!m.components)return "";
-  const left=m.components.slice(m.keysFound||0).map(c=>c.name.toLowerCase());
+  const left=m.components.slice((m.keysFound||0)+(m.carryingComp?1:0))
+    .map(c=>c.name.toLowerCase());
   const count={};left.forEach(n=>count[n]=(count[n]||0)+1);
   return Object.keys(count).map(n=>
     count[n]>1?count[n]+" de "+n:n).join(", ");
@@ -11752,13 +11833,18 @@ function spawnMissionKeys(kind){
       const tmp=m.components[i];m.components[i]=m.components[j];
       m.components[j]=tmp;}
     m.keysNeeded=m.components.length;
-  }else m.components=null;
+    /* 1.34: pegou nao basta — carrega e ENTREGA no helicoptero;
+       so entregue conta (keysFound = entregues) */
+    m.carryingComp=null;m.heli={x:0,z:-23};
+    m.heliCallT=2;m.heliAudio=null;
+  }else{m.components=null;m.carryingComp=null;m.heli=null;}
   m.keySpawnT=null;m.lastKeyPos=null;m.idleT=0;
   spawnNextMissionKey(kind);
 }
 function spawnNextMissionKey(kind){
   const m=G.map;
   if(!m||m.keys.length||m.keysFound>=m.keysNeeded)return false;
+  if(kind==="aeroporto"&&m.carryingComp)return false; /* entrega antes */
   /* 1.28 Delegacia: chave candidata so nasce com o sobrevivente
      preso e sem chave na mao — pegou uma, tem que ir testar na
      cela antes de aparecer outra. */
@@ -11791,7 +11877,8 @@ function spawnNextMissionKey(kind){
 }
 function clearMissionKeys(){
   if(!G.map||!G.map.keys)return;
-  G.map.keySpawnT=null;
+  G.map.keySpawnT=null;G.map.carryingComp=null;
+  if(G.map.heliAudio){G.map.heliAudio.dispose();G.map.heliAudio=null;}
   G.map.keys.forEach(ky=>{scene.remove(ky.mesh);
     if(ky.audio)ky.audio.dispose();});
   G.map.keys=[];
@@ -11806,6 +11893,76 @@ function nearestMissionKey(){
 function updateMissionKeys(dt){
   const m=G.map;if(!m||!m.keys)return;
   const pp=playerPos();
+  /* 1.34 (Mabolinho): helicoptero chamando pelo rotor, para
+     achar o caminho; carregando componente, chama mais seguido.
+     Chegou perto carregando: ENTREGA, e so ai o componente
+     conta para a missao. Voz enxuta, sem tutorial. */
+  if(m.kind==="aeroporto"&&m.heli){
+    const grpH=indoorGroups.aeroporto;
+    if(grpH&&grpH.userData.heliRotor)
+      grpH.userData.heliRotor.rotation.y+=dt*(m.carryingComp?2.2:
+        ((m.rescue&&m.rescue.state==="reparando")?4.5:
+         (m.rescue&&m.rescue.state==="pronto")?9:0.7));
+    const hd=Math.hypot(m.heli.x-pp.x,m.heli.z-pp.z);
+    m.heliCallT=(m.heliCallT==null?2:m.heliCallT)-dt;
+    if(m.heliCallT<=0&&G.mode==="game"){
+      m.heliCallT=m.carryingComp?2.6:
+        ((m.rescue&&(m.rescue.state==="reparando"||
+          m.rescue.state==="pronto"))?1.8:6);
+      if(AudioSys.ctx){
+        if(!m.heliAudio)m.heliAudio=AudioSys.makePanner();
+        if(m.heliAudio)m.heliAudio.setPos(m.heli.x,2.4,m.heli.z);
+        AudioSys.heliCall(m.heliAudio?m.heliAudio.panner:null,hd,
+          !!m.carryingComp||
+          !!(m.rescue&&(m.rescue.state==="reparando"||
+            m.rescue.state==="pronto")));
+      }
+    }
+    if(m.carryingComp&&hd<=3.6&&G.mode==="game"){
+      const comp=m.carryingComp;m.carryingComp=null;
+      m.keysFound++;
+      AudioSys.success();vibrate([60,40,60,40,140]);
+      const faltaC=m.keysNeeded-m.keysFound;
+      if(faltaC>0){
+        m.keySpawnT=2.5;
+        speakAlways(comp.name+" entregue. "+
+          (faltaC===1?"Falta 1 componente.":
+           "Faltam "+faltaC+" componentes."),3);
+        banner("🚁 "+comp.name.toUpperCase()+" ENTREGUE",
+          faltaC===1?"Falta 1 componente":"Faltam "+faltaC+" componentes",
+          2600);
+        toast("🚁 "+comp.name+" entregue • "+m.keysFound+" de "+
+          m.keysNeeded,3000);
+      }else{
+        /* 1.34 (Mabolinho): entregou TODOS — o sobrevivente fica
+           no helicoptero REPARANDO enquanto o jogador sobrevive
+           defendendo. Ele nao segue mais; zumbi pode ir nele/no
+           helicoptero e, se ele morrer, game over. Tempo acabou
+           com ele vivo: helicoptero pronto, os dois escapam. */
+        m.keySpawnT=null;m.idleT=0;
+        const r=m.rescue;
+        if(r&&r.state==="seguindo"){
+          r.state="reparando";r.x=2.9;r.z=-21.6;r.repairT=1;
+          const grpR=indoorGroups.aeroporto;
+          if(grpR&&grpR.userData.survivorParts){
+            const pt=grpR.userData.survivorParts;
+            if(pt.pistol)pt.pistol.visible=false;
+            if(pt.knife)pt.knife.visible=false;
+            if(pt.sign)pt.sign.visible=true;
+          }
+          /* metade dos zumbis vivos passa a cacar ele no heli */
+          aliveZombies().forEach((z,i)=>{
+            if(i%2===0){z.huntSurvivor=true;z.aware=true;z.loseT=0;}});
+        }
+        speakAlways(comp.name+" entregue. Componentes completos. "+
+          "Sobrevivente reparando o helicóptero. Defenda ele.",3);
+        banner("🚁 COMPONENTES COMPLETOS!",
+          "Sobrevivente reparando — defenda ele!",3600);
+        toast("🚁 Ele está reparando o helicóptero. Defenda ele!",3600);
+      }
+      updateHUD();
+    }
+  }
   /* 0.82: espaço bem curto e a próxima chave dropa em outro lugar */
   if(m.keySpawnT!=null&&!m.keys.length&&m.keysFound<m.keysNeeded){
     m.keySpawnT-=dt;
@@ -11848,34 +12005,23 @@ function updateMissionKeys(dt){
         toast("🗝️ Chave na mão — teste na cela",3200);
         updateHUD();continue;
       }
-      m.keysFound++;
       if(m.kind==="aeroporto"&&ky.comp){
-        /* 1.32: pegou um componente — voz enxuta: o que pegou e
-           quantos faltam. Mochila de suprimentos: som de ziper
-           que ja existe no jogo (dropPickup "piece"). */
+        /* 1.34 (Mabolinho): pegou, CARREGA — so conta depois de
+           entregar no helicoptero. Mochila de suprimentos: som
+           de ziper que ja existe (dropPickup "piece"). Voz
+           enxuta: o que pegou e para onde levar, sem tutorial. */
         if(ky.comp.id==="mochila")AudioSys.dropPickup("piece");
         else AudioSys.success();
         vibrate([50,40,90]);
-        const faltaC=m.keysNeeded-m.keysFound;
-        if(faltaC>0){
-          m.keySpawnT=2.5;
-          speakAlways(ky.comp.name+". "+
-            (faltaC===1?"Falta 1 componente.":
-             "Faltam "+faltaC+" componentes."),3);
-          banner(ky.comp.emoji+" "+ky.comp.name.toUpperCase(),
-            faltaC===1?"Falta 1 componente":
-            "Faltam "+faltaC+" componentes",2600);
-          toast(ky.comp.emoji+" "+ky.comp.name+" • "+
-            m.keysFound+" de "+m.keysNeeded,3000);
-        }else{
-          m.keySpawnT=null;m.idleT=0;
-          speakAlways(ky.comp.name+". Componentes completos. "+
-            "Sobreviva até o fim.",3);
-          banner("🚁 COMPONENTES COMPLETOS!","Sobreviva até o fim!",3200);
-          toast("🚁 Componentes completos! Sobreviva até o fim!",3400);
-        }
+        m.carryingComp=ky.comp;m.keySpawnT=null;m.heliCallT=0.4;
+        speakAlways(ky.comp.name+". Leve ao helicóptero.",3);
+        banner(ky.comp.emoji+" "+ky.comp.name.toUpperCase(),
+          "Leve ao helicóptero 🚁",2600);
+        toast(ky.comp.emoji+" "+ky.comp.name+
+          " na mão — entregue no helicóptero",3000);
         updateHUD();continue;
       }
+      m.keysFound++;
       AudioSys.success();vibrate([50,40,90]);
       const falta=m.keysNeeded-m.keysFound;
       if(falta>0){
@@ -12756,7 +12902,7 @@ function startMapGame(kind){
   banner(def.emoji+" "+(kind==="arena"?"SOBREVIVÊNCIA NA ARENA":def.name.toUpperCase()),
     kind==="arena"?"🏃🦍👑 Só forte • recorde "+formatArenaTime(profile.arenaBest||0):
     kind==="delegacia"?"🆘 Salve o sobrevivente da cela a tempo!":
-    kind==="aeroporto"?"🧩 Ache os 10 componentes • proteja o sobrevivente":
+    kind==="aeroporto"?"🧩 Ache e entregue os 10 componentes no helicóptero":
     "🔑 Ache "+def.keys+(def.keys>1?" chaves":" chave")+" e sobreviva "+tempo,3400);
   /* intro curta (0.45): missão, perigo e lanterna — sem repetir o
      tutorial de comandos em todo mapa */
@@ -12775,7 +12921,7 @@ function startMapGame(kind){
     "sobrevivente."+
     (profile.flashlight?"":" Ache a lanterna."):
     kind==="aeroporto"?
-    "Aeroporto. Ache os dez componentes, proteja o sobrevivente "+
+    "Aeroporto. Ache os dez componentes, entregue no helicóptero, proteja o sobrevivente "+
     "e derrube o Capitão e a Co-piloto."+
     (profile.flashlight?"":" Ache a lanterna."):
     "Mapa "+def.name+". Ache "+def.keys+
@@ -13206,7 +13352,7 @@ function survivorShout(r){
      "ei" ALTO para chamar a atencao do personagem — o problema e
      que isso atrai mais zumbis ainda para ele. Voz do sexo dele,
      espacializada. Vale para ela tambem. */
-  if(!r||r.state!=="seguindo")return 0;
+  if(!r||(r.state!=="seguindo"&&r.state!=="reparando"))return 0;
   if(AudioSys.ctx){
     if(!r.callAudio)r.callAudio=AudioSys.makePanner();
     if(r.callAudio)r.callAudio.setPos(r.x,1.7,r.z);
@@ -13227,7 +13373,8 @@ function survivorShout(r){
 }
 function hurtSurvivor(dmg,z){
   const m=G.map,r=m&&m.rescue;
-  if(!r||r.state!=="seguindo"||G.mode!=="game")return;
+  if(!r||(r.state!=="seguindo"&&r.state!=="reparando")||
+     G.mode!=="game")return;
   r.hp-=dmg;
   survivorHurtSound(r);
   vibrate([45,30,45]);
@@ -13245,7 +13392,8 @@ function hurtSurvivor(dmg,z){
   if(r.hp<=0){r.hp=0;rescueFail("escorta");}
 }
 function rescueFail(reason){
-  const r=G.map.rescue;r.state="morto";
+  const r=G.map.rescue;const reparando=r.state==="reparando";
+  r.state="morto";
   const grp=indoorGroups[G.map.kind];
   if(grp&&grp.userData.survivor){
     grp.userData.survivor.rotation.x=-Math.PI/2*0.9;
@@ -13264,6 +13412,9 @@ function rescueFail(reason){
   const fem=r.gender==="mulher";
   if(G.map.kind==="aeroporto"){
     mapSummary("💔 GAME OVER",
+      reparando?
+      "O sobrevivente morreu reparando o helicóptero. Game "+
+      "over: você perdeu também e não escapou.":
       "O sobrevivente morreu no Aeroporto. Game over: você "+
       "perdeu também e não escapou de helicóptero.",
       "💔 <b>O sobrevivente morreu.</b> Você <b>não escapou</b>.",
@@ -13293,6 +13444,70 @@ function updateRescue(dt){
   const grp=indoorGroups[m.kind];
   const sv=grp&&grp.userData.survivor;
   const parts=grp&&grp.userData.survivorParts;
+  if(r.state==="pronto"){
+    /* 1.34 (Mabolinho): reparo terminou faltando 1 minuto — o
+       sobrevivente ja esta dentro do helicoptero e o jogador
+       tem esse minuto para chegar. Chegou: escaparam. Zerou o
+       cronometro sem chegar: o helicoptero vai embora sem ele
+       (derrota, sem fuga nem Arena — ver fim do mapa). */
+    AudioSys.stopSurvivorSteps();
+    if(sv)sv.visible=false;
+    if(G.mode==="game"&&m.heli&&!m.heliArrived&&
+       Math.hypot(m.heli.x-m.x,m.heli.z-m.z)<=3.6){
+      m.heliArrived=true;
+      banner("🚁 VOCÊ CHEGOU!","Escapando de helicóptero!",3000);
+      vibrate([80,50,80,50,180]);
+      m.timeLeft=Math.min(m.timeLeft,0.01); /* fim: fuga */
+    }
+    return;
+  }
+  if(r.state==="reparando"){
+    if(m.timeLeft<=60){
+      r.state="pronto";
+      if(sv)sv.visible=false;
+      m.heliCallT=0;
+      speakAlways("Helicóptero pronto. Um minuto. "+
+        "Corra para o helicóptero!",3);
+      banner("🚁 HELICÓPTERO PRONTO!","1 minuto — corra para ele!",4000);
+      toast("🚁 Helicóptero pronto! Chegue nele em 1 minuto!",4000);
+      vibrate([90,50,90,50,220]);
+      updateHUD();
+      return;
+    }
+    /* 1.34: fase final — ele fica no helicoptero reparando, nao
+       segue mais o jogador. Sons de reparo espacializados nele;
+       zumbis cacadores vao nele (updateZombies) e, se ele
+       morrer, game over (hurtSurvivor/rescueFail). */
+    AudioSys.stopSurvivorSteps();
+    r.animT=(r.animT||0)+dt*7;
+    r.repairT=(r.repairT==null?1:r.repairT)-dt;
+    if(r.repairT<=0&&G.mode==="game"){
+      r.repairT=rand(1.6,2.6);
+      if(AudioSys.ctx){
+        if(!r.callAudio)r.callAudio=AudioSys.makePanner();
+        if(r.callAudio)r.callAudio.setPos(r.x,1.3,r.z);
+        AudioSys._forceDest=r.callAudio?r.callAudio.panner:null;
+        AudioSys.metalClack(0,0.22,1400,0);
+        AudioSys.metalClack(0.22,0.16,950,0);
+        AudioSys._forceDest=null;
+      }
+    }
+    if(sv){
+      sv.position.set(r.x,0,r.z);
+      sv.rotation.y=Math.atan2(0-r.x,-23-r.z)+Math.PI;
+      if(parts){
+        if(parts.armR)parts.armR.rotation.x=
+          -1.15+Math.sin(r.animT)*0.45;
+        if(parts.armL)parts.armL.rotation.x=
+          -0.9+Math.cos(r.animT*0.8)*0.3;
+        if(parts.legL)parts.legL.rotation.x=0;
+        if(parts.legR)parts.legR.rotation.x=0;
+        if(parts.pistol)parts.pistol.visible=false;
+        if(parts.knife)parts.knife.visible=false;
+      }
+    }
+    return;
+  }
   if(r.state==="seguindo"){
     /* 1.30: escolta — sai da cela e fica com o jogador, sem arma,
        seguindo de perto. Zumbi que caca ele ataca ele (ver
@@ -13340,14 +13555,19 @@ function updateRescue(dt){
         r.stepAudio?r.stepAudio.panner:null);
     }else AudioSys.stopSurvivorSteps();
     /* 1.31: passando perto de faca no chao, ele pega para se
-       defender. Sem faca, continua sem arma. */
-    if(m.kind==="delegacia"&&!r.knife){
+       defender. Sem faca, continua sem arma.
+       1.34 (Mabolinho): no Aeroporto igual — mas so quando ele
+       esta SEM BALA; com bala, a arma dele e a pistola. */
+    if(!r.knife&&(m.kind==="delegacia"||
+       (m.kind==="aeroporto"&&(r.pistolAmmo||0)<=0))){
       for(const ky of (m.knifeDrops||[]).slice()){
         const kp=ky.mesh.position;
         if(Math.hypot(kp.x-r.x,kp.z-r.z)<=1.6){
           removeKnifeDrop(ky);
           r.knife=true;r.knifeWear=knifeMaxWear();r.knifeCd=0;
           if(parts&&parts.knife)parts.knife.visible=true;
+          if(m.kind==="aeroporto"&&parts&&parts.pistol)
+            parts.pistol.visible=false;
           if(AudioSys.ctx){
             if(!r.callAudio)r.callAudio=AudioSys.makePanner();
             if(r.callAudio)r.callAudio.setPos(r.x,1.2,r.z);
@@ -13364,7 +13584,8 @@ function updateRescue(dt){
        do zumbi), espacializados; a faca quebra com uso igual */
     r.knifeCd=Math.max(0,(r.knifeCd||0)-dt);
     r.knifeAnimT=Math.max(0,(r.knifeAnimT||0)-dt);
-    if(r.knife&&r.knifeCd<=0&&G.mode==="game"){
+    if(r.knife&&r.knifeCd<=0&&G.mode==="game"&&
+       (m.kind!=="aeroporto"||(r.pistolAmmo||0)<=0)){
       const alvo=aliveZombies()
         .filter(z=>Math.hypot(z.mesh.position.x-r.x,
           z.mesh.position.z-r.z)<=2.2)
@@ -13400,6 +13621,11 @@ function updateRescue(dt){
        municao dele. Sem municao, nao atira ate achar mais. O
        tiro faz o barulho da pistola, espacializado nele, e
        atrai zumbi de perto para ele, igual ao tiro do jogador. */
+    if(m.kind==="aeroporto"&&parts){
+      const comBala=(r.pistolAmmo||0)>0;
+      if(parts.pistol)parts.pistol.visible=comBala;
+      if(parts.knife)parts.knife.visible=!comBala&&!!r.knife;
+    }
     r.pistolCd=Math.max(0,(r.pistolCd||0)-dt);
     r.pistolAnimT=Math.max(0,(r.pistolAnimT||0)-dt);
     r.aimT=Math.max(0,(r.aimT||0)-dt);
@@ -13719,6 +13945,9 @@ function updateMap(dt){
       spawnBride((m.bridePhase||1)+1); /* o boss do mapa retorna */
   }
   [120,60,30,10].forEach(sec=>{
+    if(sec===60&&m.kind==="aeroporto"&&m.rescue&&
+       (m.rescue.state==="reparando"||m.rescue.state==="pronto"))
+      m.warned[sec]=true; /* voz do reparo pronto cobre */
     if(m.timeLeft<=sec&&!m.warned[sec]){m.warned[sec]=true;
       speakAlways(sec===120?"Faltam dois minutos!":sec===60?"Falta um minuto!":
         "Faltam "+sec+" segundos!",3);
@@ -13728,7 +13957,9 @@ function updateMap(dt){
     const def=MAP_DEFS[m.kind];
     let extraHtml,extraSay;
     const rescueOk=(m.kind!=="delegacia"&&m.kind!=="aeroporto")||
-      (m.rescue&&m.rescue.state==="seguindo"&&m.rescue.hp>0);
+      (m.rescue&&m.rescue.hp>0&&
+        (m.rescue.state==="seguindo"||m.rescue.state==="reparando"||
+         (m.rescue.state==="pronto"&&m.heliArrived)));
     if(m.kind==="delegacia"&&rescueOk&&m.keysFound>=m.keysNeeded)
       m.coopJustUnlocked=grantCoopUnlock(); /* 1.30: so no fim, ele vivo */
     if(m.keysFound>=m.keysNeeded&&rescueOk){
@@ -13777,10 +14008,18 @@ function updateMap(dt){
         if(bonus){extraHtml+="<br>"+bonus.html;extraSay+=" "+bonus.say;}
       }
       AudioSys.success();vibrate([80,50,80,50,180]);
+    }else if(m.kind==="aeroporto"&&m.rescue&&
+             m.rescue.state==="pronto"&&!m.heliArrived){
+      /* 1.34: cronometro zerou e ele nao chegou — o helicoptero
+         foi embora sem ele: derrota, sem fuga nem Arena */
+      extraHtml="🚁 <b>O helicóptero foi embora sem você.</b> "+
+        "Você <b>não escapou</b>.";
+      extraSay="O helicóptero foi embora sem você. "+
+        "Você não escapou.";
     }else if(m.kind==="aeroporto"&&m.keysFound<m.keysNeeded){
-      extraHtml="🚁 Faltou componente: você achou "+m.keysFound+
+      extraHtml="🚁 Faltou componente: você entregou "+m.keysFound+
         " de "+m.keysNeeded+". <b>Não escapou</b> de helicóptero.";
-      extraSay="Mas faltou componente: você achou "+m.keysFound+
+      extraSay="Mas faltou componente: você entregou "+m.keysFound+
         " de "+m.keysNeeded+". Não escapou de helicóptero.";
     }else if(m.kind==="delegacia"&&!rescueOk){
       extraHtml="💔 <b>O sobrevivente não sobreviveu.</b> "+
@@ -14090,7 +14329,9 @@ function updateMap(dt){
     }
     const z=spawnZombie(type,null,null,{x:sx,z:sz,floor:sFloor,
       y:floorYAt(m.kind,sx,sz,sFloor)});
-  if(m.kind==="delegacia"||m.kind==="aeroporto")z.huntSurvivor=Math.random()<0.4;
+  if(m.kind==="delegacia"||m.kind==="aeroporto")
+      z.huntSurvivor=Math.random()<
+        ((m.rescue&&m.rescue.state==="reparando")?0.65:0.4);
     announceSpawn(z);
     m.spawnT=isAccessibleDifficulty()?rand(0.7,1.3):Math.max(2.5,5.4-m.elapsed/42)*rand(0.85,1.2)*(zt.spawn||1);
     updateHUD();
