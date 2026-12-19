@@ -376,6 +376,46 @@
     background:rgba(255,230,0,.10);box-shadow:0 0 18px rgba(255,230,0,.35)}
   .trio-highlight .sec-head h3{color:#ffe600}
   .trio-highlight .inv-grid{flex:none;overflow:visible}
+
+  /* 1.39 (Mabolinho, pela foto): a previa de baixo cobria a
+     lista TODAS AS ARMAS COMPRADAS e cortava o nome da arma.
+     Causa: trio com cartoes de 38vh empurrava o resto para fora
+     da area rolavel e o conteudo vazava por cima do painel.
+     Agora: area central rola inteira (trio + lista), trio e
+     lista com cartoes menores, painel de previa em UMA fileira
+     (nome ao lado de potencia/balas/nivel), nada sobreposto. */
+  .inv-main{overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding:1.2vh 1.6vw;gap:.8vh}
+  #inventory .sec-head{padding:.7vh 1.2vw;margin-bottom:.8vh}
+  #inventory .sec-head h3{font-size:2.7vh;white-space:nowrap}
+  #inventory .inv-head-hint{font-size:1.9vh;text-align:right;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .trio-highlight{margin:0;padding:.8vh 1.2vw 1vh}
+  .trio-highlight .inv-grid{grid-template-columns:repeat(3,minmax(0,32vh));
+    grid-auto-rows:24vh;gap:1.2vh 1.2vw}
+  #invGrid{flex:none;overflow:visible;
+    grid-template-columns:repeat(auto-fill,minmax(30vh,1fr));
+    grid-auto-rows:27vh;gap:1.6vh 1.2vw;padding-bottom:.6vh}
+  #inventory .card-item .nm{font-size:2.7vh}
+  #inventory .card-item .tp{font-size:2.1vh}
+  #inventory .card-item .price{font-size:2.5vh;padding:.6vh 0}
+  .shop-detail{max-height:none;overflow:visible;padding:.7vh 1.2vw}
+  .detail-info{display:flex;align-items:center;gap:1.2vw}
+  .detail-info .dn{flex:0 1 30%;min-width:0;
+    font-size:clamp(17px,2.9vh,30px);overflow-wrap:break-word}
+  .detail-stats{flex:1;margin-top:0;flex-wrap:nowrap}
+  .detail-stat{min-width:0;padding:.4vh .6vw}
+  .detail-stat .ds-value{font-size:clamp(18px,3.1vh,33px)}
+  @media (orientation:portrait){
+    .trio-highlight .inv-grid{grid-template-columns:repeat(3,1fr);
+      grid-auto-rows:21vh}
+    #invGrid{grid-template-columns:repeat(2,1fr);grid-auto-rows:25vh}
+    #inventory .card-item .nm{font-size:2vh}
+    #inventory .inv-head-hint{display:none}
+    .detail-info{flex-wrap:wrap}
+    .detail-info .dn{flex-basis:100%}
+    .detail-stats{flex-basis:100%}
+  }
   @media (orientation:portrait){
     .inv-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:32vh}
     .inv-empty{font-size:2.2vh}
@@ -6789,7 +6829,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
     `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>`+
     (profile.arenaUnlocked?`🏟️ Arena: recorde ${formatArenaTime(profile.arenaBest||0)}<br>`:"")+
-    `Versão 1.38-mochilas`;
+    `Versão 1.39-mochila`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
