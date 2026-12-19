@@ -1329,8 +1329,8 @@ function refreshModesUI(){
   }
   const b=document.getElementById("coopBtn");if(!b)return;
   if(coopUnlocked()){
-    b.innerHTML="👥 Modo Cooperativo<small>Desbloqueado • em breve</small>";
-    b.setAttribute("aria-label","Modo Cooperativo. Desbloqueado, em breve, ainda em desenvolvimento.");
+    b.innerHTML="👥 Modo Cooperativo<small>Casarão → Cidade</small>";
+    b.setAttribute("aria-label","Modo Cooperativo. Começa no casarão e segue para a cidade, com o outro sobrevivente.");
   }else{
     b.innerHTML="🔒 Modo Cooperativo<small>Bloqueado</small>";
     b.setAttribute("aria-label","Modo Cooperativo. Bloqueado.");
@@ -6841,7 +6841,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
     `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>`+
     (profile.arenaUnlocked?`🏟️ Arena: recorde ${formatArenaTime(profile.arenaBest||0)}<br>`:"")+
-    `Versão 1.43-sobrevivente`;
+    `Versão 1.44-coop-casarao`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -6954,7 +6954,9 @@ function updateHUD(){
   }else if(G.gameMode==="mapa"&&G.map){
     const t=Math.max(0,Math.ceil(G.map.timeLeft));
     const def=MAP_DEFS[G.map.kind];
-    $("hudWave").textContent=def.emoji+" "+def.name.toUpperCase()+
+    $("hudWave").textContent=G.map.coop?
+      "👥 COOPERATIVO • "+(G.map.coop.stage==="cidade"?"CIDADE":"CASARÃO"):
+      def.emoji+" "+def.name.toUpperCase()+
       (G.map.kind==="igreja"?(G.map.floor?" • 2º ANDAR":" • TÉRREO"):
       G.map.kind==="navio"?(G.map.floor?" • CONVÉS DE CIMA":" • CONVÉS DE BAIXO"):"")+
       " • "+Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
@@ -7303,7 +7305,7 @@ function updateZombies(dt){
        sobrevivente vai nele e ataca ELE (sem arma, pode morrer e
        o jogador perde junto). Os outros continuam no jogador. */
     const rescue=(G.map&&(G.map.kind==="delegacia"||
-      G.map.kind==="aeroporto"))?G.map.rescue:null;
+      G.map.kind==="aeroporto"||G.map.coop))?G.map.rescue:null;
     const escort=rescue&&(rescue.state==="seguindo"||
       rescue.state==="reparando")?rescue:null;
     const huntSurv=!!(escort&&z.huntSurvivor);
@@ -12544,10 +12546,17 @@ function updateMissionKeys(dt){
         toast("🔑 Chave "+m.keysFound+" de "+m.keysNeeded,3000);
       }else{
         m.keySpawnT=null;m.idleT=0; /* 0.82: contagem de parado começa daqui */
-        speakAlways("Você achou todas as chaves! Sobreviva até o fim, "+
-          "sem ficar parado.",3);
-        banner("🔑 TODAS AS CHAVES!","Sobreviva até o fim, sem ficar parado!",3000);
-        toast("🔑 Todas as chaves! Sobreviva até o fim!",3400);
+        if(m.coop){ /* 1.44: chave do casarao libera a saida pra cidade */
+          speakAlways("Você pegou a chave. A saída do casarão está "+
+            "liberada. Siga o som das chaves até a porta.",3);
+          banner("🔑 CHAVE NA MÃO!","Saída liberada — siga o som até a porta",3200);
+          toast("🔑 Chave na mão! Saída do casarão liberada",3400);
+        }else{
+          speakAlways("Você achou todas as chaves! Sobreviva até o fim, "+
+            "sem ficar parado.",3);
+          banner("🔑 TODAS AS CHAVES!","Sobreviva até o fim, sem ficar parado!",3000);
+          toast("🔑 Todas as chaves! Sobreviva até o fim!",3400);
+        }
       }
       updateHUD();
     }
@@ -13314,6 +13323,7 @@ function startMapGame(kind){
     G.mode="mapselect";refreshMapSelect();showScreen("mapselect");return;
   }
   G.lastMapKind=kind;
+  if(typeof clearCoopMeshes==="function")clearCoopMeshes();
   clearZombies();clearPickups();clearDrops();SpeechQ.clear();
   refreshWeaponStats();
   G.mode="game";G.gameMode="mapa";G.tutorialRun=false;
@@ -13477,6 +13487,144 @@ function startMapGame(kind){
     G.map.flashOn=true; /* Arena clara: nao gasta bateria a toa */
   AudioSys.waveSting(2.4); /* som de onda ao entrar no mapa */
   updateHUD();refreshDirBanner(true);
+}
+
+/* ===== MODO COOPERATIVO SEMIABERTO (1.44, Mabolinho) =====
+   Primeiro trecho testavel: casarao ligado na cidade. Reusa os
+   mapas, a chave, os zumbis e a escolta existentes; o estado
+   (vida, armas, municao, saque, pontos) atravessa a ligacao
+   sem voltar ao menu. Sem cronometro e sem chefao neste trecho.
+   O parceiro e o personagem que o jogador nao escolheu, igual
+   ao Aeroporto. */
+function coopExitMarker(x,z,label){
+  const grp=new THREE.Group();
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.1,0.07,10,36),
+    new THREE.MeshBasicMaterial({color:0x37d67a,transparent:true,opacity:0.95}));
+  ring.rotation.x=Math.PI/2;ring.position.y=0.08;grp.add(ring);
+  const sign=signSprite(label,"#37d67a");
+  sign.position.y=2.6;grp.add(sign);
+  grp.position.set(x,0,z);scene.add(grp);
+  return grp;
+}
+function clearCoopMeshes(){
+  const m=G.map;if(!m||!m.coop)return;
+  if(m.coop.exitMesh){scene.remove(m.coop.exitMesh);m.coop.exitMesh=null;}
+  if(m.coop.survMesh){scene.remove(m.coop.survMesh);m.coop.survMesh=null;}
+  if(m.coop.exitAudio){m.coop.exitAudio.dispose();m.coop.exitAudio=null;}
+}
+function startCoopGame(){
+  if(!coopUnlocked())return;
+  clearCoopMeshes();
+  startMapGame("casarao"); /* salao, zumbis e 1 chave como no mapa */
+  const m=G.map;if(!m||m.kind!=="casarao")return;
+  m.coop={stage:"casarao",keyGot:false,partnerFound:false,done:false,
+    exit:{x:0,z:11.6},exitMesh:null,exitAudio:null,exitCallT:1,
+    lockedSayAt:-9,survMesh:null,survParts:null,callT:2};
+  m.timeLeft=9999; /* semiaberto: sem contagem regressiva */
+  m.x=9;m.z=-10;G.yaw=0;G.yawTarget=0; /* canto do quarto, longe da saida */
+  m.coop.exitMesh=coopExitMarker(m.coop.exit.x,m.coop.exit.z,"🚪 SAÍDA");
+  SpeechQ.clear();
+  banner("👥 MODO COOPERATIVO","Casarão — ache a chave e saia para a cidade",3600);
+  speakAlways("Modo cooperativo. Você acordou num quarto do casarão. "+
+    "O térreo está infestado de zumbis. Ache a chave escondida, "+
+    "pelo som das chaves balançando, e saia para a cidade."+
+    (profile.flashlight?"":" Ache a lanterna escondida, pelo som chamando."),3);
+  updateHUD();refreshDirBanner(true);
+}
+function coopGoToCity(){
+  const m=G.map;if(!m||!m.coop||m.coop.stage!=="casarao")return;
+  /* estado que atravessa a ligacao, sem voltar ao menu */
+  const keep={hp:G.hp,score:G.score,kills:G.kills,loot:G.loot,
+    coinsEarned:G.coinsEarned,weapon:G.weapon,
+    ammo:Object.assign({},G.ammo),reserve:Object.assign({},G.reserve),
+    loadout:(m.loadout||[]).slice(),hasKnife:m.hasKnife,
+    flashOn:m.flashOn,elapsed:m.elapsed};
+  clearCoopMeshes();
+  startMapGame("rua"); /* primeira cidade: rua atual nesta versao */
+  const n=G.map;if(!n||n.kind!=="rua")return;
+  clearMissionKeys(); /* na cidade a missao e o sobrevivente, sem chaves */
+  n.keysNeeded=0;n.keysFound=0;
+  G.hp=keep.hp;G.score=keep.score;G.kills=keep.kills;
+  G.loot=keep.loot;G.coinsEarned=keep.coinsEarned;
+  G.ammo=keep.ammo;G.reserve=keep.reserve;G.weapon=keep.weapon;
+  n.loadout=keep.loadout;n.hasKnife=keep.hasKnife;
+  n.flashOn=keep.flashOn;n.elapsed=keep.elapsed;
+  n.timeLeft=9999;n.x=0;n.z=24;G.yaw=0;G.yawTarget=0;
+  n.coop={stage:"cidade",keyGot:true,partnerFound:false,done:false,
+    exit:null,exitMesh:null,exitAudio:null,exitCallT:0,lockedSayAt:-9,
+    survMesh:null,survParts:null,callT:1.5};
+  /* parceiro: personagem nao escolhido, esperando no fundo da cidade */
+  const gender=profile.gender==="homem"?"mulher":"homem";
+  n.rescue={gender:gender,skin:"sobreviventes",hp:100,state:"esperando",
+    timeLeft:0,correctAt:0,hasCandidate:false,candidateTry:0,
+    callT:0,callHigh:false,warn120:false,warn60:false,warn30:false,
+    warnHp50:false,warnHp25:false,animT:0,stuckT:0,
+    knife:false,knifeWear:0,knifeCd:0,knifeAnimT:0,shoutAt:-9,
+    pistolAmmo:0,pistolCd:0,pistolAnimT:0,aimX:null,aimZ:null,aimT:0,
+    x:0,z:-20};
+  const sm=buildSurvivorModel();
+  n.coop.survMesh=sm.group;n.coop.survParts=sm.parts;
+  sm.group.position.set(0,0,-20);sm.group.rotation.set(0,0,0);
+  scene.add(sm.group);
+  applySurvivorSkin(sm.parts,gender);
+  if(sm.parts.sign)sm.parts.sign.visible=true;
+  if(sm.parts.knife)sm.parts.knife.visible=false;
+  if(sm.parts.pistol)sm.parts.pistol.visible=false;
+  showWeaponMesh(G.weapon);
+  SpeechQ.clear();
+  AudioSys.waveSting(2.4);
+  banner("🏙️ CIDADE","Encontre o outro sobrevivente — siga os chamados",3600);
+  speakAlways("Cidade. Encontre o outro sobrevivente. "+
+    "Siga os chamados dele pelo ouvido.",3);
+  updateHUD();refreshDirBanner(true);
+}
+function updateCoop(dt){
+  const m=G.map;if(!m||!m.coop||G.mode!=="game")return;
+  const c=m.coop;
+  if(c.stage==="casarao"){
+    if(!c.keyGot&&m.keysFound>=m.keysNeeded)c.keyGot=true;
+    const d=Math.hypot(c.exit.x-m.x,c.exit.z-m.z);
+    if(c.keyGot){
+      c.exitCallT-=dt;
+      if(c.exitCallT<=0){ /* porta chamando com o som das chaves */
+        if(!c.exitAudio&&AudioSys.ctx){c.exitAudio=AudioSys.makePanner();
+          c.exitAudio.setPos(c.exit.x,1,c.exit.z);}
+        AudioSys.keyCall(c.exitAudio?c.exitAudio.panner:null,d,0);
+        c.exitCallT=clamp(2.6+d*0.06,2.6,4.2);
+      }
+      if(d<=1.7)coopGoToCity();
+    }else if(d<=2.2&&G.time-c.lockedSayAt>6){
+      c.lockedSayAt=G.time;
+      speakAlways("Saída trancada. Ache a chave primeiro.",2);
+      banner("🚪 SAÍDA TRANCADA","Ache a chave primeiro",2200);
+    }
+    return;
+  }
+  if(c.stage==="cidade"&&m.rescue){
+    const r=m.rescue;
+    if(r.state==="esperando"){
+      c.callT-=dt;
+      if(c.callT<=0){ /* chamado espacializado, sem atrair zumbi ainda */
+        c.callT=rand(3.2,4.6);
+        if(AudioSys.ctx){
+          if(!r.callAudio)r.callAudio=AudioSys.makePanner();
+          if(r.callAudio)r.callAudio.setPos(r.x,1.7,r.z);
+          AudioSys.survivorCallSound(Math.random()<0.5,r.gender,
+            r.callAudio?r.callAudio.panner:null);
+        }
+      }
+      if(Math.hypot(r.x-m.x,r.z-m.z)<=2.4){
+        r.state="seguindo";c.partnerFound=true;c.done=true;
+        AudioSys.success();vibrate([60,40,60,40,140]);
+        speakAlways("Você encontrou o sobrevivente. Agora vocês "+
+          "estão juntos. Trecho de teste concluído. Continua... "+
+          "Você pode continuar andando com ele ou voltar ao menu.",3);
+        banner("👥 VOCÊS ESTÃO JUNTOS!","Trecho de teste concluído — continua...",4200);
+        toast("👥 Sobrevivente encontrado! Trecho concluído — continua...",4200);
+        updateHUD();
+      }
+    }
+  }
 }
 /* ---------- sala de teste do personagem ----------
    Sala vazia e segura (sem zumbis, sem tempo, sem dano) para testar
@@ -13884,7 +14032,7 @@ function survivorShout(r){
 }
 function hurtSurvivor(dmg,z){
   const m=G.map,r=m&&m.rescue;
-  if(!r||(r.state!=="seguindo"&&r.state!=="reparando")||
+  if(!r||(r.state!=="seguindo"&&r.state!=="reparando"&&r.state!=="esperando")||
      G.mode!=="game")return;
   r.hp-=dmg;
   survivorHurtSound(r);
@@ -13906,14 +14054,16 @@ function rescueFail(reason){
   const r=G.map.rescue;const reparando=r.state==="reparando";
   r.state="morto";
   const grp=indoorGroups[G.map.kind];
-  if(grp&&grp.userData.survivor){
-    grp.userData.survivor.rotation.x=-Math.PI/2*0.9;
-    if(grp.userData.survivorParts){
-      grp.userData.survivorParts.sign.visible=false;
-      if(grp.userData.survivorParts.knife)
-        grp.userData.survivorParts.knife.visible=false;
-      if(grp.userData.survivorParts.pistol)
-        grp.userData.survivorParts.pistol.visible=false;}
+  const svF=(grp&&grp.userData.survivor)||
+    (G.map.coop&&G.map.coop.survMesh);
+  const ptF=(grp&&grp.userData.survivorParts)||
+    (G.map.coop&&G.map.coop.survParts);
+  if(svF){
+    svF.rotation.x=-Math.PI/2*0.9;
+    if(ptF){
+      ptF.sign.visible=false;
+      if(ptF.knife)ptF.knife.visible=false;
+      if(ptF.pistol)ptF.pistol.visible=false;}
   }
   clearRescue();
   /* 1.37 (Mabolinho): nao concluiu o objetivo, nao fica com o
@@ -13924,6 +14074,15 @@ function rescueFail(reason){
     say:"Você perdeu o saque: "+lootTxt+"."}:null;
   AudioSys.defeatSound();vibrate([160,70,220]);
   const fem=r.gender==="mulher";
+  if(G.map.coop){
+    mapSummary("💔 GAME OVER",
+      "O sobrevivente morreu no modo cooperativo. Game over: "+
+      "você perdeu também. Tente de novo: fique perto e proteja "+
+      "o sobrevivente.",
+      "💔 <b>O sobrevivente morreu.</b>",
+      "",true);
+    return;
+  }
   if(G.map.kind==="aeroporto"){
     mapSummary("💔 GAME OVER",
       reparando?
@@ -13952,12 +14111,12 @@ function rescueFail(reason){
 }
 function updateRescue(dt){
   const m=G.map;
-  if(!m||(m.kind!=="delegacia"&&m.kind!=="aeroporto")||!m.rescue)return;
+  if(!m||(m.kind!=="delegacia"&&m.kind!=="aeroporto"&&!m.coop)||!m.rescue)return;
   const r=m.rescue;
   if(r.state==="morto")return;
   const grp=indoorGroups[m.kind];
-  const sv=grp&&grp.userData.survivor;
-  const parts=grp&&grp.userData.survivorParts;
+  const sv=(grp&&grp.userData.survivor)||(m.coop&&m.coop.survMesh);
+  const parts=(grp&&grp.userData.survivorParts)||(m.coop&&m.coop.survParts);
   if(r.state==="pronto"){
     /* 1.34 (Mabolinho): reparo terminou faltando 1 minuto — o
        sobrevivente ja esta dentro do helicoptero e o jogador
@@ -14022,6 +14181,7 @@ function updateRescue(dt){
     }
     return;
   }
+  if(r.state==="esperando")return; /* 1.44 cooperativo: esperando ser encontrado */
   if(r.state==="seguindo"){
     /* 1.30: escolta — sai da cela e fica com o jogador, sem arma,
        seguindo de perto. Zumbi que caca ele ataca ele (ver
@@ -14039,12 +14199,12 @@ function updateRescue(dt){
        (Aeroporto). Antes ele so pegava se passasse em cima
        seguindo o jogador, e quase nunca acontecia. */
     let seek=null,seekD=7;
-    if(m.kind==="aeroporto"&&r.hp<85)for(const dr of (G.drops||[])){
+    if((m.kind==="aeroporto"||m.coop)&&r.hp<85)for(const dr of (G.drops||[])){
       if(dr.type!=="backpack"||!dr.contents||!dr.contents.life)continue;
       const d=Math.hypot(dr.mesh.position.x-r.x,dr.mesh.position.z-r.z);
       if(d<seekD){seekD=d;seek={x:dr.mesh.position.x,z:dr.mesh.position.z};}
     }
-    if(!seek&&!r.knife&&m.kind==="aeroporto"&&(r.pistolAmmo||0)<=0)
+    if(!seek&&!r.knife&&(m.coop||(m.kind==="aeroporto"&&(r.pistolAmmo||0)<=0)))
       for(const ky of (m.knifeDrops||[])){
         const d=Math.hypot(ky.mesh.position.x-r.x,ky.mesh.position.z-r.z);
         if(d<seekD){seekD=d;seek={x:ky.mesh.position.x,z:ky.mesh.position.z};}
@@ -14089,7 +14249,7 @@ function updateRescue(dt){
        defender. Sem faca, continua sem arma.
        1.34 (Mabolinho): no Aeroporto igual — mas so quando ele
        esta SEM BALA; com bala, a arma dele e a pistola. */
-    if(!r.knife&&(m.kind==="delegacia"||
+    if(!r.knife&&(m.kind==="delegacia"||m.coop||
        (m.kind==="aeroporto"&&(r.pistolAmmo||0)<=0))){
       for(const ky of (m.knifeDrops||[]).slice()){
         const kp=ky.mesh.position;
@@ -14113,7 +14273,7 @@ function updateRescue(dt){
     /* 1.43 (Mabolinho): pegou a mochila com remedio — cura a
        vida DELE (a municao que vier junto continua valendo:
        pistola no Aeroporto vai para ele, o resto para o jogador) */
-    if(m.kind==="aeroporto"&&r.hp<100)for(const dr of (G.drops||[]).slice()){
+    if((m.kind==="aeroporto"||m.coop)&&r.hp<100)for(const dr of (G.drops||[]).slice()){
       if(dr.type!=="backpack"||!dr.contents||!dr.contents.life)continue;
       if(Math.hypot(dr.mesh.position.x-r.x,dr.mesh.position.z-r.z)>1.6)continue;
       const heal=dr.contents.life,at=dr.contents.ammoType;
@@ -14466,7 +14626,7 @@ function bossFinalDeath(z){
 function updateMap(dt){
   if(G.mode!=="game"||G.gameMode!=="mapa"||!G.map)return;
   const m=G.map;m.elapsed+=dt;
-  if(!isTestRoom()&&m.kind!=="arena")m.timeLeft-=dt; /* teste/Arena: sem contagem regressiva */
+  if(!isTestRoom()&&m.kind!=="arena"&&!m.coop)m.timeLeft-=dt; /* teste/Arena/cooperativo: sem contagem regressiva */
   /* 1.19 (Mabolinho): na sala de teste, o alvo (0,-8) faz som
      de zumbi rosnando, espacializado (HRTF) vindo da direcao
      dele e repetindo de tempos em tempos, para localizar o
@@ -14566,9 +14726,9 @@ function updateMap(dt){
       }
       if(m.kind==="delegacia"&&m.coopJustUnlocked){
         extraHtml+=(extraHtml?"<br>":"")+
-          "👥 <b>Modo Cooperativo desbloqueado!</b> Em breve, no Modo de jogo.";
+          "👥 <b>Modo Cooperativo desbloqueado!</b> No Modo de jogo.";
         extraSay+=(extraSay?" ":"")+
-          "Modo Cooperativo desbloqueado, em breve.";
+          "Modo Cooperativo desbloqueado.";
       }
       if(m.kind!=="aeroporto"&&mapBossDef(m.kind)&&m.brideDefeated){ /* bônus secreto do boss */
         const bonus=grantBossBonus(m.kind);
@@ -14827,7 +14987,7 @@ function updateMap(dt){
      de mais 90s chama o próximo. Só nos mapas com chaves: não
      vale na sala de treino nem nas fases/ondas. Na Delegacia só
      depois de abrir a cela, para não atrapalhar o resgate. */
-  if(!isTestRoom()&&m.kind!=="arena"){
+  if(!isTestRoom()&&m.kind!=="arena"&&!m.coop){
     const movedIdle=m.idlePrevX==null||
       Math.hypot(m.x-m.idlePrevX,m.z-m.idlePrevZ)>0.001||
       Math.abs(angDiff(G.yaw,m.idlePrevYaw))>0.001;
@@ -14979,6 +15139,7 @@ function updateMap(dt){
   }
   updateRescue(dt);
   updateMissionKeys(dt);
+  updateCoop(dt);
   updateRareDrops(dt);
   updateKnife(dt);
   updateFlashlight(dt);
@@ -18210,10 +18371,9 @@ function menuAction(act){
   else if(act==="camera-primeira")setCamera("primeira");
   else if(act==="camera-terceira")setCamera("terceira");
   else if(act==="train")startTraining();
-  else if(act==="coop"){ /* 1.28: cooperativo em breve; bloqueado nao entra e nao conta como libera */
+  else if(act==="coop"){ /* 1.44: cooperativo semiaberto, primeiro trecho; bloqueado nao entra e nao conta como libera */
     if(coopUnlocked()){
-      toast("👥 Modo Cooperativo desbloqueado — em breve!",3800);
-      speakSetting("Modo Cooperativo desbloqueado, em breve. Ainda está sendo desenvolvido.");
+      startCoopGame();
     }else{
       toast("🔒 Modo Cooperativo bloqueado",3200);
       speakSetting("Modo Cooperativo bloqueado.");
@@ -18303,7 +18463,8 @@ function menuAction(act){
   else if(act==="resume")resumeGame();
   else if(act==="again"||act==="retry"){
     /* Tentar novamente: partida do começo, mesmo mapa/fase */
-    if(G.gameMode==="mapa")startGame("mapa",G.lastMapKind||(G.map&&G.map.kind)||null,null);
+    if(G.map&&G.map.coop)startCoopGame();
+    else if(G.gameMode==="mapa")startGame("mapa",G.lastMapKind||(G.map&&G.map.kind)||null,null);
     else startGame(G.gameMode,null,G.stage);
   }
   else if(act==="continue"){
@@ -18583,7 +18744,7 @@ window.__DC={
   spawnPickup,clearPickups,collectPickup,maybeWaveKillDrop,speakWaveZombieDead,menuAction,setSpeechRate,spawnDrop,collectDrop,maybeDrop,
   profile,saveProfile,carriedWeapons,OUTFITS,PIECES,outfitStats,refreshWeaponStats,
   vestOwned,vestLevel,vestEquipped,vestDefense,shopItemInfo,shopSections,invItems,invAction,renderShopDetail,renderInvDetail,clothingLevel,clothingAttrs,clothingUpgradeCost,clothingAttrText,charAttributes,charAttrsText,OUTFITS,
-  startMapGame,startTestRoom,exitTestRoom,testMark,TEST_COMMANDS,updateRescue,hurtSurvivor,setupRescue,setupAirportEscort,applySurvivorSkin,spawnDrop,clearDrops,collectDrop,openChest,nearChest,nearCoinSack,maybeDrop,updateMap,AIRPORT_COMPONENTS,AIRPORT_BOSSES,bossDefForType,spawnMapBossType,airportBossesDefeated,componentRemainingNames,updateMissionKeys,updateDrops,
+  startMapGame,startCoopGame,coopGoToCity,updateCoop,coopUnlocked,startTestRoom,exitTestRoom,testMark,TEST_COMMANDS,updateRescue,hurtSurvivor,setupRescue,setupAirportEscort,applySurvivorSkin,spawnDrop,clearDrops,collectDrop,openChest,nearChest,nearCoinSack,maybeDrop,updateMap,AIRPORT_COMPONENTS,AIRPORT_BOSSES,bossDefForType,spawnMapBossType,airportBossesDefeated,componentRemainingNames,updateMissionKeys,updateDrops,
   arenaUnlocked,grantArenaUnlock,formatArenaTime,arenaSpawnInterval,arenaBossCount,arenaAliveCap,arenaGrandaoChance,arenaLightLevel,arenaLightLabel,arenaNextMilestone,arenaRecordBonus,claimArenaMilestones,finalizeArenaRun,arenaSummary,spawnArenaZombie,updateArena,updateArenaLight,ARENA_MILESTONES,ARENA_BOSS_TYPES,isArena,
   mapUnlock,refreshMapSelect,nearestMissionKey,attractByNoise,MAP_DEFS,MAP_ORDER,mapUnlocked,indoorGroups,silencerActive,setFlashlight,wearKnife,
   renderShop,shopAction,openShop,selectShop,previewShop,shopPreviewText,shopFire,openCreate,confirmCreate,needsCreation,DIFFICULTIES,difficulty,difficultyLabel,isAccessibleDifficulty,needsDifficulty,openDifficulty,chooseDifficulty,accessibleCanSpawn,accessibleAliveCounts,shopState(){return{tab:shopTab,sel:Object.assign({},shopSel),preview:shopPreviewKey};},nearestLandmark,relativeDirTo,playerPos,mapGroup,forestGroup,FOREST_TREES,mapDisplayName,
