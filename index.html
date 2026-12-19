@@ -1199,7 +1199,7 @@ const PROFILE_DEFAULT={coins:1000,loadout:{rifle:"rifle",mg:"mg",pistol:"pistol"
   pieceEquipped:{},
   weaponParts:{},clothParts:{},vest:{owned:false,equipped:false,level:0}, /* colete de defesa */
   clothingLevels:{sobrevivente:0,motoqueiro:0,militar:0},piecesRefunded126:true,clothingLevelsFixed127:true, /* 1.26: nivel da roupa; pecas fora. 1.27: roupa/arma comprada comeca nivel 0 */
-  silencers:{},darts:0,shotgunShells:0,knives:0,knifeWear:12,flashlight:false,flashBattery:100,flashUpgrade:0,knifeUpgrade:0, /* 0.61: aprimoramentos da lanterna e da faca */menuMusic:true,turnSens:"medio",coopUnlocked:false,gameCompleted:false,arenaUnlocked:false,arenaBest:0,arenaMilestones:{},tutorialSeen:false,difficulty:null,difficultyRechoose99:false};
+  silencers:{},darts:0,shotgunShells:0,knives:0,knifeWear:12,flashlight:false,flashBattery:100,flashUpgrade:0,knifeUpgrade:0, /* 0.61: aprimoramentos da lanterna e da faca */menuMusic:true,turnSens:"medio",coopUnlocked:false,gameCompleted:false,coopCheckpoint:null, /* 1.47: save por fase do cooperativo */arenaUnlocked:false,arenaBest:0,arenaMilestones:{},tutorialSeen:false,difficulty:null,difficultyRechoose99:false};
 const rawProfile=store.get("profile",null);
 let profile=Object.assign({},PROFILE_DEFAULT,rawProfile||{});
 profile.loadout=Object.assign({},PROFILE_DEFAULT.loadout,profile.loadout||{});
@@ -1301,6 +1301,13 @@ if(!mapUnlock.mapMig55){
    concluido a Delegacia antes (Aeroporto desbloqueado, que so
    abre salvando e sobrevivendo) ja conta como liberado. */
 profile.coopUnlocked=!!profile.coopUnlocked;
+/* 1.47: checkpoint do cooperativo — save antigo sem o campo
+   comeca do casarao; checkpoint invalido e descartado sem
+   apagar nenhum outro progresso. */
+(function(){const cp=profile.coopCheckpoint;
+  if(!cp||typeof cp!=="object"||
+     ["casarao","cidade","supermercado"].indexOf(cp.stage)<0)
+    profile.coopCheckpoint=null;})();
 /* 1.29 Arena: desbloqueio/recorde/marcos no perfil (reset volta
    ao padrao). Nao ha prova no save antigo de que o Aeroporto foi
    zerado antes da 1.29 (mapUnlock.aeroporto so diz que a
@@ -1340,8 +1347,15 @@ function refreshModesUI(){
   }
   const b=document.getElementById("coopBtn");if(!b)return;
   if(coopPlayable()){
-    b.innerHTML="👥 Modo Cooperativo<small>Casarão → Cidade → Supermercado</small>";
-    b.setAttribute("aria-label","Modo Cooperativo. Começa no casarão, segue para a cidade e entra no supermercado, com o outro sobrevivente. Toque para jogar.");
+    const cpStage=profile.coopCheckpoint&&profile.coopCheckpoint.stage;
+    const cpName={casarao:"Casarão",cidade:"Cidade",
+      supermercado:"Supermercado"}[cpStage];
+    b.innerHTML="👥 Modo Cooperativo<small>"+
+      (cpName?"Continuar: "+cpName:"Casarão → Cidade → Supermercado")+"</small>";
+    b.setAttribute("aria-label","Modo Cooperativo. "+
+      (cpName?"Continuar de onde parou: "+cpName+". ":
+       "Começa no casarão, segue para a cidade e entra no supermercado, com o outro sobrevivente. ")+
+      "Toque para jogar.");
     b.classList.add("primary");
   }else if(coopUnlocked()){
     b.innerHTML="👥 Modo Cooperativo<small>Desbloqueado • zere o jogo para jogar</small>";
@@ -6850,7 +6864,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos<br>`:"")+
     `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})<br>`+
     (profile.arenaUnlocked?`🏟️ Arena: recorde ${formatArenaTime(profile.arenaBest||0)}<br>`:"")+
-    `Versão 1.46-arena-sem-spoiler`;
+    `Versão 1.47-coop-save`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -13572,11 +13586,87 @@ function coopUpperMesh(){
   scene.add(grp);
   return grp;
 }
+/* 1.47 (Mabolinho): SAVE POR FASE do cooperativo. Ao entrar em
+   cada fase grava um checkpoint no perfil (fase, parceiro como
+   entrou nela, municao/saque do jogador como entraram). Morreu
+   ou fechou o jogo: volta do INICIO daquela fase, vida cheia,
+   repetindo so o progresso da fase — nao a rota inteira.
+   Saque ganho dentro da fase se perde ao morrer/sair (regra de
+   sempre); o saque que ja tinha ao entrar na fase volta com o
+   checkpoint, porque ele veio das fases ja passadas. */
+function coopCheckpoint(){
+  const cp=profile.coopCheckpoint;
+  if(!cp||typeof cp!=="object")return null;
+  if(["casarao","cidade","supermercado"].indexOf(cp.stage)<0)
+    return null;
+  try{return JSON.parse(JSON.stringify(cp));}catch(e){return null;}
+}
+function coopSaveCheckpoint(){
+  const m=G.map;if(!m||!m.coop)return;
+  const c=m.coop,r=m.rescue;
+  profile.coopCheckpoint={v:1,stage:c.stage,
+    score:G.score||0,kills:G.kills||0,elapsed:m.elapsed||0,
+    weapon:G.weapon,
+    ammo:Object.assign({},G.ammo),reserve:Object.assign({},G.reserve),
+    loadout:(m.loadout||[]).slice(),hasKnife:!!m.hasKnife,
+    flashOn:!!m.flashOn,
+    loot:JSON.parse(JSON.stringify(G.loot||{coins:0,items:[]})),
+    partner:r?{found:!!c.partnerFound,armed:!!c.weaponGot,
+      hp:r.hp,pistolAmmo:r.pistolAmmo||0,
+      knife:!!r.knife,knifeWear:r.knifeWear||0}:null};
+  saveProfile();refreshModesUI();
+}
+function coopApplyKeep(keep){
+  const m=G.map;if(!m||!keep)return;
+  /* hp null = recomeço de fase pelo checkpoint: vida cheia.
+     hp com valor = passagem entre fases: vida atravessa. */
+  G.hp=keep.hp==null?maxPlayerHp():keep.hp;
+  G.score=keep.score||0;G.kills=keep.kills||0;
+  G.loot=keep.loot?JSON.parse(JSON.stringify(keep.loot)):
+    {coins:0,items:[]};
+  G.coinsEarned=G.loot.coins||0;
+  if(keep.ammo)G.ammo=Object.assign({},G.ammo,keep.ammo);
+  if(keep.reserve)G.reserve=Object.assign({},G.reserve,keep.reserve);
+  if(keep.loadout&&keep.loadout.length)m.loadout=keep.loadout.slice();
+  if(keep.hasKnife!=null)m.hasKnife=!!keep.hasKnife;
+  if(keep.flashOn!=null)m.flashOn=!!keep.flashOn;
+  if(keep.elapsed!=null)m.elapsed=keep.elapsed;
+  if(keep.weapon&&(m.loadout||[]).indexOf(keep.weapon)>=0)
+    G.weapon=keep.weapon;
+  showWeaponMesh(G.weapon);
+}
+function coopKeepFromCurrent(){
+  const m=G.map;
+  return {hp:G.hp,score:G.score,kills:G.kills,
+    loot:JSON.parse(JSON.stringify(G.loot||{coins:0,items:[]})),
+    weapon:G.weapon,
+    ammo:Object.assign({},G.ammo),reserve:Object.assign({},G.reserve),
+    loadout:(m.loadout||[]).slice(),hasKnife:m.hasKnife,
+    flashOn:m.flashOn,elapsed:m.elapsed};
+}
 function startCoopGame(){
   if(!coopPlayable())return;
+  const cp=coopCheckpoint();
+  if(cp){coopResumeCheckpoint(cp);return;}
+  coopEnterCasarao(null);
+}
+function coopResumeCheckpoint(cp){
+  /* recomeça a fase salva do inicio, vida cheia, municao e
+     parceiro como estavam ao entrar nela */
+  const keep={hp:null,score:cp.score,kills:cp.kills,loot:cp.loot,
+    weapon:cp.weapon,ammo:cp.ammo,reserve:cp.reserve,
+    loadout:cp.loadout,hasKnife:cp.hasKnife,
+    flashOn:cp.flashOn,elapsed:cp.elapsed};
+  if(cp.stage==="cidade")coopEnterCity(keep,cp.partner);
+  else if(cp.stage==="supermercado")
+    coopEnterSupermarket(keep,cp.partner);
+  else coopEnterCasarao(keep);
+}
+function coopEnterCasarao(keep){
   clearCoopMeshes();
   startMapGame("casarao"); /* salao, zumbis e 1 chave como no mapa */
   const m=G.map;if(!m||m.kind!=="casarao")return;
+  if(keep)coopApplyKeep(keep);
   m.coop={stage:"casarao",keyGot:false,partnerFound:false,done:false,
     weaponGot:false,bagsGot:0,bags:[],
     exit:{x:11.6,z:0},exitMesh:null,exitAudio:null,exitCallT:1,
@@ -13601,6 +13691,7 @@ function startCoopGame(){
   });
   m.lastKeyPos={x:spot[0],z:spot[1],floor:0};
   m.coop.exitMesh=coopExitMarker(m.coop.exit.x,m.coop.exit.z,"🚪 SAÍDA");
+  coopSaveCheckpoint(); /* 1.47: checkpoint da fase */
   SpeechQ.clear();
   banner("👥 MODO COOPERATIVO","Casarão",3600);
   /* 1.46 (Mabolinho): voz sem spoiler — so o lugar */
@@ -13610,56 +13701,61 @@ function startCoopGame(){
 function coopGoToCity(){
   const m=G.map;if(!m||!m.coop||m.coop.stage!=="casarao")return;
   /* estado que atravessa a ligacao, sem voltar ao menu */
-  const keep={hp:G.hp,score:G.score,kills:G.kills,loot:G.loot,
-    coinsEarned:G.coinsEarned,weapon:G.weapon,
-    ammo:Object.assign({},G.ammo),reserve:Object.assign({},G.reserve),
-    loadout:(m.loadout||[]).slice(),hasKnife:m.hasKnife,
-    flashOn:m.flashOn,elapsed:m.elapsed};
+  coopEnterCity(coopKeepFromCurrent(),null);
+}
+function coopEnterCity(keep,partner){
   clearCoopMeshes();
   startMapGame("rua"); /* primeira cidade: rua atual nesta versao */
   const n=G.map;if(!n||n.kind!=="rua")return;
   clearMissionKeys(); /* na cidade a missao e o sobrevivente, sem chaves */
   n.keysNeeded=0;n.keysFound=0;
-  G.hp=keep.hp;G.score=keep.score;G.kills=keep.kills;
-  G.loot=keep.loot;G.coinsEarned=keep.coinsEarned;
-  G.ammo=keep.ammo;G.reserve=keep.reserve;G.weapon=keep.weapon;
-  n.loadout=keep.loadout;n.hasKnife=keep.hasKnife;
-  n.flashOn=keep.flashOn;n.elapsed=keep.elapsed;
+  coopApplyKeep(keep);
   n.timeLeft=9999;n.x=0;n.z=24;G.yaw=0;G.yawTarget=0;
-  n.coop={stage:"cidade",keyGot:true,partnerFound:false,done:false,
-    weaponGot:false,bagsGot:0,bags:[],
+  const found=!!(partner&&partner.found);
+  const armed=!!(partner&&partner.armed);
+  n.coop={stage:"cidade",keyGot:true,partnerFound:found,done:false,
+    weaponGot:armed,bagsGot:0,bags:[],
     exit:{x:0,z:-26.4},exitMesh:null,exitAudio:null,exitCallT:1,
     lockedSayAt:-9,survMesh:null,survParts:null,callT:1.5,
     upperMesh:null,weapon:null,weaponMesh:null,weaponAudio:null,
     weaponCallT:1};
   /* parceiro: personagem nao escolhido, esperando no fundo da cidade */
   const gender=profile.gender==="homem"?"mulher":"homem";
-  n.rescue={gender:gender,skin:"sobreviventes",hp:100,state:"esperando",
+  n.rescue={gender:gender,skin:"sobreviventes",
+    hp:partner&&partner.hp!=null?partner.hp:100,
+    state:found?"seguindo":"esperando",
     timeLeft:0,correctAt:0,hasCandidate:false,candidateTry:0,
     callT:0,callHigh:false,warn120:false,warn60:false,warn30:false,
     warnHp50:false,warnHp25:false,animT:0,stuckT:0,
-    knife:false,knifeWear:0,knifeCd:0,knifeAnimT:0,shoutAt:-9,
-    pistolAmmo:0,pistolCd:0,pistolAnimT:0,aimX:null,aimZ:null,aimT:0,
-    x:0,z:-20};
+    knife:partner?!!partner.knife:false,
+    knifeWear:partner?partner.knifeWear||0:0,
+    knifeCd:0,knifeAnimT:0,shoutAt:-9,
+    pistolAmmo:partner?partner.pistolAmmo||0:0,
+    pistolCd:0,pistolAnimT:0,aimX:null,aimZ:null,aimT:0,
+    x:found?1.3:0,z:found?24:-20};
   const sm=buildSurvivorModel();
   n.coop.survMesh=sm.group;n.coop.survParts=sm.parts;
-  sm.group.position.set(0,0,-20);sm.group.rotation.set(0,0,0);
+  sm.group.position.set(n.rescue.x,0,n.rescue.z);
+  sm.group.rotation.set(0,0,0);
   scene.add(sm.group);
   applySurvivorSkin(sm.parts,gender);
   if(sm.parts.sign)sm.parts.sign.visible=true;
-  if(sm.parts.knife)sm.parts.knife.visible=false;
-  if(sm.parts.pistol)sm.parts.pistol.visible=false;
+  if(sm.parts.knife)sm.parts.knife.visible=!!n.rescue.knife;
+  if(sm.parts.pistol)sm.parts.pistol.visible=n.rescue.pistolAmmo>0;
   /* 1.45: entrada do supermercado no fundo da cidade (so abre
      depois da arma do parceiro) + arma dele escondida na cidade */
   n.coop.exitMesh=coopExitMarker(n.coop.exit.x,n.coop.exit.z,"🛒 SUPERMERCADO");
-  const wspots=[[-5,-14],[5,-14],[-5,6],[5,6],[-5,18],[5,18],
-    [-4.6,-22],[4.6,-22],[-5,-4],[5,-4]];
-  const ws=wspots[Math.floor(Math.random()*wspots.length)];
-  n.coop.weapon={x:ws[0],z:ws[1]};
-  n.coop.weaponMesh=buildGroundWeaponMesh("pistol");
-  n.coop.weaponMesh.position.set(ws[0],0,ws[1]);
-  scene.add(n.coop.weaponMesh);
+  if(!armed){
+    const wspots=[[-5,-14],[5,-14],[-5,6],[5,6],[-5,18],[5,18],
+      [-4.6,-22],[4.6,-22],[-5,-4],[5,-4]];
+    const ws=wspots[Math.floor(Math.random()*wspots.length)];
+    n.coop.weapon={x:ws[0],z:ws[1]};
+    n.coop.weaponMesh=buildGroundWeaponMesh("pistol");
+    n.coop.weaponMesh.position.set(ws[0],0,ws[1]);
+    scene.add(n.coop.weaponMesh);
+  }
   showWeaponMesh(G.weapon);
+  coopSaveCheckpoint(); /* 1.47: checkpoint da fase */
   SpeechQ.clear();
   AudioSys.waveSting(2.4);
   banner("🏙️ CIDADE","",3600);
@@ -13669,23 +13765,18 @@ function coopGoToCity(){
 function coopGoToSupermarket(){
   const m=G.map;if(!m||!m.coop||m.coop.stage!=="cidade")return;
   const r=m.rescue;
-  const keep={hp:G.hp,score:G.score,kills:G.kills,loot:G.loot,
-    coinsEarned:G.coinsEarned,weapon:G.weapon,
-    ammo:Object.assign({},G.ammo),reserve:Object.assign({},G.reserve),
-    loadout:(m.loadout||[]).slice(),hasKnife:m.hasKnife,
-    flashOn:m.flashOn,elapsed:m.elapsed,
-    partner:r?{gender:r.gender,hp:r.hp,knife:r.knife,
-      knifeWear:r.knifeWear,pistolAmmo:r.pistolAmmo}:null};
+  const partner=r?{found:true,armed:true,hp:r.hp,
+    knife:r.knife,knifeWear:r.knifeWear,
+    pistolAmmo:r.pistolAmmo}:null;
+  coopEnterSupermarket(coopKeepFromCurrent(),partner);
+}
+function coopEnterSupermarket(keep,partner){
   clearCoopMeshes();
   startMapGame("supermercado");
   const n=G.map;if(!n||n.kind!=="supermercado")return;
   clearMissionKeys(); /* missao aqui sao as mochilas, sem chaves */
   n.keysNeeded=0;n.keysFound=0;
-  G.hp=keep.hp;G.score=keep.score;G.kills=keep.kills;
-  G.loot=keep.loot;G.coinsEarned=keep.coinsEarned;
-  G.ammo=keep.ammo;G.reserve=keep.reserve;G.weapon=keep.weapon;
-  n.loadout=keep.loadout;n.hasKnife=keep.hasKnife;
-  n.flashOn=keep.flashOn;n.elapsed=keep.elapsed;
+  coopApplyKeep(keep);
   n.timeLeft=9999;n.x=0;n.z=23;n.floor=0;n.y=0;G.yaw=0;G.yawTarget=0;
   n.coop={stage:"supermercado",keyGot:true,partnerFound:true,done:false,
     weaponGot:true,bagsGot:0,bags:[],
@@ -13694,17 +13785,16 @@ function coopGoToSupermarket(){
     upperMesh:null,weapon:null,weaponMesh:null,weaponAudio:null,
     weaponCallT:1};
   /* parceiro entra junto, seguindo, com a arma e a vida dele */
-  const gender=keep.partner?keep.partner.gender:
-    (profile.gender==="homem"?"mulher":"homem");
+  const gender=profile.gender==="homem"?"mulher":"homem";
   n.rescue={gender:gender,skin:"sobreviventes",
-    hp:keep.partner?keep.partner.hp:100,state:"seguindo",
+    hp:partner&&partner.hp!=null?partner.hp:100,state:"seguindo",
     timeLeft:0,correctAt:0,hasCandidate:false,candidateTry:0,
     callT:0,callHigh:false,warn120:false,warn60:false,warn30:false,
     warnHp50:false,warnHp25:false,animT:0,stuckT:0,
-    knife:keep.partner?!!keep.partner.knife:false,
-    knifeWear:keep.partner?keep.partner.knifeWear||0:0,
+    knife:partner?!!partner.knife:false,
+    knifeWear:partner?partner.knifeWear||0:0,
     knifeCd:0,knifeAnimT:0,shoutAt:-9,
-    pistolAmmo:keep.partner?keep.partner.pistolAmmo||0:0,
+    pistolAmmo:partner?partner.pistolAmmo||0:0,
     pistolCd:0,pistolAnimT:0,aimX:null,aimZ:null,aimT:0,
     x:1.3,z:23};
   const sm=buildSurvivorModel();
@@ -13730,6 +13820,12 @@ function coopGoToSupermarket(){
       callT:rand(0.6,2),got:false});
   });
   showWeaponMesh(G.weapon);
+  /* 1.47: checkpoint no supermercado. Completar as 3 mochilas
+     NAO limpa o checkpoint por enquanto: a proxima fase ainda
+     nao existe, entao sair/morrer depois volta ao inicio do
+     supermercado. Quando a fabrica entrar, a passagem grava o
+     checkpoint dela e o fim da rota limpa o save. */
+  coopSaveCheckpoint();
   SpeechQ.clear();
   AudioSys.waveSting(2.4);
   banner("🛒 SUPERMERCADO","",3600);

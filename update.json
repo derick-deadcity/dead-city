@@ -1,7 +1,7 @@
 {
-  "version": 140,
-  "versionName": "1.46-arena-sem-spoiler",
+  "version": 141,
+  "versionName": "1.47-coop-save",
   "url": "index.html",
-  "sha256": "966fb89a266a5693a6c8f6a80106d3193ce6c9f6ca4667b36d2b8e4d95885d2d",
-  "notes": "Arena sem spoiler: a voz so diz para sobreviver o maximo que conseguir, sem avisos de luz. Cooperativo com voz sem spoiler e arma do parceiro chamando com som de recarga. Silenciador equipado faz som de recarga."
+  "sha256": "218ad08ba831683b741d175b5c4ff8bb861be1c3ca10551fb02d7f2f6cd9916a",
+  "notes": "Cooperativo com save por fase: morreu ou fechou o jogo, volta do inicio da fase onde parou, vida cheia, parceiro e municao como entraram na fase."
 }
