@@ -1,7 +1,7 @@
 {
-  "version": 147,
-  "versionName": "1.53-mapas-centro",
+  "version": 148,
+  "versionName": "1.54-mapas-arte",
   "url": "index.html",
-  "sha256": "8d3b37666cc4602e88eaaacd07b8b9cc2ac1099b00b2ed1058c5fab9d52554c2",
-  "notes": "Mapas no meio sem nome, clique abre grande e clique de novo joga. Artilharia em dois blocos grandes: loja esquerda, mochila direita, voltar em cima. Interface so escrita, sem emojis (ficam trofeu, coracao partido e caveirinha). Tela de morte transparente com o bonequinho jogado no chao atras das informacoes. Transicao entre fases um pouquinho mais devagar (1,1s escurecendo e 1,1s clareando)."
+  "sha256": "94bd1473b4e52bda5ca0e7f1070e0675fc89d233d4b40bb8b4628709baa14bc3",
+  "notes": "Arte dos mapas refeita: desenhos serios e trabalhados em preto, amarelo e vermelho, cada mapa reconhecivel pelo desenho, sem nome na grade. Botao Fechar bem visivel na previa grande de todos os mapas, alem de clicar fora para voltar."
 }

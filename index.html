@@ -984,6 +984,15 @@
 .map-preview .pv-desc{font-size:3.2vh;line-height:1.45;color:#fff;max-width:70ch;pointer-events:none}
 .map-preview .pv-info{font-size:3.1vh;font-weight:800;color:#ff5a3c;pointer-events:none}
 .map-preview .pv-back{width:min(420px,80vw);text-align:center}
+  /* 1.54 (Mabolinho): botao Fechar claro na previa grande do mapa */
+  .map-preview .pv-close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 2vh);
+    right:3vw;z-index:2;width:auto;min-width:min(220px,42vw);padding:1.6vh 3vw;
+    text-align:center;font-size:3.6vh;font-weight:900;text-transform:uppercase;
+    letter-spacing:.05em;color:#ffd21f;background:rgba(0,0,0,.72);
+    border:3px solid #c1121f;border-radius:1vh;
+    box-shadow:0 8px 26px rgba(0,0,0,.65)}
+  .map-preview .pv-close:focus-visible{border-color:#fff;outline:2px solid #ffd21f;
+    outline-offset:2px}
 @media (orientation:portrait){
   #mapGrid{grid-template-columns:repeat(3,1fr);max-height:58vh}
   .map-preview .pv-art{width:88vw}
@@ -1172,7 +1181,7 @@
         <span class="pv-desc" id="mapPreviewDesc"></span>
         <span class="pv-info" id="mapPreviewInfo"></span>
       </button>
-      <button class="btn pv-back" data-act="mapa-close-preview" aria-label="Voltar para os mapas">Voltar</button>
+      <button class="btn pv-close" data-act="mapa-close-preview" aria-label="Fechar a prévia do mapa e voltar para os mapas">Fechar ×</button>
     </div>
     <button class="btn" data-act="back-modes" aria-label="Voltar ao modo de jogo">Voltar</button>
   </div>
@@ -7275,7 +7284,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.53-mapas-centro`;
+    `Versão 1.54-mapas-arte`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -12564,32 +12573,338 @@ function updateDrops(dt){
 
 /* miniatura desenhada de cada mapa (quadradinho da escolha) */
 function mapArt(kind){
-  const sky='<rect width="160" height="100" fill="#10182a"/><circle cx="136" cy="18" r="9" fill="#e8ecf4"/>';
-  const ground=c=>'<rect y="72" width="160" height="28" fill="'+c+'"/>';
+  /* 1.54 (Mabolinho): arte dos mapas refeita, seria e trabalhada.
+     Silhuetas de terror em preto, amarelo e vermelho: ceu escuro,
+     lua, nevoa, ruinas e o elemento de cada lugar. Sem nome e sem
+     emoji na grade; SVG leve (320x200) para nao pesar o WebView. */
+  const INK="#0b0b0d",COAL="#17171b",ASH="#26262c",STONE="#3a3a40",
+        BONE="#e8e0cc",YEL="#ffd21f",AMB="#e09a1f",RED="#c1121f",
+        BLOOD="#7f0d16",EMBER="#ff5a1f";
+  const R=(x,y,w,h,f,o)=>'<rect x="'+x+'" y="'+y+'" width="'+w+
+    '" height="'+h+'" fill="'+f+'"'+(o?' opacity="'+o+'"':"")+"/>";
+  const P=(d,f,o)=>'<path d="'+d+'" fill="'+f+'"'+
+    (o?' opacity="'+o+'"':"")+"/>";
+  const L=(d,c,w,o)=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+
+    (w||2)+'" fill="none" stroke-linecap="round"'+
+    (o?' opacity="'+o+'"':"")+"/>";
+  const C=(x,y,r,f,o)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+
+    '" fill="'+f+'"'+(o?' opacity="'+o+'"':"")+"/>";
+  const stars=[[18,14],[46,28],[74,10],[104,22],[132,12],[168,26],
+    [196,14],[226,30],[252,12],[292,34],[308,16],[88,38],[214,42]]
+    .map(s=>C(s[0],s[1],1.1,BONE,.55)).join("");
+  const sky=(moonX,blood)=>'<defs><linearGradient id="dcg'+kind+
+    '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050506"/>'+
+    '<stop offset=".62" stop-color="#161116"/><stop offset="1" '+
+    'stop-color="#2a1414"/></linearGradient></defs>'+
+    R(0,0,320,200,"url(#dcg"+kind+")")+stars+
+    C(moonX,36,19,blood?BLOOD:BONE,.16)+
+    C(moonX,36,13,blood?RED:BONE,.92)+
+    C(moonX-5,31,2.6,blood?BLOOD:ASH,.35)+
+    C(moonX+5,41,1.8,blood?BLOOD:ASH,.3)+
+    P("M0 52q52-14 104-4t108-2 108 6v16H0z",INK,.55)+
+    P("M0 74q70-12 140-4t180 0v14H0z",INK,.35);
+  const fog=(y,o)=>'<ellipse cx="70" cy="'+y+'" rx="105" ry="10" '+
+    'fill="'+BONE+'" opacity="'+(o||.1)+'"/><ellipse cx="245" cy="'+
+    (y+7)+'" rx="115" ry="12" fill="'+BONE+'" opacity="'+
+    ((o||.1)*.75)+'"/>';
+  const ground=(c)=>P("M0 158h320v42H0z",c||"#101013")+
+    P("M0 158q80-7 160 0t160 0v8H0z",INK,.65)+fog(166,.09);
+  const win=(x,y,w,h,lit,broken)=>R(x,y,w,h,lit?AMB:INK)+
+    (broken?L("M"+x+" "+y+"l"+w+" "+h+"M"+(x+w)+" "+y+"l-"+w+" "+h,
+      COAL,1.2,.8):"")+
+    R(x,y,w,1.4,STONE,.8);
+  const wins=(x,y,cols,rows,dx,dy,seed)=>{let s="";
+    for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+      const n=(i*7+j*11+seed)%9;
+      s+=win(x+i*dx,y+j*dy,9,13,n===0||n===5,n===3);}
+    return s;};
+  const crack=(x,y,s)=>L("M"+x+" "+y+"l"+(5*s)+" "+(13*s)+"l"+
+    (-7*s)+" "+(9*s)+"l"+(8*s)+" "+(15*s),INK,1.6,.75);
+  const tree=(x,y,s)=>P("M"+(x-3*s)+" "+y+"l"+(2*s)+" "+(-34*s)+
+    "h"+(2*s)+"l"+(2*s)+" "+(34*s)+"z",INK)+
+    L("M"+x+" "+(y-28*s)+"q"+(-18*s)+" "+(-12*s)+" "+(-27*s)+" "+
+      (-27*s)+"M"+x+" "+(y-24*s)+"q"+(16*s)+" "+(-14*s)+" "+(25*s)+
+      " "+(-30*s)+"M"+x+" "+(y-18*s)+"q"+(-13*s)+" "+(-5*s)+" "+
+      (-22*s)+" "+(-8*s)+"M"+x+" "+(y-16*s)+"q"+(13*s)+" "+(-4*s)+
+      " "+(21*s)+" "+(-6*s),INK,3*s);
+  const pine=(x,y,s,c)=>P("M"+x+" "+(y-58*s)+"l"+(17*s)+" "+(34*s)+
+    "h-"+(8*s)+"l"+(13*s)+" "+(24*s)+"H"+(x-22*s)+"l"+(13*s)+" "+
+    (-24*s)+"h-"+(8*s)+"z",c||INK)+R(x-2.5*s,y-5*s,5*s,8*s,INK);
+  const lamp=(x,y,s)=>L("M"+x+" "+y+"V"+(y-52*s)+"q0-8 "+(12*s)+
+    " -8",INK,3.4*s)+C(x+14*s,y-58*s,5*s,YEL,.95)+
+    C(x+14*s,y-58*s,13*s,YEL,.16);
+  const fence=(x,y,w)=>{let s=L("M"+x+" "+y+"h"+w+"M"+x+" "+
+    (y+13)+"h"+w,INK,3);
+    for(let i=0;i<=w;i+=16)s+=P("M"+(x+i)+" "+(y+20)+"V"+(y-8)+
+      "l3-6 3 6v"+(28)+"z",INK);
+    return s;};
+  const car=(x,y,s,c)=>'<g transform="translate('+x+" "+y+
+    ") scale("+s+')">'+
+    P("M-52 0q3-16 20-19l14-14q4-4 13-4h24q9 0 14 5l12 13q18 3 21 19l-3 8H-49z",c)+
+    P("M-24-20l12-12h18v12zM11-32h15l11 12H11z",INK)+
+    L("M-18-30l10 9M34-30l-9 9",BONE,1.4,.55)+
+    C(-31,8,10,INK)+C(35,8,10,INK)+C(-31,8,4,STONE)+C(35,8,4,STONE)+
+    R(-52,-8,7,6,YEL,.85)+R(58,-8,7,6,RED)+
+    L("M-46 2h104",INK,2,.6)+'</g>';
+  const rubble=(x,y,s)=>P("M"+x+" "+y+"l"+(13*s)+" "+(-10*s)+
+    "l"+(11*s)+" "+(7*s)+"l"+(14*s)+" "+(-5*s)+"l"+(10*s)+" "+(8*s)+
+    "z",ASH)+P("M"+(x+8*s)+" "+y+"l"+(9*s)+" "+(-6*s)+"l"+(8*s)+
+    " "+(6*s)+"z",STONE);
+  const crows=(x,y)=>L("M"+x+" "+y+"q6-7 12 0q6-7 12 0M"+
+    (x+38)+" "+(y+13)+"q5-6 10 0q5-6 10 0",INK,2.4);
   const A={
-  casarao:sky+ground("#3a2f24")+'<rect x="34" y="38" width="92" height="38" fill="#5c5148"/><path d="M26 40l54-26 54 26z" fill="#33261a"/><rect x="104" y="16" width="12" height="24" fill="#6e4a3a"/><path d="M72 76V56q8-9 16 0v20z" fill="#2e2118"/><rect x="44" y="48" width="15" height="16" fill="#ffc46b" opacity=".9"/><rect x="101" y="48" width="15" height="16" fill="#2c3440"/><path d="M44 48l15 16M59 48L44 64M101 48l15 16M116 48l-15 16" stroke="#14100c" stroke-width="2"/><circle cx="80" cy="34" r="6" fill="#e8e0cc"/>',
-  rua:sky+ground("#3c3a36")+'<rect x="52" y="52" width="56" height="20" rx="5" fill="#8a2e2e" transform="rotate(-8 80 62)"/><rect x="66" y="40" width="30" height="15" rx="4" fill="#5e1f1f" transform="rotate(-8 80 48)"/><circle cx="64" cy="74" r="8" fill="#14161a"/><circle cx="98" cy="70" r="8" fill="#14161a"/><path d="M8 72h34M118 72h34" stroke="#ffd21f" stroke-width="5" stroke-dasharray="8 6"/>',
-  floresta:sky+ground("#22351f")+'<path d="M18 72l14-44 14 44zM52 72l16-54 16 54zM104 72l15-48 15 48z" fill="#2e5d43"/><rect x="66" y="58" width="6" height="14" fill="#4a3420"/><path d="M74 84q6-14 12 0q-6 5-12 0z" fill="#ff8a2a"/><circle cx="80" cy="86" r="5" fill="#ffd21f"/>',
-  supermercado:sky+ground("#8a8474")+'<rect x="22" y="26" width="116" height="48" fill="#d9d2bd"/><rect x="22" y="26" width="116" height="13" fill="#2e8b57"/><path d="M36 74V48M58 74V48M80 74V48M102 74V48M124 74V48" stroke="#8a8f96" stroke-width="7"/><circle cx="47" cy="56" r="4" fill="#c94f4f"/><circle cx="69" cy="62" r="4" fill="#e0a33e"/><circle cx="91" cy="56" r="4" fill="#4f7ec9"/><circle cx="113" cy="62" r="4" fill="#b07aff"/>',
-  hospital:sky+ground("#7d8894")+'<rect x="34" y="18" width="92" height="56" fill="#e4e9ec"/><rect x="72" y="28" width="16" height="34" fill="#c22e2e"/><rect x="63" y="37" width="34" height="16" fill="#c22e2e"/><path d="M44 66h20M96 66h20" stroke="#7fb2d9" stroke-width="6"/>',
-  fabrica:sky+ground("#5d5648")+'<rect x="18" y="44" width="86" height="30" fill="#a89a84"/><rect x="112" y="14" width="15" height="60" fill="#9c5a44"/><circle cx="119" cy="10" r="7" fill="#8a94a2" opacity=".7"/><rect x="30" y="54" width="18" height="20" fill="#b95e06"/><rect x="58" y="54" width="18" height="20" fill="#39404c"/>',
-  escola:sky+ground("#8a7a52")+'<rect x="24" y="30" width="112" height="44" fill="#e0d3ae"/><path d="M16 32l64-20 64 20z" fill="#8a4a2e"/><rect x="68" y="50" width="24" height="24" fill="#6e4f30"/><circle cx="80" cy="34" r="8" fill="#ffd21f"/><rect x="36" y="46" width="16" height="14" fill="#2e5d43"/><rect x="108" y="46" width="16" height="14" fill="#2e5d43"/>',
-  shopping:sky+ground("#9a8a72")+'<rect x="16" y="28" width="128" height="46" fill="#e6d8c4"/><rect x="16" y="28" width="128" height="12" fill="#8a3ffc"/><path d="M28 74V50h24v24M68 74V50h24v24M108 74V50h24v24" fill="#bfe3ff" opacity=".85"/><path d="M80 88q-4-10 0-16q4 6 0 16z" fill="#3d9bd9"/>',
-  parque:sky+ground("#453f36")+'<circle cx="58" cy="42" r="30" fill="none" stroke="#d94f7a" stroke-width="5"/><path d="M58 12v60M28 42h60M37 21l42 42M79 21L37 63" stroke="#8a94a2" stroke-width="3"/><circle cx="58" cy="12" r="6" fill="#ffd21f"/><circle cx="28" cy="42" r="6" fill="#4f7ec9"/><circle cx="88" cy="42" r="6" fill="#37b67a"/><path d="M104 74l14-26 14 26z" fill="#c94f4f"/><rect x="112" y="58" width="12" height="16" fill="#e0a33e"/>',
-  praca:sky+ground("#3d4a38")+'<circle cx="26" cy="44" r="20" fill="#2e5d43"/><circle cx="134" cy="44" r="20" fill="#2e5d43"/><rect x="22" y="58" width="7" height="16" fill="#4a3420"/><rect x="131" y="58" width="7" height="16" fill="#4a3420"/><ellipse cx="80" cy="78" rx="30" ry="9" fill="#9aa2ac"/><rect x="76" y="48" width="8" height="24" fill="#9aa2ac"/><circle cx="80" cy="42" r="8" fill="#b9c4cc"/>',
-  cemiterio:sky+ground("#2e3a2e")+'<path d="M18 76V52q7-8 14 0v24zM48 78V58q6-7 12 0v20zM100 78V56q7-8 14 0v22zM128 76V60q6-6 12 0v16z" fill="#9aa2ac"/><path d="M76 78V44M66 56h20" stroke="#c8d2dc" stroke-width="6"/><circle cx="136" cy="30" r="5" fill="#14181f"/>',
-  mina:'<rect width="160" height="100" fill="#171208"/>'+ground("#3a332c")+'<path d="M30 100V34q50-26 100 0v66h-18V44q-32-16-64 0v56z" fill="#554a3e"/><path d="M62 92l8-26 8 26z" fill="#3cc8ff"/><path d="M84 92l7-20 7 20z" fill="#b07aff"/><rect x="58" y="88" width="44" height="8" fill="#6e4a2a"/>',
-  montanha:'<rect width="160" height="100" fill="#1c2c44"/>'+ground("#dfe8f2")+'<path d="M6 76L54 18l30 38 22-28 48 48z" fill="#8aa2ba"/><path d="M40 36l14-18 13 17-9 5-6-7-5 7zM96 40l10-12 11 13-8 4-5-6-4 6z" fill="#f2f7fc"/><path d="M118 84l9-24 9 24zM132 86l8-20 8 20z" fill="#2e5d43"/>',
-  igreja:sky+ground("#4a4238")+'<rect x="42" y="42" width="76" height="34" fill="#cabfa8"/><path d="M36 44l44-22 44 22z" fill="#6e3a2e"/><rect x="70" y="8" width="20" height="34" fill="#bfae90"/><path d="M66 10l14-9 14 9z" fill="#6e3a2e"/><path d="M80 2v12M74 7h12" stroke="#ffd21f" stroke-width="4"/><path d="M54 76V56q6-7 12 0v20z" fill="#3c78d9"/><path d="M94 76V56q6-7 12 0v20z" fill="#d93c5e"/><path d="M74 76V58q6-8 12 0v18z" fill="#3a2c1c"/>',
-  estacionamento:'<rect width="160" height="100" fill="#0d1219"/>'+ground("#2c3036")+'<rect x="14" y="10" width="132" height="26" fill="#39404c"/><path d="M26 36v10M54 36v10M82 36v10M110 36v10M134 36v10" stroke="#8a94a2" stroke-width="6"/><rect x="18" y="60" width="42" height="15" rx="5" fill="#8a2e2e"/><rect x="28" y="50" width="24" height="12" rx="4" fill="#18222e"/><rect x="96" y="60" width="42" height="15" rx="5" fill="#2e4a7a"/><rect x="106" y="50" width="24" height="12" rx="4" fill="#18222e"/><path d="M8 86h144" stroke="#ffd21f" stroke-width="4" stroke-dasharray="12 8"/>',
-  porto:'<rect width="160" height="100" fill="#0a1420"/><circle cx="138" cy="16" r="8" fill="#e8ecf4"/><rect y="74" width="160" height="26" fill="#0d2a40"/><path d="M10 74 L26 60 L134 60 L150 74 Z" fill="#27313d"/><rect x="112" y="38" width="16" height="22" fill="#d8dde2"/><rect x="22" y="48" width="22" height="12" fill="#b03a2e"/><rect x="48" y="48" width="22" height="12" fill="#2e6db0"/><rect x="74" y="48" width="22" height="12" fill="#2e8b57"/><path d="M32 60 L32 12 L124 12" stroke="#c9a227" stroke-width="4" fill="none"/><line x1="102" y1="12" x2="102" y2="34" stroke="#c9a227" stroke-width="3"/><rect x="90" y="34" width="24" height="11" fill="#d97c2b"/>',
-  cidade:'<rect width="160" height="100" fill="#0a1220"/><circle cx="136" cy="15" r="8" fill="#e8ecf4"/><rect x="8" y="26" width="24" height="58" fill="#232c3d"/><rect x="40" y="12" width="28" height="72" fill="#2b3648"/><rect x="76" y="32" width="22" height="52" fill="#232c3d"/><rect x="106" y="18" width="30" height="66" fill="#2b3648"/><g fill="#ffd98a"><rect x="14" y="34" width="5" height="6"/><rect x="22" y="48" width="5" height="6"/><rect x="47" y="22" width="5" height="6"/><rect x="57" y="38" width="5" height="6"/><rect x="47" y="56" width="5" height="6"/><rect x="82" y="42" width="5" height="6"/><rect x="114" y="28" width="5" height="6"/><rect x="124" y="46" width="5" height="6"/></g><rect y="84" width="160" height="16" fill="#171b22"/><path d="M0 92h160" stroke="#d8c98a" stroke-width="3" stroke-dasharray="12 8"/>',
-  delegacia:'<rect width="160" height="100" fill="#0a1216"/><rect x="18" y="24" width="124" height="60" fill="#26303c"/><rect x="18" y="24" width="124" height="12" fill="#1d4e9e"/><text x="80" y="34" font-size="10" fill="#fff" text-anchor="middle" font-family="Arial" font-weight="bold">POLÍCIA</text><g stroke="#9fb4c8" stroke-width="3"><path d="M30 44v32M42 44v32M54 44v32M106 44v32M118 44v32M130 44v32"/></g><rect x="66" y="44" width="28" height="40" fill="#141a21"/><circle cx="80" cy="16" r="7" fill="#ff4747"/><rect y="84" width="160" height="16" fill="#171b22"/>',
-  aeroporto:'<rect width="160" height="100" fill="#0a1424"/><circle cx="24" cy="15" r="8" fill="#e8ecf4"/><rect y="76" width="160" height="24" fill="#141a22"/><path d="M0 88h160" stroke="#e8eefc" stroke-width="3" stroke-dasharray="14 10"/><path d="M18 62 Q80 44 142 58 L150 66 Q80 74 24 70 Z" fill="#d8dde2"/><path d="M118 56 L136 34 L146 34 L140 58 Z" fill="#2e6db0"/><path d="M66 66 L46 82 L58 82 L80 68 Z" fill="#b9c4d4"/><g fill="#2c3844"><circle cx="52" cy="60" r="3"/><circle cx="68" cy="58" r="3"/><circle cx="84" cy="57" r="3"/><circle cx="100" cy="57" r="3"/></g><rect x="8" y="40" width="34" height="36" fill="#232c3d"/><g fill="#ffd98a"><rect x="14" y="48" width="6" height="6"/><rect x="26" y="48" width="6" height="6"/><rect x="14" y="60" width="6" height="6"/></g>',
-  navio:'<rect width="160) height="100" fill="#0a1c2c"/><circle cx="136" cy="16" r="8" fill="#e8ecf4"/><rect y="74" width="160" height="26" fill="#123048"/><path d="M4 82q10-6 20 0t20 0 20 0 20 0 20 0 20 0 20 0M4 92q10-6 20 0t20 0 20 0 20 0 20 0 20 0 20 0" stroke="#3d7ab9" stroke-width="3" fill="none"/><path d="M14 74l10-18h104l14 18z" fill="#39444e"/><rect x="34" y="38" width="72" height="20" fill="#d8d2c4"/><rect x="42" y="44" width="10" height="8" fill="#3d9bd9"/><rect x="60" y="44" width="10" height="8" fill="#ffd27a"/><rect x="78" y="44" width="10" height="8" fill="#3d9bd9"/><rect x="92" y="24" width="26" height="16" fill="#5d6d7a"/><rect x="97" y="28" width="16" height="7" fill="#bfe3ff"/><rect x="52" y="18" width="9" height="22" fill="#8a2e2e"/><path d="M56 18q8 4 0 9" stroke="#c8d2dc" stroke-width="4" fill="none"/>',
-  trem:'<rect width="160" height="100" fill="#0a1420"/><circle cx="138" cy="16" r="8" fill="#e8ecf4"/><rect y="74" width="160" height="26" fill="#2c2622"/><path d="M4 82h152M4 90h152" stroke="#8a94a2" stroke-width="3"/><rect x="8" y="38" width="34" height="34" rx="4" fill="#6e3a44"/><rect x="46" y="38" width="34" height="34" rx="4" fill="#3a5a6e"/><rect x="84" y="38" width="34" height="34" rx="4" fill="#5a6e3a"/><path d="M14 48h10M28 48h10M52 48h10M66 48h10M90 48h10M104 48h10" stroke="#ffd27a" stroke-width="6"/><rect x="122" y="30" width="30" height="42" rx="4" fill="#2c2c30"/><rect x="132" y="14" width="9" height="18" fill="#242428"/><circle cx="137" cy="56" r="6" fill="#ffd27a"/><circle cx="24" cy="78" r="7" fill="#14161a"/><circle cx="62" cy="78" r="7" fill="#14161a"/><circle cx="100" cy="78" r="7" fill="#14161a"/><circle cx="136" cy="78" r="8" fill="#14161a"/>'
+  casarao:sky(272,1)+pine(24,164,1.15)+pine(302,166,1.3)+
+    R(72,82,176,82,COAL)+P("M58 86L160 30l102 56z",INK)+
+    R(82,58,34,106,ASH)+P("M74 62l25-30 25 30z",INK)+
+    R(214,48,38,116,ASH)+P("M205 52l28-34 28 34z",INK)+
+    R(226,20,7,18,INK)+L("M229 12v16M222 19h14",YEL,2.4)+
+    win(92,76,14,22,1,1)+win(224,66,15,24,0,1)+win(126,94,16,24,0,1)+
+    win(178,94,16,24,1,0)+win(92,118,14,20,0,0)+win(224,112,15,22,0,1)+
+    P("M146 164v-42q14-16 28 0v42z",INK)+C(168,140,2.4,YEL)+
+    crack(126,86,1)+crack(205,96,.8)+tree(48,168,1)+tree(282,170,.9)+
+    fence(0,164,132)+fence(188,164,132)+
+    P("M146 200l10-36h10l12 36z",ASH,.8)+crows(34,42)+ground("#0d0d0f"),
+  rua:sky(52,0)+R(0,34,72,132,ASH)+R(248,26,72,140,COAL)+
+    R(58,58,48,108,COAL)+R(214,50,46,116,ASH)+
+    wins(12,52,2,4,28,27,2)+wins(264,46,2,4,28,27,5)+
+    wins(70,76,1,3,20,28,7)+wins(226,70,1,3,20,28,1)+
+    crack(40,44,1.2)+crack(282,40,1)+
+    P("M72 200l48-42h80l48 42z","#17171a")+
+    L("M160 200l-4-38",YEL,3,.75)+
+    '<g transform="rotate(-5 160 150)">'+car(160,150,1.05,BLOOD)+'</g>'+
+    lamp(112,166,.9)+lamp(226,164,.8)+rubble(82,178,1)+rubble(216,184,.9)+
+    P("M96 132h48l-6 12H102z",AMB)+L("M104 144l-8 22M136 144l8 22",INK,4)+
+    fog(172,.13),
+  floresta:sky(276,0)+pine(28,164,1.7,COAL)+pine(76,160,2,INK)+
+    pine(252,162,1.9,COAL)+pine(300,166,1.55,INK)+
+    pine(122,158,1.35,ASH)+pine(206,158,1.45,ASH)+
+    R(138,116,52,44,COAL)+P("M130 118l34-24 34 24z",INK)+
+    win(150,128,13,16,1,0)+P("M172 160v-24h13v24z",INK)+
+    P("M92 200q28-34 62-42l12 6q-34 12-52 36z",ASH,.75)+
+    L("M66 176l24-8M92 176l-25-9",INK,5)+
+    P("M79 176q-8-18 3-30q3 11 8 14q7-10 5-20q14 16 7 36q-11 8-23 0z",EMBER)+
+    P("M82 176q-3-10 4-18q8 8 5 18q-5 4-9 0z",YEL)+
+    C(238,132,2.2,RED)+C(247,132,2.2,RED)+fog(150,.16)+fog(178,.18)+
+    ground("#0c100c"),
+  supermercado:sky(46,0)+R(28,54,264,110,ASH)+R(28,54,264,24,BLOOD)+
+    R(42,62,236,7,YEL,.85)+
+    P("M42 164V92h236v72z",COAL)+
+    L("M82 92v72M122 92v72M162 92v72M202 92v72M242 92v72",STONE,5)+
+    win(48,100,26,34,1,1)+win(88,100,26,34,0,1)+win(128,100,26,34,0,0)+
+    win(168,100,26,34,1,1)+win(208,100,26,34,0,1)+
+    P("M138 164v-48h44v48z",INK)+L("M160 116v48",STONE,3)+
+    P("M28 92l28-14h208l28 14z",INK)+
+    L("M52 176h44l-7 18H60zM60 194l-4 8M88 194l5 8",STONE,3)+
+    C(56,205,4,INK)+C(93,205,4,INK)+rubble(216,184,1.15)+
+    crack(58,82,.8)+crack(248,84,.7)+lamp(18,172,.85)+ground("#111114"),
+  hospital:sky(278,1)+R(74,34,172,130,ASH)+R(132,18,56,146,COAL)+
+    R(74,34,172,12,INK)+wins(88,58,2,4,30,26,3)+wins(204,58,2,4,30,26,6)+
+    R(151,42,18,58,RED)+R(131,62,58,18,RED)+
+    L("M151 42l18 58M169 42l-18 58",INK,2,.55)+
+    P("M138 164v-34q22-14 44 0v34z",INK)+
+    R(118,124,84,10,STONE)+L("M126 134v30M194 134v30",INK,4)+
+    '<g transform="translate(88 174) scale(.82)">'+
+    P("M-62 0V-34h58l18 18h34q14 0 18 16l-3 8H-59z",BONE)+
+    R(-52,-27,34,18,INK)+R(-2,-27,18,18,INK)+R(-46,-8,12,24,RED)+
+    R(-52,-2,24,12,RED)+C(-36,9,10,INK)+C(42,9,10,INK)+'</g>'+
+    lamp(252,170,.9)+rubble(222,186,.9)+crack(96,48,1)+ground("#101114"),
+  fabrica:sky(48,1)+R(36,96,190,68,ASH)+
+    P("M36 96l34-24v24l34-24v24l34-24v24l34-24v24l20-14v18z",COAL)+
+    R(238,28,24,136,COAL)+R(272,48,18,116,ASH)+
+    R(234,22,32,12,BLOOD)+R(268,42,26,10,BLOOD)+
+    C(250,12,12,STONE,.45)+C(270,4,16,STONE,.32)+C(292,12,10,STONE,.25)+
+    wins(52,112,5,2,32,27,4)+
+    P("M184 164v-38h34v38z",INK)+C(201,142,11,EMBER,.9)+C(201,142,5,YEL)+
+    L("M70 96q28-30 62-24M132 72q44-8 76 16",STONE,6)+
+    R(48,140,28,24,COAL)+R(82,148,24,16,BLOOD)+R(112,140,28,24,ASH)+
+    fence(0,166,320)+lamp(24,170,.8)+ground("#12100e"),
+  escola:sky(274,0)+R(42,76,236,88,ASH)+P("M30 80L160 38l130 42z",INK)+
+    R(138,30,44,134,COAL)+P("M130 34l30-28 30 28z",INK)+
+    C(160,58,17,BONE)+C(160,58,13,COAL)+
+    L("M160 58V47M160 58l9 6",YEL,3)+
+    P("M148 104q12-12 24 0l-4 16h-16z",AMB)+
+    wins(58,96,3,2,30,30,2)+wins(204,96,3,2,30,30,7)+
+    P("M146 164v-36h28v36z",INK)+L("M160 128v36",STONE,2)+
+    L("M24 164V116h58M82 164V116M38 116l12 34M68 116l-12 34",INK,4)+
+    R(42,150,24,5,BLOOD)+fence(196,164,124)+tree(300,168,.85)+
+    crack(70,86,.9)+ground("#11100d"),
+  shopping:sky(44,1)+R(24,62,272,102,ASH)+R(24,62,272,20,COAL)+
+    R(52,69,216,6,YEL,.8)+
+    P("M112 164V82h96v82z",INK)+
+    L("M112 82l96 82M208 82l-96 82M160 82v82",STONE,2,.7)+
+    win(40,96,48,48,0,1)+win(232,96,48,48,1,1)+
+    L("M118 158l74-58M128 164l74-58",AMB,5,.8)+
+    P("M148 164v-30h24v30z",COAL)+
+    C(66,126,7,COAL)+P("M58 164v-30q8-8 16 0v30z",COAL)+
+    C(254,126,7,COAL)+P("M246 164v-30q8-8 16 0v30z",COAL)+
+    '<ellipse cx="160" cy="184" rx="58" ry="13" fill="'+STONE+'"/>'+
+    '<ellipse cx="160" cy="180" rx="46" ry="9" fill="'+INK+'"/>'+
+    P("M154 180v-24h12v24z",ASH)+rubble(52,186,1)+rubble(238,188,.9)+
+    ground("#100f12"),
+  parque:sky(282,1)+
+    C(112,92,62,INK)+C(112,92,56,"none")+
+    '<circle cx="112" cy="92" r="58" fill="none" stroke="'+STONE+
+    '" stroke-width="5"/><circle cx="112" cy="92" r="38" fill="none" '+
+    'stroke="'+ASH+'" stroke-width="3"/>'+
+    L("M112 34v116M54 92h116M71 51l82 82M153 51l-82 82",ASH,3)+
+    L("M82 164l30-72 30 72",INK,7)+C(112,92,9,BLOOD)+
+    [112,54,170,71,153].map((x,i)=>R(x-10,[28,86,86,45,45][i],20,15,
+      i%2?BLOOD:COAL)).join("")+
+    P("M196 164q18-58 48-70q34-12 58 12l-8 10q-22-18-46-8q-24 10-38 56z",COAL)+
+    L("M214 150v-34M244 128v-30M274 122v-26",INK,5)+
+    P("M222 164l22-48 22 48z",BLOOD)+P("M214 118h68l-34-18z",INK)+
+    L("M222 164v-46M244 164v-58M266 164v-46",STONE,3)+
+    C(222,140,4,YEL)+C(244,132,4,RED)+C(266,140,4,YEL)+
+    fence(0,168,320)+ground("#100e10"),
+  praca:sky(50,0)+tree(42,168,1.25)+tree(282,168,1.15)+
+    lamp(96,170,.95)+lamp(224,170,.95)+
+    P("M112 164h96l-10-18H122z",ASH)+
+    '<ellipse cx="160" cy="148" rx="58" ry="13" fill="'+STONE+'"/>'+
+    '<ellipse cx="160" cy="144" rx="46" ry="9" fill="'+INK+'"/>'+
+    R(152,104,16,42,ASH)+C(160,92,13,STONE)+
+    P("M146 112q14-12 28 0l6 28h-40z",COAL)+
+    L("M148 108l-24 18M172 108l24 14",COAL,7)+crack(154,104,.7)+
+    R(54,168,58,8,COAL)+L("M62 176v16M104 176v16",INK,5)+
+    R(208,168,58,8,COAL)+L("M216 176v16M258 176v16",INK,5)+
+    P("M104 200l28-34h56l28 34z",ASH,.55)+crows(196,44)+fog(178,.14)+
+    ground("#0e100e"),
+  cemiterio:sky(276,1)+tree(286,170,1.2)+tree(30,168,.9)+
+    P("M118 164V74q42-34 84 0v90h-18V86q-24-18-48 0v78z",COAL)+
+    L("M160 42v34M146 58h28",BONE,5)+
+    fence(0,164,118)+fence(202,164,118)+
+    P("M34 178v-34q13-14 26 0v34z",STONE)+
+    P("M72 184v-26q10-11 20 0v26z",ASH)+
+    P("M226 182v-38q14-15 28 0v38z",STONE)+
+    P("M264 188v-24q9-10 18 0v24z",ASH)+
+    L("M47 152v18M40 160h14M240 152v20M232 161h16",INK,3)+
+    P("M140 200l12-36h16l12 36z",ASH,.7)+
+    C(96,184,3,RED,.8)+C(104,184,3,RED,.8)+fog(158,.2)+fog(186,.22)+
+    crows(58,40)+ground("#0b0e0b"),
+  mina:'<rect width="320" height="200" fill="#070605"/>'+
+    P("M0 200V58l58-34 72 22 64-30 126 42v142z",COAL)+
+    P("M0 92l70-28 62 18 74-24 114 34M0 132l84-24 76 16 86-20 74 24",
+      ASH,.65)+
+    P("M96 200V96q64-42 128 0v104h-30V112q-34-24-68 0v88z",ASH)+
+    P("M126 200v-88q34-24 68 0v88z",INK)+
+    L("M104 200V104M216 200V104M100 108q60-38 120 0",BLOOD,10)+
+    L("M126 200l22-62M194 200l-22-62",STONE,4)+
+    L("M104 200h112M116 186h88",INK,5)+
+    R(138,158,44,24,COAL)+C(148,188,8,INK)+C(174,188,8,INK)+
+    P("M142 158l10-14 12 8 10-12 8 18z",STONE)+
+    lamp(70,182,.8)+C(252,150,4,YEL)+C(252,150,12,YEL,.16)+
+    L("M252 138v-24",INK,3)+rubble(28,188,1)+rubble(248,192,.9)+fog(188,.1),
+  montanha:sky(52,0)+
+    P("M-10 170L82 42l54 72 42-58 72 72 80-62v104H-10z",ASH)+
+    P("M82 42l30 40-18 8-14-16-13 14-17-10zM178 56l24 32-15 7-12-13-11 12-14-9zM250 128l34-38 36 36-20 8-16-14-14 14z",BONE)+
+    pine(34,178,1.15)+pine(76,184,.9)+pine(252,182,1.05)+pine(292,178,1.25)+
+    R(132,142,54,34,COAL)+P("M124 144l35-24 35 24z",INK)+
+    win(146,152,13,15,1,0)+P("M168 176v-20h12v20z",INK)+
+    L("M8 62l52-12M22 92l64-14M226 54l58-12M238 88l66-14M118 34l48-10",
+      BONE,2,.45)+fog(172,.16)+ground("#1a1a1e"),
+  igreja:sky(278,1)+R(92,92,136,72,ASH)+P("M80 96L160 54l80 42z",INK)+
+    R(136,38,48,126,COAL)+P("M128 42l32-36 32 36z",INK)+
+    L("M160 0v22M150 10h20",YEL,4)+
+    C(160,74,19,BLOOD)+C(160,74,14,INK)+
+    L("M160 60v28M146 74h28M150 64l20 20M170 64l-20 20",AMB,2.4)+
+    P("M108 164v-42q12-14 24 0v42z",BLOOD)+
+    P("M188 164v-42q12-14 24 0v42z",BLOOD)+
+    L("M120 116v48M200 116v48",AMB,2,.7)+
+    P("M146 164v-38q14-16 28 0v38z",INK)+
+    fence(0,166,320)+tree(44,170,1.05)+tree(284,170,.95)+
+    P("M58 190v-20q9-10 18 0v20zM244 190v-20q9-10 18 0v20z",STONE)+
+    crack(104,98,.9)+fog(182,.15)+ground("#0e0d0c"),
+  estacionamento:sky(48,0)+R(18,34,284,130,COAL)+
+    R(18,34,284,16,ASH)+R(18,86,284,13,ASH)+R(18,138,284,13,ASH)+
+    L("M54 50v114M118 50v114M182 50v114M246 50v114",STONE,9)+
+    car(86,76,.62,ASH)+car(214,76,.62,BLOOD)+
+    car(86,128,.66,BLOOD)+car(220,128,.66,ASH)+
+    C(160,66,5,YEL)+C(160,66,15,YEL,.15)+L("M160 50v11",INK,3)+
+    C(160,118,5,RED)+C(160,118,15,RED,.14)+L("M160 99v14",INK,3)+
+    P("M0 200l70-36h180l70 36z","#141418")+
+    L("M58 200l34-34M126 200l18-34M194 200l-18-34M262 200l-34-34",YEL,3,.65)+
+    P("M238 178l62-22 5 10-62 22z",RED)+R(232,172,12,28,INK)+
+    rubble(34,188,.9)+fog(184,.1),
+  trem:sky(276,0)+R(0,142,320,58,"#12100e")+
+    L("M0 170h320M0 186h320",STONE,4)+
+    L("M18 200l42-30M82 200l30-30M146 200l18-30M210 200l6-30M274 200l-8-30",INK,6)+
+    R(18,78,76,66,COAL)+R(100,78,76,66,ASH)+R(182,66,92,78,INK)+
+    R(18,68,76,12,BLOOD)+R(100,68,76,12,BLOOD)+R(182,54,92,14,BLOOD)+
+    wins(30,94,3,1,22,20,2)+wins(112,94,3,1,22,20,5)+
+    win(198,82,24,28,1,1)+win(236,82,24,28,0,1)+
+    R(214,28,18,28,INK)+C(223,20,13,STONE,.4)+C(244,10,17,STONE,.28)+
+    C(256,126,10,YEL)+C(256,126,24,YEL,.16)+
+    P("M264 118l56-14v42l-56-8z",YEL,.13)+
+    C(42,150,13,INK)+C(76,150,13,INK)+C(124,150,13,INK)+
+    C(158,150,13,INK)+C(210,152,15,INK)+C(252,152,15,INK)+
+    lamp(300,166,.8)+fog(166,.13),
+  porto:sky(46,1)+
+    P("M178 126l18-34h92l18 34z",COAL)+R(226,62,42,32,ASH)+
+    wins(234,70,2,1,18,16,3)+R(196,44,9,50,INK)+
+    L("M42 164V36h176M42 36l72 42M218 36v54",AMB,6)+
+    L("M218 90v28",INK,3)+R(196,118,44,22,BLOOD)+
+    R(28,126,62,28,BLOOD)+R(94,126,62,28,ASH)+R(60,98,62,28,COAL)+
+    L("M36 133h46M102 133h46M68 105h46",INK,3,.6)+
+    R(0,154,320,46,"#0a0d12")+
+    L("M8 168q18-8 36 0t36 0 36 0 36 0 36 0 36 0 36 0 36 0M8 186q18-8 36 0t36 0 36 0 36 0 36 0 36 0 36 0 36 0",
+      STONE,2.4,.65)+
+    L("M52 154v34M126 154v26M238 154v32",YEL,3,.35)+
+    C(286,140,5,RED)+C(286,140,14,RED,.16)+fog(150,.13),
+  navio:sky(48,1)+
+    P("M18 148l28-34h218l42 34-24 26H58z",COAL)+
+    P("M18 148h288l-24 26H58z",INK)+
+    R(76,76,132,40,ASH)+R(104,48,76,30,COAL)+R(126,24,18,28,BLOOD)+
+    C(135,16,11,STONE,.4)+C(154,8,15,STONE,.28)+
+    wins(88,88,5,1,24,18,4)+wins(116,56,3,1,22,16,6)+
+    [64,96,128,160,192,224,256].map((x,i)=>C(x,136,5,i%3?INK:YEL,.9)).join("")+
+    L("M52 116q4 28-2 52M238 116q6 26 2 52",BLOOD,4,.65)+
+    L("M282 114V38M282 38l-54 76M282 38l24 76",STONE,3)+
+    C(282,34,5,RED)+C(282,34,13,RED,.16)+
+    R(0,172,320,28,"#090c11")+
+    L("M4 182q20-10 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0M4 194q20-8 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0",
+      STONE,2.6,.7)+fog(164,.14),
+  cidade:sky(282,1)+R(8,52,48,112,COAL)+R(62,28,58,136,ASH)+
+    R(126,66,44,98,COAL)+R(176,18,62,146,ASH)+R(244,48,54,116,COAL)+
+    wins(18,66,2,4,22,26,2)+wins(74,44,2,5,26,25,5)+
+    wins(188,36,2,5,27,26,1)+wins(256,64,2,4,24,26,7)+
+    P("M62 28l18-14 12 14zM176 18l24-12 18 12z",INK)+
+    crack(88,40,1.2)+crack(210,30,1.1)+crack(266,58,.9)+
+    P("M92 88q-8-18 4-30q4 12 10 16q6-10 4-20q16 18 8 34q-13 9-26 0z",EMBER)+
+    P("M196 126q-7-15 3-25q4 10 9 13q5-8 3-17q14 15 7 29q-11 8-22 0z",EMBER)+
+    P("M56 200l52-36h104l52 36z","#141418")+
+    L("M160 200l-3-34",YEL,3,.7)+car(160,172,.78,BLOOD)+
+    lamp(104,176,.8)+lamp(228,176,.8)+rubble(66,188,1)+fog(180,.13),
+  delegacia:sky(276,0)+R(48,62,224,102,ASH)+R(36,48,248,18,COAL)+
+    P("M132 48l28-24 28 24z",INK)+
+    P("M160 28l14 6v14q0 14-14 22q-14-8-14-22V34z",AMB)+
+    C(160,46,6,BLOOD)+
+    L("M72 78v86M112 78v86M208 78v86M248 78v86",STONE,10)+
+    win(82,92,20,34,0,1)+win(218,92,20,34,1,1)+
+    L("M88 92v34M96 92v34M224 92v34M232 92v34",BONE,2.4,.65)+
+    P("M140 164v-52h40v52z",INK)+L("M160 112v52",STONE,3)+
+    R(48,150,224,14,COAL)+
+    '<g transform="translate(92 180) scale(.78)">'+
+    P("M-58 0q3-16 20-19l14-14q4-4 13-4h24q9 0 14 5l12 13q18 3 21 19l-3 8H-55z",COAL)+
+    P("M-24-20l12-12h18v12zM11-32h15l11 12H11z",INK)+
+    R(-18,-46,16,8,RED)+R(0,-46,16,8,YEL)+
+    C(-32,8,10,INK)+C(36,8,10,INK)+'</g>'+
+    fence(196,166,124)+lamp(24,172,.85)+crack(62,72,.9)+ground("#101114"),
+  aeroporto:sky(48,0)+R(18,92,118,72,ASH)+wins(30,106,3,2,30,27,4)+
+    R(238,34,34,130,COAL)+P("M230 38h50l-8-20h-34z",INK)+
+    win(246,48,18,18,1,0)+L("M255 18V4",STONE,3)+C(255,4,4,RED)+
+    '<g transform="rotate(-7 168 126)">'+
+    P("M52 132q62-24 142-18l76 10q18 4 12 14q-6 9-34 8l-142 4q-48 0-54-18z",STONE)+
+    P("M226 116l28-38h18l-12 40z",BLOOD)+
+    P("M142 142l-34 30h24l42-28z",ASH)+
+    [92,118,144,170,196].map(x=>C(x,126,4,INK)).join("")+
+    L("M70 140h176",INK,3,.55)+'</g>'+
+    P("M0 200l72-34h176l72 34z","#121216")+
+    L("M160 200l-4-32",BONE,3,.75)+
+    [34,78,122,198,242,286].map((x,i)=>C(x,178+(i%2)*10,4,i%2?RED:YEL)).join("")+
+    lamp(146,174,.75)+rubble(52,188,.9)+fog(184,.11)
   };
-  return '<svg viewBox="0 0 160 100" aria-hidden="true" focusable="false">'+(A[kind]||sky+ground("#444"))+'</svg>';
+  return '<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" '+
+    'aria-hidden="true" focusable="false">'+(A[kind]||sky(272,1)+
+    ground("#101013"))+'</svg>';
 }
 /* 1.50: previa grande do mapa sem caixa, texto sobre a cidade.
    Decorativa (aria-hidden): o TalkBack le tudo no botao da fase. */
@@ -12629,6 +12944,18 @@ function closeMapPreview(){
   mapPreviewKind=null;
   const pv=$("mapPreview");if(pv)pv.hidden=true;
 }
+/* 1.54: clicar fora do mapa grande tambem fecha (alem do botao Fechar),
+   com a mesma guarda contra o clique sintetizado que abriu a previa. */
+document.addEventListener("click",e=>{
+  const pv=$("mapPreview");
+  if(!pv||pv.hidden||!mapPreviewKind)return;
+  if(performance.now()-mapPreviewOpenedAt<=350)return;
+  if(e.target===pv){
+    const kind=mapPreviewKind;closeMapPreview();
+    const b=document.querySelector('#mapselect [data-mapkind="'+kind+'"]');
+    if(b)b.focus({preventScroll:true});
+  }
+});
 function refreshMapSelect(){
   closeMapPreview();
   document.querySelectorAll("#mapselect [data-mapkind]").forEach(b=>{
