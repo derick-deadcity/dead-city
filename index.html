@@ -1131,14 +1131,14 @@
       <div id="hudWeapon">LONGO • RIFLE</div>
       <span id="hudAmmo">5</span> <span id="hudReserve">reserva 15</span>
     </div>
-    <button class="wslot" data-weapon="rifle" aria-label="Rifle de longo alcance"><svg viewBox="0 0 100 40"><path d="M2 18h34l4-6h14l3 6h24l14-3v6l-14 2v4h-9l-3 9h-8l2-9H45l-3 10H34l3-10H18l-4 8H6l4-9H2z"/></svg><span class="rng">LONGO</span><span class="nm">Rifle</span></button>
-    <button class="wslot" data-weapon="mg" aria-label="Metralhadora de médio alcance"><svg viewBox="0 0 100 40"><path d="M4 16h30l3-8h16l3 8h28l12-4v7l-12 3v3H66l1 10H55l-2-10H38l-2 8h-8l3-8H16l-3 7H5l3-8H4z"/></svg><span class="rng">MÉDIO</span><span class="nm">Metralhadora</span></button>
-    <button class="wslot" data-weapon="pistol" aria-label="Pistola de curto alcance"><svg viewBox="0 0 100 40"><path d="M18 10h58l8 3v7H52l-2 6 4 12H40l-4-13-6-2-3 6h-9l5-11H18z"/></svg><span class="rng">CURTO</span><span class="nm">Pistola</span></button>
+    <button class="wslot" data-weapon="rifle"><svg viewBox="0 0 100 40"><path d="M2 18h34l4-6h14l3 6h24l14-3v6l-14 2v4h-9l-3 9h-8l2-9H45l-3 10H34l3-10H18l-4 8H6l4-9H2z"/></svg><span class="rng">LONGO</span><span class="nm">Rifle</span></button>
+    <button class="wslot" data-weapon="mg"><svg viewBox="0 0 100 40"><path d="M4 16h30l3-8h16l3 8h28l12-4v7l-12 3v3H66l1 10H55l-2-10H38l-2 8h-8l3-8H16l-3 7H5l3-8H4z"/></svg><span class="rng">MÉDIO</span><span class="nm">Metralhadora</span></button>
+    <button class="wslot" data-weapon="pistol"><svg viewBox="0 0 100 40"><path d="M18 10h58l8 3v7H52l-2 6 4 12H40l-4-13-6-2-3 6h-9l5-11H18z"/></svg><span class="rng">CURTO</span><span class="nm">Pistola</span></button>
   </div>
   <div id="coopFade" aria-hidden="true" style="position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:60"></div>
   <div id="banner" aria-hidden="true"></div>
   <button id="pauseBtn" aria-label="Pausar"></button>
-  <button id="flashBtn" aria-label="Lanterna desligada. Toque para ligar.">Lanterna</button>
+  <button id="flashBtn">Lanterna</button>
    <div id="accControls" role="group" aria-label="Controles acessíveis da partida" aria-hidden="true">
      <button class="accBtn" data-acc="frente" aria-pressed="false" disabled>Andar para frente</button>
      <button class="accBtn" data-acc="tras" aria-pressed="false" disabled>Andar para trás</button>
@@ -1153,7 +1153,7 @@
     <div class="tp-title">Testar comandos <span id="testCount"></span></div>
     <ul id="testList"></ul>
   </div>
-  <button id="testBackBtn" aria-label="Voltar ao menu. Sair da sala de teste sem gastar nada.">Voltar ao menu</button>
+  <button id="testBackBtn">Voltar ao menu</button>
 </div>
 
 <div id="train" class="screen">
@@ -1168,11 +1168,11 @@
 <div id="menu" class="screen on">
   <div class="menu-body">
     <div class="right" id="menuBtns">
-    <button class="btn primary" data-act="modes" aria-label="Modo de jogo. Escolha como jogar: modo de ondas, com fases e ondas sem fim; modo de mapa, com a missão das chaves e todos os mapas para desbloquear; sala de treino, para testar os comandos sem perigo; e treino de sons.">Modo de jogo<small>Ondas • mapas • sala de treino</small></button>
-    <button class="btn" data-act="artilharia" aria-label="Artilharia. Seus equipamentos: a Loja, para comprar armas, roupas e extras; e a Mochila, com as coisas que você tem, para montar o trio de armas, vestir roupa e equipar colete e silenciador. Aprimorar é na loja, aba Aprimoramentos.">Artilharia<small>Loja • mochila</small></button>
-    <button class="btn" data-act="character" aria-label="Personagem. Veja seu personagem: nome e sexo escolhidos na criação, a roupa que ele está vestindo, os atributos somados e a opção de câmera primeira ou terceira pessoa nos mapas.">Personagem<small>Seu personagem • câmera</small></button>
-    <button class="btn" data-act="howto" aria-label="Como jogar. Controles e dicas.">Como jogar<small>Controles e dicas</small></button>
-    <button class="btn" data-act="settings" aria-label="Configurações. Voz de ajuda, música do menu, vibração, sensibilidade do giro, velocidade da fala e resetar tudo.">Configurações<small>Voz de ajuda • giro • vibração • fala • reset</small></button>
+    <button class="btn primary" data-act="modes">Modo de jogo<small>Ondas • mapas • sala de treino</small></button>
+    <button class="btn" data-act="artilharia">Artilharia<small>Loja • mochila</small></button>
+    <button class="btn" data-act="character">Personagem<small>Seu personagem • câmera</small></button>
+    <button class="btn" data-act="howto">Como jogar<small>Controles e dicas</small></button>
+    <button class="btn" data-act="settings">Configurações<small>Voz de ajuda • giro • vibração • fala • reset</small></button>
     </div>
     <div class="left">
       <h1>DEAD<br><span class="red">CITY</span></h1>
@@ -1186,13 +1186,13 @@
   <div class="card">
     <h2>Modo de jogo</h2>
     <p>Escolha como você quer jogar.</p>
-    <button class="btn primary" data-act="waves" aria-label="Modo de ondas. Fases de cinco ondas e ondas sem fim: os zumbis vêm até você, de mais lados a cada onda.">Modo de ondas<small>Fases • ondas sem fim</small></button>
-    <button class="btn primary" data-act="mapa" aria-label="Modo de mapa. Missão das chaves: ache as chaves escondidas e sobreviva o tempo do mapa para desbloquear o próximo. Todos os mapas ficam aqui, em cadeia. Os zumbis ficam parados, mas se virem você ou ouvirem barulho, vão atrás de você.">Modo de mapa<small>Missão das chaves • desbloquear mapas</small></button>
-    <button class="btn" data-act="test-character" aria-label="Sala de treino. Sala vazia e segura, em terceira pessoa, sem zumbis e sem tempo, para testar os comandos: avançar, voltar, girar, giro de cento e oitenta graus, chamar, gritar, atirar, recarregar e trocar de arma. Não gasta munição, faca nem bateria.">Sala de treino<small>Testar comandos • sem perigo</small></button>
-    <button class="btn" data-act="train" aria-label="Treino de sons. Aprenda a virar para o lado que a voz falar: na sua esquerda, na sua direita, na sua frente ou atrás de você.">Treino de sons<small>Esquerda, direita, frente, atrás</small></button>
-    <button class="btn" data-act="arena" id="arenaBtn" aria-label="Sobrevivência na Arena. Bloqueado.">Sobrevivência na Arena<small>Bloqueado</small></button>
-    <button class="btn" data-act="coop" id="coopBtn" aria-label="Modo Cooperativo. Bloqueado.">Modo Cooperativo<small>Bloqueado</small></button>
-    <button class="btn" data-act="back" aria-label="Voltar ao menu principal">Voltar</button>
+    <button class="btn primary" data-act="waves">Modo de ondas<small>Fases • ondas sem fim</small></button>
+    <button class="btn primary" data-act="mapa">Modo de mapa<small>Missão das chaves • desbloquear mapas</small></button>
+    <button class="btn" data-act="test-character">Sala de treino<small>Testar comandos • sem perigo</small></button>
+    <button class="btn" data-act="train">Treino de sons<small>Esquerda, direita, frente, atrás</small></button>
+    <button class="btn" data-act="arena" id="arenaBtn">Sobrevivência na Arena<small>Bloqueado</small></button>
+    <button class="btn" data-act="coop" id="coopBtn">Modo Cooperativo<small>Bloqueado</small></button>
+    <button class="btn" data-act="back">Voltar</button>
   </div>
 </div>
 
@@ -1200,9 +1200,9 @@
   <div class="card">
     <h2>Modo de ondas</h2>
     <p><b>Fases</b> — 5 ondas cada. A <b>fase 1 é o Casarão</b> e a fase 2 é a rua. Vença uma fase para liberar a próxima.</p>
-    <div id="stageGrid" role="group" aria-label="Escolha da fase. A primeira fase é o Casarão."><button class="btn primary" data-act="fase-1" data-fase="1" aria-label="Fase 1, Casarão. Casa grande antiga e abandonada. Cinco ondas. Toque para jogar.">Fase 1 — Casarão<small>5 ondas • comece por aqui</small></button><button class="btn primary" data-act="fase-2" data-fase="2" aria-label="Fase 2, Rua e becos. A rua destruída com becos, como sempre foi. Cinco ondas. Toque para jogar.">Fase 2 — Rua e becos<small>5 ondas</small></button></div>
-    <button class="btn" data-act="infinito" aria-label="Ondas sem fim. Sobreviva o máximo e bata o recorde.">Ondas sem fim<small>Sobreviva e bata o recorde</small></button>
-    <button class="btn" data-act="back-modes" aria-label="Voltar ao modo de jogo">Voltar</button>
+    <div id="stageGrid" role="group"><button class="btn primary" data-act="fase-1" data-fase="1">Fase 1 — Casarão<small>5 ondas • comece por aqui</small></button><button class="btn primary" data-act="fase-2" data-fase="2">Fase 2 — Rua e becos<small>5 ondas</small></button></div>
+    <button class="btn" data-act="infinito">Ondas sem fim<small>Sobreviva e bata o recorde</small></button>
+    <button class="btn" data-act="back-modes">Voltar</button>
   </div>
 </div>
 
@@ -1210,7 +1210,7 @@
   <div class="card">
     <h2>Escolha o mapa</h2>
     <p>O <b>primeiro mapa é o Casarão</b>, para explorar a casa grande abandonada. Missão: ache as chaves escondidas e sobreviva o tempo do mapa para desbloquear o próximo. Cada mapa pede mais chaves que o anterior. Os zumbis ficam parados, mas se virem você ou ouvirem barulho, vão atrás de você! Quanto mais longe na cadeia, mais difícil: tem mapa <b>só de corredores</b>, mapa <b>só de grandões</b> e, no fim, <b>só grandões e corredores</b>, sem zumbi normal.</p>
-    <div class="map-layout"><div id="mapGrid" role="group" aria-label="Lista de mapas"> <button class="btn primary" data-act="mapa-casarao" data-mapkind="casarao">Casarão</button>
+    <div class="map-layout"><div id="mapGrid" role="group"> <button class="btn primary" data-act="mapa-casarao" data-mapkind="casarao">Casarão</button>
     <button class="btn primary" data-act="mapa-rua" data-mapkind="rua">Rua Fechada</button>
     <button class="btn primary" data-act="mapa-floresta" data-mapkind="floresta">Floresta</button>
     <button class="btn primary" data-act="mapa-supermercado" data-mapkind="supermercado">Supermercado</button>
@@ -1234,26 +1234,26 @@
     </div>
     </div>
     <div class="map-preview" id="mapPreview" hidden>
-      <button class="pv-main" id="mapPreviewMain" data-act="mapa-play" aria-label="Mapa">
+      <button class="pv-main" id="mapPreviewMain" data-act="mapa-play">
         <span class="pv-art" id="mapPreviewArt" aria-hidden="true"></span>
         <span class="pv-emoji" id="mapPreviewEmoji" aria-hidden="true"></span>
         <span class="pv-name" id="mapPreviewName">Casarão</span>
         <span class="pv-desc" id="mapPreviewDesc"></span>
         <span class="pv-info" id="mapPreviewInfo"></span>
       </button>
-      <button class="btn pv-close" data-act="mapa-close-preview" aria-label="Fechar a prévia do mapa e voltar para os mapas">Fechar ×</button>
+      <button class="btn pv-close" data-act="mapa-close-preview">Fechar ×</button>
     </div>
-    <button class="btn" data-act="back-modes" aria-label="Voltar ao modo de jogo">Voltar</button>
+    <button class="btn" data-act="back-modes">Voltar</button>
   </div>
 </div>
 
 <div id="artilharia" class="screen">
   <div class="card">
-    <button class="btn art-back" data-act="back" aria-label="Voltar ao menu principal">Voltar</button>
+    <button class="btn art-back" data-act="back">Voltar</button>
     <h2>Artilharia</h2>
     <div class="art-blocks">
-      <button class="btn primary art-block" data-act="shop" aria-label="Loja. Só comprar: armas, roupas com atributos e extras. Montar o trio e vestir roupa é na Mochila; aprimorar é na categoria Aprimoramentos da loja."><span class="art-emoji" aria-hidden="true">🛒</span>Loja<small>Só comprar • armas • peças • extras</small></button>
-      <button class="btn primary art-block" data-act="inventory" aria-label="Mochila. As coisas que você tem: monte o trio de armas, vista a roupa, equipe o colete de defesa e o silenciador. Aprimorar é na loja, aba Aprimoramentos."><span class="art-emoji" aria-hidden="true">🎒</span>Mochila<small>Suas coisas • montar • equipar</small></button>
+      <button class="btn primary art-block" data-act="shop"><span class="art-emoji" aria-hidden="true">🛒</span>Loja<small>Só comprar • armas • peças • extras</small></button>
+      <button class="btn primary art-block" data-act="inventory"><span class="art-emoji" aria-hidden="true">🎒</span>Mochila<small>Suas coisas • montar • equipar</small></button>
     </div>
   </div>
 </div>
@@ -1311,14 +1311,14 @@
       <li><b>Câmera nos mapas:</b> na tela <b>Personagem</b> dá para escolher <b>primeira pessoa</b> (pelos olhos do personagem, o padrão) ou <b>terceira pessoa</b> (câmera atrás, vendo o personagem inteiro com a roupa vestida). Vale nos <b>mapas de exploração</b>; nas fases continua em primeira pessoa e a sala de treino é sempre em terceira pessoa. Os comandos, a voz de ajuda e o sonar não mudam.</li>
       <li><b>Criação de personagem (uma vez só):</b> no <b>primeiro acesso</b> ao jogo, antes do menu, você escolhe o <b>sexo</b> (homem ou mulher) e <b>escreve o nome</b> do personagem — o personagem é o <b>das fotos</b>: ela, <b>A Sobrevivente de Preto</b>, ou ele, <b>O Caçador de Zumbis</b>. Confirmou, <b>não troca mais</b>: essas opções somem do menu. No botão <b>Personagem</b> aparece o <b>nome</b>, o <b>personagem com o sexo</b> escolhido, a <b>roupa vestida</b> e a <b>câmera</b> (primeira ou terceira pessoa). A <b>roupa</b> não é definitiva: troca na <b>Mochila</b>. Depois de criar, você escolhe a <b>dificuldade uma vez só</b>: <b>fácil, médio, difícil</b> ou <b>acessível</b> (fácil, médio e difícil dentro dela, com menos zumbis e mais lentos, no máximo 5 vivos e 6 com um chefão). A <b>voz de ajuda</b> fica ativa na partida em <b>todos os modos</b>; quem não quiser desativa nas Configurações. Para trocar de personagem, de gênero ou de dificuldade, só <b>resetando o jogo</b> nas Configurações: começa do zero e cria um personagem novo, com sexo e nome. Em <b>Configurações</b>: <b>voz de ajuda</b> liga/desliga (a voz que avisa os lados dentro do jogo) e <b>velocidade da fala</b> (de 0,7x até <b>4x</b>, com botões rápidos de 1x a 4x). Os menus quem lê é o <b>leitor de tela do seu celular</b>, se estiver ligado.</li>
     </ul>
-    <button class="btn primary" data-act="back" aria-label="Voltar ao menu">Voltar</button>
+    <button class="btn primary" data-act="back">Voltar</button>
   </div>
 </div>
 
 <div id="shop" class="screen">
   <div class="shop-top">
-    <button class="btn shop-back" data-act="back-artilharia" aria-label="Voltar à artilharia">◀ VOLTAR</button>
-    <nav class="shop-tabs" id="shopTabs" aria-label="Abas da loja"></nav>
+    <button class="btn shop-back" data-act="back-artilharia">◀ VOLTAR</button>
+    <nav class="shop-tabs" id="shopTabs"></nav>
     <div class="shop-coins" id="shopCoins" aria-label="Suas moedas"></div>
   </div>
   <div class="shop-main">
@@ -1336,9 +1336,9 @@
 
 <div id="inventory" class="screen">
   <div class="shop-top">
-    <button class="btn shop-back" data-act="back-artilharia" aria-label="Voltar à artilharia">◀ VOLTAR</button>
+    <button class="btn shop-back" data-act="back-artilharia">◀ VOLTAR</button>
     <div id="invOwner"></div>
-    <nav class="shop-tabs" id="invTabs" aria-label="Abas da mochila"></nav>
+    <nav class="shop-tabs" id="invTabs"></nav>
     <div class="shop-coins" id="invCoins" aria-label="Suas moedas"></div>
   </div>
   <div class="inv-main">
@@ -1360,20 +1360,18 @@
           <div class="pname" id="charName"></div>
           <div class="pskin" id="charSkin"></div>
           <p class="char-diff" id="charDifficulty"></p>
-          <div class="pdesc sr-only" id="charDesc"></div>
+          <div class="pdesc" id="charDesc" aria-hidden="true"></div>
         </div>
       </div>
-      <div class="char-attrs" id="charAttrs" role="region" aria-label="Atributos do personagem, tudo somado"></div>
+      <div class="char-attrs" id="charAttrs" role="region"></div>
     </div>
-    <p class="sr-only">O personagem das fotos é criado uma vez só — para trocar de personagem ou de gênero, só resetando o jogo. A roupa (Sobrevivente, Militar ou Motoqueiro) você compra na loja, aba Roupas, e veste ou troca na Mochila, no corpo do personagem.</p>
-    <p class="sr-only">Câmera nos mapas: jogue pelos olhos do personagem ou vendo ele inteiro, com a câmera atrás. Vale só nos mapas de exploração; nas fases continua em primeira pessoa e a sala de treino é sempre em terceira pessoa.</p>
     <div class="char-actions">
-      <div class="gender-row cam-row" role="group" aria-label="Câmera nos mapas: primeira pessoa ou terceira pessoa">
+      <div class="gender-row cam-row" role="group">
         <button class="btn gender-opt cam-opt" id="camPrimeiraBtn" data-act="camera-primeira" aria-pressed="true">Primeira pessoa</button>
         <button class="btn gender-opt cam-opt" id="camTerceiraBtn" data-act="camera-terceira" aria-pressed="false">Terceira pessoa</button>
       </div>
-      <button class="btn primary testbtn" data-act="test-character" aria-label="Testar personagem. Abre uma sala vazia e segura, sem zumbis e sem tempo, para testar os comandos: avançar, voltar, girar, giro de cento e oitenta graus, chamar, gritar, atirar, recarregar e trocar de arma. Não gasta munição, faca nem bateria.">▶ Testar personagem</button>
-      <button class="btn primary backbtn" data-act="back" aria-label="Voltar ao menu">Voltar</button>
+      <button class="btn primary testbtn" data-act="test-character">▶ Testar personagem</button>
+      <button class="btn primary backbtn" data-act="back">Voltar</button>
     </div>
   </div>
 </div>
@@ -1384,16 +1382,16 @@
     <p class="char-sub" id="createSub">Escolha o <b>sexo</b> e escreva o <b>nome</b> do personagem das fotos. Pense bem: a escolha é <b>uma vez só</b> e depois não dá para trocar no menu.</p>
     <p class="locked-note" id="createLocked" style="display:none"></p>
     <div id="createChoices">
-      <div class="gender-row" role="group" aria-label="Sexo do personagem: mulher ou homem">
+      <div class="gender-row" role="group">
         <button class="btn gender-opt" id="createMulherBtn" aria-pressed="true">Mulher<small id="createMulherSub"></small></button>
         <button class="btn gender-opt" id="createHomemBtn" aria-pressed="false">Homem<small id="createHomemSub"></small></button>
       </div>
-      <div class="char-grid" id="createGrid" role="group" aria-label="Seu personagem das fotos"></div>
+      <div class="char-grid" id="createGrid" role="group"></div>
     </div>
     <div class="name-row">
       <label for="createName">Nome:</label>
       <input id="createName" type="text" maxlength="16" autocomplete="off"
-        placeholder="Escreva o nome" aria-label="Nome do personagem. Escreva o nome e depois confirme.">
+        placeholder="Escreva o nome">
     </div>
     <p id="createError" role="alert"></p>
     <button class="btn primary confirmbtn" id="createConfirmBtn">Confirmar personagem</button>
@@ -1404,18 +1402,18 @@
   <div class="card">
     <h2>Escolha a dificuldade</h2>
     <p class="char-sub">Escolha <b>uma vez só</b>: depois, só muda <b>zerando o jogo do início</b>. A <b>voz de ajuda</b> fica ativa na partida em todos os modos (dá para desativar nas Configurações). No <b>Acessível</b>, vêm menos zumbis, mais lentos, o comando é <b>em cruz</b> (frente anda reto, lado gira no próprio eixo, nada de diagonal) e dá para jogar <b>com o TalkBack ligado</b>. Em todos os modos, os zumbis <b>não escutam faca, balestra nem arma com silenciador</b>.</p>
-    <div class="diff-list" role="group" aria-label="Escolher a dificuldade do jogo">
-      <button class="btn diff-opt" data-act="difficulty-facil" id="diffFacilBtn" aria-label="Dificuldade fácil. Zumbis mais lentos, escutam menos e enxergam menos. A escolha é uma vez só; depois só muda zerando o jogo do início.">Fácil<small>zumbis mais lentos, escutam e enxergam menos</small></button>
-      <button class="btn diff-opt" data-act="difficulty-medio" id="diffMedioBtn" aria-label="Dificuldade média. Zumbis enxergam e escutam um pouco mais, são mais rápidos e mais inteligentes. A escolha é uma vez só; depois só muda zerando o jogo do início.">Médio<small>enxergam e escutam um pouco mais, mais rápidos e inteligentes</small></button>
-      <button class="btn diff-opt" data-act="difficulty-dificil" id="diffDificilBtn" aria-label="Dificuldade difícil. Nada passa pelos zumbis: escutam tudo, enxergam qualquer coisa e são extremamente rápidos. A escolha é uma vez só; depois só muda zerando o jogo do início.">Difícil<small>escutam tudo, enxergam qualquer coisa, extremamente rápidos</small></button>
-      <button class="btn primary diff-opt" data-act="difficulty-acessivel" id="diffAcessivelBtn" aria-expanded="false" aria-label="Dificuldade acessível, para pessoas que não enxergam. Toque para abrir fácil, médio e difícil acessíveis. Menos zumbis e mais lentos: no máximo cinco zumbis vivos, seis com um chefão.">Acessível<small>menos zumbis, mais lentos • toque para abrir</small></button>
+    <div class="diff-list" role="group">
+      <button class="btn diff-opt" data-act="difficulty-facil" id="diffFacilBtn">Fácil<small>zumbis mais lentos, escutam e enxergam menos</small></button>
+      <button class="btn diff-opt" data-act="difficulty-medio" id="diffMedioBtn">Médio<small>enxergam e escutam um pouco mais, mais rápidos e inteligentes</small></button>
+      <button class="btn diff-opt" data-act="difficulty-dificil" id="diffDificilBtn">Difícil<small>escutam tudo, enxergam qualquer coisa, extremamente rápidos</small></button>
+      <button class="btn primary diff-opt" data-act="difficulty-acessivel" id="diffAcessivelBtn" aria-expanded="false">Acessível<small>menos zumbis, mais lentos • toque para abrir</small></button>
     </div>
     <div class="diff-sub" id="diffAccessibleSub" style="display:none">
       <p class="char-sub"><b>Acessível:</b> escolha o nível. <b>No máximo 5 zumbis vivos</b> (6 com um chefão), repondo os que forem morrendo.</p>
-      <div class="diff-list" role="group" aria-label="Escolher o nível da dificuldade acessível">
-        <button class="btn diff-opt" data-act="difficulty-acessivel-facil" id="diffAcessivelFacilBtn" aria-label="Acessível fácil. Zumbis bem lentos, escutam e enxergam menos, no máximo cinco vivos, seis com um chefão. A escolha é uma vez só; depois só muda zerando o jogo do início.">Acessível fácil<small>bem lentos • no máximo 5 zumbis</small></button>
-        <button class="btn diff-opt" data-act="difficulty-acessivel-medio" id="diffAcessivelMedioBtn" aria-label="Acessível médio. Zumbis enxergam e escutam um pouco mais, mas continuam mais lentos que no modo normal, no máximo cinco vivos, seis com um chefão. A escolha é uma vez só; depois só muda zerando o jogo do início.">Acessível médio<small>mais lentos que o normal • no máximo 5 zumbis</small></button>
-        <button class="btn diff-opt" data-act="difficulty-acessivel-dificil" id="diffAcessivelDificilBtn" aria-label="Acessível difícil. Zumbis escutam e enxergam muito, mas continuam mais lentos que no difícil normal, no máximo cinco vivos, seis com um chefão. A escolha é uma vez só; depois só muda zerando o jogo do início.">Acessível difícil<small>escutam e enxergam muito • no máximo 5 zumbis</small></button>
+      <div class="diff-list" role="group">
+        <button class="btn diff-opt" data-act="difficulty-acessivel-facil" id="diffAcessivelFacilBtn">Acessível fácil<small>bem lentos • no máximo 5 zumbis</small></button>
+        <button class="btn diff-opt" data-act="difficulty-acessivel-medio" id="diffAcessivelMedioBtn">Acessível médio<small>mais lentos que o normal • no máximo 5 zumbis</small></button>
+        <button class="btn diff-opt" data-act="difficulty-acessivel-dificil" id="diffAcessivelDificilBtn">Acessível difícil<small>escutam e enxergam muito • no máximo 5 zumbis</small></button>
       </div>
     </div>
   </div>
@@ -1442,10 +1440,10 @@
     <div class="setrow">
       <div class="info"><div class="name">Sensibilidade do giro</div>
         <div class="desc">Mexer na <b>visão, na direção que o personagem está olhando</b>: <b>Sensível</b> gira fácil, <b>Médio</b> é um pouco mais resistente e <b>Duro</b> gira mais duro. O <b>andar continua igual</b> nos três.</div></div>
-      <div class="sensctl" role="group" aria-label="Sensibilidade do giro">
-        <button class="btn sens-opt" data-act="turn-sens-sensivel" id="sensSensivelBtn" aria-pressed="false" aria-label="Sensibilidade do giro: Sensível, gira fácil">Sensível</button>
-        <button class="btn sens-opt" data-act="turn-sens-medio" id="sensMedioBtn" aria-pressed="true" aria-label="Sensibilidade do giro: Médio, um pouco mais resistente">Médio</button>
-        <button class="btn sens-opt" data-act="turn-sens-duro" id="sensDuroBtn" aria-pressed="false" aria-label="Sensibilidade do giro: Duro, gira mais duro">Duro</button>
+      <div class="sensctl" role="group">
+        <button class="btn sens-opt" data-act="turn-sens-sensivel" id="sensSensivelBtn" aria-pressed="false">Sensível</button>
+        <button class="btn sens-opt" data-act="turn-sens-medio" id="sensMedioBtn" aria-pressed="true">Médio</button>
+        <button class="btn sens-opt" data-act="turn-sens-duro" id="sensDuroBtn" aria-pressed="false">Duro</button>
       </div>
     </div>
     <div class="setrow">
@@ -1459,26 +1457,26 @@
           <button class="step" id="speedUp" aria-label="Aumentar velocidade da fala">+</button>
           <div id="speedVal">1,1x</div>
         </div>
-        <div class="speedpresets" role="group" aria-label="Velocidades rápidas da fala">
-          <button class="btn speed-opt" data-speed="1" aria-pressed="false" aria-label="Velocidade da fala: 1 vez">1x</button>
-          <button class="btn speed-opt" data-speed="1.5" aria-pressed="false" aria-label="Velocidade da fala: 1,5 vez">1,5x</button>
-          <button class="btn speed-opt" data-speed="2" aria-pressed="false" aria-label="Velocidade da fala: 2 vezes">2x</button>
-          <button class="btn speed-opt" data-speed="2.5" aria-pressed="false" aria-label="Velocidade da fala: 2,5 vezes">2,5x</button>
-          <button class="btn speed-opt" data-speed="3" aria-pressed="false" aria-label="Velocidade da fala: 3 vezes">3x</button>
-          <button class="btn speed-opt" data-speed="4" aria-pressed="false" aria-label="Velocidade da fala: 4 vezes">4x</button>
+        <div class="speedpresets" role="group">
+          <button class="btn speed-opt" data-speed="1" aria-pressed="false">1x</button>
+          <button class="btn speed-opt" data-speed="1.5" aria-pressed="false">1,5x</button>
+          <button class="btn speed-opt" data-speed="2" aria-pressed="false">2x</button>
+          <button class="btn speed-opt" data-speed="2.5" aria-pressed="false">2,5x</button>
+          <button class="btn speed-opt" data-speed="3" aria-pressed="false">3x</button>
+          <button class="btn speed-opt" data-speed="4" aria-pressed="false">4x</button>
         </div>
       </div>
     </div>
     <div class="setrow">
       <div class="info"><div class="name">Resetar tudo</div>
         <div class="desc">Recomeçar o jogo do início, como jogador novo: apaga progresso, moedas, roupas, colete e armas compradas, níveis e desbloqueios de mapa. Você recomeça com <b>1.000 moedas</b>, <b>cria um personagem novo</b> (sexo e nome) e <b>escolhe a dificuldade de novo</b> — é o único jeito de mudar a dificuldade. Não tem volta.</div></div>
-      <button class="btn toggle danger-btn" data-act="reset-all" id="resetBtn" aria-label="Resetar tudo e recomeçar o jogo do início. Apaga progresso, moedas, roupas, colete e armas compradas, níveis e desbloqueios de mapa. Pede confirmação antes de apagar.">Resetar tudo</button>
+      <button class="btn toggle danger-btn" data-act="reset-all" id="resetBtn">Resetar tudo</button>
     </div>
-    <div class="reset-confirm" id="resetConfirm" role="group" aria-label="Confirmar reset do jogo">
-      <button class="btn danger-btn" data-act="reset-confirm" aria-label="Tem certeza? Isso apaga tudo e recomeça o jogo do início, com mil moedas. Toque duas vezes para apagar tudo de verdade.">Sim, apagar tudo</button>
-      <button class="btn" data-act="reset-cancel" aria-label="Cancelar. Não apaga nada.">Cancelar</button>
+    <div class="reset-confirm" id="resetConfirm" role="group">
+      <button class="btn danger-btn" data-act="reset-confirm">Sim, apagar tudo</button>
+      <button class="btn" data-act="reset-cancel">Cancelar</button>
     </div>
-    <button class="btn primary backbtn" data-act="back" aria-label="Voltar">Voltar</button>
+    <button class="btn primary backbtn" data-act="back">Voltar</button>
   </div>
 </div>
 
@@ -1486,9 +1484,9 @@
   <div class="card">
     <h2>Pausado</h2>
     <p id="pauseInfo"></p>
-    <button class="btn primary" data-act="resume" aria-label="Continuar jogando">▶ Continuar</button>
-    <button class="btn" data-act="settings" aria-label="Configurações. Voz de ajuda e velocidade da fala.">Configurações</button>
-    <button class="btn" data-act="quit" aria-label="Sair para o menu">Sair para o menu</button>
+    <button class="btn primary" data-act="resume">▶ Continuar</button>
+    <button class="btn" data-act="settings">Configurações</button>
+    <button class="btn" data-act="quit">Sair para o menu</button>
   </div>
 </div>
 
@@ -1496,13 +1494,13 @@
   <div class="card">
     <h2>Você achou uma faca!</h2>
     <p>Para pegar a faca, abandone uma arma da mochila. A arma abandonada sai do carrossel <b>só nesta partida</b> — suas armas do mochila continuam salvas.</p>
-    <button class="btn primary" data-act="knife-0" id="knifeBtn0" aria-label="Abandonar a primeira arma e pegar a faca">Abandonar arma 1</button>
-    <button class="btn primary" data-act="knife-1" id="knifeBtn1" aria-label="Abandonar a segunda arma e pegar a faca">Abandonar arma 2</button>
-    <button class="btn primary" data-act="knife-2" id="knifeBtn2" aria-label="Abandonar a terceira arma e pegar a faca">Abandonar arma 3</button>
-    <button class="btn primary" data-act="knife-3" id="knifeBtn3" style="display:none" aria-label="Abandonar a quarta arma e pegar a faca">Abandonar arma 4</button>
-    <button class="btn primary" data-act="knife-4" id="knifeBtn4" style="display:none" aria-label="Abandonar a quinta arma e pegar a faca">Abandonar arma 5</button>
-    <button class="btn primary" data-act="knife-5" id="knifeBtn5" style="display:none" aria-label="Abandonar a sexta arma e pegar a faca">Abandonar arma 6</button>
-    <button class="btn" data-act="knife-cancel" aria-label="Não pegar a faca. Ela fica no chão para tentar depois.">Não pegar a faca</button>
+    <button class="btn primary" data-act="knife-0" id="knifeBtn0">Abandonar arma 1</button>
+    <button class="btn primary" data-act="knife-1" id="knifeBtn1">Abandonar arma 2</button>
+    <button class="btn primary" data-act="knife-2" id="knifeBtn2">Abandonar arma 3</button>
+    <button class="btn primary" data-act="knife-3" id="knifeBtn3" style="display:none">Abandonar arma 4</button>
+    <button class="btn primary" data-act="knife-4" id="knifeBtn4" style="display:none">Abandonar arma 5</button>
+    <button class="btn primary" data-act="knife-5" id="knifeBtn5" style="display:none">Abandonar arma 6</button>
+    <button class="btn" data-act="knife-cancel">Não pegar a faca</button>
   </div>
 </div>
 
@@ -1510,8 +1508,8 @@
   <div class="card">
     <h2 class="red">VOCÊ MORREU</h2>
     <p id="goInfo"></p>
-    <button class="btn primary" data-act="again" aria-label="Tentar novamente. Começa a partida do começo.">↻ Tentar novamente</button>
-    <button class="btn" data-act="quit" aria-label="Voltar ao menu">Voltar ao menu</button>
+    <button class="btn primary" data-act="again">↻ Tentar novamente</button>
+    <button class="btn" data-act="quit">Voltar ao menu</button>
   </div>
 </div>
 
@@ -1519,9 +1517,9 @@
   <div class="card">
     <h2>🏆 FASE VENCIDA!</h2>
     <p id="scInfo"></p>
-    <button class="btn primary" data-act="retry" id="scRetry" style="display:none" aria-label="Tentar novamente. Começa a partida do começo, no mesmo mapa.">↻ Tentar novamente</button>
-    <button class="btn primary" data-act="continue" id="scContinue" aria-label="Continuar jogando ondas mais difíceis">▶ Continuar</button>
-    <button class="btn" data-act="quit" aria-label="Voltar ao menu">Voltar ao menu</button>
+    <button class="btn primary" data-act="retry" id="scRetry" style="display:none">↻ Tentar novamente</button>
+    <button class="btn primary" data-act="continue" id="scContinue">▶ Continuar</button>
+    <button class="btn" data-act="quit">Voltar ao menu</button>
   </div>
 </div>
 
@@ -1533,8 +1531,8 @@
     <p id="buyConfirmText">Você tem certeza que quer comprar?</p>
     <div id="buyConfirmChoices"></div>
     <div class="buy-actions">
-      <button class="btn" id="buyConfirmYes" aria-label="Sim, comprar">Sim, comprar</button>
-      <button class="btn" id="buyConfirmNo" aria-label="Não. Não compra nada e volta para onde estava.">Não</button>
+      <button class="btn" id="buyConfirmYes">Sim, comprar</button>
+      <button class="btn" id="buyConfirmNo">Não</button>
     </div>
   </div>
 </div>
@@ -1741,11 +1739,11 @@ function refreshModesUI(){
   if(ab){
     if(arenaUnlocked()){
       ab.innerHTML="Sobrevivência na Arena<small>Recorde "+formatArenaTime(profile.arenaBest||0)+"</small>";
-      ab.setAttribute("aria-label","Sobrevivência na Arena. Desbloqueada. Recorde "+formatArenaTime(profile.arenaBest||0)+". Toque para jogar.");
+      ab.removeAttribute("aria-label");
       ab.classList.add("primary");
     }else{
       ab.innerHTML="Sobrevivência na Arena<small>Bloqueado • zere o Aeroporto derrubando os dois boss</small>";
-      ab.setAttribute("aria-label","Sobrevivência na Arena. Bloqueado. Zere o Aeroporto fazendo tudo certinho e derrubando os dois boss, o Capitão e a Co-piloto, para desbloquear.");
+      ab.removeAttribute("aria-label");
       ab.classList.remove("primary");
     }
   }
@@ -1766,18 +1764,15 @@ function refreshModesUI(){
       ruaPrincipal:"Rua Principal",aeroporto:"Aeroporto"}[cpStage];
     b.innerHTML="Modo Cooperativo<small>"+
       (cpName?"Continuar: "+cpName:"Rota completa, do casarão ao aeroporto")+"</small>";
-    b.setAttribute("aria-label","Modo Cooperativo. "+
-      (cpName?"Continuar de onde parou: "+cpName+". ":
-       "Começa no casarão e atravessa a rota inteira com o outro sobrevivente, até o aeroporto. ")+
-      "Toque para jogar.");
+    b.removeAttribute("aria-label");
     b.classList.add("primary");
   }else if(coopUnlocked()){
     b.innerHTML="Modo Cooperativo<small>Desbloqueado • zere o jogo para jogar</small>";
-    b.setAttribute("aria-label","Modo Cooperativo desbloqueado. Para jogar, zere o jogo concluindo o Aeroporto.");
+    b.removeAttribute("aria-label");
     b.classList.remove("primary");
   }else{
     b.innerHTML="Modo Cooperativo<small>Bloqueado</small>";
-    b.setAttribute("aria-label","Modo Cooperativo. Bloqueado.");
+    b.removeAttribute("aria-label");
   }
 }
 function grantCoopUnlock(){
@@ -7479,33 +7474,26 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.58-marcacao-armas`;
+    `Versão 1.59-talkback-exato`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
   $("voiceState").textContent=voiceOn?"ligada":"desligada";
   $("voiceBtn").setAttribute("aria-pressed",voiceOn?"true":"false");
-  $("voiceBtn").setAttribute("aria-label","Voz de ajuda: "+
-    (voiceOn?"ligada":"desligada")+". Toque duas vezes para "+
-    (voiceOn?"desligar":"ligar")+".");
+  /* 1.59: TalkBack le o texto visivel do botao */
   $("menuMusicState").textContent=profile.menuMusic?"ligada":"desligada";
   $("menuMusicBtn").setAttribute("aria-pressed",profile.menuMusic?"true":"false");
-  $("menuMusicBtn").setAttribute("aria-label","Música do menu: "+
-    (profile.menuMusic?"ligada":"desligada")+". Toque duas vezes para "+
-    (profile.menuMusic?"desligar":"ligar")+".");
+  /* 1.59: TalkBack le o texto visivel do botao */
   $("vibrationState").textContent=vibrationOn?"ligada":"desligada";
   $("vibrationBtn").setAttribute("aria-pressed",vibrationOn?"true":"false");
-  $("vibrationBtn").setAttribute("aria-label","Vibração: "+
-    (vibrationOn?"ligada":"desligada")+". Toque duas vezes para "+
-    (vibrationOn?"desligar":"ligar")+".");
+  /* 1.59: TalkBack le o texto visivel do botao */
   [["sensivel","sensSensivelBtn","gira fácil"],
    ["medio","sensMedioBtn","um pouco mais resistente"],
    ["duro","sensDuroBtn","gira mais duro"]].forEach(([v,id,desc])=>{
     const b=$(id);if(!b)return;const on=profile.turnSens===v;
     b.classList.toggle("selected",on);
     b.setAttribute("aria-pressed",on?"true":"false");
-    b.setAttribute("aria-label","Sensibilidade do giro: "+
-      turnSensLabel(v)+", "+desc+(on?". Selecionado.":"."));
+  /* 1.59: TalkBack le o texto visivel do botao */
   });
   $("speedRange").value=speechRate;
   $("speedVal").textContent=speedLabel(speechRate);
@@ -7514,8 +7502,7 @@ function updateSettingsUI(){
     const on=Math.abs(v-speechRate)<0.001;
     b.classList.toggle("selected",on);
     b.setAttribute("aria-pressed",on?"true":"false");
-    b.setAttribute("aria-label","Velocidade da fala: "+
-      speedLabel(v).replace("x"," vez")+(on?". Selecionado.":"."));
+  /* 1.59: TalkBack le o texto visivel do botao */
   });
 }
 function setSpeechRate(v,announce){
@@ -7543,7 +7530,7 @@ function updateCarousel(){
   document.querySelectorAll("#carousel .wslot").forEach((el,slotIdx)=>{
     const key=order[slotIdx],w=WEAPONS[key];
     el.dataset.weapon=key;
-    el.setAttribute("aria-label",w.say);
+    el.removeAttribute("aria-label"); /* 1.59: le LONGO/MEDIO/CURTO + nome escritos */
     const rng=el.querySelector(".rng"),nm=el.querySelector(".nm");
     if(rng)rng.textContent=w.rangeLabel;
     if(nm)nm.textContent=w.short;
@@ -8312,11 +8299,7 @@ function refreshStageSelect(){
   for(let n=1;n<=Math.min(top+1,STAGE_MAX);n++){
     const locked=n>profile.stageUnlocked;
     const done=n===1?profile.houseCleared:profile.stageCleared>=n;
-    html+=`<button class="btn${locked?"":" primary"}" data-act="fase-${n}" `+
-      `aria-label="Fase ${n}, ${stageName(n)}. ${stageDesc(n)}. `+
-      `Cinco ondas.${done?" Já vencida.":""}${locked?
-        " Bloqueada: vença a fase "+(n-1)+" para liberar.":
-        " Toque para jogar."}">`+
+    html+=`<button class="btn${locked?"":" primary"}" data-act="fase-${n}">`+
       `${locked?"":stageEmoji(n)} Fase ${n} — ${stageName(n)}`+
       `<small>${locked?"vença a fase "+(n-1)+" para liberar":
         "5 ondas"+(done?" • já vencida":"")}</small></button>`;
@@ -13172,12 +13155,8 @@ function updateMapPreview(kind){
   if(i)i.textContent=unlocked?objetivo+" • "+tempo+
       (def.next?" • desbloqueia: "+MAP_DEFS[def.next].name:" • último mapa"):
     "Bloqueado • "+objetivo+" • "+tempo+" • complete: "+mapPrevName(kind);
-  if(main)main.setAttribute("aria-label",def.name+
-    (unlocked?" desbloqueado. ":" bloqueado. ")+(def.desc||"")+" "+
-    (unlocked?"Objetivo: "+objetivo+", sobreviva "+tempo+
-      ". Toque de novo para jogar.":
-      "Complete o mapa "+mapPrevName(kind)+
-      " para desbloquear. Toque de novo para ouvir o bloqueio."));
+  if(main)main.setAttribute("aria-label",def.name+". "+(def.desc||"")+" "+
+    (i?i.textContent:"")); /* 1.59: so o que esta escrito na previa */
 }
 let mapPreviewKind=null,mapPreviewOpenedAt=0;
 function openMapPreview(kind){
@@ -13216,24 +13195,10 @@ function refreshMapSelect(){
     const objetivo=kind==="aeroporto"?"10 componentes":
       kind==="delegacia"?"resgate do sobrevivente":
       ""+def.keys+(def.keys>1?" chaves":" chave");
-    if(unlocked){
-      b.innerHTML=art; /* 1.53: grade sem nome, so a previa; nome vai no aria-label */
-      b.setAttribute("aria-label",def.name+" desbloqueado. Toque para ver o mapa grande. "+
-        (kind==="aeroporto"?
-          "Missão: ache os dez componentes do helicóptero, entregue cada um no helicóptero, proteja o sobrevivente e sobreviva "+tempo+" com ele vivo para escapar. Dois boss: o Capitão e a Co-piloto zumbi. ":
-         kind==="delegacia"?
-          "Missão: ache a chave certa da cela, solte o sobrevivente e proteja ele até o fim. ":
-          "Missão: encontre "+def.keys+
-          (def.keys>1?" chaves escondidas":" chave escondida")+
-          " e sobreviva "+tempo+(next?" para desbloquear: "+next:"")+". ")+
-        def.desc+
-        ((def.zombies&&def.zombies.warn)?" "+def.zombies.warn:""));
-    }else{
-      b.innerHTML=art+'<span class="map-lock" aria-hidden="true"></span>';
-      b.setAttribute("aria-label",def.name+" bloqueado. Toque para ver o mapa grande. Complete o mapa "+
-        mapPrevName(kind)+" para desbloquear."+
-        ((def.zombies&&def.zombies.warn)?" "+def.zombies.warn:""));
-    }
+    /* 1.59: grade sem nome escrito (so a arte, pedido dele);
+       TalkBack le so o nome do mapa e se esta bloqueado. */
+    b.innerHTML=art+(unlocked?"":'<span class="map-lock" aria-hidden="true"></span>');
+    b.setAttribute("aria-label",def.name+(unlocked?"":" bloqueado"));
   });
   /* 1.50: previa acompanha o foco/toque na lista, sem caixa */
   document.querySelectorAll("#mapselect [data-mapkind]").forEach(b=>{
@@ -13866,7 +13831,7 @@ function openKnifeSwap(drop){
     if(!key)continue;
     const w=WEAPONS[key];
     b.innerHTML="Abandonar "+w.name.toLowerCase()+"<small>e pegar a faca</small>";
-    b.setAttribute("aria-label","Abandonar "+w.name.toLowerCase()+" e pegar a faca. A arma fica no chão neste lugar, só nesta partida, e dá para voltar e pegar de volta.");
+    b.removeAttribute("aria-label");
   }
   showScreen("knifeswap");
   speakAlways("Faca.",3); /* 1.21: sem textao; botoes explicam a troca */
@@ -18071,7 +18036,7 @@ function shopCardHTML(kind,key,feat){
   }
   const rar=(kind==="weapon"||kind==="upgradeWeapon")?WEAPON_RARITY[key]:null;
   const mark=shopMark(kind,key);
-  return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${feat?" feat-item":""}${it.equipped?" equipped":""}${sel?" selected":""}" data-shop="card:${kind}:${key}" aria-label="${it.name}${rar?", raridade "+RARITY_NAME[rar]:""}, ${it.type}, ${it.priceLabel?it.priceLabel:it.price+" moedas"}${it.equipped?", equipado":""}${mark.say?" "+mark.say:""}${ariaExtra}">
+  return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${feat?" feat-item":""}${it.equipped?" equipped":""}${sel?" selected":""}" data-shop="card:${kind}:${key}" aria-label="${it.name}, ${it.priceLabel?it.priceLabel:it.price+" moedas"}${mark.say?" "+mark.say:""}">
     ${mark.dot?`<span class="mark-dot ${mark.dot}" aria-hidden="true"></span>`:""}
     <span class="art">${it.art}</span>
     <span class="meta"><span class="nm">${it.name}</span></span>
@@ -18169,21 +18134,20 @@ function itemDetailStats(kind,key){
   return [];
 }
 function detailPanelHTML(dn,dd,stats){
-  const plain=(dn+". "+dd).replace(/<br\s*\/?>/gi," ")
-    .replace(/<[^>]+>/g,"").replace(/&/g,"&amp;")
-    .replace(/\s+/g," ").trim();
+  /* 1.59 (Mabolinho): TalkBack le exatamente o que esta escrito:
+     nome e caixinhas visiveis; o textao escondido saiu. */
   const boxes=(stats||[]).map(st=>
     `<div class="detail-stat"><span class="ds-label">${st[0]}</span>`+
     `<span class="ds-value">${st[1]}</span></div>`).join("");
   return `<div class="detail-info">`+
-    `<div class="dn" aria-hidden="true">${dn}</div>`+
-    (boxes?`<div class="detail-stats" aria-hidden="true">${boxes}</div>`:"")+
-    `<span class="sr-only">${plain}</span></div>`;
+    `<div class="dn">${dn}</div>`+
+    (boxes?`<div class="detail-stats">${boxes}</div>`:"")+
+    `</div>`;
 }
 function renderShopDetail(){
   const {kind,key}=shopSel;
   let dn="",dd="",actions="";
-  const goInv=(tab,label)=>`<button class="act-btn done" data-shop="goto-inventory:${tab}:${kind}:${key}" aria-label="Você já tem. ${label} na Mochila. Toque duas vezes para abrir a Mochila.">VOCÊ JÁ TEM • MOCHILA</button>`;
+  const goInv=(tab,label)=>`<button class="act-btn done" data-shop="goto-inventory:${tab}:${kind}:${key}">VOCÊ JÁ TEM • MOCHILA</button>`;
   if(kind==="upgradeWeapon"){
     const w=WEAPONS[key],own=hasWeaponInBackpack(key);
     const lv=weaponUpgradeLevel(key),cost=weaponUpgradeCostFor(key,lv);
@@ -18194,9 +18158,9 @@ function renderShopDetail(){
       "Custa <b>só moedas</b>, sem pedaços. Você tem <b>"+
       profile.coins.toLocaleString("pt-BR")+" moedas</b>."+
       (own?"<br>Você tem esta arma na <b>mochila</b>.":"<br>Só dá para aprimorar arma que você tem na <b>mochila</b>. Você <b>ainda não tem</b> esta arma: compre primeiro na categoria <b>Armas</b>.");
-    actions=own?(cost?`<button class="act-btn up" data-shop="shop-upgrade:${key}:all" aria-label="Aprimorar ${w.name.toLowerCase()}, do nível ${lv} para ${lv+1} de 5, melhorando tudo junto. Custa ${cost.coins} moedas, só moedas, você tem ${profile.coins}.${reason?" "+reason+". Toque para ouvir o que falta.":" Cobrado de verdade, com confirmação."}">Aprimorar Nv ${lv}→${lv+1} • ${cost.coins} moedas${reason?" • "+reason:""}</button>`
-      :`<button class="act-btn done" data-shop="shop-upgrade:${key}:all" aria-label="${w.name.toLowerCase()} já está no nível máximo, 5 de 5.">Nv 5/5 • MÁXIMO</button>`)
-      :`<button class="act-btn" data-shop="goto-armas:${key}" aria-label="Ir para a categoria Armas para comprar ${w.say} primeiro.">COMPRAR NA CATEGORIA ARMAS</button>`;
+    actions=own?(cost?`<button class="act-btn up" data-shop="shop-upgrade:${key}:all">Aprimorar Nv ${lv}→${lv+1} • ${cost.coins} moedas${reason?" • "+reason:""}</button>`
+      :`<button class="act-btn done" data-shop="shop-upgrade:${key}:all">Nv 5/5 • MÁXIMO</button>`)
+      :`<button class="act-btn" data-shop="goto-armas:${key}">COMPRAR NA CATEGORIA ARMAS</button>`;
   }else if(kind==="upgradeClothing"){
     const own=isOwned("clothing",key),lv=clothingLevel(key);
     const cost=clothingUpgradeCost(key,lv);
@@ -18212,9 +18176,9 @@ function renderShopDetail(){
          "</b>. Você tem <b>"+profile.coins.toLocaleString("pt-BR")+
          " moedas</b>"+(reason?" — <b>"+reason.toLowerCase()+"</b>":"")+".")+
       (own?"<br>Você tem esta roupa.":"<br>Só dá para aprimorar roupa que você tem. Você <b>ainda não tem</b> esta roupa: compre primeiro na categoria <b>Roupa</b>.");
-    actions=own?(cost!=null?`<button class="act-btn up" data-shop="shop-clothing-upgrade:${key}" aria-label="Aprimorar a ${clothingName(key)}, do nível ${lv} para ${lv+1} de 10. Custa só ${cost} moedas, você tem ${profile.coins}.${reason?" "+reason+".":""}">APRIMORAR ROUPA • ${cost}</button>`
-      :`<button class="act-btn done" data-shop="shop-clothing-upgrade:${key}" aria-label="${clothingName(key)} já está no nível máximo, 10 de 10.">ROUPA MÁXIMA • Nv 10/10</button>`)
-      :`<button class="act-btn" data-shop="goto-roupa:${key}" aria-label="Ir para a categoria Roupa para comprar a ${clothingName(key)} primeiro.">COMPRAR NA CATEGORIA ROUPA</button>`;
+    actions=own?(cost!=null?`<button class="act-btn up" data-shop="shop-clothing-upgrade:${key}">APRIMORAR ROUPA • ${cost}</button>`
+      :`<button class="act-btn done" data-shop="shop-clothing-upgrade:${key}">ROUPA MÁXIMA • Nv 10/10</button>`)
+      :`<button class="act-btn" data-shop="goto-roupa:${key}">COMPRAR NA CATEGORIA ROUPA</button>`;
   }else if(kind==="weapon"){
     const w=WEAPONS[key],own=isOwned(kind,key);
     dn=w.name;
@@ -18251,7 +18215,7 @@ function renderShopDetail(){
       (own?"<b>Montar o trio é na Mochila; aprimorar é na loja, aba Aprimoramentos.</b>"
           :"Comprar é aqui. Depois, <b>montar o trio é na Mochila e aprimorar é na categoria Aprimoramentos</b>.");
     actions=own?goInv("armas","Monte o trio e aprimore")
-      :`<button class="act-btn" data-shop="buy-weapon:${key}" aria-label="Comprar ${w.say} por ${w.price} moedas. Cobrado de verdade das suas moedas. Depois monte o trio na Mochila; aprimorar é na loja, aba Aprimoramentos.">COMPRAR • ${w.price.toLocaleString("pt-BR")}</button>`;
+      :`<button class="act-btn" data-shop="buy-weapon:${key}">COMPRAR • ${w.price.toLocaleString("pt-BR")}</button>`;
   }else if(kind==="silencer"){
     const w=WEAPONS[key],sl=silencerOf(key);
     dn="Silenciador — "+w.name;
@@ -18265,12 +18229,12 @@ function renderShopDetail(){
       "<b>Equipar e guardar é na Mochila.</b>";
     actions=(sl&&sl.type==="comum"?
       (sl.shots<SILENCER_MAX_SHOTS?
-        `<button class="act-btn" data-shop="silencer-repair:${key}" aria-label="Reparar o silenciador comum da ${w.say} por 700 moedas, cobradas de verdade. Ele está com ${sl.shots} de 60 tiros${sl.shots<=0?", quebrado":""}. Reparando, volta aos 60 tiros. Você tem ${profile.coins} moedas${profile.coins<SILENCER_REPAIR_PRICE?", faltam "+(SILENCER_REPAIR_PRICE-profile.coins)+" moedas":""}.">REPARAR • 700 • ${sl.shots}/60 tiros</button>`
-        :`<button class="act-btn done" data-shop="silencer-repair:${key}" aria-label="Silenciador comum da ${w.say} já está novo, 60 de 60 tiros. Não precisa reparar.">COMUM NOVO • 60/60 tiros</button>`)
+        `<button class="act-btn" data-shop="silencer-repair:${key}">REPARAR • 700 • ${sl.shots}/60 tiros</button>`
+        :`<button class="act-btn done" data-shop="silencer-repair:${key}">COMUM NOVO • 60/60 tiros</button>`)
       :sl&&sl.type==="premium"?""
-      :`<button class="act-btn" data-shop="silencer-comum:${key}" aria-label="Comprar silenciador comum para ${w.say}, 1.000 moedas. Gasta depois de 60 tiros, mas continua na sua mochila mesmo quebrado e repara aqui por 700 moedas. Cobrado de verdade. Equipar é na Mochila.">COMPRAR COMUM • 1.000</button>`)+
+      :`<button class="act-btn" data-shop="silencer-comum:${key}">COMPRAR COMUM • 1.000</button>`)+
       (sl&&sl.type==="premium"?"":
-      `<button class="act-btn up" data-shop="silencer-premium:${key}" aria-label="Comprar silenciador premium para ${w.say}, 20 mil moedas. Vitalício, nunca quebra. Cobrado de verdade. Equipar é na Mochila.">COMPRAR PREMIUM • 20.000</button>`)+
+      `<button class="act-btn up" data-shop="silencer-premium:${key}">COMPRAR PREMIUM • 20.000</button>`)+
       (sl?goInv("extras","Equipe ou guarde"):"");
   }else if(kind==="extra"&&key==="coleteDefesa"){
     const own=vestOwned(),eq=vestEquipped(),def=vestDefense();
@@ -18285,7 +18249,7 @@ function renderShopDetail(){
       "3.000 moedas — cobrado de verdade das suas moedas. Você tem <b>"+
       profile.coins.toLocaleString("pt-BR")+" moedas</b>.";
     actions=own?goInv("roupas",eq?"Veja o colete equipado":"Equipe o colete")
-      :`<button class="act-btn" data-shop="buy-vest" aria-label="Comprar o colete de defesa por 3 mil moedas. Cobrado de verdade. Depois equipe na Mochila para tomar 20 por cento menos dano.">COMPRAR COLETE • 3.000</button>`;
+      :`<button class="act-btn" data-shop="buy-vest">COMPRAR COLETE • 3.000</button>`;
   }else if(kind==="extra"&&key==="aprimorarColete"){
     const own=vestOwned(),lv=vestLevel(),max=lv>=VEST_MAX_UPGRADES,def=vestDefense();
     dn="Aprimorar colete de defesa";
@@ -18299,24 +18263,24 @@ function renderShopDetail(){
       (own&&!max&&profile.coins<VEST_UPGRADE_PRICE?" — <b>faltam "+
         (VEST_UPGRADE_PRICE-profile.coins).toLocaleString("pt-BR")+" moedas</b>":"")+".";
     actions=!own?
-      `<button class="act-btn" data-shop="goto-roupa:coleteDefesa" aria-label="Ir para a categoria Roupa para comprar o colete de defesa primeiro, por 3 mil moedas.">COMPRAR NA CATEGORIA ROUPA</button>`
+      `<button class="act-btn" data-shop="goto-roupa:coleteDefesa">COMPRAR NA CATEGORIA ROUPA</button>`
       :max?
-      `<button class="act-btn done" disabled aria-label="Colete de defesa no máximo, nível 5 de 5, 40 por cento de defesa.">COLETE MÁXIMO • 40% DEFESA</button>`
-      :`<button class="act-btn" data-shop="buy-vest-upgrade" aria-label="Comprar aprimoramento do colete de defesa, do nível ${lv} para ${lv+1} de 5, por 1.000 moedas, cobradas de verdade. Você tem ${profile.coins} moedas${profile.coins<VEST_UPGRADE_PRICE?", faltam "+(VEST_UPGRADE_PRICE-profile.coins)+" moedas":""}. A defesa passa de ${def} para ${def+4} por cento.">COMPRAR APRIMORAMENTO • 1.000 • Nv ${lv}→${lv+1}/5</button>`;
+      `<button class="act-btn done" disabled>COLETE MÁXIMO • 40% DEFESA</button>`
+      :`<button class="act-btn" data-shop="buy-vest-upgrade">COMPRAR APRIMORAMENTO • 1.000 • Nv ${lv}→${lv+1}/5</button>`;
   }else if(kind==="extra"&&key==="balasShotgun"){
     dn="Pack de balas da shotgun";
     dd="<b>50 balas</b> para a shotgun por <b>500 moedas</b>. Você tem <b>"+
       profile.shotgunShells+" balas</b> guardadas.<br>"+
       "No mapa, a bala dela dropa com <b>12 balas</b> (10% de chance), só depois de ganhar a shotgun.<br>"+
       "500 moedas — cobrado de verdade das suas moedas.";
-    actions=`<button class="act-btn" data-shop="buy-shells" aria-label="Comprar pack de 50 balas da shotgun por 500 moedas. Você tem ${profile.shotgunShells} balas. Cobrado de verdade.">COMPRAR PACK DE 50 • 500</button>`;
+    actions=`<button class="act-btn" data-shop="buy-shells">COMPRAR PACK DE 50 • 500</button>`;
   }else if(kind==="extra"&&key==="facaLoja"){
     dn="Faca";
     dd="Ataque furtivo e silencioso por trás do zumbi. <b>Acumulável até "+knifeCapacity()+"</b> "+
       "na mochila (você tem <b>"+profile.knives+"</b>). Quem comprou já entra "+
       "no mapa com ela. <b>Quebra depois de "+knifeMaxWear()+" golpes</b>; quebraram todas, "+
       "ache a faca escondida no mapa.<br>100 moedas — cobrado de verdade das suas moedas.";
-    actions=`<button class="act-btn${profile.knives>=knifeCapacity()?" done":""}" data-shop="buy-knife" aria-label="${profile.knives>=knifeCapacity()?"Mochila cheia, "+knifeCapacity()+" facas, o máximo.":"Comprar uma faca por 100 moedas. Você tem "+profile.knives+" de "+knifeCapacity()+" na mochila. Cobrado de verdade."}">${profile.knives>=knifeCapacity()?"MOCHILA CHEIA ×"+knifeCapacity():"COMPRAR FACA • 100 • ×"+profile.knives+"/"+knifeCapacity()+""}</button>`;
+    actions=`<button class="act-btn${profile.knives>=knifeCapacity()?" done":""}" data-shop="buy-knife">${profile.knives>=knifeCapacity()?"MOCHILA CHEIA ×"+knifeCapacity():"COMPRAR FACA • 100 • ×"+profile.knives+"/"+knifeCapacity()+""}</button>`;
   }else if(kind==="extra"&&key==="upgradeMochila"){
     const lv=profile.bagUpgrades,cap=bagCapacity(),max=lv>=BAG_MAX_UPGRADES;
     dn="Upgrade de mochila";
@@ -18329,8 +18293,8 @@ function renderShopDetail(){
       "<b>Mochila, aba Armas</b>.<br>"+
       "5.000 moedas cada — cobrado de verdade das suas moedas.";
     actions=(max?
-      `<button class="act-btn done" disabled aria-label="Mochila no máximo, ${cap} facas, nível ${lv} de ${BAG_MAX_UPGRADES}.">MOCHILA MÁXIMA • ${cap} FACAS</button>`
-      :`<button class="act-btn" data-shop="buy-bag-upgrade" aria-label="Comprar upgrade de mochila por 5 mil moedas. Você está no nível ${lv} de ${BAG_MAX_UPGRADES}, com até ${cap} facas. Comprando, passa a poder levar ${cap+1} facas. Cobrado de verdade das suas moedas.">COMPRAR UPGRADE • 5.000 • Nv ${lv}/${BAG_MAX_UPGRADES}</button>`)+
+      `<button class="act-btn done" disabled>MOCHILA MÁXIMA • ${cap} FACAS</button>`
+      :`<button class="act-btn" data-shop="buy-bag-upgrade">COMPRAR UPGRADE • 5.000 • Nv ${lv}/${BAG_MAX_UPGRADES}</button>`)+
       (lv>0?goInv("armas","Monte o trio de armas"):"");
   }else if(kind==="extra"&&key==="dardosBalestra"){
     dn="Pack de dardos da balestra";
@@ -18339,7 +18303,7 @@ function renderShopDetail(){
       "não acha na arena, nos mapas nem nas ondas, e <b>caixa de munição "+
       "e saquinho não repõem</b> a balestra.<br>"+
       "800 moedas — cobrado de verdade das suas moedas. Comprar soma 50 ao estoque.";
-    actions=`<button class="act-btn" data-shop="buy-darts" aria-label="Comprar pack de 50 dardos da balestra por 800 moedas. Você tem ${profile.darts} dardos. Flecha raríssima no drop, um por cento vindo com dez. Cobrado de verdade.">COMPRAR PACK DE 50 • 800</button>`;
+    actions=`<button class="act-btn" data-shop="buy-darts">COMPRAR PACK DE 50 • 800</button>`;
   }else if(kind==="extra"&&key==="aprimorarLanterna"){
     const lv=flashUpgradeLevel(),cost=gearUpgradeCost(lv),max=!cost;
     dn="Aprimorar lanterna";
@@ -18355,8 +18319,8 @@ function renderShopDetail(){
       (!max&&profile.coins<cost?" — <b>faltam "+(cost-profile.coins).toLocaleString("pt-BR")+
         " moedas</b> para o nível "+(lv+1):"")+".";
     actions=max?
-      `<button class="act-btn done" disabled aria-label="Lanterna no máximo, nível 5 de 5, bateria dura uns 180 segundos ligada.">LANTERNA MÁXIMA • Nv 5/5</button>`
-      :`<button class="act-btn" data-shop="buy-flash-upgrade" aria-label="Comprar aprimoramento da lanterna, do nível ${lv} para ${lv+1} de 5, por ${cost} moedas, cobradas de verdade. Você tem ${profile.coins} moedas${profile.coins<cost?", faltam "+(cost-profile.coins)+" moedas":""}. A bateria passa a durar uns ${Math.round(90*(1+0.2*(lv+1)))} segundos ligada.">COMPRAR APRIMORAMENTO • ${cost.toLocaleString("pt-BR")} • Nv ${lv}→${lv+1}/5</button>`;
+      `<button class="act-btn done" disabled>LANTERNA MÁXIMA • Nv 5/5</button>`
+      :`<button class="act-btn" data-shop="buy-flash-upgrade">COMPRAR APRIMORAMENTO • ${cost.toLocaleString("pt-BR")} • Nv ${lv}→${lv+1}/5</button>`;
   }else if(kind==="extra"&&key==="aprimorarFaca"){
     const lv=knifeUpgradeLevel(),cost=gearUpgradeCost(lv),max=!cost;
     dn="Aprimorar faca";
@@ -18375,8 +18339,8 @@ function renderShopDetail(){
       (!max&&profile.coins<cost?" — <b>faltam "+(cost-profile.coins).toLocaleString("pt-BR")+
         " moedas</b> para o nível "+(lv+1):"")+".";
     actions=max?
-      `<button class="act-btn done" disabled aria-label="Faca no máximo, nível 5 de 5, aguenta 42 golpes, dano ${knifeDamageText(5)}.">FACA MÁXIMA • Nv 5/5</button>`
-      :`<button class="act-btn" data-shop="buy-knife-upgrade" aria-label="Comprar aprimoramento da faca, do nível ${lv} para ${lv+1} de 5, por ${cost} moedas, cobradas de verdade. Você tem ${profile.coins} moedas${profile.coins<cost?", faltam "+(cost-profile.coins)+" moedas":""}. A faca passa a aguentar ${12+6*(lv+1)} golpes e o dano sobe de ${knifeDamageText(lv)} para ${knifeDamageText(lv+1)}.">COMPRAR APRIMORAMENTO • ${cost.toLocaleString("pt-BR")} • Nv ${lv}→${lv+1}/5</button>`;
+      `<button class="act-btn done" disabled>FACA MÁXIMA • Nv 5/5</button>`
+      :`<button class="act-btn" data-shop="buy-knife-upgrade">COMPRAR APRIMORAMENTO • ${cost.toLocaleString("pt-BR")} • Nv ${lv}→${lv+1}/5</button>`;
   }else if(kind==="extra"&&key==="lanternaLoja"){
     dn="Lanterna";
     dd="Ilumina a frente nos <b>mapas escuros</b>. A <b>bateria acaba</b> com o uso "+
@@ -18384,7 +18348,7 @@ function renderShopDetail(){
       "Também dá para encontrar a lanterna escondida em qualquer mapa.<br>"+
       (profile.flashlight?"Você já tem — bateria <b>"+Math.round(profile.flashBattery)+"%</b>.<br>":"")+
       "200 moedas — cobrado de verdade das suas moedas.";
-    actions=`<button class="act-btn${profile.flashlight?" done":""}" data-shop="buy-flashlight" aria-label="${profile.flashlight?"Você já tem a lanterna, bateria "+Math.round(profile.flashBattery)+" por cento. Toque para recarregar a bateria por completo, cobrado de verdade.":"Comprar a lanterna por 200 moedas. Cobrado de verdade."}">${profile.flashlight?"SUA • RECARREGAR BATERIA":"COMPRAR LANTERNA • 200"}</button>`;
+    actions=`<button class="act-btn${profile.flashlight?" done":""}" data-shop="buy-flashlight">${profile.flashlight?"SUA • RECARREGAR BATERIA":"COMPRAR LANTERNA • 200"}</button>`;
   }else if(kind==="pammo"){
     const t=ammoTypeByKey(key),pack=partnerAmmoPack(key);
     const target=partnerAmmoPackTarget(key);
@@ -18396,7 +18360,7 @@ function renderShopDetail(){
       "o que sobrou — recupera <b>coletando no jogo</b> ou "+
       "comprando este pack.<br>"+pack.price+
       " moedas — cobrado de verdade das suas moedas.";
-    actions=`<button class="act-btn" data-shop="buy-partner-ammo:${key}" aria-label="Comprar pack de ${pack.qty} balas de ${t.say} para o sobrevivente por ${pack.price} moedas. Ele tem ${partnerAmmoDisplay(target)} balas na ${WEAPONS[target].name}. Cobrado de verdade.">COMPRAR PACK DE ${pack.qty} • ${pack.price}</button>`;
+    actions=`<button class="act-btn" data-shop="buy-partner-ammo:${key}">COMPRAR PACK DE ${pack.qty} • ${pack.price}</button>`;
   }else if(kind==="clothing"){
     const o=OUTFITS[key],own=isOwned(kind,key),wearing=profile.clothing===key;
     dn=clothingName(key);
@@ -18411,7 +18375,7 @@ function renderShopDetail(){
       (own?"<b>Vestir é na Mochila, aba Roupas, e aprimorar a roupa é na categoria Aprimoramentos, só com moedas, até 10 vezes.</b>"
           :"Comprar é aqui. Depois, <b>vestir é na Mochila</b>.");
     actions=own?goInv("roupas",wearing?"Veja a roupa vestida":"Vista esta roupa")
-      :`<button class="act-btn" data-shop="buy-clothing:${key}" aria-label="Comprar a ${clothingName(key)} por ${o.price} moedas. Cobrado de verdade das suas moedas. Depois vista na Mochila, no corpo do seu personagem.">COMPRAR ROUPA • ${o.price.toLocaleString("pt-BR")}</button>`;
+      :`<button class="act-btn" data-shop="buy-clothing:${key}">COMPRAR ROUPA • ${o.price.toLocaleString("pt-BR")}</button>`;
   }
   /* 0.79: painel de baixo é SÓ informação, sem botão amarelo.
      1.14 (Mabolinho): visível só potência/balas/nível em letra
@@ -18446,8 +18410,7 @@ function shopPreviewText(kind,key){
   const it=shopItemInfo(kind,key);
   const stats=itemDetailStats(kind,key)
     .map(st=>st[0]+" "+st[1]).join(", ");
-  return it.name+(stats?": "+stats:"")+
-    ". Toque de novo para abrir o pop-up.";
+  return it.name+(stats?": "+stats:"");
 }
 function previewShop(kind,key,announce){
   selectShop(kind,key);
@@ -18529,7 +18492,6 @@ function shopTapStart(e){
     var pp=(el.dataset.shop||"").split(":");
     var again=pp[0]==="card"&&shopPreviewKey===pp[1]+":"+pp[2];
     toast((again?"Abrindo: ":"Vendo: ")+nm,1600);
-    if(talkBackOn())announceLive((again?"Abrindo ":"Vendo ")+nm);
   }
 }
 function shopTapEnd(e){
@@ -18611,7 +18573,7 @@ function renderShop(){
   /* 1.57 (Mabolinho): a mochila do sobrevivente NAO aparece na
      loja; ela so existe dentro da mochila do personagem. */
   $("shopTabs").innerHTML=tabs.map(t=>
-    `<button class="shop-tab${shopTab===t[0]?" active":""}" data-shop="tab:${t[0]}" aria-label="${t[2]}">${t[1]}</button>`).join("");
+    `<button class="shop-tab${shopTab===t[0]?" active":""}" data-shop="tab:${t[0]}" >${t[1]}</button>`).join("");
   const sec=shopSections();
   $("shopFeatSec").style.display=sec.feat.length?"":"none";
   $("shopFeat").innerHTML=sec.feat.map(it=>shopCardHTML(it[0],it[1],true)).join("");
@@ -18662,8 +18624,7 @@ function askBuyConfirm(info,run){
     (info.detail?" "+info.detail:"");
   $("buyConfirmYes").style.display="";
   $("buyConfirmYes").textContent="Sim, comprar";
-  $("buyConfirmYes").setAttribute("aria-label",
-    "Sim, comprar "+info.title+" por "+info.price+".");
+  $("buyConfirmYes").removeAttribute("aria-label");
   $("buyConfirmNo").textContent="Não";
   const ch=$("buyConfirmChoices");ch.innerHTML="";ch.classList.remove("on");
   showBuyConfirm();
@@ -18708,7 +18669,7 @@ function askChoiceConfirm(info){
   info.options.forEach(opt=>{
     const b=document.createElement("button");
     b.className="btn";b.textContent=opt.label;
-    b.setAttribute("aria-label",opt.aria||opt.label);
+    b.removeAttribute("aria-label"); /* 1.59: le so a opcao escrita */
     b.addEventListener("pointerdown",unlockAudio);
     b.addEventListener("click",()=>{
       if(Date.now()-buyConfirmOpenedAt<700)return;
@@ -18727,7 +18688,6 @@ function askChoiceConfirm(info){
   showBuyConfirm();
   try{vibrate(30);}catch(e){}
   toast(info.title,3000);
-  if(talkBackOn())announceLive(info.title+". Escolha uma opção.");
   const first=ch.querySelector("button");
   if(first){try{first.focus({preventScroll:true});}catch(e){
     try{first.focus();}catch(e2){}}
@@ -19899,7 +19859,7 @@ function invCardHTML(kind,key){
   const it=shopItemInfo(kind,key),st=invStatus(kind,key);
   const sel=invSel.kind===kind&&invSel.key===key;
   const eq=st.badge==="SILENCIADOR"||st.badge==="NO TRIO"||st.badge==="EQUIPADO"||st.badge==="VESTINDO";
-  return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${eq?" equipped":""}${sel?" selected":""}" data-inv="card:${kind}:${key}" aria-label="${invSay(kind,key)} Toque para ver a prévia embaixo; toque de novo no mesmo item para abrir o pop-up de opções.">
+  return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${eq?" equipped":""}${sel?" selected":""}" data-inv="card:${kind}:${key}" aria-label="${it.name}, ${st.foot}">
     <span class="art">${it.art}</span>
     <span class="meta"><span class="nm">${it.name}</span></span>
     <span class="price">${st.foot}</span>
@@ -19944,14 +19904,14 @@ function renderInvDetail(){
     if(key!=="magnum"&&key!=="balestra"){
       const sl=silencerOf(key);
       if(sl&&sl.type==="comum"&&sl.shots<=0&&key!=="shotgun"){
-        actions+=`<button class="act-btn" data-inv="goto-shop:aprimoramentos" aria-label="Silenciador comum da ${w.say} está quebrado, na sua mochila. Abrir a loja na aba Aprimoramentos para reparar por 700 moedas. Depois volte aqui, clique na arma e escolha Equipar silenciador no pop-up.">SILENCIADOR QUEBRADO — REPARAR NA LOJA • 700</button>`;
+        actions+=`<button class="act-btn" data-inv="goto-shop:aprimoramentos">SILENCIADOR QUEBRADO — REPARAR NA LOJA • 700</button>`;
       }else if(sl){
-        actions+=`<button class="act-btn${sl.equipped?" done":""}" data-inv="silencer-toggle:${key}" aria-label="${sl.equipped?"Desequipar o silenciador da "+w.say+". Ele volta para a mochila e os zumbis voltam a ouvir o tiro.":"Equipar silenciador na "+w.say+". "+silencerLabel(key)+". Com ele, os zumbis não ouvem o tiro."}">${sl.equipped?"SILENCIADOR EQUIPADO — DESEQUIPAR":"EQUIPAR SILENCIADOR"+(sl.type==="comum"?" • "+sl.shots+"/60 tiros":" • PREMIUM")}</button>`;
+        actions+=`<button class="act-btn${sl.equipped?" done":""}" data-inv="silencer-toggle:${key}">${sl.equipped?"SILENCIADOR EQUIPADO — DESEQUIPAR":"EQUIPAR SILENCIADOR"+(sl.type==="comum"?" • "+sl.shots+"/60 tiros":" • PREMIUM")}</button>`;
       }else if(key!=="shotgun"){ /* 1.13: silenciador da shotgun nao vende na loja */
-        actions+=`<button class="act-btn" data-inv="goto-shop:armas" aria-label="Você ainda não tem silenciador para a ${w.say}. Abrir a loja na categoria Armas para comprar. Comprou, ele aparece na Mochila e a opção Equipar silenciador aparece no pop-up ao clicar na arma.">SEM SILENCIADOR — COMPRAR NA LOJA</button>`;
+        actions+=`<button class="act-btn" data-inv="goto-shop:armas">SEM SILENCIADOR — COMPRAR NA LOJA</button>`;
       }
     }
-    actions+=`<button class="act-btn up" data-inv="goto-shop:aprimoramentos" aria-label="Aprimorar a ${w.say} é na loja, aba Aprimoramentos. Na Mochila não aprimora: aqui só monta o trio e equipa o silenciador. Toque para abrir a loja em Aprimoramentos.">APRIMORAR NA LOJA • ABA APRIMORAMENTOS</button>`;
+    actions+=`<button class="act-btn up" data-inv="goto-shop:aprimoramentos">APRIMORAR NA LOJA • ABA APRIMORAMENTOS</button>`;
   }else if(kind==="clothing"){
     const wearing=profile.clothing===key;
     dn=clothingName(key);
@@ -19964,8 +19924,8 @@ function renderInvDetail(){
       " <b>Aprimorar a roupa é só na loja, aba Aprimoramentos</b>, até 10 vezes."+
       "<br>Comprar outra roupa é na <b>loja, aba Roupas</b>.";
     actions=wearing?
-      `<button class="act-btn done" disabled aria-label="Você já está vestindo a ${clothingName(key)}.">VESTINDO ESTA ROUPA</button>`
-      :`<button class="act-btn" data-inv="wear:${key}" aria-label="Vestir a ${clothingName(key)} no seu personagem. A roupa aparece no corpo dele.">VESTIR ESTA ROUPA</button>`;
+      `<button class="act-btn done" disabled>VESTINDO ESTA ROUPA</button>`
+      :`<button class="act-btn" data-inv="wear:${key}">VESTIR ESTA ROUPA</button>`;
   }else if(key==="coleteDefesa"){
     const lv=vestLevel(),eq=vestEquipped(),def=vestDefense();
     dn="Colete de defesa";
@@ -19975,7 +19935,7 @@ function renderInvDetail(){
       "<br><b>Aprimorar</b> é na <b>loja, aba Aprimoramentos</b>: <b>1.000 moedas</b> "+
       "cada upgrade, <b>+4% de defesa</b> por nível, até <b>40%</b>."+
       (lv>=VEST_MAX_UPGRADES?"<br>Já está no <b>máximo</b>.":"");
-    actions=`<button class="act-btn${eq?" done":""}" data-inv="vest-toggle" aria-label="${eq?"Guardar o colete de defesa. Ele para de proteger você.":"Equipar o colete de defesa. Você passa a tomar "+def+" por cento menos dano."}">${eq?"EQUIPADO — GUARDAR":"EQUIPAR COLETE • "+def+"% DEFESA"}</button>`;
+    actions=`<button class="act-btn${eq?" done":""}" data-inv="vest-toggle">${eq?"EQUIPADO — GUARDAR":"EQUIPAR COLETE • "+def+"% DEFESA"}</button>`;
   }else if(kind==="silencer"){
     const w=WEAPONS[key],sl=silencerOf(key);
     dn="Silenciador — "+w.name;
@@ -19987,8 +19947,8 @@ function renderInvDetail(){
         "<br>Ele <b>continua na sua mochila</b>: <b>repare na loja, categoria Armas, por 700 moedas</b> antes da próxima jogada, voltando aos 60 tiros."
         :"<br>Comprar é na <b>loja, categoria Armas</b>; reparar é na <b>loja, aba Aprimoramentos</b>; equipar é aqui na Mochila, clicando na arma.");
     actions=!sl?"":(sl.type==="comum"&&sl.shots<=0&&key!=="shotgun")?
-      `<button class="act-btn" data-inv="goto-shop:aprimoramentos" aria-label="Silenciador comum da ${w.say} está quebrado, na sua mochila. Abrir a loja na aba Aprimoramentos para reparar por 700 moedas. Depois clique na arma aqui na Mochila e escolha Equipar silenciador no pop-up.">QUEBRADO — REPARAR NA LOJA • 700</button>`
-      :`<button class="act-btn${sl.equipped?" done":""}" data-inv="silencer-toggle:${key}" aria-label="${sl.equipped?"Desequipar o silenciador da "+w.say+". Ele volta para a mochila e os zumbis voltam a ouvir o tiro.":"Equipar silenciador na "+w.say+". "+silencerLabel(key)+"."}">${sl.equipped?"SILENCIADOR EQUIPADO — DESEQUIPAR":"EQUIPAR SILENCIADOR"+(sl.type==="comum"?" • "+sl.shots+"/60 tiros":" • PREMIUM")}</button>`;
+      `<button class="act-btn" data-inv="goto-shop:aprimoramentos">QUEBRADO — REPARAR NA LOJA • 700</button>`
+      :`<button class="act-btn${sl.equipped?" done":""}" data-inv="silencer-toggle:${key}">${sl.equipped?"SILENCIADOR EQUIPADO — DESEQUIPAR":"EQUIPAR SILENCIADOR"+(sl.type==="comum"?" • "+sl.shots+"/60 tiros":" • PREMIUM")}</button>`;
   }else if(key==="upgradeMochila"){
     dn="Upgrade de mochila";
     dd="Nível <b>"+profile.bagUpgrades+"/"+BAG_MAX_UPGRADES+"</b> • facas "+
@@ -19997,7 +19957,7 @@ function renderInvDetail(){
       "<b>sem trocar por uma arma</b>.<br>"+
       "As armas em uso são só o <b>trio</b>, montado na <b>aba Armas</b> desta Mochila. "+
       "Outro upgrade é na <b>loja, categoria Aprimoramentos</b>, 5.000 moedas.";
-    actions=`<button class="act-btn" data-inv="goto-shop:aprimoramentos" aria-label="Abrir a loja na categoria Aprimoramentos para comprar outro upgrade de mochila por 5 mil moedas.">COMPRAR OUTRO NA LOJA</button>`;
+    actions=`<button class="act-btn" data-inv="goto-shop:aprimoramentos">COMPRAR OUTRO NA LOJA</button>`;
   }else if(key==="aprimorarLanterna"){
     dn="Aprimorar lanterna";
     dd="Nível <b>"+flashUpgradeLevel()+"/5</b> • a bateria dura uns <b>"+
@@ -20005,7 +19965,7 @@ function renderInvDetail(){
       "<b>+20% de duração</b>).<br>Aprimorar mais é na <b>loja, aba "+
       "Extras</b>: cada nível mais caro de 500 em 500 — <b>500, 1.000, "+
       "1.500, 2.000 e 2.500 moedas</b>, cobradas de verdade.";
-    actions=`<button class="act-btn" data-inv="goto-shop:aprimoramentos" aria-label="Abrir a loja na categoria Aprimoramentos para aprimorar a lanterna.">APRIMORAR NA LOJA</button>`;
+    actions=`<button class="act-btn" data-inv="goto-shop:aprimoramentos">APRIMORAR NA LOJA</button>`;
   }else if(key==="aprimorarFaca"){
     dn="Aprimorar faca";
     dd="Nível <b>"+knifeUpgradeLevel()+"/5</b> • a faca aguenta <b>"+
@@ -20014,32 +19974,32 @@ function renderInvDetail(){
       "golpes</b> e <b>+1% de dano</b>), a comprada e a achada no mapa.<br>Aprimorar mais é "+
       "na <b>loja, categoria Aprimoramentos</b>: cada nível mais caro de 500 em 500 — "+
       "<b>500, 1.000, 1.500, 2.000 e 2.500 moedas</b>, cobradas de verdade.";
-    actions=`<button class="act-btn" data-inv="goto-shop:aprimoramentos" aria-label="Abrir a loja na categoria Aprimoramentos para aprimorar a faca.">APRIMORAR NA LOJA</button>`;
+    actions=`<button class="act-btn" data-inv="goto-shop:aprimoramentos">APRIMORAR NA LOJA</button>`;
   }else if(key==="dardosBalestra"){
     dn="Dardos da balestra";
     dd="Você tem <b>"+profile.darts+" dardos</b> guardados. "+
       "<b>Pack de flechas na loja</b>, categoria Armas: <b>pack de 50 por "+
       "800 moedas</b>. Não acha na arena, nos mapas nem nas ondas.";
-    actions=`<button class="act-btn" data-inv="goto-shop:armas" aria-label="Abrir a loja na categoria Armas para comprar pack de 50 dardos da balestra por 800 moedas.">COMPRAR PACK NA LOJA</button>`;
+    actions=`<button class="act-btn" data-inv="goto-shop:armas">COMPRAR PACK NA LOJA</button>`;
   }else if(key==="balasShotgun"){
     dn="Balas da shotgun";
     dd="Você tem <b>"+profile.shotgunShells+" balas</b> guardadas. "+
       "<b>Pack na loja</b>, categoria Armas: <b>50 balas por 500 moedas</b>. "+
       "No mapa, drop de <b>12 balas</b> (10% de chance), só depois de ganhar a shotgun.";
-    actions=`<button class="act-btn" data-inv="goto-shop:armas" aria-label="Abrir a loja na categoria Armas para comprar pack de 50 balas da shotgun por 500 moedas.">COMPRAR PACK NA LOJA</button>`;
+    actions=`<button class="act-btn" data-inv="goto-shop:armas">COMPRAR PACK NA LOJA</button>`;
   }else if(key==="facaLoja"){
     dn="Faca";
     dd="Você tem <b>"+profile.knives+" de "+knifeCapacity()+"</b> na mochila e já entra no mapa com ela. "+
       "<b>Quebra depois de "+knifeMaxWear()+" golpes</b>, dano <b>"+
       knifeDamageText(knifeUpgradeLevel())+"</b>; quebraram todas, ache a faca escondida no mapa. "+
       "Comprar mais é na <b>loja, categoria Armas</b>.";
-    actions=`<button class="act-btn" data-inv="goto-shop:armas" aria-label="Abrir a loja na categoria Armas para comprar faca.">COMPRAR NA LOJA</button>`;
+    actions=`<button class="act-btn" data-inv="goto-shop:armas">COMPRAR NA LOJA</button>`;
   }else{
     dn="Lanterna";
     dd="Bateria <b>"+Math.round(profile.flashBattery)+"%</b> • aprimoramento nível <b>"+flashUpgradeLevel()+"/5</b> (dura uns <b>"+Math.round(flashDuration())+"s</b> ligada). Ilumina a frente nos "+
       "<b>mapas escuros</b> e acende sozinha ao entrar. Baterias escondidas nos mapas recarregam; "+
       "recarregar na loja também dá, categoria Armas.";
-    actions=`<button class="act-btn" data-inv="goto-shop:armas" aria-label="Abrir a loja na categoria Armas para recarregar a bateria da lanterna.">RECARREGAR NA LOJA</button>`;
+    actions=`<button class="act-btn" data-inv="goto-shop:armas">RECARREGAR NA LOJA</button>`;
   }
   /* 0.86 (pedido do Gael): embaixo é SÓ a descrição do item —
      nenhum botão de ação ali. As ações (ir para a loja upar,
@@ -20068,8 +20028,7 @@ function invPreviewText(kind,key){
   const it=shopItemInfo(kind,key);
   const stats=itemDetailStats(kind,key)
     .map(st=>st[0]+" "+st[1]).join(", ");
-  return it.name+(stats?": "+stats:"")+
-    ". Toque de novo para abrir as opções.";
+  return it.name+(stats?": "+stats:"");
 }
 function previewInv(kind,key,announce){
   selectInv(kind,key);
@@ -20259,7 +20218,7 @@ function partnerCardHTML(kind,key){
     kind==="pclothing"?clothingArt(key,partnerGender()):
     kind==="pknife"?extraArt("extra","facaLoja"):
     extraArt("extra","upgradeMochila");
-  return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${eq?" equipped":""}${sel?" selected":""}" data-inv="card:${kind}:${key}" aria-label="${partnerInvSay(kind,key)} Toque para ver a prévia embaixo; toque de novo no mesmo item para abrir o pop-up de opções.">
+  return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${eq?" equipped":""}${sel?" selected":""}" data-inv="card:${kind}:${key}" aria-label="${partnerInvName(kind,key)}, ${partnerInvFoot(kind,key)}">
     <span class="art">${art}</span>
     <span class="meta"><span class="nm">${partnerInvName(kind,key)}</span></span>
     <span class="price">${partnerInvFoot(kind,key)}</span>
@@ -20317,8 +20276,7 @@ function previewPartnerInv(kind,key,announce){
   if(announce){
     const stats=partnerDetailStats(kind,key)
       .map(st=>st[0]+" "+st[1]).join(", ");
-    const text=partnerInvName(kind,key)+(stats?": "+stats:"")+
-      ". Toque de novo para abrir as opções.";
+    const text=partnerInvName(kind,key)+(stats?": "+stats:"");
     if(talkBackOn())announceLive(text);
     toast(text,2600);
   }
@@ -20414,7 +20372,6 @@ function openPartnerInvPopup(kind,key){
   const info=partnerInvPopupOptions(kind,key);
   if(!info||!info.options.length)return;
   try{vibrate(25);}catch(e){}
-  if(talkBackOn())announceLive(info.title+". Escolha uma opção.");
   askChoiceConfirm(info);
 }
 function renderInvOwner(){
@@ -20427,11 +20384,9 @@ function renderInvOwner(){
 function invTabsHTML(){
   const partner=invOwner==="partner";
   return INV_TABS.map(t=>
-    `<button class="shop-tab${invTab===t[0]?" active":""}" data-inv="tab:${t[0]}" aria-label="Aba ${t[1]}${partner?" da mochila do sobrevivente":". "+t[2]+". "+t[3]+"."}">${t[1]}</button>`).join("")+
+    `<button class="shop-tab${invTab===t[0]?" active":""}" data-inv="tab:${t[0]}">${t[1]}</button>`).join("")+
     (coopPlayable()?
-    `<button class="shop-tab owner-tab${partner?" active":""}" data-inv="owner:toggle" aria-label="${partner?
-      "Mochila do sobrevivente, aberta agora. Toque para voltar para a mochila do personagem, com as suas coisas.":
-      "Mochila do sobrevivente. As coisas dele: as duas armas com nível e munição, a faca, as roupas dele e a vida e defesa."}">🎒 MOCHILA DO SOBREVIVENTE</button>`:"");
+    `<button class="shop-tab owner-tab${partner?" active":""}" data-inv="owner:toggle">🎒 MOCHILA DO SOBREVIVENTE</button>`:"");
 }
 /* 1.57 (Mabolinho): sem entrada pela loja; a mochila do
    sobrevivente abre so pela aba dentro da mochila do personagem. */
@@ -20455,7 +20410,7 @@ function renderPartnerInventory(){
   if(partnerCityPistol())emUso.push(["pweapon","pistol"]);
   emUso.push(["pknife","faca"]);
   $("invTrio").innerHTML=invTab==="armas"?
-    `<div class="trio-highlight" role="group" aria-label="Em uso pelo sobrevivente: ${emUso.map(it=>partnerInvName(it[0],it[1])).join(", ")}. Ele carrega duas armas equipadas e a faca. Embaixo estão as armas guardadas dele: toque de novo numa guardada para equipar no lugar de uma das duas, sem pagar de novo."><div class="sec-head"><h3>EM USO — DUAS ARMAS E A FACA</h3><span class="inv-head-hint">as coisas dele, igual à sua mochila</span></div><div class="inv-grid">${emUso.map(it=>partnerCardHTML(it[0],it[1])).join("")}</div></div>`:"";
+    `<div class="trio-highlight" role="group" aria-label="EM USO — DUAS ARMAS E A FACA. as coisas dele, igual à sua mochila"><div class="sec-head"><h3>EM USO — DUAS ARMAS E A FACA</h3><span class="inv-head-hint">as coisas dele, igual à sua mochila</span></div><div class="inv-grid">${emUso.map(it=>partnerCardHTML(it[0],it[1])).join("")}</div></div>`:"";
   const items=partnerInvItems();
   const allItems=invTab==="armas"?emUso.concat(items):items;
   if(!allItems.some(it=>it[0]===invPartnerSel.kind&&it[1]===invPartnerSel.key)&&allItems.length)
@@ -20486,7 +20441,7 @@ function renderInventory(){
     " • "+profile.coins.toLocaleString("pt-BR");
   /* 1.35: trio em uso dentro da Mochila, no topo da aba Armas */
   $("invTrio").innerHTML=invTab==="armas"?
-    `<div class="trio-highlight" role="group" aria-label="Armas em uso, o trio destacado em cima: ${trioWeapons().map(k=>WEAPONS[k].name).join(", ")}. Embaixo estão todas as armas compradas da sua Mochila. Para trocar, toque numa arma de baixo para ver os atributos e toque de novo para equipar: ela substitui a arma fixada em cima do mesmo alcance."><div class="sec-head"><h3>EM USO — TRIO</h3><span class="inv-head-hint">fixadas em cima • equipe embaixo para trocar</span></div><div class="inv-grid">${trioWeapons().map(k=>invCardHTML("weapon",k)).join("")}</div></div>`:"";
+    `<div class="trio-highlight" role="group" aria-label="EM USO — TRIO. fixadas em cima • equipe embaixo para trocar"><div class="sec-head"><h3>EM USO — TRIO</h3><span class="inv-head-hint">fixadas em cima • equipe embaixo para trocar</span></div><div class="inv-grid">${trioWeapons().map(k=>invCardHTML("weapon",k)).join("")}</div></div>`:"";
   const items=invItems();
   if(!items.some(it=>it[0]===invSel.kind&&it[1]===invSel.key)&&items.length)
     invSel={kind:items[0][0],key:items[0][1]};
@@ -20780,7 +20735,6 @@ function openInvPopup(kind,key){
   const info=invPopupOptions(kind,key);
   if(!info||!info.options.length)return;
   try{vibrate(25);}catch(e){}
-  if(talkBackOn())announceLive(info.title+". Escolha uma opção.");
   askChoiceConfirm(info);
 }
 /* delegação de eventos da Mochila, mesmo cuidado da loja (0.80):
@@ -20925,12 +20879,7 @@ function renderCreate(){
       " • velocidade e agilidade";
     $("createHomemSub").textContent=skinName(st.skin,"homem")+
       " • resistência";
-    mb.setAttribute("aria-label","Sexo do personagem: mulher. "+
-      skinName(st.skin,"mulher")+". "+genderTraitText("mulher")+
-      (fem?" Selecionado.":" Toque duas vezes para escolher."));
-    hb.setAttribute("aria-label","Sexo do personagem: homem. "+
-      skinName(st.skin,"homem")+". "+genderTraitText("homem")+
-      (fem?" Toque duas vezes para escolher.":" Selecionado."));
+    mb.removeAttribute("aria-label");hb.removeAttribute("aria-label");
     mb.onclick=()=>{unlockAudio();AudioSys.init();AudioSys.uiClick();
       st.gender="mulher";renderCreate();
       if(talkBackOn())mb.focus({preventScroll:true});};
@@ -20941,7 +20890,7 @@ function renderCreate(){
        skin); trocar o sexo troca a figura mulher/homem */
     st.skin="sobreviventes";
     $("createGrid").innerHTML=
-      `<div class="card-item rar-dourado equipped selected" role="img" aria-label="Seu personagem: ${skinName(st.skin,st.gender)}. ${skinDesc(st.skin,st.gender)}. As roupas você veste e troca na Mochila.">
+      `<div class="card-item rar-dourado equipped selected">
         <span class="badge-eq">SEU PERSONAGEM</span>
         <span class="art">${skinArt(st.skin,st.gender,"sobrevivente")}</span>
         <span class="meta"><span class="nm">${skinName(st.skin,st.gender)}</span><br><span class="tp">${skinDesc(st.skin,st.gender)}</span></span>
@@ -20953,10 +20902,7 @@ function renderCreate(){
   inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();confirmCreate();}};
   const cb=$("createConfirmBtn");
   cb.textContent="Confirmar personagem";
-  cb.setAttribute("aria-label",
-    "Confirmar personagem: "+(st.gender==="mulher"?"mulher":"homem")+", "+
-    skinName(st.skin,st.gender)+", com o nome escrito no campo. "+
-    "A escolha é uma vez só; depois não dá para trocar no menu.");
+  cb.removeAttribute("aria-label");
   cb.onclick=()=>{unlockAudio();confirmCreate();};
 }
 function confirmCreate(){
@@ -21068,8 +21014,7 @@ function renderCharAttrs(){
     row("Recarga (tempo)",(a.reloadPct>=0?"-":"+")+Math.abs(a.reloadPct)+"%")+
     row(""+a.mainName+" (dano)",
       a.mainKey==="magnum"?"1 tiro":a.dmg)+
-    '<div class="attr-row attr-power"><span>Poder total</span><b>'+a.power+"</b></div>"+
-    '<span class="sr-only">'+charAttrsText(a)+"</span>";
+    '<div class="attr-row attr-power"><span>Poder total</span><b>'+a.power+"</b></div>";
   /* 1.27: painel sempre na tela, ao lado da personagem; o leitor
      le as linhas e o resumo .sr-only acima */
 }
@@ -21088,29 +21033,15 @@ function renderCharacter(){
     " (nível "+clothingLevel(profile.clothing)+" de 10)";
   const cd=$("charDifficulty");
   /* 1.27: na tela so "Dificuldade: X"; o detalhe fica no leitor */
-  if(cd)cd.innerHTML="<b>Dificuldade: "+difficultyLabel()+"</b>"+
-    '<span class="sr-only">'+
-    (profile.difficulty?
-      (isAccessibleDifficulty()?
-        " — menos zumbis e mais lentos (no máximo 5 vivos, 6 com um chefão).":
-        ".")+
-      " Só muda zerando o jogo do início.":
-      " — escolha ao entrar no jogo.")+"</span>";
-  $("charDesc").textContent=skinName(profile.skin)+". "+skinDesc(profile.skin)+". "+
-    clothingDesc(profile.clothing)+". "+genderTraitText(profile.gender)+
-    " "+clothingHpText(profile.clothing)+
-    " O personagem é o das fotos, criado uma vez só; a roupa você troca na Mochila.";
+  if(cd)cd.innerHTML="<b>Dificuldade: "+difficultyLabel()+"</b>";
+  $("charDesc").textContent=""; /* 1.59: sem texto escondido pro leitor */
   renderCharAttrs();
   const third=profile.camera==="terceira";
   const cp=$("camPrimeiraBtn"),ct=$("camTerceiraBtn");
   cp.classList.toggle("selected",!third);ct.classList.toggle("selected",third);
   cp.setAttribute("aria-pressed",third?"false":"true");
   ct.setAttribute("aria-pressed",third?"true":"false");
-  cp.setAttribute("aria-label","Câmera nos mapas: primeira pessoa, pelos olhos do personagem."+
-    (third?" Toque duas vezes para escolher.":" Selecionado."));
-  ct.setAttribute("aria-label","Câmera nos mapas: terceira pessoa, câmera atrás vendo o personagem inteiro com a roupa vestida."+
-    (third?" Selecionado.":" Toque duas vezes para escolher.")+
-    " Vale só nos mapas de exploração; nas fases continua em primeira pessoa.");
+  cp.removeAttribute("aria-label");ct.removeAttribute("aria-label");
 }
 /* câmera nos mapas (0.39): escolha escondida na tela Personagem,
    salva no perfil; confirmação só pelo leitor/toast, sem fala própria */
