@@ -1,7 +1,7 @@
 {
-  "version": 142,
-  "versionName": "1.48-coop-transicao",
+  "version": 144,
+  "versionName": "1.50-menu-cidade",
   "url": "index.html",
-  "sha256": "ae975d57b677903acd24dfd19fe63a864d928d7ca43d6c88a480be41d1fd1eed",
-  "notes": "Transicao de porta entre fases do cooperativo: tela escurece com a porta abrindo, troca no escuro e clareia com a porta fechando, sem corte bruto."
+  "sha256": "5bf777157502d566129710e64f16d10bd5da16e9a367a937e507820ebf0b76cc",
+  "notes": "Menu inicial novo estilo foto: cidade do jogo rodando no fundo, opcoes transparentes a esquerda, previa dos mapas sem caixa. Rota do cooperativo inteira incluida."
 }
