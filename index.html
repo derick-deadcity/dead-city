@@ -1136,6 +1136,118 @@
     border-color:rgba(255,255,255,.5)}
   #inventory.inv-partner .detail-stat{
     border-color:rgba(255,255,255,.45)}
+
+  /* 1.63 (Mabolinho): Atributos IGUALZINHO a tela Personagem
+     antiga do menu, so que dentro da aba da mochila: foto
+     GRANDE a esquerda com nome/titulo, lista de atributos
+     organizada a direita (mesmos tamanhos da 1.27 + visual
+     limpo preto/amarelo/vermelho da 1.52). Sem cartaozinho
+     pequeno e sem previa apertada embaixo. */
+  #invAttrs{flex:1 1 auto;min-height:0;display:none}
+  #inventory .attrs-screen{flex:1 1 auto;min-height:0;width:100%;
+    display:flex;flex-direction:column;padding:2px 4px}
+  #inventory .attrs-screen .char-main{flex:1 1 auto;min-height:0;
+    display:flex;gap:14px;align-items:stretch}
+  #inventory .attrs-screen .char-hero{flex:1 1 52%;min-width:0;
+    display:flex;gap:12px;align-items:center;margin:0}
+  #inventory .attrs-screen .char-hero .art{flex:none;
+    width:min(46vh,30vw);max-height:100%;display:flex;
+    align-items:center;justify-content:center}
+  #inventory .attrs-screen .char-hero .art img{width:100%;
+    height:auto;max-height:100%;object-fit:contain;
+    border-radius:12px;display:block}
+  #inventory .attrs-screen .char-hero .who{flex:1 1 auto;min-width:0}
+  #inventory .attrs-screen .char-hero .pname{
+    font-size:clamp(19px,6vh,30px);font-weight:900;line-height:1.1;
+    word-break:break-word;color:#fff;text-shadow:0 2px 9px rgba(0,0,0,.85)}
+  #inventory .attrs-screen .char-hero .pskin{
+    font-size:clamp(13.5px,4vh,17px);line-height:1.3;color:#ffd27a;
+    font-weight:800;margin-top:.6vh;text-shadow:0 1px 7px #000}
+  #inventory .attrs-screen .char-diff{
+    font-size:clamp(13px,3.8vh,16px);color:#ffd27a;line-height:1.3;
+    margin-top:6px;text-shadow:0 1px 7px #000}
+  #inventory .attrs-screen .char-attrs{flex:1 1 42%;min-width:0;
+    margin:0;padding:10px 12px;display:flex;flex-direction:column;
+    justify-content:center;overflow:hidden;background:transparent;
+    border:none;border-radius:0;text-align:left}
+  #inventory .attrs-screen .char-attrs h3{
+    font-size:clamp(15px,4.5vh,19px);margin:0 0 6px;color:#ffd27a;
+    text-shadow:0 1px 7px #000}
+  #inventory .attrs-screen .attr-row{display:flex;
+    justify-content:space-between;gap:10px;
+    font-size:clamp(14px,4.4vh,17px);line-height:1.3;padding:2.5px 0;
+    color:#fff;text-shadow:0 1px 6px #000}
+  #inventory .attrs-screen .attr-row span{min-width:0}
+  #inventory .attrs-screen .attr-row b{color:#fff;text-align:right;
+    flex:0 1 auto}
+  #inventory .attrs-screen .attr-power{
+    border-top:2px solid rgba(255,210,31,.45);margin-top:1vh;
+    padding-top:1vh;font-size:clamp(16px,5vh,20px)}
+  #inventory .attrs-screen .attr-power b{color:#ffd27a}
+  #inventory .attrs-screen .char-actions{flex:none;display:flex;
+    gap:8px;margin-top:8px;align-items:stretch}
+  #inventory .attrs-screen .char-actions .btn{flex:1 1 0;
+    min-width:0;width:auto;margin:0;min-height:44px;padding:6px 10px;
+    border-radius:12px;text-align:center;
+    font-size:clamp(14px,4.2vh,17px);line-height:1.2}
+  /* mochila dele: letra branca tambem nos atributos (1.61) */
+  #inventory.inv-partner .attrs-screen .char-hero .pskin,
+  #inventory.inv-partner .attrs-screen .char-diff,
+  #inventory.inv-partner .attrs-screen .char-attrs h3,
+  #inventory.inv-partner .attrs-screen .attr-power b{color:#fff}
+  #inventory.inv-partner .attrs-screen .attr-power{
+    border-top-color:rgba(255,255,255,.45)}
+  @media (orientation:landscape) and (max-height:380px){
+    #inventory .attrs-screen .char-hero .pname{
+      font-size:clamp(18px,6vh,22px)}
+    #inventory .attrs-screen .char-hero .pskin{font-size:13.5px}
+    #inventory .attrs-screen .char-diff{font-size:13px;margin-top:4px}
+    #inventory .attrs-screen .char-hero{flex:1 1 46%}
+    #inventory .attrs-screen .char-attrs{flex:1 1 54%;
+      padding:7px 10px}
+    #inventory .attrs-screen .char-attrs h3{font-size:14.5px;
+      margin-bottom:4px}
+    #inventory .attrs-screen .attr-row{
+      font-size:clamp(13px,4.4vh,16px);padding:1px 0}
+    #inventory .attrs-screen .attr-power{font-size:16px}
+    #inventory .attrs-screen .char-actions{gap:6px;margin-top:6px}
+    #inventory .attrs-screen .char-actions .btn{min-height:42px;
+      font-size:14px;padding:5px 8px}
+  }
+  @media (orientation:landscape) and (max-width:700px){
+    #inventory .attrs-screen .char-hero .art{width:min(38vh,24vw)}
+  }
+  @media (orientation:portrait){
+    #inventory .attrs-screen .char-main{gap:10px}
+    #inventory .attrs-screen .char-hero{flex:1 1 40%;
+      flex-direction:column;align-items:flex-start;
+      justify-content:center;gap:8px}
+    #inventory .attrs-screen .char-hero .art{width:min(33vw,160px)}
+    #inventory .attrs-screen .char-hero .art img{max-height:44vh}
+    #inventory .attrs-screen .char-hero .pname{
+      font-size:clamp(19px,5.6vw,26px)}
+    #inventory .attrs-screen .char-hero .pskin{
+      font-size:clamp(13.5px,3.9vw,16px)}
+    #inventory .attrs-screen .char-diff{
+      font-size:clamp(13px,3.8vw,15.5px)}
+    #inventory .attrs-screen .char-attrs{flex:1 1 60%;
+      padding:10px 12px;justify-content:space-evenly}
+    #inventory .attrs-screen .char-attrs h3{font-size:17px}
+    #inventory .attrs-screen .attr-row{
+      font-size:clamp(13.5px,4.2vw,16.5px);padding:4px 0}
+    #inventory .attrs-screen .attr-power{
+      font-size:clamp(15px,4.6vw,19px)}
+    #inventory .attrs-screen .char-actions .btn{min-height:48px;
+      font-size:16px}
+  }
+  @media (orientation:portrait) and (max-width:380px){
+    #inventory .attrs-screen .char-hero .art{width:min(30vw,140px)}
+    #inventory .attrs-screen .char-hero .pname{font-size:18px}
+    #inventory .attrs-screen .char-hero .pskin{font-size:13px}
+    #inventory .attrs-screen .char-diff{font-size:12.5px}
+    #inventory .attrs-screen .char-actions .btn{min-height:46px;
+      font-size:15px}
+  }
 </style>
 </head>
 <body>
@@ -1387,6 +1499,7 @@
     <div id="invTrio"></div>
     <div id="invStored"></div>
     <div class="inv-grid" id="invGrid"></div>
+    <div id="invAttrs"></div>
   </div>
   <div class="shop-detail" id="invDetail"></div>
 </div>
@@ -7598,7 +7711,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.62-girar-dois-lados`;
+    `Versão 1.63-atributos-iguais`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -19996,6 +20109,8 @@ function shopAction(act,confirmed,fromCard){
       " de 10. Atributos: "+clothingAttrText(key,lv+1)+".");
   }else if(parts[0]==="goto-inventory"){
     openInventory(parts[1],parts[2],parts[3]);
+  }else if(parts[0]==="test-character"){
+    startTestRoom();
   }else if(parts[0]==="goto-character"){
     G.mode="character";renderCharacter();showScreen("character");
   }else if(parts[0]==="silencer-repair"){
@@ -20302,7 +20417,7 @@ function invCardHTML(kind,key){
 }
 function renderInvDetail(){
   const {kind,key}=invSel;
-  if(kind==="attrs"){$("invDetail").innerHTML=attrsDetailHTML(false);return;}
+  if(kind==="attrs"){renderInvAttrsTab(false);return;}
   let dn="",dd="",actions="";
   if(kind==="weapon"){
     const w=WEAPONS[key],carrying=carriedWeapons().indexOf(key)>=0;
@@ -20486,7 +20601,7 @@ function refocusInvCard(){
 const INV_TABS=[["armas","ARMAS","Suas armas","Toque numa arma para ver a prévia embaixo: potência, balas do pente e nível. Toque de novo na mesma arma para abrir as opções: ir para a loja upar, silenciador e montar no trio"],
   ["roupas","ROUPAS","Suas roupas e o colete","Toque numa roupa para ver a prévia embaixo; toque de novo para vestir ou equipar o colete. Aprimorar é na loja"],
   ["extras","EXTRAS","Seus extras","Toque num item para ver a prévia embaixo; toque de novo para abrir as opções. Silenciadores, faca e lanterna"],
-  ["atributos","ATRIBUTOS DO PERSONAGEM","Atributos do personagem","A fotinho e os atributos do personagem. Toque no cartão para ver a prévia embaixo; toque de novo para abrir a tela de atributos"]];
+  ["atributos","ATRIBUTOS DO PERSONAGEM","Atributos do personagem","A foto e os atributos do personagem, igual à tela Personagem de antes"]];
 
 /* ---------- 1.55 (Mabolinho): MOCHILA DO SOBREVIVENTE ----------
    Igual a mochila do personagem (mesma tela, abas, cartoes,
@@ -20748,28 +20863,71 @@ function partnerAttrsRows(){
         partnerFlashLevel()+"/5":"sem lanterna"],
     ["Poder total",String(power)]];
 }
-function attrsDetailHTML(partner){
-  const boxes=rows=>rows.map(st=>
-    `<div class="detail-stat"><span class="ds-label">${st[0]}</span>`+
-    `<span class="ds-value">${st[1]}</span></div>`).join("");
+/* 1.63 (Mabolinho): atributos IGUALZINHO a tela Personagem
+   antiga — foto grande a esquerda, nome/titulo do lado e a
+   lista de atributos organizada a direita, direto na aba.
+   Sem cartaozinho e sem previa apertada embaixo. O
+   sobrevivente usa o mesmo desenho, com foto/nome dele
+   (personagem nao escolhido) e os numeros que valem pra ele. */
+function attrsScreenHTML(partner){
+  const row=(label,val)=>'<div class="attr-row"><span>'+label+
+    '</span><b>'+val+'</b></div>';
   if(partner){
     const g=partnerGear(),gen=partnerGender();
-    return `<div class="attrs-detail">`+
-      `<span class="attrs-photo" aria-hidden="true">${clothingArt(g.clothing,gen)}</span>`+
-      `<div class="detail-info"><div class="dn">${skinName("sobreviventes",gen)}</div>`+
-      `<div class="attrs-sub">${gen} • vestindo ${clothingName(g.clothing,gen)} (nível ${partnerClothingLevel(g.clothing)} de 10)</div>`+
-      `<div class="detail-stats">${boxes(partnerAttrsRows())}</div></div></div>`;
+    const rows=partnerAttrsRows();
+    const power=rows[rows.length-1];
+    return `<div class="attrs-screen"><div class="char-main">`+
+      `<div class="char-hero">`+
+      `<span class="art" aria-hidden="true">${clothingArt(g.clothing,gen)}</span>`+
+      `<div class="who"><div class="pname">${skinName("sobreviventes",gen)}</div>`+
+      `<div class="pskin">${gen} • vestindo ${clothingName(g.clothing,gen)} (nível ${partnerClothingLevel(g.clothing)} de 10)</div>`+
+      `</div></div>`+
+      `<div class="char-attrs" role="region"><h3>Atributos</h3>`+
+      rows.slice(0,-1).map(st=>row(st[0],st[1])).join("")+
+      `<div class="attr-row attr-power"><span>${power[0]}</span><b>${power[1]}</b></div>`+
+      `</div></div></div>`;
   }
   const a=charAttributes();
-  return `<div class="attrs-detail">`+
-    `<span class="attrs-photo" aria-hidden="true">${clothingArt(profile.clothing)}</span>`+
-    `<div class="detail-info"><div class="dn">${profile.name||skinName(profile.skin)}</div>`+
-    `<div class="attrs-sub">${skinName(profile.skin)} • ${profile.gender} • vestindo ${clothingName(profile.clothing)} (nível ${clothingLevel(profile.clothing)} de 10) • Dificuldade: ${difficultyLabel()}</div>`+
-    `<div class="detail-stats">${boxes(itemDetailStats("attrs","personagem"))}</div></div></div>`;
+  return `<div class="attrs-screen"><div class="char-main">`+
+    `<div class="char-hero">`+
+    `<span class="art" aria-hidden="true">${clothingArt(profile.clothing)}</span>`+
+    `<div class="who"><div class="pname">${profile.name||skinName(profile.skin)}</div>`+
+    `<div class="pskin">${skinName(profile.skin)} • ${profile.gender} • vestindo ${clothingName(profile.clothing)} (nível ${clothingLevel(profile.clothing)} de 10)</div>`+
+    `<p class="char-diff"><b>Dificuldade: ${difficultyLabel()}</b></p>`+
+    `</div></div>`+
+    `<div class="char-attrs" role="region"><h3>Atributos</h3>`+
+    row("Vida total",a.hp)+
+    row("Defesa total",a.defPct+"% menos dano")+
+    row("Velocidade",(a.speedPct>=0?"+":"")+a.speedPct+"%")+
+    row("Recarga (tempo)",(a.reloadPct>=0?"-":"+")+
+      Math.abs(a.reloadPct)+"%")+
+    row(a.mainName+" (dano)",a.mainKey==="magnum"?"1 tiro":a.dmg)+
+    `<div class="attr-row attr-power"><span>Poder total</span><b>${a.power}</b></div>`+
+    `</div></div>`+
+    `<div class="char-actions">`+
+    `<button class="btn primary testbtn" data-inv="test-character">▶ Testar personagem</button>`+
+    `</div></div>`;
+}
+/* 1.63: na aba Atributos nao ha grade de cartoes nem previa
+   embaixo — a tela de atributos ocupa a area da mochila.
+   Nas outras abas tudo volta como estava. */
+function renderInvAttrsTab(partner){
+  const on=invTab==="atributos";
+  $("invAttrs").style.display=on?"flex":"none";
+  $("invGrid").style.display=on?"none":"";
+  $("invDetail").style.display=on?"none":"";
+  if(on){
+    $("invTrio").innerHTML="";$("invStored").innerHTML="";
+    $("invGrid").innerHTML="";$("invDetail").innerHTML="";
+    $("invAttrs").innerHTML=attrsScreenHTML(partner);
+  }else{
+    $("invAttrs").innerHTML="";
+  }
+  return on;
 }
 function renderPartnerInvDetail(){
   const {kind,key}=invPartnerSel;
-  if(kind==="pattrs"){$("invDetail").innerHTML=attrsDetailHTML(true);return;}
+  if(kind==="pattrs"){renderInvAttrsTab(true);return;}
   $("invDetail").innerHTML=detailPanelHTML(partnerInvName(kind,key),
     partnerInvSay(kind,key),partnerDetailStats(kind,key));
 }
@@ -20939,11 +21097,12 @@ function renderPartnerInventory(){
     extras:["EXTRAS DO SOBREVIVENTE",
       "faca e lanterna dele"],
     atributos:["ATRIBUTOS DO SOBREVIVENTE",
-      "a fotinho e os atributos dele"]};
+      "a foto e os atributos dele, igual à tela Personagem de antes"]};
   const head=heads[invTab]||heads.armas;
   $("invHead").textContent=head[0];
   $("invHint").textContent=head[1]+" • "+
     profile.coins.toLocaleString("pt-BR");
+  if(renderInvAttrsTab(true))return;
   const emUso=g.weapons.map(k=>["pweapon",k]);
   if(partnerCityPistol())emUso.push(["pweapon","pistol"]);
   emUso.push(["pknife","faca"]);
@@ -20981,6 +21140,7 @@ function renderInventory(){
   $("invHint").textContent=tab[3]+
     (invTab==="armas"?" • facas "+bagUsed()+"/"+bagCapacity():"")+
     " • "+profile.coins.toLocaleString("pt-BR");
+  if(renderInvAttrsTab(false))return;
   /* 1.35: trio em uso dentro da Mochila, no topo da aba Armas */
   $("invTrio").innerHTML=invTab==="armas"?
     `<div class="trio-highlight" role="group" aria-label="EM USO — TRIO. fixadas em cima • equipe embaixo para trocar"><div class="sec-head"><h3>EM USO — TRIO</h3><span class="inv-head-hint">fixadas em cima • equipe embaixo para trocar</span></div><div class="inv-grid">${trioWeapons().map(k=>invCardHTML("weapon",k)).join("")}</div></div>`:"";

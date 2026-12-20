@@ -1,7 +1,1 @@
-{
-  "version": 156,
-  "versionName": "1.62-girar-dois-lados",
-  "url": "index.html",
-  "sha256": "c08a4954885b68966b086fab9c7b49424566c7e7a7ddb1c9360ac83ccc4e9583",
-  "notes": "Agora o jogo pede para deitar pros dois lados: virando o celular com o alto-falante pra esquerda ou pra direita, a tela acompanha e gira automaticamente, sem liberar o modo em pe. Ao girar de um lado pro outro, o jogo redesenha a tela nas medidas novas. Se no seu aparelho a tela ainda nao girar pro outro lado, avisa: nesse caso a trava esta no aplicativo e resolve com uma instalacao nova do jogo por cima, sem perder o progresso."
-}
+{"notes":"Atributos de volta igualzinho a tela Personagem antiga, dentro da mochila: foto grande do lado, nome e titulo, e a lista de atributos organizada do outro lado. Vale pro personagem e pro sobrevivente, cada um com a sua foto, seu nome e seus atributos. Saiu o cartaozinho com a foto pequena e as caixinhas apertadas embaixo.","sha256":"d233a242c19897124fe0d2326d1a73f4099e967fb83f91f8c1538762836ceb11","url":"index.html","version":157,"versionName":"1.63-atributos-iguais"}
