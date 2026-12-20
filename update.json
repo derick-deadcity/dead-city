@@ -1,7 +1,7 @@
 {
-  "version": 141,
-  "versionName": "1.47-coop-save",
+  "version": 142,
+  "versionName": "1.48-coop-transicao",
   "url": "index.html",
-  "sha256": "218ad08ba831683b741d175b5c4ff8bb861be1c3ca10551fb02d7f2f6cd9916a",
-  "notes": "Cooperativo com save por fase: morreu ou fechou o jogo, volta do inicio da fase onde parou, vida cheia, parceiro e municao como entraram na fase."
+  "sha256": "ae975d57b677903acd24dfd19fe63a864d928d7ca43d6c88a480be41d1fd1eed",
+  "notes": "Transicao de porta entre fases do cooperativo: tela escurece com a porta abrindo, troca no escuro e clareia com a porta fechando, sem corte bruto."
 }
