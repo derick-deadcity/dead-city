@@ -793,6 +793,64 @@
     .map-preview .pv-emoji{font-size:7vh}
     .map-preview h3{font-size:4.6vh}
   }
+
+  /* 1.51 (Mabolinho): comandos a DIREITA no menu e na escolha de
+     mapa; previa/titulo a esquerda. Pop-ups e loja no mesmo
+     padrao do menu novo: transparente sobre a cidade, texto
+     grande, foco emoldurado em branco, sem caixa colorida. */
+  .menu-body{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+  .menu-body .left{order:1}
+  .menu-body .right{order:2}
+  .map-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .map-layout .map-preview{order:1}
+  .map-layout #mapGrid{order:2}
+  #modes .card{margin-left:auto}
+  #modes .btn{margin-left:auto}
+  .overlay{background:linear-gradient(90deg,rgba(3,5,10,.62),rgba(3,5,10,.28) 60%,rgba(3,5,10,.45))}
+  .overlay .card{background:transparent;border:none;border-radius:0;
+    box-shadow:none;text-align:left;width:min(680px,94vw);padding:2vh 2vw}
+  .overlay h2{text-transform:uppercase;letter-spacing:.05em;
+    text-shadow:0 2px 10px rgba(0,0,0,.75)}
+  .overlay p{color:#eef3fa;text-shadow:0 1px 8px #000}
+  .overlay .btn{background:transparent;border:2px solid transparent;
+    border-radius:.4vh;box-shadow:none;text-align:left;
+    text-transform:uppercase;text-shadow:0 2px 9px rgba(0,0,0,.85)}
+  .overlay .btn:focus-visible,.overlay .btn.focused{
+    border-color:#fff;outline:1px solid rgba(255,255,255,.55);
+    outline-offset:-5px;background:rgba(255,255,255,.08)}
+  #buyConfirmYes{background:transparent;border-color:transparent}
+  #buyConfirmYes:focus-visible{border-color:#fff}
+  #buyConfirm .buy-price{color:#ffd27a;text-shadow:0 1px 8px #000}
+  #shop,#inventory{background:linear-gradient(90deg,rgba(3,5,10,.66),rgba(3,5,10,.30) 58%,rgba(3,5,10,.48))}
+  #shop .card,#inventory .card{background:transparent;border:none;
+    border-radius:0;box-shadow:none}
+  #shop h2,#inventory h2{text-transform:uppercase;letter-spacing:.06em;
+    text-shadow:0 2px 10px rgba(0,0,0,.75)}
+  #shop .card-item,#inventory .card-item{background:rgba(6,10,18,.38);
+    border:2px solid transparent;border-radius:.4vh;box-shadow:none}
+  #shop .card-item .meta,#inventory .card-item .meta{background:transparent}
+  #shop .card-item .price,#inventory .card-item .price{background:transparent;
+    text-shadow:0 1px 7px #000}
+  #shop .card-item .nm,#inventory .card-item .nm{text-shadow:0 2px 8px rgba(0,0,0,.85)}
+  #shop .card-item.selected,#inventory .card-item.selected{
+    outline:none;border-color:#fff;background:rgba(255,255,255,.08)}
+  #shop .card-item.focused,#inventory .card-item.focused{
+    border-color:#fff;box-shadow:none;background:rgba(255,255,255,.08)}
+  #shop .card-item.equipped,#inventory .card-item.equipped{
+    border-color:rgba(255,230,0,.85);box-shadow:none}
+  #shop .btn,#inventory .btn{background:transparent;
+    border:2px solid transparent;border-radius:.4vh;box-shadow:none;
+    text-transform:uppercase;text-shadow:0 2px 9px rgba(0,0,0,.85)}
+  #shop .btn:focus-visible,#inventory .btn:focus-visible,
+  #shop .btn.focused,#inventory .btn.focused{border-color:#fff;
+    outline:1px solid rgba(255,255,255,.55);outline-offset:-5px;
+    background:rgba(255,255,255,.08)}
+  #shopDetail,#invDetail{background:transparent;border:none;box-shadow:none}
+  @media (orientation:portrait){
+    .menu-body,.map-layout{grid-template-columns:minmax(0,1fr)}
+    .menu-body .left{order:1}.menu-body .right{order:2}
+    .map-layout .map-preview{order:1}.map-layout #mapGrid{order:2}
+  }
 </style>
 </head>
 <body>
@@ -1293,7 +1351,7 @@ const PROFILE_DEFAULT={coins:1000,loadout:{rifle:"rifle",mg:"mg",pistol:"pistol"
   pieceEquipped:{},
   weaponParts:{},clothParts:{},vest:{owned:false,equipped:false,level:0}, /* colete de defesa */
   clothingLevels:{sobrevivente:0,motoqueiro:0,militar:0},piecesRefunded126:true,clothingLevelsFixed127:true, /* 1.26: nivel da roupa; pecas fora. 1.27: roupa/arma comprada comeca nivel 0 */
-  silencers:{},darts:0,shotgunShells:0,knives:0,knifeWear:12,flashlight:false,flashBattery:100,flashUpgrade:0,knifeUpgrade:0, /* 0.61: aprimoramentos da lanterna e da faca */menuMusic:true,turnSens:"medio",coopUnlocked:false,gameCompleted:false,coopCheckpoint:null, /* 1.47: save por fase do cooperativo */arenaUnlocked:false,arenaBest:0,arenaMilestones:{},tutorialSeen:false,difficulty:null,difficultyRechoose99:false};
+  silencers:{},darts:0,shotgunShells:0,knives:0,knifeWear:12,flashlight:false,flashBattery:100,flashUpgrade:0,knifeUpgrade:0, /* 0.61: aprimoramentos da lanterna e da faca */menuMusic:true,turnSens:"medio",coopUnlocked:false,gameCompleted:false,coopCheckpoint:null,partnerGear:null, /* 1.51: equipamento do sobrevivente (loja do cooperativo) */ /* 1.47: save por fase do cooperativo */arenaUnlocked:false,arenaBest:0,arenaMilestones:{},tutorialSeen:false,difficulty:null,difficultyRechoose99:false};
 const rawProfile=store.get("profile",null);
 let profile=Object.assign({},PROFILE_DEFAULT,rawProfile||{});
 profile.loadout=Object.assign({},PROFILE_DEFAULT.loadout,profile.loadout||{});
@@ -6974,7 +7032,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`🏟️ Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.50-menu-cidade`;
+    `Versão 1.51-loja-coop-menu`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -13747,6 +13805,74 @@ const COOP_STAGE_IDS=["casarao","cidade","supermercado","fabrica",
   "montanha","cidadeGrande","shopping","escola","ruaNova",
   "estacionamento","delegacia","igreja","restaurante",
   "ruaPrincipal","aeroporto"];
+
+/* 1.51 (Mabolinho): LOJA DO COOPERATIVO. So aparece depois de
+   zerar o jogo (coop jogavel). O sobrevivente carrega DUAS armas
+   e a faca (nao trio), tem nivel proprio por arma e roupa
+   propria com nivel, tudo salvo no perfil. */
+function partnerGear(){
+  let g=profile.partnerGear;
+  if(!g||typeof g!=="object")g={};
+  g.weapons=Array.isArray(g.weapons)?g.weapons.filter(k=>
+    WEAPONS[k]&&k!=="faca"&&k!=="shotgun").slice(0,2):[];
+  g.levels=(g.levels&&typeof g.levels==="object")?g.levels:{};
+  Object.keys(g.levels).forEach(k=>{
+    g.levels[k]=clamp(g.levels[k]|0,0,5);});
+  g.clothing=CLOTHES.indexOf(g.clothing)>=0?g.clothing:"sobrevivente";
+  g.clothingOwned=(g.clothingOwned&&typeof g.clothingOwned==="object")?
+    g.clothingOwned:{};
+  g.clothingOwned.sobrevivente=true;
+  g.clothingLevels=(g.clothingLevels&&typeof g.clothingLevels==="object")?
+    g.clothingLevels:{};
+  CLOTHES.forEach(k=>{g.clothingLevels[k]=
+    clamp(g.clothingLevels[k]|0,0,CLOTHING_MAX_LEVEL);});
+  profile.partnerGear=g;
+  return g;
+}
+function partnerWeaponLevel(key){return partnerGear().levels[key]|0;}
+function partnerClothingLevel(key){
+  return partnerGear().clothingLevels[key]|0;}
+function partnerHasWeapon(key){
+  return partnerGear().weapons.indexOf(key)>=0;}
+function partnerWeaponDamage(key){
+  const w=WEAPONS[key];if(!w)return 0;
+  if(key==="magnum")return 999;
+  return Math.round(w.baseDamage*
+    (1+damageUpgradePct(key)*partnerWeaponLevel(key)));}
+function partnerMaxHp(){
+  return 100+clothingAttrs(partnerGear().clothing,
+    partnerClothingLevel(partnerGear().clothing)).hp;}
+function partnerDefensePct(){
+  return clothingAttrs(partnerGear().clothing,
+    partnerClothingLevel(partnerGear().clothing)).defense;}
+function partnerAmmoOf(r,key){
+  if(key==="pistol")return r.pistolAmmo||0;
+  return (r.partnerAmmo&&r.partnerAmmo[key])||0;}
+function partnerAddAmmo(r,key,qty){
+  if(key==="pistol"){r.pistolAmmo=(r.pistolAmmo||0)+qty;return;}
+  r.partnerAmmo=r.partnerAmmo||{};
+  r.partnerAmmo[key]=(r.partnerAmmo[key]||0)+qty;}
+function partnerTotalAmmo(r){
+  return (r.partnerWeapons||[]).reduce((a,k)=>a+partnerAmmoOf(r,k),0)+
+    ((r.partnerWeapons||[]).indexOf("pistol")>=0?0:(r.pistolAmmo||0));}
+function partnerSetupGear(r,partner){
+  const g=partnerGear();
+  r.partnerWeapons=g.weapons.slice(0,2);
+  r.partnerAmmo=Object.assign({},partner&&partner.partnerAmmo||{});
+  r.partnerWeapons.forEach(k=>{
+    if(k!=="pistol"&&r.partnerAmmo[k]==null)
+      r.partnerAmmo[k]=WEAPONS[k].reserveStart||12;});
+  r.maxHp=partnerMaxHp();
+  if(r.hp>r.maxHp)r.hp=r.maxHp;
+}
+function partnerApplyClothingVisual(parts){
+  if(!parts||!parts.top)return;
+  const c=partnerGear().clothing;
+  parts.top.color.setHex(c==="militar"?0x3d5231:
+    c==="motoqueiro"?0x1a1a1e:0x141419);
+  if(parts.pack)parts.pack.material.color.setHex(
+    c==="militar"?0x4a5d3a:c==="motoqueiro"?0x2a2a30:0x6b7280);
+}
 function coopCheckpoint(){
   const cp=profile.coopCheckpoint;
   if(!cp||typeof cp!=="object")return null;
@@ -13766,6 +13892,7 @@ function coopSaveCheckpoint(){
     loot:JSON.parse(JSON.stringify(G.loot||{coins:0,items:[]})),
     partner:r?{found:!!c.partnerFound,armed:!!c.weaponGot,
       hp:r.hp,pistolAmmo:r.pistolAmmo||0,
+      partnerAmmo:Object.assign({},r.partnerAmmo||{}),
       knife:!!r.knife,knifeWear:r.knifeWear||0}:null};
   saveProfile();refreshModesUI();
 }
@@ -13901,7 +14028,7 @@ function coopEnterCity(keep,partner){
   coopApplyKeep(keep);
   n.timeLeft=9999;n.x=0;n.z=24;G.yaw=0;G.yawTarget=0;
   const found=!!(partner&&partner.found);
-  const armed=!!(partner&&partner.armed);
+  const armed=!!(partner&&partner.armed)||partnerGear().weapons.length>0;
   n.coop={stage:"cidade",keyGot:true,partnerFound:found,done:false,
     weaponGot:armed,bagsGot:0,bags:[],
     exit:{x:0,z:-26.4},exitMesh:null,exitAudio:null,exitCallT:1,
@@ -13924,6 +14051,7 @@ function coopEnterCity(keep,partner){
     x:found?1.3:0,z:found?24:-20};
   const sm=buildSurvivorModel();
   n.coop.survMesh=sm.group;n.coop.survParts=sm.parts;
+  partnerSetupGear(n.rescue,partner);partnerApplyClothingVisual(sm.parts);
   sm.group.position.set(n.rescue.x,0,n.rescue.z);
   sm.group.rotation.set(0,0,0);
   scene.add(sm.group);
@@ -13988,6 +14116,7 @@ function coopEnterSupermarket(keep,partner){
     x:1.3,z:23};
   const sm=buildSurvivorModel();
   n.coop.survMesh=sm.group;n.coop.survParts=sm.parts;
+  partnerSetupGear(n.rescue,partner);partnerApplyClothingVisual(sm.parts);
   sm.group.position.set(1.3,0,23);sm.group.rotation.set(0,0,0);
   scene.add(sm.group);
   applySurvivorSkin(sm.parts,gender);
@@ -14138,7 +14267,8 @@ function coopPartnerFromCurrent(){
   const m=G.map,r=m&&m.rescue;
   if(!r)return null;
   return {found:true,armed:true,hp:r.hp,knife:r.knife,
-    knifeWear:r.knifeWear,pistolAmmo:r.pistolAmmo};
+    knifeWear:r.knifeWear,pistolAmmo:r.pistolAmmo,
+    partnerAmmo:Object.assign({},r.partnerAmmo||{})};
 }
 function coopGoToStage(nextId){
   const m=G.map;if(!m||!m.coop||!nextId)return;
@@ -14161,6 +14291,7 @@ function coopSetupPartner(n,partner,px,pz){
     x:px,z:pz};
   const sm=buildSurvivorModel();
   n.coop.survMesh=sm.group;n.coop.survParts=sm.parts;
+  partnerSetupGear(n.rescue,partner);partnerApplyClothingVisual(sm.parts);
   sm.group.position.set(px,0,pz);sm.group.rotation.set(0,0,0);
   scene.add(sm.group);
   applySurvivorSkin(sm.parts,gender);
@@ -14255,6 +14386,7 @@ function coopEnterStage(id,keep,partner){
       if(partner.hp!=null)r.hp=partner.hp;
       r.pistolAmmo=(r.pistolAmmo||0)+(partner.pistolAmmo||0);
       r.knife=!!partner.knife;r.knifeWear=partner.knifeWear||0;
+      partnerSetupGear(r,partner);
     }
     const grp=indoorGroups.aeroporto;
     if(grp&&grp.userData.survivor){
@@ -14918,6 +15050,7 @@ function hurtSurvivor(dmg,z){
   const m=G.map,r=m&&m.rescue;
   if(!r||(r.state!=="seguindo"&&r.state!=="reparando"&&r.state!=="esperando")||
      G.mode!=="game")return;
+  if(G.map.coop)dmg=dmg*(1-partnerDefensePct()/100);
   r.hp-=dmg;
   survivorHurtSound(r);
   vibrate([45,30,45]);
@@ -15086,7 +15219,7 @@ function updateRescue(dt){
       const d=Math.hypot(dr.mesh.position.x-r.x,dr.mesh.position.z-r.z);
       if(d<seekD){seekD=d;seek={x:dr.mesh.position.x,z:dr.mesh.position.z};}
     }
-    if(!seek&&!r.knife&&((m.coop||m.kind==="aeroporto")&&(r.pistolAmmo||0)<=0))
+    if(!seek&&!r.knife&&((m.coop?partnerTotalAmmo(r)<=0:m.kind==="aeroporto"&&(r.pistolAmmo||0)<=0)))
       for(const ky of (m.knifeDrops||[])){
         const d=Math.hypot(ky.mesh.position.x-r.x,ky.mesh.position.z-r.z);
         if(d<seekD){seekD=d;seek={x:ky.mesh.position.x,z:ky.mesh.position.z};}
@@ -15132,7 +15265,7 @@ function updateRescue(dt){
        1.34 (Mabolinho): no Aeroporto igual — mas so quando ele
        esta SEM BALA; com bala, a arma dele e a pistola. */
     if(!r.knife&&(m.kind==="delegacia"||
-       ((m.coop||m.kind==="aeroporto")&&(r.pistolAmmo||0)<=0))){
+       (m.coop?partnerTotalAmmo(r)<=0:m.kind==="aeroporto"&&(r.pistolAmmo||0)<=0))){
       for(const ky of (m.knifeDrops||[]).slice()){
         const kp=ky.mesh.position;
         if(Math.hypot(kp.x-r.x,kp.z-r.z)<=1.6){
@@ -15155,21 +15288,25 @@ function updateRescue(dt){
     /* 1.43 (Mabolinho): pegou a mochila com remedio — cura a
        vida DELE (a municao que vier junto continua valendo:
        pistola no Aeroporto vai para ele, o resto para o jogador) */
-    if((m.kind==="aeroporto"||m.coop)&&r.hp<100)for(const dr of (G.drops||[]).slice()){
+    if((m.kind==="aeroporto"||m.coop)&&r.hp<(m.coop?partnerMaxHp():100))for(const dr of (G.drops||[]).slice()){
       if(dr.type!=="backpack"||!dr.contents||!dr.contents.life)continue;
       if(Math.hypot(dr.mesh.position.x-r.x,dr.mesh.position.z-r.z)>1.6)continue;
       const heal=dr.contents.life,at=dr.contents.ammoType;
       removeDrop(dr);
-      r.hp=clamp(r.hp+heal,0,100);
+      r.hp=clamp(r.hp+heal,0,G.map.coop?partnerMaxHp():100);
       if(r.hp>50)r.warnHp50=false;
       if(r.hp>25)r.warnHp25=false;
       let extra="";
       if(at){
         const t=ammoTypeByKey(at)||ammoTypeByKey("rifle");
         const qty=dr.contents.ammoQty||t.chestQty;
-        if((m.kind==="aeroporto"||m.coop)&&t.key==="pistola"){
-          r.pistolAmmo=(r.pistolAmmo||0)+qty;
-          extra=" "+qty+" balas de pistola para ele.";
+        const partnerWants=m.coop&&(r.partnerWeapons||[]).find(k=>
+          ammoPoolOfWeapon(k)===t.key);
+        if(partnerWants||((m.kind==="aeroporto"||m.coop)&&t.key==="pistola")){
+          if(partnerWants)partnerAddAmmo(r,partnerWants,qty);
+          else r.pistolAmmo=(r.pistolAmmo||0)+qty;
+          extra=" "+qty+" "+t.say.replace(/^bala /,"balas ")+
+            " para ele.";
         }else{const got=grantAmmoType(t.key,qty);
           if(got)extra=" "+ammoSay(got);}
       }
@@ -15186,7 +15323,7 @@ function updateRescue(dt){
     r.knifeCd=Math.max(0,(r.knifeCd||0)-dt);
     r.knifeAnimT=Math.max(0,(r.knifeAnimT||0)-dt);
     if(r.knife&&r.knifeCd<=0&&G.mode==="game"&&
-       ((m.kind!=="aeroporto"&&!m.coop)||(r.pistolAmmo||0)<=0)){
+       ((m.kind!=="aeroporto"&&!m.coop)||(m.coop?partnerTotalAmmo(r)<=0:(r.pistolAmmo||0)<=0))){
       const alvo=aliveZombies()
         .filter(z=>Math.hypot(z.mesh.position.x-r.x,
           z.mesh.position.z-r.z)<=2.2)
@@ -15223,32 +15360,40 @@ function updateRescue(dt){
        tiro faz o barulho da pistola, espacializado nele, e
        atrai zumbi de perto para ele, igual ao tiro do jogador. */
     if((m.kind==="aeroporto"||m.coop)&&parts){
-      const comBala=(r.pistolAmmo||0)>0;
+      const comBala=m.coop?partnerTotalAmmo(r)>0:(r.pistolAmmo||0)>0;
       if(parts.pistol)parts.pistol.visible=comBala;
       if(parts.knife)parts.knife.visible=!comBala&&!!r.knife;
     }
     r.pistolCd=Math.max(0,(r.pistolCd||0)-dt);
     r.pistolAnimT=Math.max(0,(r.pistolAnimT||0)-dt);
     r.aimT=Math.max(0,(r.aimT||0)-dt);
-    if((m.kind==="aeroporto"||m.coop)&&r.pistolAmmo>0&&r.pistolCd<=0&&
+    const partnerGun=m.coop?(r.partnerWeapons||[]).find(k=>
+      partnerAmmoOf(r,k)>0):null;
+    const gunKey=m.coop?(partnerGun||((r.pistolAmmo||0)>0?"pistol":null))
+      :"pistol";
+    const gunRange=gunKey?Math.min(WEAPONS[gunKey].rangeMax,24):16;
+    if((m.kind==="aeroporto"||m.coop)&&gunKey&&
+       partnerAmmoOf(r,gunKey)>0&&r.pistolCd<=0&&
        G.mode==="game"){
       const alvo=aliveZombies()
         .filter(z=>Math.hypot(z.mesh.position.x-r.x,
-          z.mesh.position.z-r.z)<=16)
+          z.mesh.position.z-r.z)<=gunRange)
         .sort((a,b)=>Math.hypot(a.mesh.position.x-r.x,
           a.mesh.position.z-r.z)-Math.hypot(b.mesh.position.x-r.x,
           b.mesh.position.z-r.z))[0]||null;
       if(alvo){
-        r.pistolCd=0.55;r.pistolAnimT=0.3;r.aimT=0.6;
+        r.pistolCd=m.coop?Math.max(0.22,WEAPONS[gunKey].baseRate*
+          Math.pow(0.96,partnerWeaponLevel(gunKey))):0.55;
+        r.pistolAnimT=0.3;r.aimT=0.6;
         r.aimX=alvo.mesh.position.x;r.aimZ=alvo.mesh.position.z;
-        r.pistolAmmo--;
+        partnerAddAmmo(r,gunKey,-1);
         if(AudioSys.ctx){
           if(!r.callAudio)r.callAudio=AudioSys.makePanner();
           if(r.callAudio)r.callAudio.setPos(r.x,1.4,r.z);
           AudioSys.survivorPistol(
             r.callAudio?r.callAudio.panner:null);
         }
-        alvo.hp-=WEAPONS.pistol.baseDamage;alvo.flashT=0.14;
+        alvo.hp-=(m.coop?partnerWeaponDamage(gunKey):WEAPONS.pistol.baseDamage);alvo.flashT=0.14;
         alvo.huntSurvivor=true;alvo.aware=true;alvo.loseT=0;
         AudioSys.hitFlesh(alvo.audio?alvo.audio.panner:null);
         /* barulho do tiro atrai quem esta perto dele */
@@ -15256,7 +15401,7 @@ function updateRescue(dt){
           if(z===alvo||isMapBossType(z.type))return;
           const d=Math.hypot(z.mesh.position.x-r.x,
             z.mesh.position.z-r.z);
-          const reach=(z.type==="cego"?16*1.9+6:16)*difficulty().hear;
+          const reach=(z.type==="cego"?gunRange*1.9+6:gunRange)*difficulty().hear;
           if(d<=reach){z.huntSurvivor=true;z.aware=true;z.loseT=0;}
         });
         if(alvo.hp<=0)killZombie(alvo);
@@ -17372,6 +17517,56 @@ function shopBuyConfirmInfo(act){
   }
   return null;
 }
+function partnerShopConfirmInfo(act){
+  if(!coopPlayable())return null;
+  const parts=act.split(":");
+  if(parts[0]==="buy-partner-weapon"){
+    const key=parts[1],w=WEAPONS[key];
+    if(!w||partnerHasWeapon(key)||profile.coins<w.price)return null;
+    const slot=parts[2]==null?-1:parseInt(parts[2],10);
+    const g=partnerGear();
+    const troca=slot>=0&&g.weapons[slot]?
+      " Ela substitui "+WEAPONS[g.weapons[slot]].name.toLowerCase()+
+      " nas duas armas dele.":"";
+    return {title:w.name+" para o sobrevivente",price:fmtCoins(w.price),
+      detail:buyChargeDetail(w.price)+troca+
+        " Ele carrega duas armas e a faca no cooperativo."};
+  }
+  if(parts[0]==="buy-partner-clothing"){
+    const key=parts[1],g=partnerGear();
+    if(g.clothingOwned[key]||profile.coins<OUTFITS[key].price)return null;
+    return {title:clothingName(key)+" para o sobrevivente",
+      price:fmtCoins(OUTFITS[key].price),
+      detail:buyChargeDetail(OUTFITS[key].price)+" Atributos: "+
+        clothingAttrText(key,partnerClothingLevel(key))+
+        ". Ele veste na hora, no cooperativo."};
+  }
+  if(parts[0]==="upgrade-partner-weapon"){
+    const key=parts[1],lv=partnerWeaponLevel(key);
+    const cost=weaponUpgradeCostFor(key,lv);
+    if(!partnerHasWeapon(key)||!cost||profile.coins<cost.coins)return null;
+    return {title:"Aprimorar "+WEAPONS[key].name+
+        " do sobrevivente, nível "+lv+" para "+(lv+1)+" de 5",
+      price:fmtCoins(cost.coins),
+      detail:"Melhora tudo junto na arma dele. Só moedas. "+
+        "Cobrado de verdade. Você tem "+fmtCoins(profile.coins)+
+        "; depois restam "+fmtCoins(profile.coins-cost.coins)+"."};
+  }
+  if(parts[0]==="upgrade-partner-clothing"){
+    const key=parts[1],lv=partnerClothingLevel(key);
+    const cost=clothingUpgradeCost(key,lv);
+    if(!partnerGear().clothingOwned[key]||cost==null||
+       profile.coins<cost)return null;
+    return {title:"Aprimorar "+clothingName(key)+
+        " do sobrevivente, nível "+lv+" para "+(lv+1)+" de 10",
+      price:fmtCoins(cost),
+      detail:"Atributos dele passam a: "+
+        clothingAttrText(key,lv+1)+". Só moedas. Cobrado de "+
+        "verdade. Você tem "+fmtCoins(profile.coins)+
+        "; depois restam "+fmtCoins(profile.coins-cost)+"."};
+  }
+  return null;
+}
 function invBuyConfirmInfo(act){
   /* 0.81: na Mochila não aprimora nem compra — aprimorar/comprar
      é só na loja. Sem pop-up de compra aqui. */
@@ -17451,6 +17646,38 @@ function shopBlockedPopup(act){
     detail="Faltam "+Math.max(0,SILENCER_REPAIR_PRICE-profile.coins)+
       " moedas. O reparo custa 700 e você tem "+profile.coins+".";
   }
+  if(coopPlayable()&&parts[0].indexOf("partner")>=0){
+    const key=parts[1];
+    if(parts[0]==="buy-partner-weapon"){
+      title=WEAPONS[key].name+" para o sobrevivente";
+      detail=partnerHasWeapon(key)?
+        "O sobrevivente já carrega esta arma.":
+        "Faltam "+(WEAPONS[key].price-profile.coins)+
+        " moedas. Custa "+WEAPONS[key].price+
+        " e você tem "+profile.coins+".";
+    }else if(parts[0]==="buy-partner-clothing"){
+      title=clothingName(key)+" para o sobrevivente";
+      detail="Faltam "+(OUTFITS[key].price-profile.coins)+
+        " moedas. Custa "+OUTFITS[key].price+
+        " e você tem "+profile.coins+".";
+    }else if(parts[0]==="upgrade-partner-weapon"){
+      const lv=partnerWeaponLevel(key),cost=weaponUpgradeCostFor(key,lv);
+      title="Aprimorar "+WEAPONS[key].name+" do sobrevivente";
+      detail=!partnerHasWeapon(key)?
+        "O sobrevivente ainda não carrega esta arma. Compre para ele na categoria Armas.":
+        !cost?"Já está no nível máximo, 5 de 5.":
+        "Faltam "+(cost.coins-profile.coins)+" moedas. Custa "+
+        cost.coins+" e você tem "+profile.coins+".";
+    }else if(parts[0]==="upgrade-partner-clothing"){
+      const lv=partnerClothingLevel(key),cost=clothingUpgradeCost(key,lv);
+      title="Aprimorar "+clothingName(key)+" do sobrevivente";
+      detail=!partnerGear().clothingOwned[key]?
+        "O sobrevivente ainda não tem esta roupa. Compre para ele na categoria Roupa.":
+        cost==null?"Já está no nível máximo, 10 de 10.":
+        "Faltam "+(cost-profile.coins)+" moedas. Custa "+cost+
+        " e você tem "+profile.coins+".";
+    }
+  }
   if(!title)return false;
   try{AudioSys.noMoney();}catch(e){}
   askChoiceConfirm({title:title,price:"Ainda não dá",
@@ -17459,10 +17686,52 @@ function shopBlockedPopup(act){
       run:function(){}}]});
   return true;
 }
+
+function partnerWeaponOption(key){
+  const w=WEAPONS[key],g=partnerGear();
+  if(partnerHasWeapon(key))
+    return {label:"👥 Sobrevivente já carrega • nível "+
+        partnerWeaponLevel(key)+"/5",
+      aria:"O sobrevivente já carrega "+w.say+", nível "+
+        partnerWeaponLevel(key)+" de 5. Aprimorar é na categoria Aprimoramentos.",
+      run:()=>shopAction("goto-aprimoramentos:upgradeWeapon:"+key,true,true)};
+  if(g.weapons.length>=2)
+    return {label:"👥 Comprar para o sobrevivente • "+
+        fmtCoins(w.price)+" (substituir uma das duas)",
+      aria:"Comprar "+w.say+" para o sobrevivente por "+w.price+
+        " moedas, substituindo uma das duas armas dele: "+
+        g.weapons.map(k=>WEAPONS[k].name).join(" e ")+".",
+      run:()=>askChoiceConfirm({title:w.name+" para o sobrevivente",
+        price:fmtCoins(w.price),
+        detail:"Ele já carrega duas armas. Qual ela substitui?",
+        options:g.weapons.map((k,i)=>({
+          label:"Substituir "+WEAPONS[k].name,
+          aria:"Substituir "+WEAPONS[k].say+" por "+w.say+
+            " nas duas armas do sobrevivente.",
+          run:()=>shopAction("buy-partner-weapon:"+key+":"+i,false,true)}))})};
+  return {label:"👥 Comprar para o sobrevivente • "+fmtCoins(w.price),
+    aria:"Comprar "+w.say+" para o sobrevivente por "+w.price+
+      " moedas. Ele carrega duas armas e a faca no cooperativo.",
+    run:()=>shopAction("buy-partner-weapon:"+key+":-1",false,true)};
+}
+function partnerClothingOption(key){
+  const g=partnerGear();
+  if(g.clothingOwned[key])
+    return {label:"👥 Vestir no sobrevivente"+(g.clothing===key?" (vestindo)":""),
+      aria:(g.clothing===key?"O sobrevivente já está vestindo a ":
+        "Vestir a ")+clothingName(key)+" no sobrevivente, nível "+
+        partnerClothingLevel(key)+" de 10.",
+      run:()=>shopAction("wear-partner-clothing:"+key,true,true)};
+  return {label:"👥 Comprar para o sobrevivente • "+
+      fmtCoins(OUTFITS[key].price),
+    aria:"Comprar a "+clothingName(key)+" para o sobrevivente por "+
+      OUTFITS[key].price+" moedas. Ele veste na hora, no cooperativo.",
+    run:()=>shopAction("buy-partner-clothing:"+key,false,true)};
+}
 function shopAction(act,confirmed,fromCard){
   if(!confirmed){
     let info=null;
-    try{info=shopBuyConfirmInfo(act);}catch(e){}
+    try{info=partnerShopConfirmInfo(act)||shopBuyConfirmInfo(act);}catch(e){}
     if(info){askBuyConfirm(info,()=>shopAction(act,true,fromCard));return;}
     if(shopBlockedPopup(act))return;
   }
@@ -17492,6 +17761,25 @@ function shopAction(act,confirmed,fromCard){
     shopSel={kind:parts[1],key:parts[2]};
     renderShop();refocusShopCard();
   }else if(parts[0]==="choose-upgrade"){
+    const key=parts[1];
+    if(coopPlayable()&&(hasWeaponInBackpack(key)||partnerHasWeapon(key))){
+      const lv=weaponUpgradeLevel(key),plv=partnerWeaponLevel(key);
+      askChoiceConfirm({title:"Aprimorar "+WEAPONS[key].name,
+        price:"Você: nível "+lv+"/5 • Sobrevivente: "+
+          (partnerHasWeapon(key)?"nível "+plv+"/5":"não carrega"),
+        detail:"Aprimorar para quem?",
+        options:[
+          ...(hasWeaponInBackpack(key)?[{label:"⬆ Aprimorar para você • nível "+lv+"/5",
+            aria:"Aprimorar "+WEAPONS[key].say+" para você, nível "+lv+" de 5.",
+            run:()=>shopAction("shop-upgrade:"+key+":all",false,true)}]:[]),
+          ...(partnerHasWeapon(key)?[{label:"👥 Aprimorar para o sobrevivente • nível "+plv+"/5",
+            aria:"Aprimorar "+WEAPONS[key].say+" do sobrevivente, nível "+plv+" de 5.",
+            run:()=>shopAction("upgrade-partner-weapon:"+key,false,true)}]:
+            [{label:"👥 Comprar para o sobrevivente primeiro",
+              aria:"O sobrevivente ainda não carrega "+WEAPONS[key].say+". Ir para a categoria Armas para comprar para ele.",
+              run:()=>shopAction("goto-armas:"+key,true,true)}])]});
+      return;
+    }
     shopAction("shop-upgrade:"+parts[1]+":all",false,true);return;
   }else if(parts[0]==="choose-silencer"){
     const key=parts[1],w=WEAPONS[key],sl=silencerOf(key);
@@ -17530,7 +17818,8 @@ function shopAction(act,confirmed,fromCard){
            run:()=>shopAction("goto-aprimoramentos:upgradeWeapon:"+key,true,true)},
           {label:"🎒 Montar o trio na Mochila",
            aria:"Abrir a Mochila para montar o trio com "+WEAPONS[key].say+".",
-           run:()=>shopAction("goto-inventory:armas:weapon:"+key,true,true)}]});
+           run:()=>shopAction("goto-inventory:armas:weapon:"+key,true,true)},
+          ...(coopPlayable()?[partnerWeaponOption(key)]:[])]});
     }else{
       shopSel={kind:"clothing",key};
       askChoiceConfirm({title:clothingName(key),price:"Você já tem esta roupa",
@@ -17541,7 +17830,8 @@ function shopAction(act,confirmed,fromCard){
            run:()=>shopAction("goto-inventory:roupas:clothing:"+key,true,true)},
           {label:"⬆ Aprimorar a roupa",
            aria:"Ir para a categoria Aprimoramentos para aprimorar a "+clothingName(key)+". Nível atual "+clothingLevel(key)+" de 10.",
-           run:()=>shopAction("goto-aprimoramentos:upgradeClothing:"+key,true,true)}]});
+           run:()=>shopAction("goto-aprimoramentos:upgradeClothing:"+key,true,true)},
+          ...(coopPlayable()?[partnerClothingOption(key)]:[])]});
     }
   }else if(parts[0]==="owned-vest"){
     shopSel={kind:"extra",key:"coleteDefesa"};
@@ -17574,6 +17864,24 @@ function shopAction(act,confirmed,fromCard){
     saveProfile();refreshWeaponStats();
     renderShop();updateMenuRec();refocusShopCard();
     shopSay(WEAPONS[key].name+": nível "+(lv+1)+" de 5. "+weaponUpgradeSummary(key)+".");
+  }else if(parts[0]==="shop-clothing-upgrade"&&!confirmed&&coopPlayable()&&
+      (isOwned("clothing",parts[1])||partnerGear().clothingOwned[parts[1]])){
+    const key=parts[1],lv=clothingLevel(key),plv=partnerClothingLevel(key);
+    askChoiceConfirm({title:"Aprimorar "+clothingName(key),
+      price:"Você: nível "+lv+"/10 • Sobrevivente: "+
+        (partnerGear().clothingOwned[key]?"nível "+plv+"/10":"não tem"),
+      detail:"Aprimorar para quem?",
+      options:[
+        ...(isOwned("clothing",key)?[{label:"⬆ Aprimorar para você • nível "+lv+"/10",
+          aria:"Aprimorar a "+clothingName(key)+" para você, nível "+lv+" de 10.",
+          run:()=>{const i=shopBuyConfirmInfo("shop-clothing-upgrade:"+key);if(i)askBuyConfirm(i,()=>shopAction("shop-clothing-upgrade:"+key,true,true));else shopAction("shop-clothing-upgrade:"+key,true,true);}}]:[]),
+        ...(partnerGear().clothingOwned[key]?[{label:"👥 Aprimorar para o sobrevivente • nível "+plv+"/10",
+          aria:"Aprimorar a "+clothingName(key)+" do sobrevivente, nível "+plv+" de 10.",
+          run:()=>shopAction("upgrade-partner-clothing:"+key,false,true)}]:
+          [{label:"👥 Comprar para o sobrevivente primeiro",
+            aria:"O sobrevivente ainda não tem a "+clothingName(key)+". Ir para a categoria Roupa para comprar para ele.",
+            run:()=>shopAction("goto-roupa:"+key,true,true)}])]});
+    return;
   }else if(parts[0]==="shop-clothing-upgrade"){
     const key=parts[1];shopSel={kind:"upgradeClothing",key};
     if(!isOwned("clothing",key)){shopSay("Você ainda não tem esta roupa. Compre primeiro na categoria Roupa.");return;}
@@ -17589,6 +17897,32 @@ function shopAction(act,confirmed,fromCard){
     refocusShopCard();
     shopSay(clothingName(key)+": nível "+(lv+1)+" de 10. Atributos: "+
       clothingAttrText(key)+".");
+  }else if(parts[0]==="buy-weapon"&&!confirmed&&coopPlayable()&&
+      !isOwned("weapon",parts[1])){
+    const key=parts[1];
+    askChoiceConfirm({title:WEAPONS[key].name,
+      price:fmtCoins(WEAPONS[key].price),detail:"Comprar para quem?",
+      options:[
+        {label:"🛒 Comprar para você • "+fmtCoins(WEAPONS[key].price),
+         aria:"Comprar "+WEAPONS[key].say+" para você por "+WEAPONS[key].price+" moedas.",
+         run:()=>{const i=shopBuyConfirmInfo("buy-weapon:"+key);
+           if(i)askBuyConfirm(i,()=>shopAction("buy-weapon:"+key,true,true));
+           else shopAction("buy-weapon:"+key,true,true);}},
+        partnerWeaponOption(key)]});
+    return;
+  }else if(parts[0]==="buy-clothing"&&!confirmed&&coopPlayable()&&
+      !isOwned("clothing",parts[1])){
+    const key=parts[1];
+    askChoiceConfirm({title:clothingName(key),
+      price:fmtCoins(OUTFITS[key].price),detail:"Comprar para quem?",
+      options:[
+        {label:"🛒 Comprar para você • "+fmtCoins(OUTFITS[key].price),
+         aria:"Comprar a "+clothingName(key)+" para você por "+OUTFITS[key].price+" moedas.",
+         run:()=>{const i=shopBuyConfirmInfo("buy-clothing:"+key);
+           if(i)askBuyConfirm(i,()=>shopAction("buy-clothing:"+key,true,true));
+           else shopAction("buy-clothing:"+key,true,true);}},
+        partnerClothingOption(key)]});
+    return;
   }else if(parts[0]==="buy-clothing"){
     const key=parts[1];shopSel={kind:"clothing",key};
     if(isOwned("clothing",key)){shopSay("Você já tem esta roupa.");return;}
@@ -17613,6 +17947,66 @@ function shopAction(act,confirmed,fromCard){
     saveProfile();renderShop();refocusShopCard();
     shopSay(WEAPONS[key].name+" comprado."+
       (key==="balestra"?" Você tem "+profile.darts+" dardos.":""));
+  }else if(parts[0]==="buy-partner-weapon"){
+    if(!coopPlayable())return;
+    const key=parts[1],slot=parts[2]==null?-1:parseInt(parts[2],10);
+    shopSel={kind:"weapon",key};
+    if(partnerHasWeapon(key)){shopSay("O sobrevivente já carrega esta arma.");return;}
+    if(!shopCharge(WEAPONS[key].price))return;
+    try{AudioSys.shopBuy();AudioSys.equipWeaponSound();}catch(e){}
+    const g=partnerGear();
+    if(slot>=0&&g.weapons[slot])g.weapons[slot]=key;
+    else g.weapons.push(key);
+    g.levels[key]=g.levels[key]|0;
+    saveProfile();renderShop();refocusShopCard();
+    shopSay(WEAPONS[key].name+" comprado para o sobrevivente. "+
+      "Ele carrega: "+g.weapons.map(k=>WEAPONS[k].name).join(" e ")+".");
+  }else if(parts[0]==="buy-partner-clothing"||
+      parts[0]==="wear-partner-clothing"){
+    if(!coopPlayable())return;
+    const key=parts[1];shopSel={kind:"clothing",key};
+    const g=partnerGear();
+    if(!g.clothingOwned[key]){
+      if(!shopCharge(OUTFITS[key].price))return;
+      g.clothingOwned[key]=true;g.clothingLevels[key]=0;
+    }
+    g.clothing=key;
+    try{AudioSys.shopBuy();AudioSys.equipClothingSound();}catch(e){}
+    saveProfile();renderShop();refocusShopCard();
+    shopSay(clothingName(key)+" vestida no sobrevivente, nível "+
+      partnerClothingLevel(key)+" de 10. Atributos: "+
+      clothingAttrText(key,partnerClothingLevel(key))+".");
+  }else if(parts[0]==="upgrade-partner-weapon"){
+    if(!coopPlayable())return;
+    const key=parts[1];shopSel={kind:"upgradeWeapon",key};
+    if(!partnerHasWeapon(key)){
+      shopSay("O sobrevivente ainda não carrega esta arma.");return;}
+    const lv=partnerWeaponLevel(key),cost=weaponUpgradeCostFor(key,lv);
+    if(!cost){shopSay("Nível máximo, 5 de 5.");return;}
+    if(profile.coins<cost.coins){try{AudioSys.noMoney();}catch(e){}
+      renderShop();refocusShopCard();
+      shopSay("Faltam "+(cost.coins-profile.coins)+" moedas.");return;}
+    try{AudioSys.shopBuy();AudioSys.equipWeaponSound();}catch(e){}
+    profile.coins-=cost.coins;
+    partnerGear().levels[key]=lv+1;
+    saveProfile();renderShop();updateMenuRec();refocusShopCard();
+    shopSay(WEAPONS[key].name+" do sobrevivente: nível "+(lv+1)+" de 5.");
+  }else if(parts[0]==="upgrade-partner-clothing"){
+    if(!coopPlayable())return;
+    const key=parts[1];shopSel={kind:"upgradeClothing",key};
+    if(!partnerGear().clothingOwned[key]){
+      shopSay("O sobrevivente ainda não tem esta roupa.");return;}
+    const lv=partnerClothingLevel(key),cost=clothingUpgradeCost(key,lv);
+    if(cost==null){shopSay("Nível máximo, 10 de 10.");return;}
+    if(profile.coins<cost){try{AudioSys.noMoney();}catch(e){}
+      renderShop();refocusShopCard();
+      shopSay("Faltam "+(cost-profile.coins)+" moedas.");return;}
+    try{AudioSys.shopBuy();AudioSys.equipClothingSound();}catch(e){}
+    profile.coins-=cost;
+    partnerGear().clothingLevels[key]=lv+1;
+    saveProfile();renderShop();updateMenuRec();refocusShopCard();
+    shopSay(clothingName(key)+" do sobrevivente: nível "+(lv+1)+
+      " de 10. Atributos: "+clothingAttrText(key,lv+1)+".");
   }else if(parts[0]==="goto-inventory"){
     openInventory(parts[1],parts[2],parts[3]);
   }else if(parts[0]==="goto-character"){

@@ -1,7 +1,7 @@
 {
-  "version": 144,
-  "versionName": "1.50-menu-cidade",
+  "version": 145,
+  "versionName": "1.51-loja-coop-menu",
   "url": "index.html",
-  "sha256": "5bf777157502d566129710e64f16d10bd5da16e9a367a937e507820ebf0b76cc",
-  "notes": "Menu inicial novo estilo foto: cidade do jogo rodando no fundo, opcoes transparentes a esquerda, previa dos mapas sem caixa. Rota do cooperativo inteira incluida."
+  "sha256": "7c3d141b7f260bd07c1ba8c794d4865f926de70574c63e28bf5270b3b3ff166f",
+  "notes": "Loja do cooperativo: comprar arma e roupa para o sobrevivente, aprimorar para voce ou para ele. Menu com comandos a direita, pop-ups e loja no padrao do menu novo."
 }
