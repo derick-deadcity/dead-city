@@ -851,6 +851,102 @@
     .menu-body .left{order:1}.menu-body .right{order:2}
     .map-layout .map-preview{order:1}.map-layout #mapGrid{order:2}
   }
+
+  /* ---------- 1.52 VISUAL LIMPO (Mabolinho): menu sem enfeite nao
+     clicavel; jogo todinho na mesma tematica preto/amarelo/
+     vermelho, transparente sobre a cidade rodando, foco
+     emoldurado. Loja mantem o estilo aprovado, sem o azul. --- */
+  html,body{background:#000;color:#fff}
+  /* telas de menu e afins: veu preto leve, cidade vazando atras */
+  #menu,#modes,#waves,#mapselect,#artilharia,#howto,#settings,
+  #character,#create,#difficulty,#shop,#inventory,.overlay{
+    background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.26) 58%,rgba(0,0,0,.46))}
+  #menu{justify-content:center}
+  .menu-body{margin-top:0;align-items:center}
+  #menu h1{color:#fff;text-shadow:0 0 26px rgba(217,43,43,.6),0 4px 0 #000}
+  #menu h1 .red{color:#d92b2b}
+  #menu .sub{color:#ffd27a;text-shadow:0 1px 7px #000}
+  #menu .rec{color:#fff}
+  /* cartoes/janelas: sem caixa colorida, texto direto no fundo */
+  #howto .card,#settings .card,#character .card,#create .card,
+  #difficulty .card,#waves .card,#artilharia .card,#train .card,
+  .overlay .card,#shop .card,#inventory .card{
+    background:transparent;border:none;border-radius:0;box-shadow:none}
+  #character .char-attrs{background:transparent;border:none;border-radius:0}
+  #character .attr-power{border-top:2px solid rgba(255,210,31,.45)}
+  #character .char-sub,#create .char-sub,#difficulty .char-sub,
+  .char-hero .pdesc,#character .char-diff{color:#ffd27a;
+    text-shadow:0 1px 7px #000}
+  #character .attr-row{color:#fff;text-shadow:0 1px 6px #000}
+  #howto li,.overlay p,#modes p,#mapselect p,#waves p{color:#fff;
+    text-shadow:0 1px 7px #000}
+  .setrow{border-top:1px solid rgba(255,210,31,.3)}
+  .setrow .desc{color:#ffd27a;text-shadow:0 1px 6px #000}
+  /* botoes de todas as telas no padrao do menu/loja */
+  .btn,.toggle,.gender-opt,.cam-opt,.speedctl .step,
+  .speedpresets .speed-opt,.sensctl .sens-opt,#createName{
+    background:transparent;border:2px solid transparent;border-radius:.4vh;
+    box-shadow:none;color:#fff;text-transform:uppercase;
+    text-shadow:0 2px 9px rgba(0,0,0,.85)}
+  .btn small{color:#ffd27a;text-transform:none}
+  .btn.primary{background:transparent;border-color:transparent}
+  .btn.focused,.btn:focus-visible,.toggle.focused,.toggle:focus-visible,
+  .gender-opt.focused,.gender-opt:focus-visible,.cam-opt.focused,
+  .cam-opt:focus-visible,.speedctl .step:focus-visible,
+  .speedpresets .speed-opt:focus-visible,.sensctl .sens-opt:focus-visible{
+    border-color:#fff;outline:1px solid rgba(255,255,255,.55);
+    outline-offset:-5px;background:rgba(255,255,255,.08)}
+  .gender-opt.selected,.speedpresets .speed-opt.selected,
+  .sensctl .sens-opt.selected{border-color:#ffd21f;
+    outline:2px solid rgba(255,210,31,.8);outline-offset:-6px;
+    background:rgba(217,43,43,.28)}
+  #createName{text-transform:none;border-color:rgba(255,210,31,.6)}
+  #createName:focus{border-color:#ffd21f;outline:2px solid rgba(255,210,31,.7)}
+  .danger-btn{background:rgba(150,24,24,.55)!important;
+    border-color:rgba(255,71,71,.85)!important}
+  #buyConfirmYes{background:transparent;border-color:transparent}
+  #buyConfirmYes:focus-visible,#buyConfirmYes.focused{border-color:#fff}
+  /* loja/mochila: mesmo estilo aprovado, sem azul claro de cima */
+  .shop-top{background:transparent;border-bottom:2px solid rgba(255,210,31,.4)}
+  .shop-back{background:transparent;border:2px solid transparent;color:#fff;
+    text-transform:uppercase;text-shadow:0 2px 9px rgba(0,0,0,.85)}
+  .shop-tab{background:transparent;color:#ffd27a;text-transform:uppercase;
+    text-shadow:0 2px 9px rgba(0,0,0,.85)}
+  .shop-tab.active{background:transparent;color:#fff;
+    box-shadow:inset 0 -4px 0 #d92b2b}
+  .shop-tab.focused,.shop-back.focused{outline:2px solid #fff;outline-offset:-4px}
+  .shop-coins{background:transparent;color:#ffd21f;
+    text-shadow:0 2px 9px rgba(0,0,0,.85)}
+  .sec-head{background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.18))}
+  .sec-head h3{color:#ffd21f}
+  .sec-head .timer{color:#fff}
+  #shop .card-item,#inventory .card-item{background:rgba(0,0,0,.42)}
+  .card-item .tp{color:#ffd27a}
+  .card-item .price{background:transparent;color:#ffd21f}
+  .shop-detail{background:transparent;border:none;box-shadow:none}
+  .detail-info .dd{color:#ffd27a;text-shadow:0 1px 7px #000}
+  .detail-stat{background:rgba(0,0,0,.45);
+    border:2px solid rgba(255,210,31,.45)}
+  .detail-stat .ds-label{color:#ffd27a}
+  .act-btn{background:linear-gradient(180deg,#ffd21f,#f5a623);color:#241a00}
+  .act-btn.up{background:linear-gradient(180deg,#d92b2b,#7a1212);color:#fff}
+  .act-btn.done{background:rgba(0,0,0,.55);color:#ffd21f;
+    border:2px solid rgba(255,210,31,.6)}
+  .inv-empty{color:#ffd27a;border:2px dashed rgba(255,210,31,.5)}
+  .inv-head-hint{color:#ffd27a;text-shadow:0 1px 6px #000}
+  /* raridades na mesma pegada preto/amarelo/vermelho */
+  .rar-verde{--rc:#ffd21f;--r1:#5e4a04;--r2:#171106}
+  .rar-azul{--rc:#ff4747;--r1:#7a1212;--r2:#1c0505}
+  .rar-marrom{--rc:#f5a623;--r1:#6b3d05;--r2:#1a0f02}
+  .rar-roxo{--rc:#d92b2b;--r1:#5d0d0d;--r2:#140303}
+  .rar-dourado{--rc:#ffe600;--r1:#8a5a00;--r2:#201503}
+  /* avisos e treino na mesma pegada */
+  #toast{background:rgba(0,0,0,.85);border:1px solid rgba(255,210,31,.75);
+    color:#ffd27a}
+  #testPanel{background:rgba(0,0,0,.62);border:1.5px solid rgba(255,210,31,.7)}
+  #testList li{color:#fff}
+  #testList li.done{color:#ffd21f}
+  #testBackBtn{background:rgba(122,18,18,.9);border:2.5px solid #ffd21f;color:#fff}
 </style>
 </head>
 <body>
@@ -923,13 +1019,6 @@
 </div>
 
 <div id="menu" class="screen on">
-  <div class="menu-top" aria-hidden="true">
-    <div class="menu-player"><div class="menu-shield">☠</div><div>Dead City<br>sobreviva pelo som</div></div>
-    <div>Y&nbsp; Social</div>
-    <div class="menu-top-right">Cooperativo<br>casarão → aeroporto</div>
-  </div>
-  <div class="menu-play" aria-hidden="true">⌂ Jogar</div>
-  <div class="menu-tabs" aria-hidden="true"><span class="lb">LB</span><b>Jogar</b><span>Personalizar</span><span>Loja</span><span>Social</span><span>Opções</span><span class="rb">RB</span></div>
   <div class="menu-body">
     <div class="right" id="menuBtns">
     <button class="btn primary" data-act="modes" aria-label="Modo de jogo. Escolha como jogar: modo de ondas, com fases e ondas sem fim; modo de mapa, com a missão das chaves e todos os mapas para desbloquear; sala de treino, para testar os comandos sem perigo; e treino de sons.">🎮 Modo de jogo<small>Ondas • mapas • sala de treino</small></button>
@@ -7032,7 +7121,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `🪙 ${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`🏟️ Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.51-loja-coop-menu`;
+    `Versão 1.52-visual-limpo`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){

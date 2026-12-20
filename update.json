@@ -1,7 +1,7 @@
 {
-  "version": 145,
-  "versionName": "1.51-loja-coop-menu",
+  "version": 146,
+  "versionName": "1.52-visual-limpo",
   "url": "index.html",
-  "sha256": "7c3d141b7f260bd07c1ba8c794d4865f926de70574c63e28bf5270b3b3ff166f",
-  "notes": "Loja do cooperativo: comprar arma e roupa para o sobrevivente, aprimorar para voce ou para ele. Menu com comandos a direita, pop-ups e loja no padrao do menu novo."
+  "sha256": "866d9b749290f524046b21433e856cda316fd23dc0e471b57db9c80828befb59",
+  "notes": "Menu limpo sem enfeite nao clicavel, personagem vazando a cidade no fundo e jogo todinho em preto amarelo e vermelho, sem azul na loja."
 }
