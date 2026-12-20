@@ -1069,6 +1069,23 @@
   .shop-tab.owner-tab.active{color:#fff}
   @media (orientation:portrait){
     .shop-tab.owner-tab{font-size:1.9vh;padding:1.2vh 2vw}}
+  /* 1.57 (Mabolinho): opcoes dentro do pop-up com contornozinho
+     amarelo, igual aos cartoes das armas na loja, em vez de so
+     texto em lista. Vale pros pop-ups em geral (comprar para
+     quem, aprimorar para quem, opcoes da mochila, pausa, faca,
+     fim de fase e game over). Fundo um pouquinho escuro como
+     ficou na 1.56; foco continua emoldurado em branco. */
+  .overlay .btn,#buyConfirmChoices .btn,#buyConfirm .buy-actions .btn{
+    border:3px solid rgba(255,210,31,.9);border-radius:1vh;
+    background:rgba(0,0,0,.55);padding:1.8vh 2vw;
+    box-shadow:0 0 0 1px rgba(0,0,0,.65),0 6px 18px rgba(0,0,0,.45)}
+  .overlay .btn.primary{border-color:#ffd21f}
+  #buyConfirmYes{border-color:#ffd21f;background:rgba(0,0,0,.55)}
+  .overlay .btn:focus-visible,.overlay .btn.focused,
+  #buyConfirmYes:focus-visible,#buyConfirmYes.focused{
+    border-color:#fff;outline:2px solid #ffd21f;outline-offset:2px;
+    background:rgba(217,43,43,.30)}
+  .overlay .btn:active{background:rgba(255,210,31,.22)}
 </style>
 </head>
 <body>
@@ -7378,7 +7395,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.56-faca-sobrevivente`;
+    `Versão 1.57-mochila-sobrevivente`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -14578,6 +14595,49 @@ function partnerAddAmmo(r,key,qty){
 function partnerTotalAmmo(r){
   return (r.partnerWeapons||[]).reduce((a,k)=>a+partnerAmmoOf(r,k),0)+
     ((r.partnerWeapons||[]).indexOf("pistol")>=0?0:(r.pistolAmmo||0));}
+/* 1.57 (Mabolinho): o sobrevivente troca de arma SOZINHO pela
+   necessidade — perto pede curto alcance, distancia media pede
+   medio, longe pede longo. Ele escolhe entre as DUAS armas
+   equipadas (mais a pistola da cidade, se tiver) a de alcance
+   adequado para a distancia do zumbi mais perto dele. Arma sem
+   bala nao entra; se a adequada esta sem bala ou nao alcanca,
+   ele usa a outra que tiver; sem bala nas duas, faca (como ja
+   era). Os drops continuam aleatorios que nem os do personagem:
+   as vezes vem municao da arma que ele esta usando, as vezes da
+   que nao esta — e ele coleta das duas. */
+function partnerGunCandidates(r){
+  const keys=(r.partnerWeapons||[]).slice();
+  if(keys.indexOf("pistol")<0&&(r.pistolAmmo||0)>0)keys.push("pistol");
+  return keys.filter(k=>WEAPONS[k]&&partnerAmmoOf(r,k)>0);}
+function partnerPickWeapon(r,dist){
+  const order={"CURTO":0,"MÉDIO":1,"LONGO":2};
+  const want=dist<=9?0:dist<=17?1:2; /* curto / medio / longo */
+  let best=null,bestScore=Infinity;
+  partnerGunCandidates(r).forEach((k,i)=>{
+    const w=WEAPONS[k];
+    if(dist>Math.min(w.rangeMax,24))return; /* nao alcanca o alvo */
+    let score=Math.abs((order[w.rangeLabel]==null?1:
+      order[w.rangeLabel])-want)*10+i*0.01;
+    /* arma de longe colada no zumbi rende mal (rangeMin): a de
+       perto ganha; sozinha, ela atira assim mesmo */
+    if(dist<w.rangeMin)score+=(w.rangeMin-dist);
+    if(k===r.partnerGunKey)score-=0.5; /* nao fica trocando a toa */
+    if(score<bestScore){bestScore=score;best=k;}});
+  return best;}
+function partnerEquipWeapon(r,key){
+  if(!key||r.partnerGunKey===key)return false;
+  const had=!!r.partnerGunKey;
+  r.partnerGunKey=key;
+  if(had){ /* trocou de verdade: som de recarga nele */
+    r.partnerSwapCd=1.5;
+    if(typeof AudioSys!=="undefined"&&AudioSys.ctx){
+      if(!r.callAudio)r.callAudio=AudioSys.makePanner();
+      if(r.callAudio)r.callAudio.setPos(r.x,1.3,r.z);
+      if(!AudioSys.playSampleTo("reload",0.8,1,
+          r.callAudio?r.callAudio.panner:null,
+          {dur:1.2,fadeIn:0.03,fadeOut:0.25}))
+        AudioSys.equipWeaponSound();}}
+  return true;}
 function partnerSetupGear(r,partner){
   const g=partnerGear();
   r.partnerWeapons=g.weapons.slice(0,2);
@@ -14596,6 +14656,13 @@ function partnerSetupGear(r,partner){
      ela (nunca quebra); usa quando ficar sem bala */
   r.knifeDefinitive=partnerKnifeOwned();
   if(r.knifeDefinitive){r.knife=true;r.knifeWear=9999;}
+  /* 1.57: arma na mao dele ao entrar na fase — mantem a que ja
+     estava se ainda serve; senao a primeira com bala (prioridade
+     da mochila dele). Durante a fase ele troca sozinho. */
+  if(partnerGunCandidates(r).indexOf(r.partnerGunKey)<0)
+    r.partnerGunKey=partnerGunCandidates(r)[0]||
+      r.partnerWeapons[0]||null;
+  r.partnerSwapCd=0;
 }
 function partnerApplyClothingVisual(parts){
   if(!parts||!parts.top)return;
@@ -16147,8 +16214,12 @@ function updateRescue(dt){
       if(at){
         const t=ammoTypeByKey(at)||ammoTypeByKey("rifle");
         const qty=dr.contents.ammoQty||t.chestQty;
-        const partnerWants=m.coop&&(r.partnerWeapons||[]).find(k=>
-          ammoPoolOfWeapon(k)===t.key);
+        /* 1.57: coleta municao das DUAS armas equipadas, nao so
+           da que esta na mao — vai para a que esta com menos bala
+           (vale tambem quando as duas usam o mesmo tipo) */
+        const partnerWants=m.coop&&(r.partnerWeapons||[])
+          .filter(k=>ammoPoolOfWeapon(k)===t.key)
+          .sort((a,b)=>partnerAmmoOf(r,a)-partnerAmmoOf(r,b))[0];
         if(partnerWants||((m.kind==="aeroporto"||m.coop)&&t.key==="pistola")){
           if(partnerWants)partnerAddAmmo(r,partnerWants,qty);
           else r.pistolAmmo=(r.pistolAmmo||0)+qty;
@@ -16219,23 +16290,44 @@ function updateRescue(dt){
     r.pistolCd=Math.max(0,(r.pistolCd||0)-dt);
     r.pistolAnimT=Math.max(0,(r.pistolAnimT||0)-dt);
     r.aimT=Math.max(0,(r.aimT||0)-dt);
-    const partnerGun=m.coop?(r.partnerWeapons||[]).find(k=>
-      partnerAmmoOf(r,k)>0):null;
-    const gunKey=m.coop?(partnerGun||((r.pistolAmmo||0)>0?"pistol":null))
-      :"pistol";
+    r.partnerSwapCd=Math.max(0,(r.partnerSwapCd||0)-dt);
+    /* 1.57 (Mabolinho): ele troca de arma sozinho pela distancia
+       do zumbi mais perto dele — curto de perto, medio no meio,
+       longo de longe — entre as armas equipadas dele, com som de
+       recarga ao trocar. Sem bala numa, usa a outra; sem bala
+       nas duas, faca. No Aeroporto/Delegacia vale com as armas
+       que ele tiver (la, a pistola dele). */
+    let gunKey=null,alvo=null,alvoD=Infinity;
+    if((m.kind==="aeroporto"||m.kind==="delegacia"||m.coop)&&
+       G.mode==="game"){
+      for(const z of aliveZombies()){
+        const d=Math.hypot(z.mesh.position.x-r.x,
+          z.mesh.position.z-r.z);
+        if(d<alvoD){alvoD=d;alvo=z;}}
+      if(alvo&&alvoD<=24){
+        let pick=partnerPickWeapon(r,alvoD);
+        /* respiro entre trocas: se a da mao ainda alcanca e tem
+           bala, nao fica pingando de arma em arma */
+        const cur=r.partnerGunKey;
+        if(pick&&cur&&cur!==pick&&r.partnerSwapCd>0&&
+           partnerAmmoOf(r,cur)>0&&
+           alvoD<=Math.min(WEAPONS[cur].rangeMax,24))pick=cur;
+        if(pick)partnerEquipWeapon(r,pick);
+        gunKey=pick;
+      }else{alvo=null;
+        gunKey=partnerAmmoOf(r,r.partnerGunKey)>0?
+          r.partnerGunKey:null;}
+    }
     const gunRange=gunKey?Math.min(WEAPONS[gunKey].rangeMax,24):16;
-    if((m.kind==="aeroporto"||m.coop)&&gunKey&&
+    if((m.kind==="aeroporto"||m.kind==="delegacia"||m.coop)&&
+       gunKey&&alvo&&
+       alvoD<=gunRange&&
        partnerAmmoOf(r,gunKey)>0&&r.pistolCd<=0&&
        G.mode==="game"){
-      const alvo=aliveZombies()
-        .filter(z=>Math.hypot(z.mesh.position.x-r.x,
-          z.mesh.position.z-r.z)<=gunRange)
-        .sort((a,b)=>Math.hypot(a.mesh.position.x-r.x,
-          a.mesh.position.z-r.z)-Math.hypot(b.mesh.position.x-r.x,
-          b.mesh.position.z-r.z))[0]||null;
       if(alvo){
         r.pistolCd=m.coop?Math.max(0.22,WEAPONS[gunKey].baseRate*
-          Math.pow(0.96,partnerWeaponLevel(gunKey))):0.55;
+          Math.pow(0.96,partnerWeaponLevel(gunKey))):
+          (gunKey==="pistol"?0.55:WEAPONS[gunKey].baseRate);
         r.pistolAnimT=0.3;r.aimT=0.6;
         r.aimX=alvo.mesh.position.x;r.aimZ=alvo.mesh.position.z;
         partnerAddAmmo(r,gunKey,-1);
@@ -16245,7 +16337,8 @@ function updateRescue(dt){
           AudioSys.survivorPistol(
             r.callAudio?r.callAudio.panner:null);
         }
-        alvo.hp-=(m.coop?partnerWeaponDamage(gunKey):WEAPONS.pistol.baseDamage);alvo.flashT=0.14;
+        alvo.hp-=(m.coop?partnerWeaponDamage(gunKey):
+          WEAPONS[gunKey].baseDamage);alvo.flashT=0.14;
         alvo.huntSurvivor=true;alvo.aware=true;alvo.loseT=0;
         AudioSys.hitFlesh(alvo.audio?alvo.audio.panner:null);
         /* barulho do tiro atrai quem esta perto dele */
@@ -18092,14 +18185,11 @@ function renderShop(){
   const tabs=[["jogar","JOGAR","Voltar ao menu principal para jogar."],
     ["armas","ARMAS","Categoria Armas. Todas as armas, da comum verde à média marrom, à rara roxa e às especiais azuis, mais a munição, a faca, a lanterna e os silenciadores."],
     ["roupa","ROUPA","Categoria Roupa. Só as skins de roupa do personagem, Sobrevivente, Motoqueiro e Militar, com atributos, e o colete de defesa."],
-    ["aprimoramentos","APRIMORAMENTOS","Categoria Aprimoramentos. Dá para aprimorar tudo aqui: mochila, lanterna, faca, colete, armas e roupas, e reparar o silenciador. Na Mochila não aprimora."],
-    ...(coopPlayable()?[["mochilaSobrevivente",
-      "🎒 MOCHILA DO SOBREVIVENTE",
-      "Mochila do sobrevivente. Abre a mochila dele: as duas "+
-      "armas com nível e munição, a faca, as roupas dele e a "+
-      "vida e defesa."]]:[])];
+    ["aprimoramentos","APRIMORAMENTOS","Categoria Aprimoramentos. Dá para aprimorar tudo aqui: mochila, lanterna, faca, colete, armas e roupas, e reparar o silenciador. Na Mochila não aprimora."]];
+  /* 1.57 (Mabolinho): a mochila do sobrevivente NAO aparece na
+     loja; ela so existe dentro da mochila do personagem. */
   $("shopTabs").innerHTML=tabs.map(t=>
-    `<button class="shop-tab${t[0]==="mochilaSobrevivente"?" owner-tab":""}${shopTab===t[0]?" active":""}" data-shop="tab:${t[0]}" aria-label="${t[2]}">${t[1]}</button>`).join("");
+    `<button class="shop-tab${shopTab===t[0]?" active":""}" data-shop="tab:${t[0]}" aria-label="${t[2]}">${t[1]}</button>`).join("");
   const sec=shopSections();
   $("shopFeatSec").style.display=sec.feat.length?"":"none";
   $("shopFeat").innerHTML=sec.feat.map(it=>shopCardHTML(it[0],it[1],true)).join("");
@@ -18693,8 +18783,6 @@ function shopAction(act,confirmed,fromCard){
   const parts=act.split(":");
   if(parts[0]==="tab"){
     if(parts[1]==="jogar"){menuAction("back");return;}
-    if(parts[1]==="mochilaSobrevivente"){
-      if(coopPlayable())openPartnerInventory();return;}
     shopTab=parts[1];shopPreviewKey="";
     const first=shopSections().daily[0];
     if(first)shopSel={kind:first[0],key:first[1]};
@@ -19780,18 +19868,12 @@ function invTabsHTML(){
   return INV_TABS.map(t=>
     `<button class="shop-tab${invTab===t[0]?" active":""}" data-inv="tab:${t[0]}" aria-label="Aba ${t[1]}${partner?" da mochila do sobrevivente":". "+t[2]+". "+t[3]+"."}">${t[1]}</button>`).join("")+
     (coopPlayable()?
-    `<button class="shop-tab owner-tab${partner?" active":""}" data-inv="owner:${partner?"player":"partner"}" aria-label="${partner?
+    `<button class="shop-tab owner-tab${partner?" active":""}" data-inv="owner:toggle" aria-label="${partner?
       "Mochila do sobrevivente, aberta agora. Toque para voltar para a mochila do personagem, com as suas coisas.":
       "Mochila do sobrevivente. As coisas dele: as duas armas com nível e munição, a faca, as roupas dele e a vida e defesa."}">🎒 MOCHILA DO SOBREVIVENTE</button>`:"");
 }
-function openPartnerInventory(){
-  G.mode="inventory";invOwner="partner";invTab="armas";
-  invPreviewKey="";
-  renderInventory();showScreen("inventory");
-  shopSay("Mochila do sobrevivente. As coisas dele: as duas "+
-    "armas com nível e munição, a faca, as roupas dele e a "+
-    "vida e defesa.");
-}
+/* 1.57 (Mabolinho): sem entrada pela loja; a mochila do
+   sobrevivente abre so pela aba dentro da mochila do personagem. */
 function renderPartnerInventory(){
   const g=partnerGear();
   $("invCoins").innerHTML=coinSVG()+"<span>"+
@@ -19869,7 +19951,13 @@ function invAction(act,confirmed){
   }
   const parts=act.split(":");
   if(parts[0]==="owner"){
-    invOwner=parts[1]==="partner"&&coopPlayable()?"partner":"player";
+    /* 1.57: um clique, uma troca. A chave do botao e estavel
+       (owner:toggle) nos dois estados; antes ela mudava de
+       owner:partner para owner:player ao redesenhar, e o click
+       sintetizado do mesmo toque escapava da trava de eventos
+       repetidos e fechava a mochila dele na hora. */
+    invOwner=invOwner==="partner"?"player":
+      (coopPlayable()?"partner":"player");
     invPreviewKey="";renderInventory();
     shopSay(invOwner==="partner"?
       "Mochila do sobrevivente. As coisas dele: as duas armas com "+
@@ -20114,14 +20202,17 @@ function invFire(el,type){
   if(!el)return;
   var key=el.dataset.inv,now=Date.now();
   type=type||"click";
+  /* 1.57: a trava do mesmo toque usa chave estavel para a troca
+     de mochila, mesmo se o rotulo/estado mudar ao redesenhar */
+  var burstKey=key.indexOf("owner:")===0?"owner:toggle":key;
   /* um toque físico gera pointerup+touchend+click: os eventos
      seguintes do MESMO toque são engolidos; um tipo repetido é
      toque novo de verdade (o 2º toque da prévia pode ser rápido) */
-  if(invFireBurst.key===key&&now-invFireBurst.at<800){
+  if(invFireBurst.key===burstKey&&now-invFireBurst.at<800){
     if(invFireBurst.types[type])
-      invFireBurst={key:key,at:now,types:{}};
+      invFireBurst={key:burstKey,at:now,types:{}};
     else{invFireBurst.types[type]=1;return;}
-  }else invFireBurst={key:key,at:now,types:{}};
+  }else invFireBurst={key:burstKey,at:now,types:{}};
   invFireBurst.types[type]=1;
   try{AudioSys.init();AudioSys.uiClick();}catch(e){}
   var parts=key.split(":");

@@ -1,7 +1,7 @@
 {
-  "version": 150,
-  "versionName": "1.56-faca-sobrevivente",
+  "version": 151,
+  "versionName": "1.57-mochila-sobrevivente",
   "url": "index.html",
-  "sha256": "dbf5839549443bfa95c0cddf12fbf0d76de321f5f1f3d999f20807dff9254239",
-  "notes": "Faca definitiva para o sobrevivente na loja do cooperativo: no cartao da faca, comprar para quem, voce ou o sobrevivente, por 100 moedas; a dele nunca quebra e ele usa quando ficar sem bala. Aprimorar a faca tambem pergunta para quem, mesmo preco e niveis, e a mochila do sobrevivente mostra a faca definitiva dele com nivel. Pop-up um pouquinho mais escuro para ler sem a letra de cima juntar com a de baixo, continuando dando para ver a cidade atras. A mochila do sobrevivente virou aba na barra de cima da loja e da mochila, junto das outras abas, com o emoji de mochila: clicou, abre a mochila dele."
+  "sha256": "b444cec2b9bb7facb3ef2f25d8ee102b50632ff46c98ae6cedb7fbf214a17108",
+  "notes": "Mochila do sobrevivente fora da loja: ela so aparece dentro da mochila do personagem, na barra de cima junto de Armas, Roupas e Extras. Corrigido o bug de abrir e fechar rapido: clicou, abriu, igual aos outros comandos, e da para voltar e trocar quantas vezes for necessario, um clique de cada vez. O sobrevivente agora troca de arma sozinho pela distancia do zumbi: curto de perto, medio no meio, longo de longe, entre as duas armas equipadas dele, com som de recarga ao trocar; sem bala numa usa a outra, sem bala nas duas vai de faca. Ele coleta municao das duas armas, e os drops continuam aleatorios que nem os do personagem. As opcoes dentro dos pop-ups agora tem contornozinho amarelo igual aos cartoes das armas na loja, faceis de enxergar e pegar, em vez de so texto em lista."
 }
