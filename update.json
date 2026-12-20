@@ -1,7 +1,7 @@
 {
-  "version": 146,
-  "versionName": "1.52-visual-limpo",
+  "version": 147,
+  "versionName": "1.53-mapas-centro",
   "url": "index.html",
-  "sha256": "866d9b749290f524046b21433e856cda316fd23dc0e471b57db9c80828befb59",
-  "notes": "Menu limpo sem enfeite nao clicavel, personagem vazando a cidade no fundo e jogo todinho em preto amarelo e vermelho, sem azul na loja."
+  "sha256": "8d3b37666cc4602e88eaaacd07b8b9cc2ac1099b00b2ed1058c5fab9d52554c2",
+  "notes": "Mapas no meio sem nome, clique abre grande e clique de novo joga. Artilharia em dois blocos grandes: loja esquerda, mochila direita, voltar em cima. Interface so escrita, sem emojis (ficam trofeu, coracao partido e caveirinha). Tela de morte transparente com o bonequinho jogado no chao atras das informacoes. Transicao entre fases um pouquinho mais devagar (1,1s escurecendo e 1,1s clareando)."
 }
