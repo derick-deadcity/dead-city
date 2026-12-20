@@ -1,7 +1,7 @@
 {
-  "version": 155,
-  "versionName": "1.61-abas-atributos",
+  "version": 156,
+  "versionName": "1.62-girar-dois-lados",
   "url": "index.html",
-  "sha256": "b867273f927094c808f543e517341f9154db987fdb62143136ebfc71310552e6",
-  "notes": "Abas das mochilas corrigidas: na mochila do personagem as abas sao Armas, Roupas, Extras e Atributos do personagem. Os atributos sairam de dentro da aba Extras e viraram aba propria, com a fotinho e as caixinhas do mesmo jeito; toque de novo no cartao para abrir a tela de atributos. A aba Extras voltou a ser so os extras: silenciadores, faca, lanterna e os outros itens. Na mochila do sobrevivente e igual: Armas, Roupas, Extras e Atributos do sobrevivente, e nos Extras dele ficam so a faca e a lanterna. A loja nao muda: continua Armas, Roupa e Aprimoramentos, sem atributos nela. A cor da letra diferencia as mochilas: na do personagem principal a letra continua amarela, e na mochila do sobrevivente a letra fica branca, igual a selecao, nas abas, nos titulos, nos cartoes e na previa, para saber de quem e a mochila so de bater o olho."
+  "sha256": "c08a4954885b68966b086fab9c7b49424566c7e7a7ddb1c9360ac83ccc4e9583",
+  "notes": "Agora o jogo pede para deitar pros dois lados: virando o celular com o alto-falante pra esquerda ou pra direita, a tela acompanha e gira automaticamente, sem liberar o modo em pe. Ao girar de um lado pro outro, o jogo redesenha a tela nas medidas novas. Se no seu aparelho a tela ainda nao girar pro outro lado, avisa: nesse caso a trava esta no aplicativo e resolve com uma instalacao nova do jogo por cima, sem perder o progresso."
 }

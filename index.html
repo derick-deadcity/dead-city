@@ -5182,6 +5182,37 @@ function resize(){
   camera.aspect=w/h;camera.updateProjectionMatrix();
 }
 window.addEventListener("resize",resize);resize();
+/* 1.62 (Mabolinho): deitar o celular pros DOIS lados. A trava de um
+   sentido so ("landscape" = paisagem primaria) fica no app Android,
+   fora do HTML; pelo jogo, pede-se a paisagem dos dois sentidos
+   ("landscape" na Screen Orientation API = primaria + secundaria,
+   sem liberar retrato). Se a WebView honrar o pedido, ela passa a
+   girar pros dois lados; se nao honrar (sem tela cheia/gesto), o
+   pedido falha em silencio e nada quebra — ai so um APK novo com
+   sensorLandscape resolve de vez. So pede ja estando deitado, pra
+   nao forcar a rotacao de quem abriu em pe no navegador. */
+function pedirPaisagemDoisLados(){
+  try{
+    const o=window.screen&&screen.orientation;
+    if(!o||typeof o.lock!=="function")return;
+    if(o.type&&o.type.indexOf("landscape")!==0)return;
+    const r=o.lock("landscape");
+    if(r&&typeof r.catch==="function")r.catch(()=>{});
+  }catch(e){/* sem suporte: segue como estava */}
+}
+pedirPaisagemDoisLados();
+/* algumas WebViews so aceitam o pedido depois de um toque */
+window.addEventListener("pointerdown",pedirPaisagemDoisLados,{once:true});
+window.addEventListener("touchstart",pedirPaisagemDoisLados,{once:true,passive:true});
+/* ao girar de um lado pro outro, as medidas podem demorar um
+   instante pra trocar: redesenha na hora e de novo logo depois */
+function resizeAoGirar(){resize();setTimeout(resize,60);setTimeout(resize,250);}
+window.addEventListener("orientationchange",resizeAoGirar);
+try{
+  if(window.screen&&screen.orientation&&screen.orientation.addEventListener)
+    screen.orientation.addEventListener("change",resizeAoGirar);
+}catch(e){}
+if(window.visualViewport)visualViewport.addEventListener("resize",resize);
 
 /* luzes */
 const moonLight=new THREE.DirectionalLight(0xffd9a3,2.7);
@@ -7567,7 +7598,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.61-abas-atributos`;
+    `Versão 1.62-girar-dois-lados`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
