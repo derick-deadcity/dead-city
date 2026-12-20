@@ -245,6 +245,10 @@
     border-radius:1vh;background:linear-gradient(180deg,#123a75,#0a2652);
     border:2px solid rgba(120,180,255,.5)}
   .shop-tabs{flex:1;display:flex;justify-content:center;gap:.35vw;min-width:0}
+  /* 1.61: mochila com 4 abas (Armas, Roupas, Extras, Atributos)
+     + botao de alternar mochila: quebra linha em vez de espremer */
+  #invTabs{flex-wrap:wrap}
+  #invTabs .shop-tab{padding:0 1.2vw}
   .shop-tab{appearance:none;border:none;cursor:pointer;font-family:inherit;
     background:linear-gradient(180deg,#0e5cab,#0a4390);color:#dff1ff;
     font-size:3vh;font-weight:900;letter-spacing:.05em;padding:0 2.1vw}
@@ -1103,6 +1107,35 @@
     border-color:#fff;outline:2px solid #ffd21f;outline-offset:2px;
     background:rgba(217,43,43,.30)}
   .overlay .btn:active{background:rgba(255,210,31,.22)}
+  /* 1.61 (Mabolinho): cor da letra diferencia as mochilas —
+     personagem principal com a letra amarela do jeito que
+     estava; mochila do sobrevivente com a letra BRANCA (igual
+     a selecao), pra bater o olho e saber de quem e a mochila.
+     Vale pra tela inteira da mochila dele: abas, botao de
+     alternar, moedas, titulos, cartoes e previa de baixo.
+     A aba ativa continua destacada (fundo avermelhado +
+     sublinhado vermelho) e o foco/selecao emoldurado em
+     branco nao muda; contornos de equipado, arte dos itens e
+     icone da moeda continuam como estavam. */
+  #inventory.inv-partner .shop-tab,
+  #inventory.inv-partner .shop-tab.owner-tab,
+  #inventory.inv-partner .shop-coins,
+  #inventory.inv-partner .sec-head h3,
+  #inventory.inv-partner .trio-highlight .sec-head h3,
+  #inventory.inv-partner .inv-head-hint,
+  #inventory.inv-partner .card-item .tp,
+  #inventory.inv-partner .card-item .price,
+  #inventory.inv-partner .inv-empty,
+  #inventory.inv-partner .detail-info .dd,
+  #inventory.inv-partner .detail-stat .ds-label,
+  #inventory.inv-partner .attrs-sub{color:#fff}
+  #inventory.inv-partner .shop-tab.active{
+    background:rgba(217,43,43,.30);
+    box-shadow:inset 0 -4px 0 #d92b2b}
+  #inventory.inv-partner .inv-empty{
+    border-color:rgba(255,255,255,.5)}
+  #inventory.inv-partner .detail-stat{
+    border-color:rgba(255,255,255,.45)}
 </style>
 </head>
 <body>
@@ -7534,7 +7567,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.60-roupa-sobrevivente`;
+    `Versão 1.61-abas-atributos`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -20084,11 +20117,13 @@ function invItems(){
     /* só as roupas que a pessoa TEM, para vestir, mais o colete */
     return CLOTHES.filter(k=>isOwned("clothing",k)).map(k=>["clothing",k])
       .concat(vestOwned()?[["extra","coleteDefesa"]]:[]);
-  /* 1.60: Atributos do personagem mora aqui na mochila (saiu
-     do menu inicial), igual aos atributos do sobrevivente */
-  const ex=[["attrs","personagem"]].concat(
-    Object.keys(WEAPONS).filter(k=>k!=="faca"&&k!=="magnum"&&k!=="balestra"&&isOwned("silencer",k))
-    .map(k=>["silencer",k]));
+  /* 1.61 (Mabolinho): Atributos do personagem e ABA PROPRIA
+     (Armas, Roupas, Extras, Atributos do personagem); a aba
+     Extras volta a ser so os extras (silenciadores, faca,
+     lanterna etc.), sem o cartao de atributos no meio */
+  if(invTab==="atributos")return [["attrs","personagem"]];
+  const ex=Object.keys(WEAPONS).filter(k=>k!=="faca"&&k!=="magnum"&&k!=="balestra"&&isOwned("silencer",k))
+    .map(k=>["silencer",k]);
   if(profile.knives>0)ex.push(["extra","facaLoja"]);
   if(profile.flashlight)ex.push(["extra","lanternaLoja"]);
   if(profile.bagUpgrades>0)ex.push(["extra","upgradeMochila"]);
@@ -20419,7 +20454,8 @@ function refocusInvCard(){
 }
 const INV_TABS=[["armas","ARMAS","Suas armas","Toque numa arma para ver a prévia embaixo: potência, balas do pente e nível. Toque de novo na mesma arma para abrir as opções: ir para a loja upar, silenciador e montar no trio"],
   ["roupas","ROUPAS","Suas roupas e o colete","Toque numa roupa para ver a prévia embaixo; toque de novo para vestir ou equipar o colete. Aprimorar é na loja"],
-  ["extras","EXTRAS","Seus extras","Toque num item para ver a prévia embaixo; toque de novo para abrir as opções. Silenciadores, faca, lanterna e os atributos do personagem"]];
+  ["extras","EXTRAS","Seus extras","Toque num item para ver a prévia embaixo; toque de novo para abrir as opções. Silenciadores, faca e lanterna"],
+  ["atributos","ATRIBUTOS DO PERSONAGEM","Atributos do personagem","A fotinho e os atributos do personagem. Toque no cartão para ver a prévia embaixo; toque de novo para abrir a tela de atributos"]];
 
 /* ---------- 1.55 (Mabolinho): MOCHILA DO SOBREVIVENTE ----------
    Igual a mochila do personagem (mesma tela, abas, cartoes,
@@ -20469,8 +20505,10 @@ function partnerInvItems(){
   }
   if(invTab==="roupas")
     return g.ownedClothing.map(k=>["pclothing",k]);
-  return [["pknife","faca"],["pflash","lanterna"],
-    ["pattrs","atributos"]];
+  /* 1.61: igual a mochila do personagem — Atributos do
+     sobrevivente e aba propria; Extras so faca e lanterna */
+  if(invTab==="atributos")return [["pattrs","atributos"]];
+  return [["pknife","faca"],["pflash","lanterna"]];
 }
 function partnerInvName(kind,key){
   if(kind==="pweapon")return WEAPONS[key].name;
@@ -20844,7 +20882,7 @@ function renderInvOwner(){
 function invTabsHTML(){
   const partner=invOwner==="partner";
   return INV_TABS.map(t=>
-    `<button class="shop-tab${invTab===t[0]?" active":""}" data-inv="tab:${t[0]}">${t[1]}</button>`).join("")+
+    `<button class="shop-tab${invTab===t[0]?" active":""}" data-inv="tab:${t[0]}">${partner&&t[0]==="atributos"?"ATRIBUTOS DO SOBREVIVENTE":t[1]}</button>`).join("")+
     (coopPlayable()?
     /* 1.60 (Mabolinho): alternancia limpa — dentro da mochila
        dele o botao vira o da mochila principal, e vice-versa.
@@ -20868,7 +20906,9 @@ function renderPartnerInventory(){
     roupas:["ROUPAS DO SOBREVIVENTE",
       "um toque vê a prévia • toque de novo veste ou vai para a loja"],
     extras:["EXTRAS DO SOBREVIVENTE",
-      "faca, lanterna e atributos dele"]};
+      "faca e lanterna dele"],
+    atributos:["ATRIBUTOS DO SOBREVIVENTE",
+      "a fotinho e os atributos dele"]};
   const head=heads[invTab]||heads.armas;
   $("invHead").textContent=head[0];
   $("invHint").textContent=head[1]+" • "+
@@ -20893,7 +20933,11 @@ function renderPartnerInventory(){
 }
 
 function renderInventory(){
-  if(invOwner==="partner"&&coopPlayable()){
+  /* 1.61 (Mabolinho): letra branca na mochila do sobrevivente,
+     amarela na do personagem — a classe acompanha o dono */
+  const partner=invOwner==="partner"&&coopPlayable();
+  $("inventory").classList.toggle("inv-partner",partner);
+  if(partner){
     renderPartnerInventory();return;
   }
   invOwner="player";
@@ -21028,7 +21072,8 @@ function invAction(act,confirmed){
     invTab=parts[1];invPreviewKey="";renderInventory();
     const tab=INV_TABS.find(t=>t[0]===invTab);
     shopSay(invOwner==="partner"?
-      "Mochila do sobrevivente, aba "+tab[1]+".":
+      "Mochila do sobrevivente, aba "+
+        (invTab==="atributos"?"ATRIBUTOS DO SOBREVIVENTE":tab[1])+".":
       "Mochila, aba "+tab[1]+". "+tab[2]+". "+tab[3]+".");
     if(talkBackOn()){
       const el=document.querySelector('#invTabs [data-inv="tab:'+invTab+'"]');
@@ -22184,7 +22229,7 @@ function menuAction(act){
   else if(act==="shop")openShop();
   else if(act==="inventory")openInventory();
   else if(act==="character"||act==="back-inventory")
-    openInventory("extras","attrs","personagem");
+    openInventory("atributos","attrs","personagem");
   else if(act==="attributes")toggleCharAttrs();
   else if(act==="test-character")startTestRoom();
   else if(act==="camera-primeira")setCamera("primeira");
