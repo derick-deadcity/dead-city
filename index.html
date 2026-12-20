@@ -982,6 +982,24 @@
 #mapGrid .map-art{display:block;width:100%;aspect-ratio:16/10;pointer-events:none}
 #mapGrid .map-art svg{width:100%;height:100%;display:block;border-radius:.8vh}
 #mapGrid .map-meta{display:none}
+/* 1.67 (Mabolinho): nomezinho estreito e VISIVEL embaixo da arte
+   na grade. O nome tinha sumido: em paisagem 2vh vira ~7px, some
+   sobre a cidade rodando atras e o overflow:hidden antigo do
+   cartao podia cortar a faixa. Agora a faixa tem altura reservada
+   (2 linhas), fundo preto proprio, letra com piso de 11px e o
+   cartao nao corta nada. A previa grande nao muda. */
+#mapGrid{align-items:start}
+#mapGrid .map-card{display:flex;flex-direction:column;align-items:stretch;
+  height:auto;min-height:0;overflow:visible}
+#mapGrid .map-art{flex:0 0 auto}
+#mapGrid .map-small-name{position:relative;z-index:1;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;width:100%;
+  min-height:calc(2.3em + 1.1vh);padding:.55vh .3vw .65vh;
+  font-size:clamp(11px,2.4vh,18px);font-weight:800;line-height:1.15;
+  letter-spacing:-.02em;font-stretch:condensed;text-align:center;
+  color:#ffd21f;background:rgba(0,0,0,.62);border-radius:0 0 .8vh .8vh;
+  text-shadow:0 1px 6px rgba(0,0,0,.9);pointer-events:none}
+#mapGrid .map-card.locked .map-small-name{color:#e8edf5;opacity:.92}
 #mapGrid .map-lock{position:absolute;inset:0;display:grid;place-items:center;
   font-size:6vh;text-shadow:0 2px 10px #000;pointer-events:none}
 #mapGrid .map-card.locked .map-art{filter:grayscale(.8) brightness(.55)}
@@ -8090,7 +8108,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.66-voz-util`;
+    `Versão 1.67-nome-mapa`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -13834,9 +13852,10 @@ function refreshMapSelect(){
     const objetivo=kind==="aeroporto"?"10 componentes":
       kind==="delegacia"?"resgate do sobrevivente":
       ""+def.keys+(def.keys>1?" chaves":" chave");
-    /* 1.59: grade sem nome escrito (so a arte, pedido dele);
-       TalkBack le so o nome do mapa e se esta bloqueado. */
-    b.innerHTML=art+(unlocked?"":'<span class="map-lock" aria-hidden="true"></span>');
+    /* 1.67: nome pequenininho embaixo da arte na grade (pedido dele);
+       aria-hidden porque o TalkBack ja le o nome no rotulo do botao. */
+    b.innerHTML=art+'<span class="map-small-name" aria-hidden="true">'+def.name+'</span>'+
+      (unlocked?"":'<span class="map-lock" aria-hidden="true"></span>');
     b.setAttribute("aria-label",def.name+(unlocked?"":" bloqueado"));
   });
   /* 1.50: previa acompanha o foco/toque na lista, sem caixa */
