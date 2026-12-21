@@ -240,10 +240,13 @@
     display:flex;align-items:center;justify-content:center;padding:0;touch-action:none}
   #reloadBtn:active{border-color:#ff2b2b;color:#ff4747;
     box-shadow:0 0 0 2px rgba(255,230,0,.75),0 0 20px rgba(255,43,43,.65)}
-  .swap-chevrons{position:absolute;left:50%;top:9.7vh;z-index:4;
+  /* 1.77 (Mabolinho): recarga igual a foto — so as setinhas
+     duplas apontando pra cima, com o botaozinho redondo de
+     recarregar acima delas. Nenhum texto de recarga escrito. */
+  .swap-chevrons{position:absolute;left:50%;top:10.1vh;z-index:4;
     transform:translateX(-50%);pointer-events:none}
-  .swap-chevrons span{display:block;width:2.5vh;height:2.5vh;margin:-1.35vh auto 0;
-    border-left:.55vh solid #ff2b2b;border-top:.55vh solid #ffe600;
+  .swap-chevrons span{display:block;width:2.9vh;height:2.9vh;margin:-1.55vh auto 0;
+    border-left:.7vh solid #ff2b2b;border-top:.7vh solid #ffe600;
     transform:rotate(45deg);filter:drop-shadow(0 1px 2px #000)}
   .wslot{position:absolute;left:50%;top:60%;width:15.5vh;height:15.5vh;margin:-7.75vh 0 0 -7.75vh;
     border-radius:50%;border:2px solid rgba(255,230,0,.72);
@@ -262,13 +265,12 @@
       linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,230,0,.34) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),
       radial-gradient(circle,transparent 0 33%,rgba(255,230,0,.42) 34% 37%,transparent 38%)}
   .wslot>*{position:relative;z-index:2;pointer-events:none}
-  .wslot svg{width:84%;height:50%;margin-top:-1.2vh;fill:#ffe600;
+  .wslot svg{width:92%;height:64%;fill:#ffe600;
     filter:grayscale(.72) sepia(.88) saturate(2.4) hue-rotate(-8deg) brightness(1.55) contrast(1.08) drop-shadow(0 2px 3px rgba(0,0,0,.9))}
-  .wslot .rng{font-size:1.65vh;font-weight:900;letter-spacing:.1em;line-height:1;
-    color:#ff4747;text-shadow:0 1px 3px #000}
-  .wslot .nm{font-size:1.55vh;font-weight:800;color:#fff3a6;line-height:1.05;
-    max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    background:rgba(0,0,0,.48);border-radius:999px;padding:.12vh .65vh;text-shadow:0 1px 3px #000}
+  /* 1.77 (Mabolinho): nos botoes do controle SO o desenho da
+     arminha, igual a foto — sem nome nem alcance escritos.
+     O nome continua no rotulo do leitor de tela (aria-label)
+     e na voz ao trocar de arma. */
   .wslot .swap-arrow{position:absolute;top:50%;z-index:3;transform:translateY(-54%);
     font-size:4.6vh;font-weight:900;line-height:1;color:#ffe600;
     text-shadow:0 0 7px rgba(255,43,43,.9),0 2px 3px #000}
@@ -286,11 +288,9 @@
       radial-gradient(circle,transparent 0 31%,rgba(255,35,35,.92) 32% 36%,transparent 37%)}
   .wslot.center svg{fill:#ffe600;
     filter:grayscale(.55) sepia(.95) saturate(2.8) hue-rotate(-10deg) brightness(1.75) contrast(1.1) drop-shadow(0 0 5px rgba(255,43,43,.72)) drop-shadow(0 3px 3px rgba(0,0,0,.92))}
-  .wslot.center .rng{color:#ff2b2b}
-  .wslot.center .nm{color:#ffe600}
   #ammoBox{position:absolute;right:0;top:-8.4vh;text-align:right;pointer-events:none;
     text-shadow:0 1px 4px #000}
-  #hudWeapon{font-size:2.6vh;font-weight:900;letter-spacing:.08em;color:#ff4747}
+  #hudWeapon{display:none} /* 1.77: sem nome de arma escrito no controle */
   #hudAmmo{font-size:5.6vh;font-weight:900;line-height:.95;display:inline-block;color:#ffe600}
   #hudAmmo.low{color:#ff2b2b}
   #hudReserve{font-size:2.7vh;font-weight:800;color:#fff3a6}
@@ -795,8 +795,7 @@
     .swap-chevrons span{width:3vw;height:3vw;margin-top:-1.6vw;
       border-left-width:.65vw;border-top-width:.65vw}
     .wslot{width:17vw;height:17vw;margin:-8.5vw 0 0 -8.5vw}
-    .wslot .rng{font-size:1.55vh}.wslot .nm{font-size:1.4vh}
-    .wslot .swap-arrow{font-size:5vw}
+       .wslot .swap-arrow{font-size:5vw}
     #lifeTop{width:58vw;top:calc(env(safe-area-inset-top,0px) + 6.4vh)}
     #hudTL{top:calc(env(safe-area-inset-top,0px) + 21.5vh)}
     #hudTL .wave{font-size:2.4vh}#hudTL .score{font-size:2vh}#hudTL .left{font-size:1.9vh}
@@ -1382,11 +1381,11 @@
       <div id="hudWeapon">LONGO • RIFLE</div>
       <span id="hudAmmo">5</span> <span id="hudReserve">reserva 15</span>
     </div>
-    <button id="reloadBtn" aria-label="Recarregar"><span aria-hidden="true">↻</span></button>
+    <button id="reloadBtn" aria-label="Recarregar"><svg viewBox="0 0 100 100" aria-hidden="true" style="width:72%;height:72%;fill:none;stroke:#ffe600;stroke-width:10;stroke-linecap:round;stroke-linejoin:round"><path d="M82 38a34 34 0 1 0 4 24"/><path d="M88 14v26H62" fill="none"/></svg></button>
     <div class="swap-chevrons" aria-hidden="true"><span></span><span></span></div>
-    <button class="wslot" data-weapon="rifle"><span class="swap-arrow" aria-hidden="true"></span><svg viewBox="0 0 100 40"><path d="M2 18h34l4-6h14l3 6h24l14-3v6l-14 2v4h-9l-3 9h-8l2-9H45l-3 10H34l3-10H18l-4 8H6l4-9H2z"/></svg><span class="rng">LONGO</span><span class="nm">Rifle</span></button>
-    <button class="wslot" data-weapon="mg"><span class="swap-arrow" aria-hidden="true"></span><svg viewBox="0 0 100 40"><path d="M4 16h30l3-8h16l3 8h28l12-4v7l-12 3v3H66l1 10H55l-2-10H38l-2 8h-8l3-8H16l-3 7H5l3-8H4z"/></svg><span class="rng">MÉDIO</span><span class="nm">Metralhadora</span></button>
-    <button class="wslot" data-weapon="pistol"><span class="swap-arrow" aria-hidden="true"></span><svg viewBox="0 0 100 40"><path d="M18 10h58l8 3v7H52l-2 6 4 12H40l-4-13-6-2-3 6h-9l5-11H18z"/></svg><span class="rng">CURTO</span><span class="nm">Pistola</span></button>
+    <button class="wslot" data-weapon="rifle"><svg viewBox="0 0 100 40"><path d="M2 18h34l4-6h14l3 6h24l14-3v6l-14 2v4h-9l-3 9h-8l2-9H45l-3 10H34l3-10H18l-4 8H6l4-9H2z"/></svg></button>
+    <button class="wslot" data-weapon="mg"><svg viewBox="0 0 100 40"><path d="M4 16h30l3-8h16l3 8h28l12-4v7l-12 3v3H66l1 10H55l-2-10H38l-2 8h-8l3-8H16l-3 7H5l3-8H4z"/></svg></button>
+    <button class="wslot" data-weapon="pistol"><svg viewBox="0 0 100 40"><path d="M18 10h58l8 3v7H52l-2 6 4 12H40l-4-13-6-2-3 6h-9l5-11H18z"/></svg></button>
   </div>
   <div id="coopFade" aria-hidden="true" style="position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:60"></div>
   <div id="banner" aria-hidden="true"></div>
@@ -1518,7 +1517,7 @@
     <ul>
       <li><b>Use fone de ouvido</b>, celular <b>deitado</b>. Na <b>fase 1, o Casarão</b>, e depois na <b>rua destruída</b>, os zumbis vêm <b>bem no meio da tela</b>. No <b>cantinho de cima</b> ficam a <b>foto do rosto</b> do seu personagem e a <b>barra de vida</b> ao lado, que muda de cor quando a vida está acabando. Assim que um zumbi aparece, o jogo <b>fala e escreve com seta grande</b> onde ele está <b>em relação a você</b>: <b>← na sua esquerda</b>, <b>→ na sua direita</b>, <b>↑ na sua frente</b> ou <b>↓ atrás de você</b> — não importa para onde você esteja olhando, é sempre assim. Os menus são lidos pelo leitor de tela do seu celular, se estiver ligado.</li>
       <li><b>Joystick no canto esquerdo:</b> ouviu <b>“na sua esquerda”</b>, <b>puxe firme</b> o polegar para a <b>esquerda</b>; ouviu <b>“na sua direita”</b>, puxe firme para a <b>direita</b>. <b>Um puxão = um passo</b>: para virar de novo, volte o polegar ao centro e puxe outra vez (ou levante e puxe de novo). Ele é <b>firme</b>: tremidinha não vira, e segurar na borda não fica virando sozinho. <b>Cada virada tem som</b>: o corpo girando, a roupa roçando e a bota arrastando, <b>varrendo para o lado que você virou</b> — virou para a esquerda, o som termina no ouvido esquerdo; para a direita, no direito. Quando o zumbi ficar bem na sua frente, você ouve o <b>tique da mira</b> e a voz confirma <b>“Na sua frente!”</b> — aí é atirar. Se ouvir <b>“atrás de você”</b>, puxe para qualquer lado, volte ao centro e puxe de novo até ouvir “Na sua frente!”. Nas primeiras ondas eles vêm de 3 lados, depois de 4 e de 5.</li>
-      <li><b>Carrossel de armas (3 bolinhas, canto direito):</b> a bolinha do <b>meio, maior</b>, é a arma em uso. Da esquerda pra direita: <b>LONGO</b> rifle, <b>MÉDIO</b> metralhadora, <b>CURTO</b> pistola. <b>Deslize o dedo para a direita</b> no lado direito para ir à arma de menor alcance (rifle → metralhadora → pistola); <b>deslize para a esquerda</b> para voltar à de maior alcance. A voz fala só o <b>nome e as balas no pente</b> — por exemplo, <b>“Metralhadora, 13 balas”</b>; na <b>faca</b>, fala só <b>“Faca”</b>.</li>
+      <li><b>Controle de armas (canto direito):</b> o círculo do <b>meio, maior</b>, é a arma em uso, só com o <b>desenho da arminha</b> — longo alcance desenho do rifle, médio da metralhadora, curto da pistola e depois a faca. <b>Deslize no controle</b> para trocar de arma, ou toque num círculo do lado. Acima ficam as <b>setinhas com o botãozinho redondo de recarregar</b>. Trocar de arma e recarregar <b>não disparam</b>: pra atirar, toque no círculo do meio ou no lado direito fora do controle. A voz fala só o <b>nome e as balas no pente</b> — por exemplo, <b>“Metralhadora, 13 balas”</b>; na <b>faca</b>, fala só <b>“Faca”</b>.</li>
       <li><b>Lado direito:</b> <b>toque do lado direito atira na hora</b> — encostou o dedo, atirou, sem esperar soltar e sem toque duplo. <b>Segure</b> para continuar atirando. Na <b>metralhadora</b>, <b>toque curto dá uma rajada curta, gastando 3 balas de uma vez</b>; <b>segurar dá rajada longa</b>, gastando de 3 em 3 até soltar o dedo ou acabar o pente — a munição no cantinho desce de 3 em 3. Deslize para <b>cima</b> para <b>recarregar</b>. Para <b>baixo</b>: no <b>modo de ondas</b>, repete <b>por voz e por escrito</b> de que lado o zumbi mais perigoso está; nos <b>mapas</b>, a voz fala a <b>reserva da arma selecionada</b> — <b>“7 balas no cartucho”</b>, e na faca quantas facas e quantas chances restam. Deslize não gasta bala, e a voz <b>não avisa munição acabando, nem “a munição acabou”, nem “recarregado”</b>: você percebe pelo clique seco do gatilho e recarrega.</li>
       <li><b>Sensibilidade do giro (Configurações):</b> mexe só na <b>visão, na direção que o personagem está olhando</b> — <b>Sensível</b> gira fácil, <b>Médio</b> é um pouco mais resistente (é o padrão) e <b>Duro</b> gira mais duro. O <b>andar continua igual</b> nos três, e a escolha fica salva.</li>
       <li><b>Modo Acessível (fácil, médio e difícil): comando em cruz.</b> Empurrar o analógico <b>para frente anda reto para frente</b>, mesmo com uma inclinadinha — <b>nada de diagonal</b>. Empurrar <b>para o lado gira no próprio eixo</b> e <b>para trás anda reto de ré</b>. Para trocar de direção, volte o dedo ao <b>centro</b> e empurre para o outro lado. <b>Com o TalkBack ligado</b>, na partida o arrastar de <b>um dedo</b> no lado esquerdo comanda o analógico do mesmo jeito; <b>toque duplo no lado direito atira</b> e <b>toque duplo no lado esquerdo chama o zumbi</b> nos mapas. Deslizando o foco do TalkBack você também encontra botões de <b>andar, girar, atirar, recarregar, trocar de arma e ouvir a posição</b>, ativados com toque duplo. Nos menus, o TalkBack continua lendo tudo normalmente.</li>
@@ -8914,7 +8913,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.76-controle-armas`;
+    `Versão 1.77-menu-limpo`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -8976,16 +8975,15 @@ function updateCarousel(){
   document.querySelectorAll("#carousel .wslot").forEach((el,slotIdx)=>{
     const key=order[slotIdx],w=WEAPONS[key];
     el.dataset.weapon=key;
-    el.removeAttribute("aria-label"); /* 1.59: le LONGO/MEDIO/CURTO + nome escritos */
-    const rng=el.querySelector(".rng"),nm=el.querySelector(".nm");
-    if(rng)rng.textContent=w.rangeLabel;
-    if(nm)nm.textContent=w.short;
+    /* 1.77: botao so com desenho; o rotulo fica so pro leitor
+       de tela saber qual arma e aquela (nada escrito na tela) */
+    el.setAttribute("aria-label",key==="faca"?"Faca":
+      w.rangeLabel.toLowerCase()+" alcance, "+w.name);
     /* 1.76 (Mabolinho): o desenho do circulo e pelo ALCANCE da
        arma atual, nao por cada arma especifica — longo alcance
        desenho do rifle pequenininho, medio metralhadora, curto
        pistola e depois a faca. Trocado so quando o alcance
-       daquele lugar muda (updateHUD roda 2x/s). O nome escrito
-       embaixo continua sendo o da arma de verdade. */
+       daquele lugar muda (updateHUD roda 2x/s). */
     const iconKey=key==="faca"?"faca":
       w.rangeLabel==="LONGO"?"rifle":
       w.rangeLabel==="MÉDIO"?"mg":"pistol";
@@ -8999,8 +8997,6 @@ function updateCarousel(){
     let off=i-sel;
     if(off>1)off-=3;if(off<-1)off+=3; /* carrossel gira: selecionada no meio */
     el.dataset.pos=off;
-    const arrow=el.querySelector(".swap-arrow");
-    if(arrow)arrow.textContent=off<0?"‹":off>0?"›":"";
     const scale=off===0?1.38:0.78;
     el.style.transform=`translate(calc(var(--slot-gap) * ${off}),${off===0?-0.6:1}vh) scale(${scale})`;
     el.style.opacity=off===0?1:0.88;
@@ -9118,7 +9114,7 @@ function updateHUD(){
     fb.style.display=show?"block":"none";
     if(show){
       const on=waveMode?!!G.waveFlashOn:!!G.map.flashOn,
-        pct=isTestRoom()?Math.round(G.map.testBattery==null?55:G.map.testBattery):Math.round(profile.flashBattery);
+        pct=isTestRoom()?Math.round(G.map.testBattery==null?10:G.map.testBattery):Math.round(profile.flashBattery);
       fb.textContent=""+pct+"%";
       fb.classList.toggle("on",on);
       fb.setAttribute("aria-label","Lanterna "+(on?"ligada":"desligada")+
@@ -10454,6 +10450,7 @@ function startReload(manual){
     }
     return false;
   }
+  cancelPendingShots(); /* 1.77: recarregar nao dispara */
   G.reloading=w.reload;G.lowAmmoWarned=false;
   AudioSys.reloadSounds(w.sound,w.reload);
   if(isTestRoom())testMark("recarregar");
@@ -10486,8 +10483,18 @@ function sayReserve(){
     (n===1?" flecha":" flechas"):(n===1?" bala":" balas"))+
     " no cartucho.",2);
 }
+function cancelPendingShots(){
+  /* 1.77 (Mabolinho): trocar de arma ou recarregar NUNCA dispara
+     nem da facada sozinho — cancela tiro guardado e o timer de
+     toque de qualquer dedo ainda na tela */
+  G.pendingShotUntil=0;
+  try{pointers.forEach(p=>{
+    if(p.shotTimer){clearTimeout(p.shotTimer);p.shotTimer=0;}
+  });}catch(e){}
+}
 function selectWeapon(key){
   if(G.mode!=="game"||!WEAPONS[key])return;
+  cancelPendingShots();
   /* 1.66: troca de arma fala so nome e balas — sem alcance */
   const sayWeapon=()=>key==="faca"?"Faca.":
     weaponVoiceName(key)+", "+G.ammo[key]+(key==="balestra"?
@@ -11104,7 +11111,8 @@ function updatePickups(dt){
 /* ---------- fluxo ---------- */
 function startGame(mode,mapKind,stage){
   if(mode==="mapa"){startMapGame(mapKind||G.lastMapKind||"rua");return;}
-  clearZombies();clearPickups();clearDrops();clearMissionKeys();clearKnife();clearGroundWeapon();SpeechQ.clear();
+  clearZombies();clearPickups();clearDrops();clearMissionKeys();clearKnife();clearGroundWeapon();
+  clearFlashItems();clearCoopMeshes();clearRescue();SpeechQ.clear();
   document.body.classList.remove("testroom");
   refreshWeaponStats();
   G.mode="game";G.gameMode=mode||"fases";G.map=null;hideMapGroups();
@@ -11190,6 +11198,13 @@ function toMenu(){
   const quitLoot=(G.mode==="game"||G.mode==="pause")&&!isTestRoom()?
     discardStageLoot():""; /* 1.55: sair perde so o saque da fase */
   clearZombies();clearPickups();clearDrops();clearMissionKeys();clearKnife();clearGroundWeapon();
+  /* 1.77 (Mabolinho): fundo do menu e SO a cidade girando.
+     A lanterna escondida, as baterias e os itens do cooperativo
+     (mochilas, itens de missao, tabuas, gerador/valvulas, arma
+     do parceiro, marcador de passagem) ficavam na cena ao sair
+     da fase e apareciam no plano de fundo do menu. Limpa tudo
+     antes de zerar o mapa; dentro das fases nada muda. */
+  clearFlashItems();clearCoopMeshes();clearRescue();
   document.body.classList.remove("testroom");
   if(G.map&&G.map.testTargetAudio)G.map.testTargetAudio.dispose();
   G.mode="menu";G.train.active=false;G.map=null;hideMapGroups();
@@ -11244,7 +11259,8 @@ function resumeGame(){
 
 /* ---------- treino de sons (becos) ---------- */
 function startTraining(){
-  clearZombies();clearDrops();clearMissionKeys();clearKnife();clearGroundWeapon();G.map=null;hideMapGroups();
+  clearZombies();clearDrops();clearMissionKeys();clearKnife();clearGroundWeapon();
+  clearFlashItems();clearCoopMeshes();clearRescue();G.map=null;hideMapGroups();
   setMapAmbience(null);AudioSys.stopPlayerSteps();AudioSys.stopSurvivorSteps();
   camera.position.set(0,1.65,0);SpeechQ.clear();
   G.mode="train";G.yaw=0;G.yawTarget=0;G.train.active=true;G.train.round=0;
@@ -16777,9 +16793,9 @@ function setFlashlight(on,announce){
     m.flashOn=!!on;
     AudioSys.click(on?1900:1200,0.22,0.05,0);vibrate(25);
     if(announce)speakAlways(on?"Lanterna ligada. Bateria "+
-      Math.round(m.testBattery==null?55:m.testBattery)+" por cento.":
+      Math.round(m.testBattery==null?10:m.testBattery)+" por cento.":
       "Lanterna desligada.",2);
-    testMark("lanterna");updateHUD();return;
+    updateHUD();return; /* 1.77: ligar/desligar nao completa a missao */
   }
   if(on&&!profile.flashlight){
     if(announce)speakAlways("Você ainda não tem lanterna."+(tutorialVoice()?" Ache uma escondida no mapa ou compre na loja por 200 moedas.":""),2);
@@ -16855,7 +16871,7 @@ function updateFlashlight(dt){
   const m=G.map;if(!m)return;
   if(isTestRoom()){ /* baterias da sala: pegar recarrega (nada do perfil) */
     const pp=playerPos();
-    if(m.testBattery==null)m.testBattery=55;
+    if(m.testBattery==null)m.testBattery=10;
     for(let i=(m.batteries||[]).length-1;i>=0;i--){
       const b=m.batteries[i],p=b.mesh.position;
       b.mesh.position.y=Math.sin(G.time*2.6+b.phase)*0.09;
@@ -16870,14 +16886,14 @@ function updateFlashlight(dt){
         scene.remove(b.mesh);if(b.audio)b.audio.dispose();
         m.batteries.splice(i,1);
         const battBefore=m.testBattery;
-        m.testBattery=clamp(m.testBattery+55,0,100);
+        m.testBattery=100; /* 1.77: bateria da sala deixa a lanterna forte */
         /* 0.59: bateria nova reacende a lanterna sozinha */
         const relitTest=!m.flashOn;m.flashOn=true;
         AudioSys.success();vibrate([40,30,70]);
         banner(relitTest?"LANTERNA REACENDEU!":"BATERIA!",
           "Lanterna com "+Math.round(m.testBattery)+"%",2800);
         speakAlways(batterySay(battBefore,m.testBattery),3);
-        testMark("bateria");updateHUD();
+        testMark("lanterna");updateHUD();
       }
     }
     if(m.flashOn&&G.mode==="game"&&m.testBattery>0){
@@ -19085,8 +19101,7 @@ const TEST_COMMANDS=[
   {id:"facada",label:"Facada no alvo",say:"Facada no alvo"},
   {id:"recarregar",label:"Recarregar",say:"Recarregou"},
   {id:"trocar",label:"Trocar de arma",say:"Trocou de arma"},
-  {id:"lanterna",label:"Lanterna liga/desliga",say:"Lanterna"},
-  {id:"bateria",label:"Pegar bateria (recarrega a lanterna)",say:"Bateria pegada, lanterna recarregada"}
+  {id:"lanterna",label:"Pegar uma bateria pra lanterna ficar forte",say:"Bateria pegada, lanterna forte"}
 ];
 function renderTestList(){
   const done=(G.map&&G.map.testDone)||{};
@@ -19194,7 +19209,7 @@ function startTestRoom(){
     seeWarnAt:-9,noiseWarnAt:-9,loadout:loadout,hasKnife:true,knife:null,
     abandoned:null,knifeHintAt:-9,stealthWarnAt:-9,stealthInside:false,
     groundWeapon:null,callAt:-9,flashPickup:null,batteries:[],
-    flashOn:true,testBattery:55,quickTurn:null,quickTurnAt:-9,turnLatch:false,
+    flashOn:true,testBattery:10,quickTurn:null,quickTurnAt:-9,turnLatch:false,
     obstacleWarnAt:-9,obstacleWarnLabel:"",
     testDone:{},testAllSaid:false,testTargetSayAt:-9,
     testTargetAudio:null,testTargetGroanT:2.2,
@@ -19207,8 +19222,10 @@ function startTestRoom(){
   G.reloading=0;G.switchAnim=0;G.pendingShotUntil=0;G.lastShot=-9;
   G.lowHpWarned=false;G.lowAmmoWarned=false;G.hurtFlash=0;
   G.alleys=ALLEY_SETS[3].slice();G.alleyIdx=0;
-  /* 0.45: já começa COM a lanterna (ligada, bateria pela metade) e
-     baterias espalhadas na sala para aprender a recarregar */
+  /* 1.77 (Mabolinho): entra com a lanterna FRAQUINHA (10%, piscando)
+     e baterias espalhadas na sala: a missao da lanterna so completa
+     pegando uma bateria, pra ela ficar acesa e forte. Desligar e
+     ligar de novo nao completa mais. */
   [[-5,2],[5,-2],[-4,-10]].forEach(pt=>{
     const bm=buildFlashPickupMesh("bateria");
     bm.position.set(pt[0],0,pt[1]);scene.add(bm);
@@ -19229,9 +19246,10 @@ function startTestRoom(){
   AudioSys.menuMusic(profile.menuMusic); /* música do menu continua */
   banner("SALA DE TESTE","Terceira pessoa: veja seu personagem • nada é gasto",3600);
   /* 1.66: intro enxuta — a lista escrita mostra os comandos */
-  speakAlways("Sala de teste. O alvo chama com som de monstro: "+
-    "ache pelo ouvido, centralize e atire. Acertou, ele muda "+
-    "de lugar e de monstro. Nada é gasto.",3);
+  speakAlways("Sala de teste. A lanterna entrou fraquinha: "+
+    "pegue uma bateria da sala pra ela ficar forte. O alvo "+
+    "chama com som de monstro: ache pelo ouvido, centralize "+
+    "e atire. Nada é gasto.",3);
   updateHUD();refreshDirBanner(true);
 }
 function exitTestRoom(){
@@ -25198,6 +25216,7 @@ document.addEventListener("click",e=>{
   const slotEl=e.target&&e.target.closest?e.target.closest(".wslot"):null;
   if(slotEl){selectWeapon(slotEl.dataset.weapon);return;}
   if(e.target&&e.target.closest&&e.target.closest("button"))return;
+  if(e.target&&e.target.closest&&e.target.closest("#carousel"))return;
   if(e.clientX>=window.innerWidth*0.42){
     if(G.mode==="train")trainConfirm();else shoot(true);
   }else if(G.mode==="game"&&G.gameMode==="mapa"){
@@ -25429,11 +25448,25 @@ document.addEventListener("pointerdown",e=>{
     }
     return;
   }
+  /* 1.77 (Mabolinho): toque que COMECA no controle de armas
+     (circulos, setinhas, botao de recarregar e a area dele) e
+     gesto de controle, nao tiro: nada de timer/segurar disparando
+     enquanto ele desliza pra trocar de arma ou recarregar — era
+     isso que dava tiro/facada sozinho na troca e na recarga.
+     Toque limpo no circulo do meio continua atirando, ao soltar.
+     Fora do controle, o toque do lado direito atira como sempre. */
+  const carEl=$("carousel");
+  const carRect=carEl?carEl.getBoundingClientRect():null;
+  const inControl=!!((e.target&&e.target.closest&&
+      e.target.closest("#carousel"))||
+    (carRect&&e.clientX>=carRect.left-18&&e.clientX<=carRect.right+18&&
+     e.clientY>=carRect.top-18&&e.clientY<=carRect.bottom+18));
   const p={role:"right",x:e.clientX,y:e.clientY,
     sx:e.clientX,sy:e.clientY,t:performance.now(),moved:0,gestured:false,
-    slot:slotEl?slotEl.dataset.weapon:null,
+    slot:slotEl?slotEl.dataset.weapon:null,control:inControl,
     /* bolinha lateral é só escolher a arma; o resto do lado direito atira */
-    canFire:G.mode==="game"&&!(slotEl&&slotEl.dataset.weapon!==G.weapon),
+    canFire:G.mode==="game"&&!inControl&&
+      !(slotEl&&slotEl.dataset.weapon!==G.weapon),
     shotTimer:0,shotDone:false};
   pointers.set(e.pointerId,p);
   if(p.canFire){
@@ -25516,6 +25549,17 @@ function endPointer(e,cancelled){
     if(p.moved<36)selectWeapon(p.slot);
     return;
   }
+  if(p.control){
+    /* 1.77: dentro do controle, so o toque limpo e curto no
+       circulo do meio (arma em uso) atira, ao soltar o dedo.
+       Deslize de trocar/recarregar ja voltou em gestured acima;
+       toque nas setinhas/area do controle nao dispara nada. */
+    if(p.slot&&p.slot===G.weapon&&p.moved<=FIRE_CANCEL_PX&&
+       performance.now()-p.t<=600&&!p.shotDone){
+      p.shotDone=true;shoot(true);
+    }
+    return;
+  }
   /* toque rapidissimo (soltou antes da janela): atira ao soltar, sem
      esperar o timer. Mexeu alem do cancelamento = era deslize de
      trocar/recarregar: nunca atira, nao desperdica bala (0.97). */
@@ -25536,7 +25580,7 @@ setInterval(()=>{
   if(G.mode!=="game")return;
   const now=performance.now();
   for(const p of pointers.values()){
-    if(p.role!=="right"||p.gestured||!p.canFire)continue;
+    if(p.role!=="right"||p.gestured||p.control||!p.canFire)continue;
     /* 1.58: era espera de 150ms + poll de 25ms (ate 175ms de
        atraso segurando); agora comeca logo depois da janela do
        toque e confere a cada 10ms — o ritmo da arma continua
@@ -26089,7 +26133,7 @@ function animate(nowMs){
        (isTestRoom()||(profile.flashlight&&profile.flashBattery>0)))||
       (isWaveMode()&&G.waveFlashOn&&profile.flashlight&&
        profile.flashBattery>0))){
-    const bat=isTestRoom()?(G.map.testBattery==null?55:G.map.testBattery):profile.flashBattery;
+    const bat=isTestRoom()?(G.map.testBattery==null?10:G.map.testBattery):profile.flashBattery;
     let inten=115*clamp(bat/22,0.25,1);
     if(bat<12&&Math.random()<0.25)inten*=0.35; /* piscando no fim */
     flash.intensity=inten;
