@@ -3046,35 +3046,103 @@ const AudioSys={
   /* chave chamando (0.60): chaves penduradas balançando, sample do
      vídeo do Gael, espacializado na chave; volume cresce ao
      aproximar (além da atenuação natural do panner) */
-  keyCall(dest,dist,itemY){
+  /* 1.68 (Mabolinho): chamado de item e pra guiar pelo ouvido,
+     mas mais de cinco sacudindo ao mesmo tempo deixam a pessoa
+     surda e desnorteada. Limite: no maximo 3 chamados de item
+     tocando ao mesmo tempo, e no maximo 2 do mesmo tipo (dois
+     saquinhos, duas mochilas...). Prioridade: missao/passagem
+     (chave, componente, item do coop, porta/buraco, arma do
+     parceiro) acima de faca/bateria/lanterna, e esses acima de
+     saquinho/mochila. Dentro da mesma prioridade, o mais perto
+     ganha: se ja esta cheio e chega um chamado bem mais perto
+     (ou de prioridade maior), o mais longe dos que estao tocando
+     apaga em fade e libera a vaga; o de longe espera o proximo
+     ciclo dele. Assim da pra seguir o som ate o item. */
+  _itemCalls:[],
+  _itemCallDist(dest,dist){
+    if(dist!=null&&isFinite(dist))return Math.max(0,dist);
+    try{const L=this._listener||{};
+      const px=dest&&dest.positionX?dest.positionX.value:0;
+      const pz=dest&&dest.positionZ?dest.positionZ.value:0;
+      return Math.hypot(px-(L.x||0),pz-(L.z||0));
+    }catch(e){return 20;}
+  },
+  _itemCallStop(e){
+    if(!e)return;e.until=0;
+    if(e.gain&&this.ctx){try{const t=this.ctx.currentTime;
+      e.gain.gain.cancelScheduledValues(t);
+      e.gain.gain.setTargetAtTime(0.0001,t,0.05);}catch(err){}}
+    if(e.src){try{e.src.stop(this.ctx?this.ctx.currentTime+0.18:0);}catch(err){}}
+    e.src=null;e.gain=null;
+  },
+  _itemCallAcquire(kind,dest,dist,prio,dur){
+    const now=performance.now();
+    this._itemCalls=(this._itemCalls||[]).filter(e=>e.until>now);
+    const d=this._itemCallDist(dest,dist);
+    const entry={kind:kind,dist:d,prio:prio||1,
+      until:now+(dur||2.2)*1000,src:null,gain:null};
+    const same=this._itemCalls.filter(e=>e.kind===kind);
+    let worst=null;
+    if(same.length>=2)
+      worst=same.slice().sort((a,b)=>b.dist-a.dist)[0];
+    else if(this._itemCalls.length>=3)
+      worst=this._itemCalls.slice()
+        .sort((a,b)=>(a.prio-b.prio)||(b.dist-a.dist))[0];
+    if(!worst){this._itemCalls.push(entry);
+      this.lastItemCallGate={kind:kind,dist:d,
+        active:this._itemCalls.length,at:now,allowed:true};
+      return entry;}
+    const canSteal=entry.prio>worst.prio||
+      (entry.prio===worst.prio&&d<worst.dist-2);
+    this.lastItemCallGate={kind:kind,dist:d,
+      active:this._itemCalls.length,at:now,allowed:canSteal};
+    if(!canSteal)return null; /* longe espera o proximo ciclo */
+    this._itemCallStop(worst);
+    this._itemCalls=this._itemCalls.filter(e=>e!==worst);
+    this._itemCalls.push(entry);
+    return entry;
+  },
+  _itemCallAttach(entry,played,dur){
+    if(entry&&played){entry.src=played.src||null;
+      entry.gain=played.gain||null;}
+    if(entry&&dur)entry.until=performance.now()+dur*1000;
+    return played;
+  },
+  keyCall(dest,dist,itemY,gateEntry){
     if(!dest)return;
     const fg=this.floorCallGain(itemY);
     this.lastKeyCall={dist:dist,itemY:itemY==null?null:itemY,floorGain:fg,at:performance.now()};
     if(fg<=0.001)return; /* outro andar: nao escuta de baixo */
+    const gate=gateEntry||this._itemCallAcquire("chave",dest,dist,3,2.4);
+    if(!gate)return; /* cheio de chamado: espera o proximo ciclo */
     const vol=clamp(2.5-(dist||20)*0.075,0.7,2.2)*fg;
-    if(this.playSampleTo("keysJingle",vol,1,dest,
-      {dur:2.4,fadeIn:0.05,fadeOut:0.35}))return;
-    this.dropCall(dest,"coinSack",itemY); /* fallback sintetizado */
+    if(this._itemCallAttach(gate,this.playSampleTo("keysJingle",vol,1,dest,
+      {dur:2.4,fadeIn:0.05,fadeOut:0.35}),2.4))return;
+    this.coinBag(dest,clamp(1.2-(dist||20)*0.03,0.5,1.1)*fg); /* fallback */
   },
   /* 1.55 (Mabolinho): passagem que e PORTA chama com o som da
      macaneta que ele mandou, espacializado na porta, volume
      crescendo ao aproximar; buraco na parede nao usa este som */
   doorCall(dest,dist){
     if(!dest)return;
+    const gate=this._itemCallAcquire("passagem",dest,dist,3,1.2);
+    if(!gate)return;
     const vol=clamp(2.5-(dist||20)*0.075,0.7,2.2);
-    if(this.playSampleTo("coopMacaneta",vol,1,dest,
-      {dur:0.95,fadeIn:0.02,fadeOut:0.1}))return;
-    this.keyCall(dest,dist,0); /* fallback: som das chaves */
+    if(this._itemCallAttach(gate,this.playSampleTo("coopMacaneta",vol,1,dest,
+      {dur:0.95,fadeIn:0.02,fadeOut:0.1}),1.2))return;
+    this.keyCall(dest,dist,0,gate); /* fallback: som das chaves */
   },
   /* 1.55 (Mabolinho): passagem que e BURACO NA PAREDE chama com
      o som de vento que ele mandou, espacializado no buraco,
      volume crescendo ao aproximar */
   holeCall(dest,dist){
     if(!dest)return;
+    const gate=this._itemCallAcquire("passagem",dest,dist,3,2.5);
+    if(!gate)return;
     const vol=clamp(2.5-(dist||20)*0.075,0.7,2.2);
-    if(this.playSampleTo("coopBuraco",vol,1,dest,
-      {dur:2.5,fadeIn:0.15,fadeOut:0.4}))return;
-    this.keyCall(dest,dist,0); /* fallback: som das chaves */
+    if(this._itemCallAttach(gate,this.playSampleTo("coopBuraco",vol,1,dest,
+      {dur:2.5,fadeIn:0.15,fadeOut:0.4}),2.5))return;
+    this.keyCall(dest,dist,0,gate); /* fallback: som das chaves */
   },
   /* componente do Aeroporto chamando (1.35, Mabolinho): cada um
      com seu som aprovado, espacializado igual ao som da chave —
@@ -3089,16 +3157,24 @@ const AudioSys={
     this.lastComponentCall={id:comp?comp.id:null,itemY:itemY==null?null:itemY,
       floorGain:fg,at:performance.now()};
     if(fg<=0.001)return; /* outro andar: nao escuta de baixo */
-    if(!comp||comp.id==="chave"){this.keyCall(dest,dist,itemY);return;}
+    const gate=this._itemCallAcquire("componente",dest,dist,3,2.4);
+    if(!gate)return;
+    if(!comp||comp.id==="chave"){this.keyCall(dest,dist,itemY,gate);return;}
     const name={gasolinaAditivada:"fuelCall",combustivelAviacao:"fuelCall",
       combustivelComum:"fuelCall",combustivelReserva:"fuelCall",
       bateria1:"heliBatteryCall",bateria2:"heliBatteryCall",
       mochila:"drop",paraquedas1:"parachuteCall",
       paraquedas2:"parachuteCall"}[comp.id];
     const vol=clamp(2.5-(dist||20)*0.075,0.7,2.2)*fg;
-    if(name&&this.playSampleTo(name,(name==="fuelCall"||name==="drop")?vol*0.5:vol,1,dest, /* 1.42 (Mabolinho): galao e mochila muito altos — metade; os outros componentes iguais */
-      {dur:2.4,fadeIn:0.05,fadeOut:0.35}))return;
-    this.keyCall(dest,dist,itemY);
+    /* 1.68 (Mabolinho): mochila/paraquedas chamando bem mais
+       baixo (vol*0.15; era vol*0.5 na mochila e vol cheio no
+       paraquedas). Galao continua metade, como na 1.42. */
+    const cvol=name==="fuelCall"?vol*0.5:
+      (name==="drop"||name==="parachuteCall")?vol*0.15:vol;
+    if(name&&this._itemCallAttach(gate,
+      this.playSampleTo(name,cvol,1,dest,
+      {dur:2.4,fadeIn:0.05,fadeOut:0.35}),2.4))return;
+    this.keyCall(dest,dist,itemY,gate);
   },
   /* equipar skin de roupa na Mochila (1.35, Mabolinho):
      pedacinho aprovado do farfalhar de tecido, como vestir. */
@@ -3117,24 +3193,30 @@ const AudioSys={
   /* saquinho de moedas chamando (1.38, Mabolinho): tilintar
      aprovado espacializado onde ele caiu, que nem a chave —
      mais alto ao aproximar e silencio vindo de outro andar. */
-  coinSackCall(dest,dist,itemY){
+  coinSackCall(dest,dist,itemY,gateEntry){
     if(!dest)return;
     const fg=this.floorCallGain(itemY);
     this.lastCoinSackCall={dist:dist,itemY:itemY==null?null:itemY,
       floorGain:fg,at:performance.now()};
     if(fg<=0.001)return; /* outro andar: nao escuta de baixo */
+    const gate=gateEntry||this._itemCallAcquire("saquinho",dest,dist,1,2);
+    if(!gate)return; /* cheio: o de longe espera, o de perto guia */
     const vol=clamp(2.5-(dist||20)*0.075,0.7,2.2)*fg;
-    if(this.playSampleTo("coinSackCall",vol*0.5,1,dest, /* 1.42 (Mabolinho): saquinho de moedinhas estava muito alto — metade do volume */
-      {fadeIn:0.03,fadeOut:0.12}))return;
-    this.coinBag(dest,clamp(1.2-(dist||20)*0.03,0.5,1.1)*fg);
+    /* 1.68 (Mabolinho): saquinho muito, muito alto — baixar
+       bastante: vol*0.15 (era vol*0.5 desde a 1.42), binaural igual */
+    if(this._itemCallAttach(gate,
+      this.playSampleTo("coinSackCall",vol*0.15,1,dest,
+      {fadeIn:0.03,fadeOut:0.12}),2))return;
+    this.coinBag(dest,clamp(1.2-(dist||20)*0.03,0.5,1.1)*0.3*fg);
   },
   chestCall(dest,dist,itemY){this.coinSackCall(dest,dist,itemY);},
   /* pegar o saquinho passando por cima: mesmo tilintar aprovado */
   coinSackPickup(){
     this.lastCoinSackPickup=performance.now();
-    if(this.playSampleTo("coinSackCall",0.6,1,this.bodyDest(),
+    /* 1.68 (Mabolinho): coleta do saquinho bem mais baixa */
+    if(this.playSampleTo("coinSackCall",0.18,1,this.bodyDest(),
       {fadeIn:0.03,fadeOut:0.12}))return;
-    this.coinBag(null,1.35);
+    this.coinBag(null,0.4);
   },
   /* 1.34 (Mabolinho): helicoptero chamando no Aeroporto — rotor
      abafado espacializado nele, para achar o caminho da entrega
@@ -3142,22 +3224,29 @@ const AudioSys={
   /* 1.38 (Mabolinho): mochila de municao/remedio chamando e
      sendo pega — mesmo farfalhar de tecido aprovado
      (paraquedas-previa.mp3), espacializado onde ela caiu. */
-  backpackCall(dest,dist,itemY){
+  backpackCall(dest,dist,itemY,gateEntry){
     if(!dest)return;
     const fg=this.floorCallGain(itemY);
     this.lastBackpackCall={dist:dist,itemY:itemY==null?null:itemY,
       floorGain:fg,at:performance.now()};
     if(fg<=0.001)return; /* outro andar: nao escuta de baixo */
+    const gate=gateEntry||this._itemCallAcquire("mochila",dest,dist,1,2.4);
+    if(!gate)return; /* cheio: o de longe espera, o de perto guia */
     const vol=clamp(2.5-(dist||20)*0.075,0.7,2.2)*fg;
-    if(this.playSampleTo("parachuteCall",vol*0.5,1,dest, /* 1.42 (Mabolinho): mochila estava muito alta — metade do volume */
-      {dur:2.4,fadeIn:0.05,fadeOut:0.35}))return;
-    this.dropCall(dest,"coinSack",itemY); /* fallback sem sample */
+    /* 1.68 (Mabolinho): mochila muito, muito alta — baixar
+       bastante: vol*0.15 (era vol*0.5 desde a 1.42), binaural igual */
+    if(this._itemCallAttach(gate,
+      this.playSampleTo("parachuteCall",vol*0.15,1,dest,
+      {dur:2.4,fadeIn:0.05,fadeOut:0.35}),2.4))return;
+    this.coinSackCall(dest,dist,itemY,gate); /* fallback sem sample */
   },
   backpackPickup(){
     this.lastBackpackPickup=performance.now();
-    if(this.playSampleTo("parachuteCall",0.55,1,this.bodyDest(),
+    /* 1.68 (Mabolinho): coleta da mochila bem mais baixa */
+    if(this.playSampleTo("parachuteCall",0.17,1,this.bodyDest(),
       {dur:2.4,fadeIn:0.03,fadeOut:0.35}))return;
-    this.dropPickup("piece"); /* fallback: ziper existente */
+    if(this.playSample("drop",0.25,1,0,this.bodyDest()))return;
+    this.collectSound("ammo"); /* fallback baixo */
   },
   /* 1.38 (Mabolinho): som do helicoptero aprovado
      (helicoptero-previa.mp3) espacializado em LOOP nele, para
@@ -4897,22 +4986,28 @@ const AudioSys={
     });
   },
   /* som chamando de cada drop, espacializado onde ele caiu */
-  dropCall(dest,type,itemY){
+  dropCall(dest,type,itemY,dist,gateEntry){
     const fg=this.floorCallGain(itemY);
     this.lastDropCall={type,itemY:itemY==null?null:itemY,floorGain:fg,
       at:performance.now()};
     if(!this.ctx||!dest||fg<=0.001)return; /* outro andar: silencio */
     if(type==="chest"||type==="coinSack"||type==="coins"){
-      this.coinSackCall(dest,8,itemY);return;} /* 1.38: saquinho chamando */
-    if(type==="backpack"){this.backpackCall(dest,20,itemY);return;} /* tecido chamando */
+      this.coinSackCall(dest,dist,itemY,gateEntry);return;} /* saquinho */
+    if(type==="backpack"){this.backpackCall(dest,dist,itemY,gateEntry);return;}
     /* sons chamando aprovados pelo Gael (0.92): faca escondida,
        bateria e lanterna no mapa chamam com o som dele,
        espacializados no objeto, ate o jogador pegar; sem sample
        decodificado, cai nas notinhas sintetizadas abaixo */
     const callSample={faca:["knifeCall",1.6],bateria:["batteryCall",1.45],
       lanterna:["flashlightCall",1.45]}[type];
-    if(callSample&&this.playSampleTo(callSample[0],callSample[1]*fg,1,dest,
-      {fadeIn:0.03,fadeOut:0.12}))return;
+    /* 1.68: faca/bateria/lanterna e os demais drops entram no
+       mesmo limite de chamados (prioridade acima de saquinho/
+       mochila, abaixo de missao/passagem) */
+    const gate=gateEntry||this._itemCallAcquire(type||"drop",dest,dist,2,1.8);
+    if(!gate)return;
+    if(callSample&&this._itemCallAttach(gate,
+      this.playSampleTo(callSample[0],callSample[1]*fg,1,dest,
+      {fadeIn:0.03,fadeOut:0.12}),1.8))return;
     const ctx=this.ctx,t=ctx.currentTime;
     const notes={coins:[1976,2637],life:[784,1047],ammo:[1175,1568],
       ammoRifle:[1175,1568],ammoPistola:[1175,1568],
@@ -8056,9 +8151,11 @@ function switchAlley(dir){
   /* virar não anuncia nome nenhum: o aviso escrito atualiza o lado na
      hora e, se o zumbi ficou bem na frente, vem o tique + confirmação */
   refreshDirBanner(true);
+  /* 1.68: tique/confirmacao so com a mira de verdade no zumbi;
+     virando ainda, nada de tique — ele vem quando centralizar */
   const front=G.mode==="train"?
-    (G.train.zombie&&G.train.zombie.alley===currentAlleyKey()?G.train.zombie:null):
-    aliveZombies().find(z=>z.alley===currentAlleyKey());
+    (G.train.zombie&&isAimOnZombie(G.train.zombie)?G.train.zombie:null):
+    aimTargetNow();
   if(front){
     AudioSys.aimTick(1);vibrate(22);
     const now=performance.now();
@@ -8108,7 +8205,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.67-nome-mapa`;
+    `Versão 1.68-sons-baixos`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -9156,15 +9253,80 @@ function stageClear(){
 }
 
 /* ---------- tiro / armas por alcance ---------- */
+/* 1.68 (Mabolinho): mira de verdade. Nao basta o zumbi estar
+   "na frente" ou no beco escolhido: o centro da tela/direcao do
+   personagem tem que estar sobre o corpo dele. A mira da
+   acessibilidade e o audio binaural — o panner HRTF do zumbi
+   fica na posicao exata dele e o ouvinte no jogador, olhando
+   para o mesmo yaw da camera; som a esquerda = mira a esquerda
+   dele, som centralizado = mira no meio dele, e ai o tiro
+   acerta. Tolerancia justa: meia largura do corpo (comum
+   ~0,34m, grandao/boss/cachorro maiores) + 0,20m de ajuda,
+   virando angulo pela distancia, com piso de 0,030 rad
+   (~1,7 grau) para longe nao virar agulha impossivel pelo
+   ouvido. Exemplos no zumbi comum: ~6,2 graus a 5m, ~3,1 a
+   10m e o piso de ~1,7 de 18m em diante. Vale
+   igual para toda arma de tiro: de lado, a mira nao fica
+   vermelha, o tique nao toca e a bala nao acerta aquele
+   zumbi. Mira vermelha, tique e acerto usam esta mesma
+   conta (isAimOnZombie). A faca encostada continua acertando
+   sem mira, como antes. */
+function zombieAimHalfWidth(z){
+  const t=ZTYPES[z.type]||{};
+  if(z.type==="cachorro")return 0.42; /* corpo comprido */
+  return 0.34*(t.scale||1)*(0.82+0.18*(t.bulk||1));
+}
+function aimToleranceForHalfWidth(halfWidth,dist,key){
+  const lateral=halfWidth+0.20;
+  return clamp(Math.atan2(lateral,Math.max(dist||0,0.8)),
+    0.030,0.42);
+}
+function aimToleranceFor(z,key){
+  return aimToleranceForHalfWidth(zombieAimHalfWidth(z),
+    zombieDist(z),key);
+}
+function isAimOnZombie(z,key){
+  return !!z&&z.state!=="dead"&&
+    Math.abs((z.y||0)-playerY())<2.2&&
+    angleToZombie(z)<=aimToleranceFor(z,key);
+}
 function alleyZombies(){
-  if(G.gameMode==="mapa"){
-    /* no mapa, mira = zumbi bem na frente do personagem */
-    return aliveZombies().filter(z=>angleToZombie(z)<0.24&&
-      Math.abs((z.y||0)-playerY())<2.2)
-      .sort((a,b)=>zombieDist(a)-zombieDist(b));
-  }
-  return aliveZombies().filter(z=>z.alley===currentAlleyKey())
+  /* so quem esta de verdade sob a mira, do mais perto ao mais
+     longe: o da frente bloqueia os de tras (a shotgun pega ate
+     5 alinhados sob a mira, como ja era o limite dela) */
+  return aliveZombies().filter(z=>isAimOnZombie(z))
     .sort((a,b)=>zombieDist(a)-zombieDist(b));
+}
+/* zumbis no cone largo da frente (0,24 rad, como era a mira
+   antiga): nao sao alvo nem ligam mira vermelha/tique; servem
+   so para o aviso escrito de mira fora ao atirar */
+function frontConeZombies(){
+  return aliveZombies().filter(z=>angleToZombie(z)<0.24&&
+    Math.abs((z.y||0)-playerY())<2.2)
+    .sort((a,b)=>angleToZombie(a)-angleToZombie(b));
+}
+function aimCueNow(){
+  const w=WEAPONS[G.weapon];
+  if(isTestRoom()){
+    const pp=playerPos(),d=Math.hypot(pp.x,pp.z+8);
+    const ang=Math.abs(angDiff(Math.atan2(0-pp.x,-8-pp.z),G.yaw+Math.PI));
+    if(ang>=0.24||d>weaponShotMax(G.weapon,w))return null;
+    const tol=aimToleranceForHalfWidth(0.45,d,G.weapon);
+    return {z:null,angle:ang,tolerance:tol,exact:ang<=tol,
+      closeness:ang<=tol?1:clamp(1-(ang-tol)/(0.24-tol),0,1)};
+  }
+  const cands=frontConeZombies()
+    .filter(z=>canShootAt(z,G.weapon,w))
+    .map(z=>({z:z,angle:angleToZombie(z),
+      tolerance:aimToleranceFor(z)}))
+    .sort((a,b)=>(a.angle/a.tolerance-b.angle/b.tolerance)||
+      (zombieDist(a.z)-zombieDist(b.z)));
+  if(!cands.length)return null;
+  const c=cands[0];
+  c.exact=c.angle<=c.tolerance;
+  c.closeness=c.exact?1:
+    clamp(1-(c.angle-c.tolerance)/(0.24-c.tolerance),0,1);
+  return c;
 }
 /* 1.58 (Mabolinho): dano e acerto por alcance. Cada arma tem a
    faixa ideal dela (curto ate 10m, medio 10-20m, longo 20m+):
@@ -9432,6 +9594,14 @@ function shoot(buffered){
         "Longe pra "+w.name.toLowerCase()+".";
       /* carrossel infinito: dos dois lados sempre tem arma */
       speakAlways(msg,2);toast(""+msg,2200);
+    }
+  }else if(frontConeZombies().some(z=>canShootAt(z,G.weapon,w))){
+    /* zumbi na frente, mas a mira nao esta nele: a bala passou
+       do lado. Aviso curto: centralizar o som dele e a mira */
+    AudioSys.whiff();
+    if(now-G.lastEmptyWarn>3.5){
+      G.lastEmptyWarn=now;
+      toast("Mira fora do zumbi — centralize o som dele",2400);
     }
   }else if(isTestRoom()){
     AudioSys.whiff();
@@ -14217,7 +14387,10 @@ function updateMissionKeys(dt){
            entregar no helicoptero. Mochila de suprimentos: som
            de ziper que ja existe (dropPickup "piece"). Voz
            enxuta: o que pegou e para onde levar, sem tutorial. */
-        if(ky.comp.id==="mochila")AudioSys.dropPickup("piece");
+        /* 1.68: coleta da mochila de suprimentos bem mais baixa */
+        if(ky.comp.id==="mochila"&&
+          !AudioSys.playSample("drop",0.25,1,0,AudioSys.bodyDest()))
+          AudioSys.collectSound("ammo");
         else AudioSys.success();
         vibrate([50,40,90]);
         m.carryingComp=ky.comp;m.keySpawnT=null;m.heliCallT=0.4;
@@ -16183,16 +16356,22 @@ function coopItemCall(it,d){
     case "faisca": /* som de faisca da bateria do aeroporto */
       AudioSys.componentCall({id:"bateria1"},pan,d,0);break;
     case "estatica": /* radio chiando, som de estatica existente */
-      AudioSys.landmarkSound("radio",it.x,it.z);break;
+      if(AudioSys._itemCallAcquire("itemCoop",pan,d,3,1.5))
+        AudioSys.landmarkSound("radio",it.x,it.z);
+      break;
     case "cura": /* som aprovado pelo Mabolinho, sem recortar */
-      if(!pan||!AudioSys.playSampleTo("coopCura",vol,1,pan,
-          {dur:2.2,fadeIn:0.03,fadeOut:0.3}))
-        AudioSys.keyCall(pan,d,0);
+      {const gate=pan?AudioSys._itemCallAcquire("itemCoop",pan,d,3,2.2):null;
+      if(gate&&!AudioSys._itemCallAttach(gate,
+          AudioSys.playSampleTo("coopCura",vol,1,pan,
+          {dur:2.2,fadeIn:0.03,fadeOut:0.3}),2.2))
+        AudioSys.keyCall(pan,d,0,gate);}
       break;
     case "chaveFenda": /* som aprovado pelo Mabolinho */
-      if(!pan||!AudioSys.playSampleTo("coopChaveFenda",vol,1,pan,
-          {dur:1.2,fadeIn:0.03,fadeOut:0.2}))
-        AudioSys.keyCall(pan,d,0);
+      {const gate=pan?AudioSys._itemCallAcquire("itemCoop",pan,d,3,1.2):null;
+      if(gate&&!AudioSys._itemCallAttach(gate,
+          AudioSys.playSampleTo("coopChaveFenda",vol,1,pan,
+          {dur:1.2,fadeIn:0.03,fadeOut:0.2}),1.2))
+        AudioSys.keyCall(pan,d,0,gate);}
       break;
     default: /* chave: som de chaves existente */
       AudioSys.keyCall(pan,d,0);
@@ -16408,10 +16587,13 @@ function updateCoop(dt){
           c.weaponAudio.setPos(c.weapon.x,1,c.weapon.z);}
         /* 1.46 (Mabolinho): arma do parceiro chama com som de
            recarga ja existente, espacializado onde ela esta */
-        if(c.weaponAudio&&!AudioSys.playSampleTo("reload",
+        const wgate=c.weaponAudio?AudioSys._itemCallAcquire(
+          "armaParceiro",c.weaponAudio.panner,wd,3,1.6):null;
+        if(wgate&&!AudioSys._itemCallAttach(wgate,
+            AudioSys.playSampleTo("reload",
             clamp(2.2-wd*0.07,0.55,1.6),1,c.weaponAudio.panner,
-            {dur:1.6,fadeIn:0.03,fadeOut:0.3}))
-          AudioSys.dropCall(c.weaponAudio.panner,"ammo",0);
+            {dur:1.6,fadeIn:0.03,fadeOut:0.3}),1.6))
+          AudioSys.dropCall(c.weaponAudio.panner,"ammo",0,wd,wgate);
         c.weaponCallT=clamp(2.6+wd*0.06,2.6,4.2);
       }
       if(wd<=1.7){
@@ -16541,7 +16723,8 @@ function testMark(id){
 function testTargetHit(w){
   const pp=playerPos(),d=Math.hypot(pp.x,pp.z+8);
   const ang=Math.abs(angDiff(Math.atan2(0-pp.x,-8-pp.z),G.yaw+Math.PI));
-  if(!(ang<0.24&&d<=weaponShotMax(G.weapon,w)))return false;
+  if(!(ang<=aimToleranceForHalfWidth(0.45,d,G.weapon)&&
+    d<=weaponShotMax(G.weapon,w)))return false;
   return Math.random()<rangeShotProfile(G.weapon,w,d).hit;
 }
 function startTestRoom(){
@@ -23318,12 +23501,19 @@ function animate(nowMs){
     if(G.mode==="game")updateMap(dt);
     updateZombies(dt);
     if(G.mode==="game"){updateWaves(dt);updatePickups(dt);updateSonar(dt);updateMusic(dt);}
-    /* mira: tique + vibração quando há zumbi no beco e no alcance */
+    /* mira de verdade (1.68): vermelha, tique e vibracao so
+       com o centro da tela sobre o corpo do zumbi, na mesma
+       conta do acerto (isAimOnZombie/aimTargetNow). De lado,
+       nada disso liga naquele zumbi; quem guia o giro ate
+       centralizar e o som binaural dele. Na sala de teste, o
+       alvo usa a mesma tolerancia. */
     const target=G.mode==="game"?aimTargetNow():null;
     G.aimTarget=target;
     const trainLock=G.mode==="train"&&G.train.zombie&&
-      G.train.zombie.alley===currentAlleyKey();
-    const aimLocked=!!target||!!trainLock;
+      isAimOnZombie(G.train.zombie);
+    const testCue=G.mode==="game"&&isTestRoom()?aimCueNow():null;
+    const testLock=!!(testCue&&testCue.exact);
+    const aimLocked=!!target||!!trainLock||testLock;
     $("cross").classList.toggle("lock",aimLocked);
     if(aimLocked&&nowMs-G.lastAimTick>230){
       G.lastAimTick=nowMs;AudioSys.aimTick(1);
@@ -23376,7 +23566,7 @@ requestAnimationFrame(animate);
 window.__DC={
   G,AudioSys,THREE,scene,camera,renderer,SpeechQ,ALLEY_DEFS,WEAPONS,ZTYPES,
   startGame,startTraining,shoot,selectWeapon,cycleWeapon,updateCarousel,showDirection,startReload,repeatPosition,sayReserve,weaponVoiceName,updateFrontZombieVoice,
-  switchAlley,spawnZombie,clearZombies,aimTargetNow,currentAlleyKey,
+  switchAlley,spawnZombie,clearZombies,aimTargetNow,currentAlleyKey,isAimOnZombie,aimToleranceFor,frontConeZombies,aimCueNow,
   relativeDir,REL_DIR,announceSpawn,refreshDirBanner,mostThreatening,
   joyState,joyActivatePx,JOY_REARM_PX,JOY_REARM_MS,pointers,crossSnap,accAction,applyAccessibleHud,hoverMove,hoverRelease,joyStart,joyMove,joyRelease,FIRE_GRACE_MS,FIRE_CANCEL_PX,SWIPE_X_PX,SWIPE_Y_PX,
   startWave,setAlleys,alleyCountForWave,hurtPlayer,gameOver,trainConfirm,
