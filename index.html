@@ -223,71 +223,46 @@
   #joyLbl{position:absolute;left:50%;bottom:-4.6vh;transform:translateX(-50%);
     font-size:2.3vh;font-weight:800;letter-spacing:.12em;color:#e8ecf4;
     text-shadow:0 1px 4px #000;white-space:nowrap}
-  /* 1.76 (Mabolinho): controle de armas inspirado na foto que ele
-     mandou, nas cores do Dead City — preto transparente, amarelo
-     e vermelho. Circulo grande no meio com a arma atual sobre uma
-     mira vermelha, anterior/proxima em circulos menores atras dos
-     lados e botao redondo de recarregar acima. A troca continua
-     igual: deslizar, tocar na lateral ou TalkBack. */
+  /* 1.78 (Mabolinho): botao das armas so na tematica simples —
+     circulo amarelo por fora, fundo preto meio transparente e a
+     arma em amarelo por dentro. Sem mira atras nem enfeite a
+     mais. Carrossel trio+faca, desenhos por alcance, setinhas e
+     recargazinha em cima continuam iguais. */
   #carousel{--slot-gap:15.8vh;position:absolute;right:2.2vw;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 2.6vh);
     width:54vh;max-width:54vw;height:31vh;pointer-events:auto;touch-action:none}
   #reloadBtn{position:absolute;left:50%;top:0;z-index:5;width:9.5vh;height:9.5vh;
     transform:translateX(-50%);border-radius:50%;cursor:pointer;
-    border:2px solid rgba(255,230,0,.82);color:#ffe600;
-    background:radial-gradient(circle at 38% 30%,rgba(70,58,0,.62),rgba(0,0,0,.82) 72%);
-    box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 16px rgba(255,230,0,.28),0 5px 14px rgba(0,0,0,.6);
+    border:2px solid #ffe600;color:#ffe600;background:rgba(0,0,0,.55);
     font-family:inherit;font-size:5.2vh;font-weight:900;line-height:1;
     display:flex;align-items:center;justify-content:center;padding:0;touch-action:none}
-  #reloadBtn:active{border-color:#ff2b2b;color:#ff4747;
-    box-shadow:0 0 0 2px rgba(255,230,0,.75),0 0 20px rgba(255,43,43,.65)}
+  #reloadBtn:active{border-color:#ffe600;color:#ffe600;background:rgba(0,0,0,.75)}
   /* 1.77 (Mabolinho): recarga igual a foto — so as setinhas
      duplas apontando pra cima, com o botaozinho redondo de
      recarregar acima delas. Nenhum texto de recarga escrito. */
   .swap-chevrons{position:absolute;left:50%;top:10.1vh;z-index:4;
     transform:translateX(-50%);pointer-events:none}
   .swap-chevrons span{display:block;width:2.9vh;height:2.9vh;margin:-1.55vh auto 0;
-    border-left:.7vh solid #ff2b2b;border-top:.7vh solid #ffe600;
-    transform:rotate(45deg);filter:drop-shadow(0 1px 2px #000)}
+    border-left:.7vh solid #ffe600;border-top:.7vh solid #ffe600;
+    transform:rotate(45deg)}
   .wslot{position:absolute;left:50%;top:60%;width:15.5vh;height:15.5vh;margin:-7.75vh 0 0 -7.75vh;
-    border-radius:50%;border:2px solid rgba(255,230,0,.72);
-    background:radial-gradient(circle at 38% 30%,rgba(58,48,0,.5),rgba(0,0,0,.82) 74%);
+    border-radius:50%;border:2px solid #ffe600;background:rgba(0,0,0,.55);
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1vh;
-    color:#ffe600;cursor:pointer;overflow:hidden;isolation:isolate;padding:0;font-family:inherit;
-    transition:transform .34s cubic-bezier(.3,1.35,.45,1),opacity .3s,border-color .25s,box-shadow .25s;
-    box-shadow:0 0 0 2px rgba(0,0,0,.5),inset 0 0 18px rgba(0,0,0,.72),0 5px 16px rgba(0,0,0,.58)}
-  .wslot:before{content:"";position:absolute;inset:3.2%;z-index:0;border-radius:50%;
-    background:repeating-conic-gradient(from -8deg,rgba(255,230,0,.78) 0 2deg,transparent 2deg 12deg);
-    -webkit-mask:radial-gradient(circle,transparent 60%,#000 61% 68%,transparent 69%);
-    mask:radial-gradient(circle,transparent 60%,#000 61% 68%,transparent 69%);opacity:.55}
-  .wslot:after{content:"";position:absolute;inset:11%;z-index:0;border-radius:50%;
-    background:
-      linear-gradient(transparent calc(50% - 1px),rgba(255,230,0,.34) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),
-      linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,230,0,.34) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),
-      radial-gradient(circle,transparent 0 33%,rgba(255,230,0,.42) 34% 37%,transparent 38%)}
-  .wslot>*{position:relative;z-index:2;pointer-events:none}
-  .wslot svg{width:92%;height:64%;fill:#ffe600;
-    filter:grayscale(.72) sepia(.88) saturate(2.4) hue-rotate(-8deg) brightness(1.55) contrast(1.08) drop-shadow(0 2px 3px rgba(0,0,0,.9))}
+    color:#ffe600;cursor:pointer;overflow:hidden;padding:0;font-family:inherit;
+    transition:transform .34s cubic-bezier(.3,1.35,.45,1),opacity .3s}
+  .wslot>*{position:relative;pointer-events:none}
+  .wslot svg{width:92%;height:64%}
+  /* arma em amarelo por dentro, mesmo com a arte detalhada da loja */
+  .wslot svg *{fill:#ffe600!important;stroke:#ffe600!important;opacity:1!important;fill-opacity:1!important;stroke-opacity:1!important}
   /* 1.77 (Mabolinho): nos botoes do controle SO o desenho da
      arminha, igual a foto — sem nome nem alcance escritos.
      O nome continua no rotulo do leitor de tela (aria-label)
      e na voz ao trocar de arma. */
   .wslot .swap-arrow{position:absolute;top:50%;z-index:3;transform:translateY(-54%);
-    font-size:4.6vh;font-weight:900;line-height:1;color:#ffe600;
-    text-shadow:0 0 7px rgba(255,43,43,.9),0 2px 3px #000}
+    font-size:4.6vh;font-weight:900;line-height:1;color:#ffe600}
   .wslot[data-pos="-1"] .swap-arrow{left:3%}
   .wslot[data-pos="1"] .swap-arrow{right:3%}
-  .wslot.center{border-color:#ff2b2b;border-width:3px;color:#ffe600;
-    background:radial-gradient(circle at 50% 42%,rgba(112,0,0,.52),rgba(0,0,0,.86) 74%);
-    box-shadow:0 0 0 2px rgba(255,230,0,.86),0 0 26px rgba(255,43,43,.58),inset 0 0 22px rgba(0,0,0,.78),0 7px 20px rgba(0,0,0,.65);z-index:3}
-  .wslot.center:before{opacity:1;
-    background:repeating-conic-gradient(from -8deg,rgba(255,230,0,.95) 0 3deg,transparent 3deg 12deg)}
-  .wslot.center:after{inset:8%;
-    background:
-      linear-gradient(transparent calc(50% - 1.5px),rgba(255,35,35,.94) calc(50% - 1.5px) calc(50% + 1.5px),transparent calc(50% + 1.5px)),
-      linear-gradient(90deg,transparent calc(50% - 1.5px),rgba(255,35,35,.94) calc(50% - 1.5px) calc(50% + 1.5px),transparent calc(50% + 1.5px)),
-      radial-gradient(circle,transparent 0 31%,rgba(255,35,35,.92) 32% 36%,transparent 37%)}
-  .wslot.center svg{fill:#ffe600;
-    filter:grayscale(.55) sepia(.95) saturate(2.8) hue-rotate(-10deg) brightness(1.75) contrast(1.1) drop-shadow(0 0 5px rgba(255,43,43,.72)) drop-shadow(0 3px 3px rgba(0,0,0,.92))}
+  .wslot.center{border-color:#ffe600;border-width:3px;color:#ffe600;
+    background:rgba(0,0,0,.55);z-index:3}
   #ammoBox{position:absolute;right:0;top:-8.4vh;text-align:right;pointer-events:none;
     text-shadow:0 1px 4px #000}
   #hudWeapon{display:none} /* 1.77: sem nome de arma escrito no controle */
@@ -999,7 +974,7 @@
   .sensctl .sens-opt.selected{border-color:#ffd21f;
     outline:2px solid rgba(255,210,31,.8);outline-offset:-6px;
     background:rgba(217,43,43,.28)}
-  #createName{text-transform:none;border-color:rgba(255,210,31,.6)}
+  #createName{text-transform:uppercase;border-color:rgba(255,210,31,.6)}
   #createName:focus{border-color:#ffd21f;outline:2px solid rgba(255,210,31,.7)}
   .danger-btn{background:rgba(150,24,24,.55)!important;
     border-color:rgba(255,71,71,.85)!important}
@@ -1344,6 +1319,40 @@
     #inventory .attrs-screen .char-actions .btn{min-height:46px;
       font-size:15px}
   }
+
+  /* 1.78 (Mabolinho): cooperativo teste — mesma cara dos modos:
+     transparente sobre a cidade, comandos a direita, foco branco */
+  #cooptest{align-items:stretch;justify-content:flex-start;
+    padding:calc(env(safe-area-inset-top,0px) + 2.4vh) 4vw 3vh;overflow-y:auto}
+  #cooptest .card{background:transparent;border:none;border-radius:0;
+    box-shadow:none;text-align:left;width:100%;max-height:none;
+    overflow:visible;padding:0;margin-left:auto}
+  #cooptest h2{text-transform:uppercase;letter-spacing:.06em;
+    text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  #cooptest p{color:#e6edf7;text-shadow:0 1px 7px #000;max-width:62ch}
+  #cooptest .btn{background:transparent;border:2px solid transparent;
+    border-radius:.4vh;box-shadow:none;text-align:left;
+    text-transform:uppercase;text-shadow:0 2px 9px rgba(0,0,0,.8);
+    padding:1.1vh 1.4vw;width:min(560px,92vw);font-size:3.8vh;
+    margin-top:.6vh;margin-left:auto;display:block}
+  #cooptest .btn small{text-transform:none;color:#dbe5f2}
+  #cooptest .btn.primary{background:transparent;border-color:transparent}
+  #cooptest .btn.focused,#cooptest .btn:focus-visible{
+    border-color:#fff;outline:1px solid rgba(255,255,255,.55);
+    outline-offset:-5px;background:rgba(255,255,255,.08)}
+  #coopTestMyName{font-weight:900;color:#ffd21f;letter-spacing:.06em}
+  .coop-test-join{width:min(560px,92vw);margin:1.2vh 0 0 auto}
+  .coop-test-join label{display:block;font-size:3vh;font-weight:800;
+    text-transform:uppercase;text-shadow:0 2px 9px rgba(0,0,0,.8);
+    margin-bottom:.6vh}
+  #coopTestFriend{width:100%;font-size:3.6vh;font-weight:800;
+    font-family:inherit;text-transform:uppercase;color:#fff;
+    background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.55);
+    border-radius:.6vh;padding:1.1vh 1.4vw;outline:none}
+  #coopTestFriend:focus{border-color:#fff;
+    outline:1px solid rgba(255,255,255,.55);outline-offset:-5px}
+  #coopTestStatus{margin-top:1.4vh;font-size:3vh;line-height:1.45;
+    color:#ffd27a;text-shadow:0 1px 8px #000;max-width:62ch}
 </style>
 </head>
 <body>
@@ -1443,7 +1452,24 @@
     <button class="btn" data-act="train">Treino de sons<small>Esquerda, direita, frente, atrás</small></button>
     <button class="btn" data-act="arena" id="arenaBtn">Sobrevivência na Arena<small>Bloqueado</small></button>
     <button class="btn" data-act="coop" id="coopBtn">Modo Cooperativo<small>Bloqueado</small></button>
+    <button class="btn primary" data-act="cooptest" id="coopTestBtn">Cooperativo teste<small>2 jogadores • casarão e cidade • com um amigo</small></button>
     <button class="btn" data-act="back">Voltar</button>
+  </div>
+</div>
+
+<div id="cooptest" class="screen">
+  <div class="card">
+    <h2>Cooperativo teste</h2>
+    <p>Dois jogadores, do casarão até a cidade. A sala é o nome do jogador, sempre em caixa alta.</p>
+    <p>Seu nome: <span id="coopTestMyName">SEM NOME</span></p>
+    <button class="btn primary" data-act="cooptest-create" id="coopTestCreateBtn">Criar sala com meu nome<small>Seu amigo digita seu nome e entra</small></button>
+    <div class="coop-test-join">
+      <label for="coopTestFriend">Nome do amigo</label>
+      <input id="coopTestFriend" type="text" maxlength="16" autocomplete="off" placeholder="NOME DO AMIGO">
+    </div>
+    <button class="btn primary" data-act="cooptest-join" id="coopTestJoinBtn">Entrar na sala do amigo<small>Digite o nome dele aqui em cima</small></button>
+    <p id="coopTestStatus" aria-live="polite"></p>
+    <button class="btn" data-act="back-cooptest">Voltar</button>
   </div>
 </div>
 
@@ -1883,7 +1909,7 @@ profile.vest.owned=!!profile.vest.owned;
 profile.vest.level=clamp(profile.vest.level|0,0,5);
 profile.vest.equipped=profile.vest.owned&&!!profile.vest.equipped;
 if(profile.gender!=="homem")profile.gender="mulher"; /* sexo escolhido na criação (0.44) */
-profile.name=typeof profile.name==="string"?profile.name.trim().slice(0,16):"";
+profile.name=typeof profile.name==="string"?profile.name.trim().toUpperCase().slice(0,16):""; /* 1.78: nome sempre em caixa alta (e a sala do coop teste) */
 profile.charCreated=!!profile.charCreated;
 profile.createFull=!!profile.createFull; /* já escolheu sexo+nome (0.45) */
 if(profile.camera!=="terceira")profile.camera="primeira"; /* câmera nos mapas (0.39): padrão 1ª pessoa */
@@ -8604,6 +8630,7 @@ function currentAlleyKey(){return G.alleys[G.alleyIdx];}
 function resetLoot(){G.loot={coins:0,items:[]};G.coinsEarned=0;}
 function lootAddCoins(n){
   if(isTestRoom())return;
+  if(typeof isNetTest==="function"&&isNetTest())return; /* coop teste: sem saque */
   G.loot.coins+=n;G.coinsEarned=G.loot.coins;
 }
 function lootPending(kind,key){
@@ -8617,7 +8644,7 @@ function lootText(){
 }
 function lootEmpty(){return G.loot.coins<=0&&!G.loot.items.length;}
 function depositLoot(){
-  if(isTestRoom()||lootEmpty()){resetLoot();return "";}
+  if(isTestRoom()||(typeof isNetTest==="function"&&isNetTest())||lootEmpty()){resetLoot();return "";}
   const txt=lootText();
   profile.coins+=G.loot.coins;
   G.loot.items.forEach(i=>{
@@ -8849,13 +8876,14 @@ function switchAlley(dir){
   /* 1.76 (Mabolinho): modo de ondas — trocou de lugar/virada e
      tem zumbi, a voz corta a descricao que estiver falando e
      fala imediatamente onde ele esta vindo: na sua frente, na
-     sua esquerda, na sua direita ou atras de voce. */
-  if(waveTurn){
-    const z=mostThreatening();
-    if(z){
-      const rel=relativeDir(z.alley);
-      speakAlways(rel.cap+"!",2,"posicao-ondas");
-    }
+     sua esquerda, na sua direita ou atras de voce.
+     1.78: o treino de sons faz igual — virou, a voz diz a
+     direcao do zumbi na hora, sem "voce encontrou o zumbi". */
+  const turnZombie=waveTurn?mostThreatening():
+    (G.mode==="train"?G.train.zombie:null);
+  if(turnZombie){
+    const rel=relativeDir(turnZombie.alley);
+    speakAlways(rel.cap+"!",2,"posicao-ondas");
   }
   /* 1.68: tique/confirmacao so com a mira de verdade no zumbi;
      virando ainda, nada de tique — ele vem quando centralizar */
@@ -8864,7 +8892,7 @@ function switchAlley(dir){
     aimTargetNow();
   if(front){
     AudioSys.aimTick(1);vibrate(22);
-    if(!waveTurn){
+    if(!turnZombie){
       const now=performance.now();
       const voiceBusy=SpeechQ.speaking&&SpeechQ.current&&SpeechQ.current.prio>=3;
       if(now-lastFrontCueAt>800&&!voiceBusy){
@@ -8886,7 +8914,7 @@ setInterval(()=>{
 },1500);
 function isTestRoom(){return !!(G.map&&G.map.kind==="teste");}
 function refreshMenuMusic(screenId){
-  const menus=["menu","modes","waves","artilharia","howto","shop","inventory","character","create","difficulty","mapselect","gameover","stageclear"];
+  const menus=["menu","modes","waves","artilharia","howto","shop","inventory","character","create","difficulty","mapselect","gameover","stageclear","cooptest"];
   /* na sala de teste a música do menu CONTINUA (ambiente calmo de
      treino, sem a música tensa da partida) */
   const on=profile.menuMusic&&(menus.indexOf(screenId)>=0||isTestRoom()||
@@ -8894,7 +8922,7 @@ function refreshMenuMusic(screenId){
   AudioSys.menuMusic(on);
 }
 function showScreen(id){
-  ["menu","modes","waves","artilharia","howto","hud","train","pause","gameover","stageclear","settings","shop","inventory","mapselect","knifeswap","character","create","difficulty"].forEach(s=>{
+  ["menu","modes","waves","artilharia","howto","hud","train","pause","gameover","stageclear","settings","shop","inventory","mapselect","knifeswap","character","create","difficulty","cooptest"].forEach(s=>{
     $(s).classList.toggle("on",s===id);
   });
   /* 1.53: fundo transparente so na tela de morte; sair dela limpa */
@@ -8913,7 +8941,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.77-menu-limpo`;
+    `Versão 1.78-treino-som`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -9040,7 +9068,7 @@ function updateHUD(){
     const t=Math.max(0,Math.ceil(G.map.timeLeft));
     const def=MAP_DEFS[G.map.kind];
     $("hudWave").textContent=G.map.coop?
-      "COOPERATIVO • "+(G.map.coop.stage==="cidade"?"CIDADE":
+      (typeof isNetTest==="function"&&isNetTest()?"COOPERATIVO TESTE • ":"COOPERATIVO • ")+(G.map.coop.stage==="cidade"?"CIDADE":
         G.map.coop.stage==="supermercado"?"SUPERMERCADO":
         G.map.coop.stage==="casarao"?
         "CASARÃO"+(G.map.floor?" • 2º ANDAR":" • TÉRREO"):
@@ -9050,7 +9078,10 @@ function updateHUD(){
       (G.map.kind==="igreja"?(G.map.floor?" • 2º ANDAR":" • TÉRREO"):
       G.map.kind==="navio"?(G.map.floor?" • CONVÉS DE CIMA":" • CONVÉS DE BAIXO"):"")+
       " • "+Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
-    $("hudScore").textContent=G.score+" pontos • saque "+G.loot.coins;
+    $("hudScore").textContent=(typeof isNetTest==="function"&&isNetTest())?
+      "Você e "+(NET.friendName||NET.roomName||"seu amigo")+" • vida dele "+
+        Math.max(0,Math.ceil(NET.role==="host"?NET.remoteHp:(NET.remote?NET.remote.hp:100)))+"%":
+      G.score+" pontos • saque "+G.loot.coins;
     const left=G.zombies.filter(z=>z.state!=="dead").length;
     $("hudLeft").textContent=""+G.kills+" mortos"+(left?" • "+left+
       " no mapa":"")+
@@ -9173,6 +9204,8 @@ function spawnZombie(type,alleyKey,dist,mapPos){
     floor:(mapPos&&mapPos.floor)||0,
     y:mapPos&&mapPos.y!=null?mapPos.y:((mapPos&&mapPos.floor)?CHURCH_Y:0),
     screamT:0,screaming:0,screamCd:0};
+  if(typeof isNetHost==="function"&&isNetHost())
+    z.huntSurvivor=Math.random()<0.45; /* coop teste: parte dos zumbis vai no amigo */
   G.zombies.push(z);
   /* zumbi maior aparecendo: som do chefão escolhido pelo Gael */
   if(type==="grandao"&&G.mode==="game"&&audio)
@@ -9304,6 +9337,11 @@ function callZombie(alto){
     testMark(alto?"chamarAlto":"chamarBaixo");
     return true;
   }
+  if(typeof isNetGuest==="function"&&isNetGuest()){
+    netSend({t:"noise",radius:alto?28:14});
+    showDirection(alto?"GRITO ALTO":"CHAMADA BAIXA",false,2200);
+    return true;
+  }
   const radius=(alto?28:14)*difficulty().hear,cone=alto?0.8:0.65;
   const cands=aliveZombies().filter(z=>!z.aware&&!z.brideHunt&&
     (z.type==="cego"?zombieDist(z)<=radius*1.8:
@@ -9332,8 +9370,10 @@ function updateZombiePerception(step){
   const pp=playerPos(),m=G.map;
   aliveZombies().forEach(z=>{
     const p=z.mesh.position,dist=Math.hypot(p.x-pp.x,p.z-pp.z);
+    const netR=(typeof isNetHost==="function"&&isNetHost())?NET.remote:null;
+    const netDist=netR?Math.hypot(p.x-netR.x,p.z-netR.z):1e9;
     if(z.aware){
-      if(z.idleHunt||z.brideHunt||dist<=15*difficulty().sight)z.loseT=0; /* 0.82/0.90: não desiste */
+      if(z.idleHunt||z.brideHunt||dist<=15*difficulty().sight||netDist<=15*difficulty().sight)z.loseT=0; /* 0.82/0.90: não desiste */
       else{z.loseT+=step;
         if(z.loseT>difficulty().lose){z.aware=false;z.seeT=0;
           z.faceA=Math.atan2(pp.x-p.x,pp.z-p.z);}}
@@ -9349,6 +9389,8 @@ function updateZombiePerception(step){
          Correndo, ele ouve de longe; esbarrar nele acorda. */
       if(m&&m.running&&dist<12*difficulty().hear)vendo=true;
       else if(dist<1.5&&sameFloor)vendo=true;
+      if(netR&&netR.running&&netDist<12*difficulty().hear)vendo=true;
+      else if(netR&&netDist<1.5&&Math.abs((z.y||0)-(netR.y||0))<1.7)vendo=true;
       if(vendo)zombiePerceive(z,"barulho");
       return;
     }
@@ -9389,6 +9431,14 @@ function updateZombiePerception(step){
       }else z.seeT=Math.max(0,z.seeT-step*2.5);
       return;
     }
+    if(netR&&Math.abs((z.y||0)-(netR.y||0))<1.7){
+      const toNet=Math.atan2(netR.x-p.x,netR.z-p.z);
+      const atrasNet=Math.abs(angDiff(toNet,z.faceA))>2.0;
+      if(netDist<2.7&&!atrasNet)vendo=true;
+      else if(netDist<10.5*difficulty().sight&&
+        Math.abs(angDiff(toNet,z.faceA))<1.05*difficulty().cone)vendo=true;
+      if(netR.running&&netDist<6.2*difficulty().hear)vendo=true;
+    }
     if(dist<2.7&&sameFloor&&!atrasDele)vendo=true; /* esbarrou / sentiu de pertinho */
     else if(dist<10.5*difficulty().sight&&sameFloor&&Math.abs(angDiff(toPlayer,z.faceA))<1.05*difficulty().cone)vendo=true;
     if(m&&m.running&&dist<6.2*difficulty().hear)vendo=true; /* correndo faz barulho */
@@ -9421,6 +9471,8 @@ function screamerShout(z){
   });
 }
 function updateZombies(dt){
+  if(typeof isNetGuest==="function"&&isNetGuest()){
+    netGuestZombieVisual(dt);return;}
   const stepCands=[];
   if(G.mode==="game"&&G.gameMode==="mapa"){
     mapPerceptT+=dt;
@@ -9455,9 +9507,11 @@ function updateZombies(dt){
        o jogador perde junto). Os outros continuam no jogador. */
     const rescue=(G.map&&(G.map.kind==="delegacia"||
       G.map.kind==="aeroporto"||G.map.coop))?G.map.rescue:null;
-    const escort=rescue&&(rescue.state==="seguindo"||
+    let escort=rescue&&(rescue.state==="seguindo"||
       rescue.state==="reparando"||
       (rescue.state==="esperando"&&G.map.coop))?rescue:null;
+    if(typeof isNetHost==="function"&&isNetHost()&&NET.remote)
+      escort={x:NET.remote.x,z:NET.remote.z,y:NET.remote.y||0,state:"seguindo"};
     const huntSurv=!!(escort&&z.huntSurvivor);
     const targetPos=huntSurv?{x:escort.x,z:escort.z}:pp;
     const targetDist=huntSurv?Math.hypot(p.x-escort.x,p.z-escort.z):dist;
@@ -9465,7 +9519,7 @@ function updateZombies(dt){
     const mataFailed=!!(G.map&&G.map.coop&&G.map.coop.stealth&&
       G.map.coop.stealth.failed);
     const attacking=!mataFailed&&targetDist<(z.type==="cachorro"?1.5:1.75)&&
-      Math.abs((z.y||0)-playerY())<1.7&&
+      Math.abs((z.y||0)-(huntSurv&&escort&&escort.y!=null?escort.y:playerY()))<1.7&&
       (huntSurv||z.aware||G.gameMode!=="mapa"||!atrasZ);
     const gritando=z.type==="gritador"&&(z.screamT>0||z.screaming>0);
     /* fases: vem até o jogador. Mapa: parado até perceber; depois
@@ -9676,7 +9730,9 @@ function updateZombies(dt){
           z.type==="cego"?0.9:z.type==="gritador"?1.2:
           z.type==="alpinista"?1.45:isMapBossType(z.type)?0.95:1.05;
         if(z.type==="alpinista"&&z.audio)AudioSys.pickaxeHit(z.audio.panner);
-        if(huntSurv)hurtSurvivor(t.dmg,z);else hurtPlayer(t.dmg,z);
+        if(huntSurv&&typeof isNetHost==="function"&&isNetHost())
+          netHurtRemote(t.dmg,z);
+        else if(huntSurv)hurtSurvivor(t.dmg,z);else hurtPlayer(t.dmg,z);
       }
     }
   }
@@ -9694,7 +9750,10 @@ function hurtPlayer(dmg,z){
   AudioSys.playerHurt();vibrate([70,40,90]);
   if(G.hp<=maxPlayerHp()*0.32&&!G.lowHpWarned){G.lowHpWarned=true;
     speakAlways("Vida baixa! Cuidado!",3);}
-  if(G.hp<=0){G.hp=0;gameOver();}
+  if(G.hp<=0){G.hp=0;
+    if(typeof isNetTest==="function"&&isNetTest())
+      netEndMatch("Você caiu. Fim do teste. Voltando pro menu.",true);
+    else gameOver();}
   updateHUD();
 }
 function killZombie(z){
@@ -10284,6 +10343,26 @@ function shoot(buffered){
     profile.shotgunShells=Math.max(0,profile.shotgunShells-burst);saveProfile();
   } /* 0.93: bala da shotgun sai do estoque salvo */
   if(silenced)wearSilencer(G.weapon,burst); /* comum gasta; premium nunca */
+  if(typeof isNetGuest==="function"&&isNetGuest()){
+    /* coop teste: o tiro sai aqui (som, municao, mira) e quem
+       confirma o acerto e o anfitriao, no mundo dele */
+    netSend({t:"shot",weapon:G.weapon,burst:burst,silenced:silenced,
+      yaw:G.yaw,x:G.map.x,z:G.map.z,y:G.map.y||0,floor:G.map.floor||0});
+    vibrate(G.weapon==="magnum"||G.weapon==="shotgun"?[55,30,40]:
+      burst>1?[14,50,14,50,14]:w.cat==="rifle"?38:w.cat==="mg"?14:22);
+    weaponRig.position.z=RIG_BASE.z+w.kick*0.85;
+    G.recoil=Math.min(1,(G.recoil||0)+w.kick*6*(burst>1?1.6:1));
+    if(alleyZombies().length){
+      AudioSys.hitTick(false);AudioSys.hitFlesh();
+      const hm=$("hitmark");hm.style.opacity=1;
+      clearTimeout(shoot._ht);shoot._ht=setTimeout(()=>hm.style.opacity=0,130);
+    }else AudioSys.whiff();
+    if(G.ammo[G.weapon]<=(w.burst||2)&&G.ammo[G.weapon]>0)AudioSys.lowAmmoCue();
+    if(G.ammo[G.weapon]<=0&&G.reserve[G.weapon]>0&&G.mode==="game")
+      startReload();
+    updateHUD();
+    return true;
+  }
   if(!silenced&&G.gameMode==="mapa"&&G.map){ /* tiro atrai: seguidos, mais longe */
     const st=G.map.shotTimes=G.map.shotTimes||[];
     st.push(now);while(st.length&&now-st[0]>4)st.shift();
@@ -10454,7 +10533,11 @@ function startReload(manual){
   G.reloading=w.reload;G.lowAmmoWarned=false;
   AudioSys.reloadSounds(w.sound,w.reload);
   if(isTestRoom())testMark("recarregar");
-  if(G.gameMode==="mapa"&&G.weapon!=="balestra"&&!silencerActive(G.weapon))attractByNoise(G.weapon==="magnum"?10:7,false); /* recarregar faz barulho; balestra e arma com silenciador, nao */
+  if(G.gameMode==="mapa"&&G.weapon!=="balestra"&&!silencerActive(G.weapon)){
+    attractByNoise(G.weapon==="magnum"?10:7,false); /* recarregar faz barulho; balestra e arma com silenciador, nao */
+    if(typeof isNetGuest==="function"&&isNetGuest())
+      netSend({t:"noise",radius:G.weapon==="magnum"?10:7});
+  }
   updateHUD();
   return true;
 }
@@ -11192,10 +11275,13 @@ function gameOver(){
     G.score+" pontos."+(isRecord?" Novo recorde!":""),3);
 }
 function toMenu(){
+  const netQuit=(typeof isNetTest==="function"&&isNetTest());
+  if(netQuit){netCleanupConnection();netRestoreProfile();
+    netResetState();resetLoot();G.lootResult=null;}
   /* Arena: sair no meio recebe marcos/recorde ja alcancados */
   const arenaQuit=(G.mode==="game"||G.mode==="pause")&&isArena()&&
     !(G.map&&G.map.arenaFinalized)?finalizeArenaRun():null;
-  const quitLoot=(G.mode==="game"||G.mode==="pause")&&!isTestRoom()?
+  const quitLoot=(!netQuit&&(G.mode==="game"||G.mode==="pause")&&!isTestRoom())?
     discardStageLoot():""; /* 1.55: sair perde so o saque da fase */
   clearZombies();clearPickups();clearDrops();clearMissionKeys();clearKnife();clearGroundWeapon();
   /* 1.77 (Mabolinho): fundo do menu e SO a cidade girando.
@@ -11234,7 +11320,9 @@ function pauseGame(){
     `${mapDisplayName()} • ${Math.ceil(G.map.timeLeft)}s • ${G.score} pontos • Vida ${Math.ceil(G.hp)} • Saque: ${lootText()||"vazio"}`:
     `Onda ${G.wave} • ${G.score} pontos • Vida ${Math.ceil(G.hp)} • Saque: ${lootText()||"vazio"}`;
   showScreen("pause");
-  speakAlways("Jogo pausado.",3);
+  speakAlways((typeof isNetTest==="function"&&isNetTest())?
+    "Pausado aqui. Seu amigo continua jogando.":
+    "Jogo pausado.",3);
 }
 function resumeGame(){
   if(G.mode!=="pause")return;
@@ -11463,7 +11551,7 @@ function trainSoundDemo(){
     },wait:3600},
     {say:"A voz do Alpinista Congelado, o chefão das Montanhas de Neve. "+
       "Parka de neve, mochila e corda nas costas e picareta de gelo na mão. "+
-      "É o som que você gravou pra ele. Se ouvir essa voz no mapa, "+
+      "Ele tem uma voz própria e bem marcante. Se ouvir essa voz no mapa, "+
       "ele está por perto: aguenta muito tiro e bate devagar e bem pesado. Ouça:"},
     {sound:()=>{
       if(!AudioSys.ctx)return;
@@ -11620,7 +11708,7 @@ function trainConfirm(){
   const z=G.train.zombie;
   if(z.alley===currentAlleyKey()){
     AudioSys.success();vibrate([40,40,80]);
-    speakAlways("Isso! Na sua frente! Você achou o zumbi!",3);
+    speakAlways("Isso! Na sua frente!",3);
     $("trainMsg").textContent="Isso! Zumbi bem na sua frente!";
     killZombie(z);G.train.zombie=null;
     setTimeout(nextTrainRound,1800);
@@ -12358,6 +12446,7 @@ const MAP_DEFS={
 const MAP_ORDER=["casarao","rua","floresta","supermercado","hospital","fabrica","escola","shopping","parque","praca","cemiterio","mina","montanha","igreja","estacionamento","posto","estacao","trem","porto","navio","cidade","delegacia","aeroporto"];
 function mapUnlocked(kind){
   if(kind==="casarao"||kind==="teste")return true;
+  if(typeof isNetTest==="function"&&isNetTest()&&kind==="rua")return true; /* coop teste: cidade sem conceder desbloqueio */
   if(kind==="arena")return arenaUnlocked();
   return !!mapUnlock[kind];
 }
@@ -15112,6 +15201,7 @@ function spawnDrop(type,x,z,quiet,floor,ammoType,contents){
   return dr;
 }
 function maybeDrop(z){
+  if(typeof isNetGuest==="function"&&isNetGuest())return null; /* drop vem do anfitriao */
   if(isArena())return null; /* Arena: sem drop comum farmavel */
   /* sorteio unico por zumbi morto no mapa (chances na 1.74,
      ver abaixo). Excecao: boss na morte definitiva deixa o
@@ -15271,14 +15361,16 @@ function updateDrops(dt){
     }
     if(dr.age>50){removeDrop(dr);continue;}
     if(dr.type==="coinSack"){
-      if(d<=1.7&&sameFloorY(dr.baseY)){collectDrop(dr);continue;} /* so passar por cima */
+      if(d<=1.7&&sameFloorY(dr.baseY)&&
+         !(typeof isNetGuest==="function"&&isNetGuest())){collectDrop(dr);continue;} /* so passar por cima */
       if(d<=4&&!dr.prompted){
         dr.prompted=true;
         /* 1.21: a voz nao avisa item coletavel na frente */
         showDirection("SAQUINHO DE MOEDAS PERTO — PASSE POR CIMA PRA PEGAR",false,4200);
         vibrate([35,30,35]);
       }else if(d>5)dr.prompted=false;
-    }else if(d<=1.55&&sameFloorY(dr.baseY)){
+    }else if(d<=1.55&&sameFloorY(dr.baseY)&&
+        !(typeof isNetGuest==="function"&&isNetGuest())){
       collectDrop(dr);
     }else if(G.map&&G.map.kind==="aeroporto"&&G.map.rescue&&
       G.map.rescue.state==="seguindo"&&dr.contents&&
@@ -16179,7 +16271,8 @@ function updateMissionKeys(dt){
         ky.callT=clamp(2.6+kd*0.06,2.6,4.2);
       }
     }
-    if(Math.hypot(p.x-pp.x,p.z-pp.z)<=1.6&&sameFloorY(ky.baseY)){
+    if(Math.hypot(p.x-pp.x,p.z-pp.z)<=1.6&&sameFloorY(ky.baseY)&&
+       !(typeof isNetGuest==="function"&&isNetGuest())){
       scene.remove(ky.mesh);if(ky.audio)ky.audio.dispose();
       m.keys.splice(i,1);
       if(m.kind==="delegacia"&&m.rescue&&m.rescue.state==="preso"){
@@ -16554,6 +16647,15 @@ function knifeAttack(){
   if(now-G.lastShot<w.rate)return false;
   G.lastShot=now;G.pendingShotUntil=0;G.knifeAnim=0.28;
   AudioSys.knifeHit();vibrate(30); /* facada do Gael, alternando; sem atrair ninguém */
+  if(typeof isNetGuest==="function"&&isNetGuest()){
+    netSend({t:"knife",x:G.map.x,z:G.map.z,y:G.map.y||0});
+    const near=aliveZombies().some(z=>
+      Math.abs((z.y||0)-playerY())<1.7&&zombieDist(z)<=2.6);
+    if(near){AudioSys.hitFlesh();vibrate(20);
+      const hm=$("hitmark");hm.style.opacity=1;
+      clearTimeout(shoot._ht);shoot._ht=setTimeout(()=>hm.style.opacity=0,130);}
+    wearKnife();updateHUD();return true;
+  }
   const st=stealthTarget();
   let target=st;
   if(!target){
@@ -17675,6 +17777,7 @@ function coopCheckpoint(){
   try{return JSON.parse(JSON.stringify(cp));}catch(e){return null;}
 }
 function coopSaveCheckpoint(){
+  if(typeof isNetTest==="function"&&isNetTest())return; /* coop teste nao grava checkpoint */
   const m=G.map;if(!m||!m.coop)return;
   const c=m.coop,r=m.rescue;
   profile.coopCheckpoint={v:1,stage:c.stage,
@@ -17816,6 +17919,7 @@ function coopTransition(enterFn,kind){
   else AudioSys.playSample("coopDoorOpen",1,1);
   setFade("1",1100);
   setTimeout(()=>{
+    if(G.mode==="menu"){G.coopTransitioning=false;setFade("0",300);return;}
     try{enterFn();}catch(e){}
     if(kind!=="hole")AudioSys.playSample("coopDoorClose",1,1);
     setFade("0",1100);
@@ -17827,6 +17931,7 @@ function coopTransition(enterFn,kind){
   },1150);
 }
 function coopGoToCity(){
+  if(typeof isNetTest==="function"&&isNetTest())return; /* quem manda a passagem e o anfitriao */
   const m=G.map;if(!m||!m.coop||m.coop.stage!=="casarao")return;
   /* estado que atravessa a ligacao, sem voltar ao menu */
   const keep=coopKeepFromCurrent();
@@ -17906,6 +18011,7 @@ function coopEnterCity(keep,partner){
   updateHUD();refreshDirBanner(true);
 }
 function coopGoToSupermarket(){
+  if(typeof isNetTest==="function"&&isNetTest())return; /* teste acaba na porta do supermercado */
   const m=G.map;if(!m||!m.coop||m.coop.stage!=="cidade")return;
   const r=m.rescue;
   const partner=r?{found:true,armed:true,hp:r.hp,
@@ -18922,6 +19028,745 @@ function updateCoopGeneric(dt){
     banner(def.exitLabel+" — TRANCADO",lockedTxt,2400);
   }
 }
+/* ===== 1.78 (Mabolinho): COOPERATIVO TESTE com amigo de verdade =====
+   Dois jogadores, casarao -> cidade. A sala e o NOME do jogador,
+   sempre em caixa alta: quem cria, o nome dele vira a sala; quem
+   entra, digita o nome do amigo e cai direto na sala dele. Sem
+   codigo separado, sem conta, sem senha.
+   Conexao: PeerJS (WebRTC) com o broker publico do PeerJS, so
+   para apresentar os dois celulares; depois o jogo anda direto
+   de celular pra celular. A biblioteca so carrega ao entrar
+   neste modo — menu e resto do jogo nao dependem de internet.
+   Quem cria a sala e o ANFITRIAO: manda zumbis, drops, chave e
+   missao. O convidado anda/atira no celular dele e o anfitriao
+   confirma dano, coleta e passagem. Modo isolado: nao grava
+   checkpoint, nao mexe em desbloqueio, nao deposita saque e
+   devolve os consumiveis do perfil ao sair (igual sala de
+   teste). Se a conexao cair, avisa na tela e na voz e volta
+   pro menu sem travar. */
+const NET={active:false,role:null,peer:null,conn:null,roomName:"",
+  friendName:"",friendGender:"homem",stage:null,started:false,
+  remote:null,remoteHp:100,lastSeen:0,sendT:0,snapT:0,pingT:0,
+  avatar:null,parts:null,avatarAudio:null,callT:3,animT:0,
+  snapshotProfile:null,ended:false,connecting:false,libPromise:null,
+  guestZombies:{},guestDrops:{},seq:0,lastShotSeq:0};
+function isNetTest(){return !!NET.active;}
+function isNetHost(){return NET.active&&NET.role==="host";}
+function isNetGuest(){return NET.active&&NET.role==="guest";}
+function netUpperName(v){
+  return String(v||"").toUpperCase().replace(/\s+/g," ").trim().slice(0,16);
+}
+function netRoomId(name){
+  const clean=netUpperName(name).normalize("NFD")
+    .replace(/[̀-ͯ]/g,"").replace(/[^A-Z0-9]+/g,"-")
+    .replace(/^-+|-+$/g,"");
+  return clean?"deadcity-teste-"+clean:"";
+}
+function netStatus(msg,say){
+  const el=document.getElementById("coopTestStatus");
+  if(el)el.textContent=msg;
+  if(say){speakAlways(msg,3);announceLive(msg);}
+}
+function openCoopTest(){
+  G.mode="cooptest";showScreen("cooptest");
+  const mine=netUpperName(profile.name);
+  const myEl=document.getElementById("coopTestMyName");
+  if(myEl)myEl.textContent=mine||"SEM NOME";
+  netStatus(mine?
+    "Sua sala é o seu nome: "+mine+". Crie a sala e peça pro seu amigo digitar "+mine+".":
+    "Você ainda não tem nome de personagem. Crie o personagem primeiro.",false);
+  const inp=document.getElementById("coopTestFriend");
+  if(inp&&document.activeElement!==inp)inp.value="";
+  if(talkBackOn()){
+    const b=document.getElementById("coopTestCreateBtn");
+    if(b)setTimeout(()=>b.focus({preventScroll:true}),60);
+  }
+}
+function netLoadPeerJs(){
+  if(window.Peer)return Promise.resolve(true);
+  if(NET.libPromise)return NET.libPromise;
+  const urls=[
+    "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js",
+    "https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"];
+  NET.libPromise=new Promise(resolve=>{
+    let i=0;
+    const tryNext=()=>{
+      if(window.Peer){resolve(true);return;}
+      if(i>=urls.length){NET.libPromise=null;resolve(false);return;}
+      const s=document.createElement("script");
+      s.src=urls[i++];
+      s.onload=()=>window.Peer?resolve(true):tryNext();
+      s.onerror=()=>tryNext();
+      document.head.appendChild(s);
+    };
+    tryNext();
+  });
+  return NET.libPromise;
+}
+function netSnapshotProfile(){
+  NET.snapshotProfile={
+    knives:profile.knives,knifeWear:profile.knifeWear,
+    flashlight:profile.flashlight,flashBattery:profile.flashBattery,
+    coins:profile.coins,darts:profile.darts,
+    shotgunShells:profile.shotgunShells,
+    silencers:JSON.parse(JSON.stringify(profile.silencers||{}))};
+}
+function netRestoreProfile(){
+  const s=NET.snapshotProfile;if(!s)return;
+  profile.knives=s.knives;profile.knifeWear=s.knifeWear;
+  profile.flashlight=s.flashlight;profile.flashBattery=s.flashBattery;
+  profile.coins=s.coins;profile.darts=s.darts;
+  profile.shotgunShells=s.shotgunShells;
+  profile.silencers=JSON.parse(JSON.stringify(s.silencers||{}));
+  NET.snapshotProfile=null;saveProfile();refreshWeaponStats();
+}
+function netCleanupConnection(){
+  try{if(NET.conn)NET.conn.close();}catch(e){}
+  try{if(NET.peer)NET.peer.destroy();}catch(e){}
+  NET.conn=null;NET.peer=null;NET.connecting=false;
+}
+function netResetState(){
+  NET.active=false;NET.role=null;NET.stage=null;NET.started=false;
+  NET.remote=null;NET.remoteHp=100;NET.ended=false;
+  NET.guestZombies={};NET.guestDrops={};
+  if(NET.avatarAudio){NET.avatarAudio.dispose();NET.avatarAudio=null;}
+  NET.avatar=null;NET.parts=null;
+}
+function netLeaveToMenu(msg){
+  const wasActive=NET.active||NET.started;
+  netCleanupConnection();
+  netRestoreProfile();
+  netResetState();
+  resetLoot();G.lootResult=null;
+  toMenu();
+  if(msg){toast(msg,5200);speakAlways(msg,3);announceLive(msg);}
+  return wasActive;
+}
+function netFailLobby(msg){
+  netCleanupConnection();netResetState();
+  netStatus(msg,true);
+}
+async function netCreateRoom(){
+  if(NET.connecting||NET.active)return;
+  const mine=netUpperName(profile.name);
+  if(!mine){netStatus("Você ainda não tem nome de personagem. Crie o personagem primeiro.",true);return;}
+  NET.connecting=true;NET.role="host";NET.roomName=mine;
+  netStatus("Criando a sala "+mine+"...",true);
+  const ok=await netLoadPeerJs();
+  if(!ok){netFailLobby("Não consegui baixar a ligação do cooperativo. Confira a internet e tente de novo.");return;}
+  let peer;
+  try{peer=new window.Peer(netRoomId(mine),{debug:0});}
+  catch(e){netFailLobby("Não consegui criar a sala. Confira a internet e tente de novo.");return;}
+  NET.peer=peer;
+  peer.on("open",()=>{
+    NET.connecting=false;
+    netStatus("Sala "+mine+" aberta. Peça pro seu amigo entrar no Cooperativo teste e digitar "+mine+". Esperando ele entrar...",true);
+  });
+  peer.on("connection",conn=>{
+    if(NET.conn){try{conn.close();}catch(e){}return;}
+    NET.conn=conn;netBindConn(conn);
+  });
+  peer.on("error",err=>netPeerError(err,true));
+  peer.on("disconnected",()=>{try{peer.reconnect();}catch(e){}});
+}
+async function netJoinRoom(){
+  if(NET.connecting||NET.active)return;
+  const inp=document.getElementById("coopTestFriend");
+  const friend=netUpperName(inp?inp.value:"");
+  if(inp)inp.value=friend;
+  if(!friend){netStatus("Digite o nome do seu amigo, do jeitinho que está no jogo dele.",true);
+    if(inp)inp.focus({preventScroll:true});return;}
+  NET.connecting=true;NET.role="guest";NET.roomName=friend;
+  netStatus("Entrando na sala de "+friend+"...",true);
+  const ok=await netLoadPeerJs();
+  if(!ok){netFailLobby("Não consegui baixar a ligação do cooperativo. Confira a internet e tente de novo.");return;}
+  let peer;
+  try{peer=new window.Peer(undefined,{debug:0});}
+  catch(e){netFailLobby("Não consegui ligar. Confira a internet e tente de novo.");return;}
+  NET.peer=peer;
+  const timeout=setTimeout(()=>{
+    if(!NET.started&&NET.role==="guest")
+      netFailLobby("Não achei a sala de "+friend+". Confira se ele já criou a sala e se o nome está igualzinho, em caixa alta.");
+  },22000);
+  NET._joinTimeout=timeout;
+  peer.on("open",()=>{
+    const conn=peer.connect(netRoomId(friend),{reliable:true});
+    NET.conn=conn;netBindConn(conn);
+  });
+  peer.on("error",err=>netPeerError(err,false));
+  peer.on("disconnected",()=>{try{peer.reconnect();}catch(e){}});
+}
+function netPeerError(err,isHost){
+  const type=err&&err.type?String(err.type):"";
+  if(NET.started){
+    netLeaveToMenu("A conexão com seu amigo caiu. Voltando pro menu.");
+    return;
+  }
+  if(type==="unavailable-id"){
+    netFailLobby("Já existe uma sala aberta com o seu nome. Feche o jogo, abra de novo e crie a sala outra vez.");
+  }else if(type==="peer-unavailable"){
+    netFailLobby("Não achei a sala de "+NET.roomName+". Confira se ele já criou a sala e se o nome está igualzinho, em caixa alta.");
+  }else if(type==="network"||type==="server-error"||type==="socket-error"||type==="socket-closed"){
+    netFailLobby("A ligação caiu. Confira a internet dos dois celulares e tente de novo.");
+  }else{
+    netFailLobby("Não consegui ligar os dois celulares. Confira a internet e tente de novo.");
+  }
+}
+function netBindConn(conn){
+  conn.on("open",()=>{
+    NET.lastSeen=performance.now();
+    netSend({t:"hello",name:netUpperName(profile.name),
+      gender:profile.gender==="homem"?"homem":"mulher"});
+    if(NET.role==="guest")
+      netStatus("Ligado na sala de "+NET.roomName+". Começando...",true);
+  });
+  conn.on("data",data=>{NET.lastSeen=performance.now();netOnData(data);});
+  conn.on("close",()=>{
+    if(NET.ended)return;
+    if(NET.started)netLeaveToMenu("Seu amigo saiu. Voltando pro menu.");
+    else if(NET.active||NET.connecting)
+      netFailLobby("A ligação fechou antes de começar. Tente de novo.");
+  });
+  conn.on("error",()=>{
+    if(NET.started)netLeaveToMenu("A conexão com seu amigo caiu. Voltando pro menu.");
+  });
+}
+function netSend(obj){
+  if(NET.conn&&NET.conn.open){
+    try{NET.conn.send(obj);}catch(e){}
+  }
+}
+function netOnData(d){
+  if(!d||typeof d!=="object")return;
+  NET.lastSeen=performance.now();
+  if(d.t==="hello"){
+    NET.friendName=netUpperName(d.name)||NET.roomName;
+    NET.friendGender=d.gender==="mulher"?"mulher":"homem";
+    if(NET.role==="host"&&!NET.started){
+      netSend({t:"hello",name:netUpperName(profile.name),
+        gender:profile.gender==="homem"?"homem":"mulher"});
+      netStartMatch();
+      netSend({t:"start",stage:"casarao"});
+    }else if(NET.role==="guest"&&!NET.started){
+      /* anfitriao confirma com start logo em seguida */
+    }
+    return;
+  }
+  if(d.t==="start"&&NET.role==="guest"&&!NET.started){
+    if(NET._joinTimeout)clearTimeout(NET._joinTimeout);
+    netStartMatch();return;
+  }
+  if(d.t==="ping"){netSend({t:"pong"});return;}
+  if(d.t==="pong")return;
+  if(d.t==="pos"){
+    NET.remote={x:+d.x||0,z:+d.z||0,y:+d.y||0,floor:d.floor|0,
+      yaw:+d.yaw||0,weapon:d.weapon||"pistola",hp:+d.hp||0,
+      running:!!d.running};
+    if(NET.role==="host")NET.remoteHp=NET.remote.hp;
+    return;
+  }
+  if(d.t==="shot"&&NET.role==="host"){netHostShot(d);return;}
+  if(d.t==="knife"&&NET.role==="host"){netHostKnife(d);return;}
+  if(d.t==="noise"&&NET.role==="host"){netHostNoise(d);return;}
+  if(d.t==="snap"&&NET.role==="guest"){netApplySnapshot(d);return;}
+  if(d.t==="stage"&&NET.role==="guest"){
+    if(d.stage==="cidade")
+      coopTransition(()=>netEnterCity(null),"door");
+    return;
+  }
+  if(d.t==="dropGot"&&NET.role==="guest"){netApplyDrop(d);return;}
+  if(d.t==="hurt"&&NET.role==="guest"){
+    G.hp=clamp(+d.hp||0,0,maxPlayerHp());G.hurtFlash=1;
+    AudioSys.playerHurt();vibrate([70,40,90]);
+    if(G.hp<=maxPlayerHp()*0.32&&!G.lowHpWarned){
+      G.lowHpWarned=true;speakAlways("Vida baixa! Cuidado!",3);}
+    updateHUD();return;
+  }
+  if(d.t==="key"&&NET.role==="guest"){
+    const m=G.map;
+    if(m&&m.coop){m.coop.keyGot=true;m.keysFound=m.keysNeeded;
+      clearMissionKeys();
+      speakAlways("Chave. Saída liberada.",3);
+      banner("CHAVE NA MÃO!","Saída liberada — siga o som até a porta",3200);
+      updateHUD();}
+    return;
+  }
+  if(d.t==="end"){
+    netLeaveToMenu(d.msg||"O teste acabou. Voltando pro menu.");
+    return;
+  }
+}
+function netStartMatch(){
+  NET.active=true;NET.started=true;NET.ended=false;
+  NET.connecting=false;NET.lastSeen=performance.now();
+  netSnapshotProfile();resetLoot();G.lootResult=null;
+  netEnterCasarao(null);
+  const who=NET.friendName||NET.roomName;
+  setTimeout(()=>{
+    if(NET.active)speakAlways("Você e "+who+" estão juntos. Casarão. Encontre a chave e escape.",3);
+  },600);
+}
+function netSetupStage(stage){
+  NET.stage=stage;
+  const m=G.map;if(!m||!m.coop)return;
+  m.coop.netTest=true;m.coop.partnerFound=true;m.coop.weaponGot=true;
+  m.timeLeft=9999;
+  if(stage==="casarao"){
+    /* anfitriao acorda em 8,9.8; convidado do lado, em 6.4,9.8 */
+    if(NET.role==="guest"){m.x=6.4;m.z=9.8;m.floor=1;m.y=COOP_Y;}
+    NET.remote=NET.role==="host"?
+      {x:6.4,z:9.8,y:COOP_Y,floor:1,yaw:0,weapon:"pistol",hp:100,running:false}:
+      {x:8,z:9.8,y:COOP_Y,floor:1,yaw:0,weapon:"pistol",hp:100,running:false};
+    netMakeAvatar();
+  }else if(stage==="cidade"){
+    if(NET.role==="guest"){m.x=-1.3;m.z=24;}
+    else{m.x=0;m.z=24;}
+    NET.remote=NET.role==="host"?
+      {x:-1.3,z:24,y:0,floor:0,yaw:0,weapon:"pistol",hp:NET.remoteHp||100,running:false}:
+      {x:0,z:24,y:0,floor:0,yaw:0,weapon:"pistol",hp:100,running:false};
+    /* reaproveita o modelo do sobrevivente como o amigo */
+    NET.avatar=m.coop.survMesh;NET.parts=m.coop.survParts;
+    if(NET.parts){
+      applySurvivorSkin(NET.parts,NET.friendGender);
+      if(NET.parts.sign)NET.parts.sign.visible=false;
+      if(NET.parts.pistol)NET.parts.pistol.visible=true;
+      if(NET.parts.knife)NET.parts.knife.visible=false;
+    }
+    if(m.rescue){m.rescue.state="net";m.rescue.x=NET.remote.x;m.rescue.z=NET.remote.z;}
+    NET.guestZombies={};NET.guestDrops={};
+  }
+  NET.callT=3;NET.animT=0;
+  updateHUD();
+}
+function netMakeAvatar(){
+  const sm=buildSurvivorModel();
+  NET.avatar=sm.group;NET.parts=sm.parts;
+  applySurvivorSkin(sm.parts,NET.friendGender);
+  if(sm.parts.sign)sm.parts.sign.visible=false;
+  if(sm.parts.pistol)sm.parts.pistol.visible=true;
+  if(sm.parts.knife)sm.parts.knife.visible=false;
+  const r=NET.remote||{x:0,z:0,y:0};
+  sm.group.position.set(r.x,r.y||0,r.z);
+  scene.add(sm.group);
+  const m=G.map;
+  if(m&&m.coop){m.coop.survMesh=sm.group;m.coop.survParts=sm.parts;}
+}
+function netEnterCasarao(keep){
+  coopEnterCasarao(keep);
+  netSetupStage("casarao");
+}
+function netEnterCity(keep){
+  if(!keep&&G.map)keep=coopKeepFromCurrent();
+  coopEnterCity(keep,{found:true,armed:true,hp:NET.remoteHp||100});
+  const m=G.map;
+  if(m&&m.coop){m.coop.partnerFound=true;m.coop.weaponGot=true;
+    if(m.coop.weaponMesh){scene.remove(m.coop.weaponMesh);m.coop.weaponMesh=null;}
+    m.coop.weapon=null;}
+  netSetupStage("cidade");
+  SpeechQ.clear();
+  coopAnnouncePlace("CIDADE","Cidade. Atravessem juntos até a entrada do supermercado.",
+    "Atravessem juntos até a entrada do supermercado.");
+}
+function netEndMatch(msg,send){
+  if(NET.ended)return;NET.ended=true;
+  if(send)netSend({t:"end",msg:msg});
+  setTimeout(()=>{if(NET.active)netLeaveToMenu(msg);},send?700:0);
+}
+function netLocalPosMsg(){
+  const m=G.map;if(!m)return null;
+  return {t:"pos",x:m.x,z:m.z,y:m.y||0,floor:m.floor||0,
+    yaw:G.yaw,weapon:G.weapon,hp:G.hp,running:!!m.running};
+}
+function netUpdate(dt){
+  if(!NET.active||!NET.started)return;
+  const now=performance.now();
+  NET.pingT-=dt;
+  if(NET.pingT<=0){NET.pingT=2;netSend({t:"ping"});}
+  if(now-NET.lastSeen>15000){
+    netLeaveToMenu("A conexão com seu amigo caiu. Voltando pro menu.");
+    return;
+  }
+  if(G.mode!=="game"||!G.map||G.coopTransitioning)return;
+  NET.sendT-=dt;
+  if(NET.sendT<=0){NET.sendT=0.08;const p=netLocalPosMsg();if(p)netSend(p);}
+  if(NET.role==="host"){
+    NET.snapT-=dt;
+    if(NET.snapT<=0){NET.snapT=0.12;netSendSnapshot();}
+    netHostMission(dt);
+  }
+  netUpdateAvatar(dt);
+}
+function netUpdateAvatar(dt){
+  const r=NET.remote,m=G.map;
+  if(!r||!m)return;
+  if(m.rescue&&NET.stage==="cidade"){
+    m.rescue.x=r.x;m.rescue.z=r.z;m.rescue.hp=NET.role==="host"?NET.remoteHp:r.hp;
+  }
+  if(NET.avatar){
+    const p=NET.avatar.position;
+    const k=clamp(dt*10,0,1);
+    p.x+=(r.x-p.x)*k;p.z+=(r.z-p.z)*k;p.y+=((r.y||0)-p.y)*k;
+    NET.avatar.rotation.y=r.yaw+Math.PI;
+    NET.animT+=dt*(r.running?9:6.5);
+    const moving=Math.hypot(r.x-p.x,r.z-p.z)>0.08;
+    const sw=moving?Math.sin(NET.animT)*0.55:0;
+    const parts=NET.parts;
+    if(parts){
+      if(parts.legL)parts.legL.rotation.x=sw;
+      if(parts.legR)parts.legR.rotation.x=-sw;
+      if(parts.armL)parts.armL.rotation.x=-0.9-sw*0.4;
+      if(parts.armR)parts.armR.rotation.x=-1.25+sw*0.2;
+      if(parts.pistol)parts.pistol.visible=r.weapon!=="faca";
+      if(parts.knife)parts.knife.visible=r.weapon==="faca";
+    }
+  }
+  /* som do parceiro: chamado espacializado de tempos em tempos,
+     so quando ele esta longe o bastante pra pessoa se perder */
+  NET.callT-=dt;
+  const pp=playerPos();
+  const d=Math.hypot(r.x-pp.x,r.z-pp.z);
+  const sameFloor=Math.abs((r.y||0)-pp.y)<1.7;
+  if(NET.callT<=0){
+    NET.callT=rand(4.5,6.5);
+    if(d>7&&sameFloor&&AudioSys.ctx){
+      if(!NET.avatarAudio)NET.avatarAudio=AudioSys.makePanner();
+      if(NET.avatarAudio){
+        NET.avatarAudio.setPos(r.x,(r.y||0)+1.6,r.z);
+        AudioSys.survivorCallSound(Math.random()<0.5,NET.friendGender,
+          NET.avatarAudio.panner);
+      }
+    }
+  }
+}
+function netHostMission(dt){
+  const m=G.map;if(!m||!m.coop||NET.ended)return;
+  const c=m.coop,r=NET.remote;
+  if(NET.stage==="casarao"){
+    if(!c.keyGot&&m.keysFound>=m.keysNeeded){
+      c.keyGot=true;netSend({t:"key"});
+    }
+    /* convidado pegou a chave: anfitriao confirma */
+    if(!c.keyGot&&r&&(r.floor||0)===0&&m.keys&&m.keys.length){
+      const ky=m.keys[0],p=ky.mesh.position;
+      if(Math.hypot(p.x-r.x,p.z-r.z)<=1.6){
+        scene.remove(ky.mesh);if(ky.audio)ky.audio.dispose();
+        m.keys.splice(0,1);m.keysFound=m.keysNeeded;c.keyGot=true;
+        AudioSys.success();vibrate([50,40,90]);
+        speakAlways("Chave. Saída liberada.",3);
+        banner("CHAVE NA MÃO!","Saída liberada — siga o som até a porta",3200);
+        netSend({t:"key"});updateHUD();
+      }
+    }
+    if(c.keyGot){
+      const dHost=Math.hypot(c.exit.x-m.x,c.exit.z-m.z);
+      const dGuest=r?Math.hypot(c.exit.x-r.x,c.exit.z-r.z):99;
+      if(dHost<=1.7||dGuest<=1.7){
+        const keep=coopKeepFromCurrent();
+        netSend({t:"stage",stage:"cidade"});
+        coopTransition(()=>netEnterCity(keep),"door");
+      }
+    }
+  }else if(NET.stage==="cidade"){
+    const dHost=Math.hypot(c.exit.x-m.x,c.exit.z-m.z);
+    const dGuest=r?Math.hypot(c.exit.x-r.x,c.exit.z-r.z):99;
+    if(dHost<=1.9||dGuest<=1.9){
+      netEndMatch("Vocês chegaram juntos à entrada do supermercado. Fim do teste. Voltando pro menu.",true);
+    }
+  }
+  NET.noiseT=(NET.noiseT||0)-dt;
+  if(r&&r.running&&NET.noiseT<=0){
+    NET.noiseT=0.5;netAttractFrom(r.x,r.z,6.2);}
+  /* convidado coletou drop: anfitriao entrega pra ele */
+  if(r){
+    for(let i=G.drops.length-1;i>=0;i--){
+      const dr=G.drops[i],p=dr.mesh.position;
+      const rad=dr.type==="coinSack"?1.7:1.55;
+      if(Math.abs((dr.baseY||0)-(r.y||0))<1.7&&
+         Math.hypot(p.x-r.x,p.z-r.z)<=rad){
+        const contents=dr.contents?JSON.parse(JSON.stringify(dr.contents)):null;
+        const type=dr.type;removeDrop(dr);
+        netSend({t:"dropGot",type:type,contents:contents});
+      }
+    }
+  }
+}
+function netSendSnapshot(){
+  const m=G.map;if(!m)return;
+  G.zombies.forEach(z=>{if(z._netId==null)z._netId=++NET.seq;});
+  G.drops.forEach(dr=>{if(dr._netId==null)dr._netId=++NET.seq;});
+  const key=(m.keys&&m.keys.length)?{
+    x:m.keys[0].mesh.position.x,z:m.keys[0].mesh.position.z,
+    floor:m.keys[0].floor||0}:null;
+  netSend({t:"snap",stage:NET.stage,
+    keyGot:!!(m.coop&&m.coop.keyGot),key:key,
+    zombies:G.zombies.map(z=>({id:z._netId,type:z.type,
+      x:z.mesh.position.x,z:z.mesh.position.z,y:z.y||0,
+      floor:z.floor||0,hp:z.hp,aware:!!z.aware,faceA:z.faceA,
+      dead:z.state==="dead"})),
+    drops:G.drops.map(dr=>({id:dr._netId,type:dr.type,
+      x:dr.mesh.position.x,z:dr.mesh.position.z,
+      floor:dr.floor||0,contents:dr.contents||null}))});
+}
+function netApplySnapshot(d){
+  const m=G.map;if(!m||d.stage!==NET.stage)return;
+  if(d.key&&m.keys&&m.keys.length){
+    const ky=m.keys[0];
+    ky.mesh.position.x=d.key.x;ky.mesh.position.z=d.key.z;
+    ky.floor=d.key.floor||0;ky.baseY=0;
+    if(ky.audio)ky.audio.setPos(d.key.x,1,d.key.z);
+    m.lastKeyPos={x:d.key.x,z:d.key.z,floor:ky.floor};
+  }
+  if(d.keyGot&&m.coop&&!m.coop.keyGot){
+    m.coop.keyGot=true;m.keysFound=m.keysNeeded;clearMissionKeys();
+  }
+  const seen={};
+  (d.zombies||[]).forEach(sz=>{
+    seen[sz.id]=true;
+    let z=NET.guestZombies[sz.id];
+    if(!z){
+      z=spawnZombie(sz.type,null,null,{x:sz.x,z:sz.z,
+        floor:sz.floor||0,y:sz.y||0});
+      z._netId=sz.id;z.hp=sz.hp;z.maxHp=Math.max(z.maxHp,sz.hp);
+      NET.guestZombies[sz.id]=z;
+      announceSpawn(z);
+    }
+    z._tx=sz.x;z._tz=sz.z;z._ty=sz.y||0;
+    z.floor=sz.floor||0;z.y=sz.y||0;z.faceA=sz.faceA||0;
+    z.aware=!!sz.aware;
+    if(sz.dead&&z.state!=="dead")killZombie(z);
+    else if(!sz.dead)z.hp=sz.hp;
+  });
+  Object.keys(NET.guestZombies).forEach(id=>{
+    if(!seen[id]){
+      const z=NET.guestZombies[id];
+      if(z&&z.state!=="dead")removeZombie(z);
+      delete NET.guestZombies[id];
+    }
+  });
+  const seenD={};
+  (d.drops||[]).forEach(sd=>{
+    seenD[sd.id]=true;
+    if(NET.guestDrops[sd.id])NET.guestDrops[sd.id].age=0;
+    if(!NET.guestDrops[sd.id]){
+      const dr=spawnDrop(sd.type,sd.x,sd.z,true,sd.floor||0,null,
+        sd.contents?JSON.parse(JSON.stringify(sd.contents)):null);
+      dr._netId=sd.id;NET.guestDrops[sd.id]=dr;
+    }
+  });
+  Object.keys(NET.guestDrops).forEach(id=>{
+    if(!seenD[id]){
+      const dr=NET.guestDrops[id];
+      if(dr&&G.drops.indexOf(dr)>=0)removeDrop(dr);
+      delete NET.guestDrops[id];
+    }
+  });
+}
+function netGuestZombieVisual(dt){
+  /* convidado: zumbi anda pelo retrato do anfitriao, sem IA
+     propria — so animacao, som e mira local */
+  const stepCands=[];
+  for(let i=G.zombies.length-1;i>=0;i--){
+    const z=G.zombies[i],t=ZTYPES[z.type],p=z.mesh.position;
+    const pp=playerPos(),dist=Math.hypot(p.x-pp.x,p.z-pp.z);
+    if(z.state==="dead"){
+      z.deadT+=dt;
+      const k=clamp(z.deadT/0.55,0,1);
+      z.mesh.rotation.x=-k*Math.PI/2*0.94;
+      z.mesh.position.y=(z.y||0)-Math.max(0,z.deadT-1.6)*0.55;
+      if(z.deadT>2.4)removeZombie(z);
+      continue;
+    }
+    if(z._tx!=null){
+      const kk=clamp(dt*8,0,1);
+      p.x+=(z._tx-p.x)*kk;p.z+=(z._tz-p.z)*kk;
+      p.y=z._ty||0;
+    }
+    z.animT+=dt*(z.type==="corredor"?2.1:z.type==="cachorro"?3:1);
+    z.mesh.rotation.set(0,z.faceA||0,0);
+    const sw=Math.sin(z.animT*(z.type==="cachorro"?11:z.type==="corredor"?7.5:4.6));
+    const amp=z.aware?0.5:0.08;
+    if(z.type==="cachorro"){
+      const damp=z.aware?0.75:0.06;
+      z.parts.armL.rotation.x=sw*damp;z.parts.legR.rotation.x=sw*damp;
+      z.parts.armR.rotation.x=-sw*damp;z.parts.legL.rotation.x=-sw*damp;
+      if(z.parts.tail)z.parts.tail.rotation.z=Math.sin(z.animT*6)*0.35;
+    }else{
+      z.parts.legL.rotation.x=sw*amp;z.parts.legR.rotation.x=-sw*amp;
+      z.parts.armL.rotation.x=-Math.PI/2+Math.sin(z.animT*3.1)*0.16;
+      z.parts.armR.rotation.x=-Math.PI/2+Math.cos(z.animT*2.7)*0.16;
+      z.parts.head.rotation.z=(z.type==="cego"?0.48:0)+
+        Math.sin(z.animT*1.7+z.wobble)*0.14;
+    }
+    if(z.parts.kneeL){z.parts.kneeL.rotation.x=Math.max(0,-sw)*amp*1.1;
+      z.parts.kneeR.rotation.x=Math.max(0,sw)*amp*1.1;}
+    if(z.flashT>0){z.flashT-=dt;
+      z.mesh.userData.mats.forEach(e=>{if(!e.basic){
+        e.mat.emissive.setHex(0x8a1a1a);e.mat.emissiveIntensity=0.85;}});}
+    else z.mesh.userData.mats.forEach(e=>{if(!e.basic){
+      e.mat.emissive.setHex(e.base);e.mat.emissiveIntensity=e.baseI;}});
+    if(z.audio){
+      z.audio.setPos(p.x,(z.y||0)+(z.type==="cachorro"?0.6:1.35*t.scale),p.z);
+      z.groanT-=dt;z.stepT-=dt;
+      if(z.groanT<=0){
+        if(z.type==="cachorro"&&dist>18){
+          const howl=AudioSys.dogHowl(z.audio.panner,dist,z);
+          z.groanT=howl==="played"?rand(7,11):rand(1.5,3);
+        }else{
+          if(z.type==="cachorro")AudioSys.stopDogHowl(z);
+          AudioSys.groan(z.audio.panner,z.type,1);
+          if(z.type==="corredor")AudioSys.breath(z.audio.panner);
+          z.groanT=rand(t.groanEvery[0],t.groanEvery[1]);
+        }
+      }
+      const sameEnv=Math.abs((z.y||0)-playerY())<1.7&&dist<=24;
+      if(z.aware&&G.mode==="game"&&sameEnv&&
+         (AudioSys.samples.zombieSteps||AudioSys.samples.snowSteps)&&
+         z.type!=="cachorro"){
+        stepCands.push({z:z,dist:dist,
+          running:z.type==="corredor"||z.type==="cego"||z.speed>=1.7});
+      }else if(z.aware&&G.mode==="game"&&sameEnv&&z.stepT<=0){
+        AudioSys.step(z.audio.panner,z.type);
+        z.stepT=t.stepEvery*rand(0.9,1.1);
+      }
+    }
+    if(G.mode==="game"&&!z.warnedClose&&dist<8&&
+       relDirZombie(z).id!=="frente"){
+      z.warnedClose=true;
+      const rel=relDirZombie(z);
+      showDirection(rel.arrow+" "+ZNAMES[z.type].toUpperCase()+" "+
+        rel.banner+" · CURTO",true,3600);
+      vibrate([40,30,40]);
+    }
+  }
+  updateFrontZombieVoice();
+  stepCands.sort((a,b)=>a.dist-b.dist);
+  AudioSys.zombieSteps(stepCands,false);
+}
+function netHostShot(d){
+  const r=(d.x!=null)?{x:+d.x,z:+d.z,y:+d.y||0}:NET.remote;
+  if(!r)return;
+  const w=WEAPONS[d.weapon];if(!w||d.weapon==="faca")return;
+  const burst=clamp(d.burst|0,1,w.burst||1);
+  if(!d.silenced)netAttractFrom(r.x,r.z,
+    (d.weapon==="magnum"||d.weapon==="shotgun"?27:16));
+  const facingA=(+d.yaw||0)+Math.PI;
+  const cands=aliveZombies().filter(z=>{
+    if(Math.abs((z.y||0)-(r.y||0))>=1.7)return false;
+    const p=z.mesh.position;
+    const dist=Math.hypot(p.x-r.x,p.z-r.z);
+    if(dist>weaponShotMax(d.weapon,w))return false;
+    const ang=Math.abs(angDiff(Math.atan2(p.x-r.x,p.z-r.z),facingA));
+    return ang<=aimToleranceForHalfWidth(zombieAimHalfWidth(z),dist,d.weapon);
+  }).sort((a,b)=>Math.hypot(a.mesh.position.x-r.x,a.mesh.position.z-r.z)-
+    Math.hypot(b.mesh.position.x-r.x,b.mesh.position.z-r.z));
+  const maxHits=d.weapon==="shotgun"?5:1;
+  cands.slice(0,maxHits).forEach((z,idx)=>{
+    const p=z.mesh.position;
+    const dist=Math.hypot(p.x-r.x,p.z-r.z);
+    const prof=rangeShotProfile(d.weapon,w,dist);
+    let bulletsHit=burst;
+    if(!prof.ideal){
+      bulletsHit=0;
+      for(let b=0;b<burst;b++)if(Math.random()<prof.hit)bulletsHit++;
+      if(!bulletsHit)return;
+    }
+    let dmg=w.damage*bulletsHit;
+    if(d.weapon==="balestra")dmg=balestraDamageRoll(w).dmg;
+    else if(d.weapon==="magnum")dmg=magnumDamage(z);
+    if(prof.ideal){
+      if(d.weapon==="shotgun")
+        dmg=w.damage*Math.max(1,clamp(1.15-dist/22,0.6,1.15));
+      else if(w.cat==="pistol")dmg*=Math.max(1,clamp(1.25-dist/18,0.55,1.25));
+      else if(w.cat==="mg")dmg*=Math.max(1,clamp(1.1-dist/40,0.65,1.1));
+    }else dmg*=prof.damage;
+    if(idx>0&&d.weapon!=="shotgun")dmg*=0.55;
+    z.hp-=dmg;z.flashT=0.14;
+    if(!z.aware)zombiePerceive(z,"tiro");
+    z.aware=true;z.loseT=0;
+    if(z.hp<=0)killZombie(z);
+    else if(z.audio)AudioSys.hurtGrunt(z.audio.panner,z.type);
+  });
+}
+function netHostKnife(d){
+  const r=(d.x!=null)?{x:+d.x,z:+d.z,y:+d.y||0}:NET.remote;
+  if(!r)return;
+  const target=aliveZombies().filter(z=>
+    Math.abs((z.y||0)-(r.y||0))<1.7&&
+    Math.hypot(z.mesh.position.x-r.x,z.mesh.position.z-r.z)<=2.6)
+    .sort((a,b)=>Math.hypot(a.mesh.position.x-r.x,a.mesh.position.z-r.z)-
+      Math.hypot(b.mesh.position.x-r.x,b.mesh.position.z-r.z))[0];
+  if(!target)return;
+  const atras=Math.abs(angDiff(
+    Math.atan2(r.x-target.mesh.position.x,r.z-target.mesh.position.z),
+    target.faceA))>2.0;
+  if(atras&&!target.aware&&!isMapBossType(target.type))target.hp=0;
+  else if(atras&&!target.aware&&isMapBossType(target.type))
+    target.hp-=knifeBrideDamage();
+  else target.hp-=WEAPONS.faca.damage;
+  target.flashT=0.14;
+  if(target.hp<=0)killZombie(target);
+  else{zombiePerceive(target,"faca");
+    if(target.audio)AudioSys.hurtGrunt(target.audio.panner,target.type);}
+}
+function netAttractFrom(x,z,radius){
+  aliveZombies().forEach(zz=>{
+    const p=zz.mesh.position;
+    const reach=(zz.type==="cego"?radius*1.9+6:radius)*difficulty().hear;
+    if(Math.hypot(p.x-x,p.z-z)<=reach)zombiePerceive(zz,"barulho");
+    else if(zz.aware)zz.loseT=0;
+  });
+}
+function netHostNoise(d){
+  const r=NET.remote;if(!r)return;
+  netAttractFrom(r.x,r.z,clamp(+d.radius||7,3,30));
+}
+function netApplyDrop(d){
+  const type=d.type,contents=d.contents||null;
+  if(type==="coinSack"){
+    const n=(contents&&contents.coins!=null)?contents.coins:180;
+    AudioSys.coinSackPickup();vibrate([60,40,60,40,140]);
+    speakAlways("Saquinho de moedas. "+goldSay(n),3);
+    banner("SAQUINHO DE MOEDAS!","+"+n+" moedas",2600);
+  }else if(type==="coins"){
+    const n=Math.round(rand(18,38));
+    AudioSys.dropPickup("coins");vibrate(35);
+    speakAlways(goldSay(n),2);
+  }else if(type==="backpack"&&contents&&contents.life&&contents.ammoType){
+    G.hp=clamp(G.hp+contents.life,0,maxPlayerHp());
+    if(G.hp>maxPlayerHp()*0.4)G.lowHpWarned=false;
+    const t=ammoTypeByKey(contents.ammoType)||ammoTypeByKey("rifle");
+    const got=grantAmmoType(t.key,contents.ammoQty||t.chestQty);
+    AudioSys.backpackPickup();vibrate([35,30,60]);
+    speakAlways("Mochila. Remédio. Vida mais "+contents.life+"."+
+      (got?" "+ammoSay(got):""),3);
+  }else if(type==="backpack"&&contents&&contents.life){
+    G.hp=clamp(G.hp+contents.life,0,maxPlayerHp());
+    if(G.hp>maxPlayerHp()*0.4)G.lowHpWarned=false;
+    AudioSys.backpackPickup();vibrate([35,30,60]);
+    speakAlways("Mochila. Remédio. Vida mais "+contents.life+".",2);
+  }else if(type==="backpack"&&contents&&contents.ammoType){
+    const t=ammoTypeByKey(contents.ammoType)||ammoTypeByKey("rifle");
+    const got=grantAmmoType(t.key,contents.ammoQty||t.dropQty);
+    AudioSys.backpackPickup();vibrate([35,30,60]);
+    if(got)speakAlways("Mochila. "+ammoSay(got),2);
+  }
+  updateHUD();refreshDirBanner(true);
+}
+function netHurtRemote(dmg,z){
+  /* anfitriao: zumbi bateu no convidado */
+  NET.remoteHp=clamp((NET.remoteHp||100)-dmg,0,1000);
+  netSend({t:"hurt",hp:NET.remoteHp});
+  if(NET.remoteHp<=50&&NET.remoteHp>25&&!NET._warn50){
+    NET._warn50=true;
+    banner("AMIGO MACHUCADO","Proteja ele!",2600);}
+  if(NET.remoteHp<=25&&NET.remoteHp>0&&!NET._warn25){
+    NET._warn25=true;
+    speakAlways("Seu amigo está quase morrendo! Proteja ele!",3);
+    banner("AMIGO QUASE MORRENDO","Proteja ele!",3000);}
+  if(NET.remoteHp<=0){
+    netEndMatch("Seu amigo caiu. Fim do teste. Voltando pro menu.",true);
+  }
+}
 function updateCoop(dt){
   const m=G.map;if(!m||!m.coop||G.mode!=="game"||G.coopTransitioning)return;
   const c=m.coop;
@@ -19620,6 +20465,7 @@ function rescueFail(reason){
     "O Aeroporto não desbloqueou.",true);
 }
 function updateRescue(dt){
+  if(typeof isNetTest==="function"&&isNetTest())return; /* parceiro e o amigo, nao a IA */
   const m=G.map;
   if(!m||(m.kind!=="delegacia"&&m.kind!=="aeroporto"&&!m.coop)||!m.rescue)return;
   const r=m.rescue;
@@ -20720,7 +21566,10 @@ function updateMap(dt){
       updateMap._tick=Math.floor(G.time*2);updateHUD();}
     return;
   }
-  if(m.kind==="arena"){updateArena(dt);}else{
+  if(m.kind==="arena"){updateArena(dt);}
+  else if(typeof isNetGuest==="function"&&isNetGuest()){
+    /* coop teste: quem nasce zumbi e o anfitriao; aqui so espelho */
+  }else{
   m.spawnT-=dt;
   const zt=(MAP_DEFS[m.kind]&&MAP_DEFS[m.kind].zombies)||{};
   const ztMax=zt.max||6;
@@ -24853,7 +25702,7 @@ function renderCreate(){
   }
   const inp=$("createName");
   if(document.activeElement!==inp)inp.value=st.name;
-  inp.oninput=()=>{st.name=inp.value;$("createError").classList.remove("on");};
+  inp.oninput=()=>{inp.value=inp.value.toUpperCase();st.name=inp.value;$("createError").classList.remove("on");}; /* 1.78: digitou minuscula, entra caixa alta */
   inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();confirmCreate();}};
   const cb=$("createConfirmBtn");
   cb.textContent="Confirmar personagem";
@@ -24863,7 +25712,7 @@ function renderCreate(){
 function confirmCreate(){
   AudioSys.init();
   const st=createState;
-  const name=($("createName").value||"").trim().replace(/\s+/g," ").slice(0,16);
+  const name=($("createName").value||"").trim().toUpperCase().replace(/\s+/g," ").slice(0,16);
   if(!name){
     const err=$("createError");
     err.textContent="Escreva o nome do personagem para continuar.";
@@ -25690,6 +26539,12 @@ function menuAction(act){
   else if(act==="camera-primeira")setCamera("primeira");
   else if(act==="camera-terceira")setCamera("terceira");
   else if(act==="train")startTraining();
+  else if(act==="cooptest"){openCoopTest();}
+  else if(act==="cooptest-create"){netCreateRoom();}
+  else if(act==="cooptest-join"){netJoinRoom();}
+  else if(act==="back-cooptest"){
+    netCleanupConnection();netResetState();
+    G.mode="modes";refreshModesUI();showScreen("modes");}
   else if(act==="coop"){ /* 1.45: aparece na Delegacia, jogavel so zerando */
     if(coopPlayable()){
       startCoopGame();
@@ -25828,6 +26683,12 @@ document.querySelectorAll(".speed-opt").forEach(b=>{
     setSpeechRate(parseFloat(b.dataset.speed),true);});
 });
 $("pauseBtn").addEventListener("click",()=>{unlockAudio();pauseGame();});
+/* 1.78 (Mabolinho): nome do amigo sempre em caixa alta, mesmo
+   digitando em minuscula; Enter ja entra na sala dele */
+$("coopTestFriend").addEventListener("input",e=>{
+  e.target.value=e.target.value.toUpperCase();});
+$("coopTestFriend").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){e.preventDefault();unlockAudio();netJoinRoom();}});
 /* 1.76: botao redondo de recarregar acima do carrossel, igual ao
    da foto; o deslize pra cima continua recarregando do mesmo jeito */
 $("reloadBtn").addEventListener("click",()=>{
@@ -25978,7 +26839,7 @@ function animate(nowMs){
   /* câmera: mira travada na horizontal, sem olhar para cima/baixo */
   camera.rotation.order="YXZ";
   camera.rotation.x=0;camera.rotation.z=0;
-  if(G.mode==="menu"||G.mode==="modes"||G.mode==="waves"||G.mode==="artilharia"||G.mode==="howto"||G.mode==="shop"||G.mode==="inventory"||G.mode==="character"||G.mode==="create"||G.mode==="difficulty"||G.mode==="mapselect"||G.mode==="over"||G.mode==="stageclear"||
+  if(G.mode==="menu"||G.mode==="modes"||G.mode==="cooptest"||G.mode==="waves"||G.mode==="artilharia"||G.mode==="howto"||G.mode==="shop"||G.mode==="inventory"||G.mode==="character"||G.mode==="create"||G.mode==="difficulty"||G.mode==="mapselect"||G.mode==="over"||G.mode==="stageclear"||
      (G.mode==="settings"&&G.settingsReturn!=="pause")){
     camFade.restoreAll(); /* 1.65: fora da 3a pessoa, cenario normal */
     if(G.mode==="over"&&deathView){
@@ -26142,6 +27003,7 @@ function animate(nowMs){
     o.sm.position.y=o.baseY+Math.sin(G.time*0.14+o.phase)*1.3;
     o.sm.material.opacity=0.13+Math.sin(G.time*0.3+o.phase)*0.045;
   });
+  if(typeof netUpdate==="function")netUpdate(dt); /* coop teste */
   /* jogo */
   try{ /* 1.11: erro numa atualizacao nao congela a tela —
           o render abaixo acontece de qualquer jeito */
@@ -26225,6 +27087,7 @@ window.__DC={
   profile,saveProfile,carriedWeapons,OUTFITS,PIECES,outfitStats,refreshWeaponStats,
   vestOwned,vestLevel,vestEquipped,vestDefense,shopItemInfo,shopSections,invItems,invAction,renderShopDetail,renderInvDetail,clothingLevel,clothingAttrs,clothingUpgradeCost,clothingAttrText,charAttributes,charAttrsText,OUTFITS,
   startMapGame,startCoopGame,coopGoToCity,updateCoop,coopUnlocked,
+  NET,openCoopTest,netCreateRoom,netJoinRoom,netRoomId,netUpperName,netOnData,netSend,
   coopEnterStage,coopCheckpoint,coopMissionDone,updateZombiePerception,
   currentMapBounds,isCoopMata,mataGuardCap,spawnMataGuards,mapArt,
   isCoopMina,setupMinaMission,updateMinaMission,minaSpawnPoint,minaLockedText,
