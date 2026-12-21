@@ -7210,6 +7210,46 @@ function isThirdPerson(){
   return isTestRoom()||(G.gameMode==="mapa"&&!!G.map&&profile.camera==="terceira");
 }
 let playerModel=null,playerParts=null,playerModelKey="";
+
+/* 1.73 (Mabolinho): bracos em terceira pessoa. A camera esta
+   perfeita, mas o braco ficava jogado pra tras, correndo igual
+   Naruto (o giro estava com o sinal trocado: frente do boneco
+   e -Z, entao braco pra frente e rotation.x POSITIVO).
+   Sem zumbi na mira: bracos pra baixo, naturais, balancando
+   andando e a arma apontando pra baixo na mao direita.
+   Zumbi na mira com pistola: as duas maos juntas segurando a
+   pistola apontando pra frente. Zumbi na mira com arma pesada
+   (rifle/metralhadora/shotgun/balestra): mao direita atras,
+   perto da coronha, e mao esquerda na frente, perto da ponta.
+   Faca na mira: braco direito pra frente com a faca.
+   A transicao e suave (amortecida), sem pulo. Mira vermelha,
+   tique, acerto e audio binaural seguem na mesma conta de
+   sempre — isto e so o visual dos bracos. */
+function armPoseTargets(kind,sw){
+  /* [ombroLx,ombroLz,cotoveloL, ombroRx,ombroRz,cotoveloR,
+      giroDaArma, armaX,armaY,armaZ] */
+  if(kind==="pistol")return [1.25,0.44,0.25, 1.25,-0.44,0.25,
+    0.05,-0.05,-0.34,-0.05];
+  if(kind==="heavy")return [1.15,0.46,0.30, 0.55,-0.12,0.95,
+    0.02,-0.20,-0.32,-0.02];
+  if(kind==="knife")return [0.10,-0.12,0.35, 1.05,-0.08,0.35,
+    -0.25,0,-0.34,-0.05];
+  /* idle: bracos pra baixo, balanco natural andando */
+  return [-sw*0.45,-0.09,0.22, sw*0.45,0.09,0.22,
+    -1.15,0,-0.34,-0.05];
+}
+function dampArmPose(armL,armR,elL,elR,gun,targets,dt){
+  const k=1-Math.exp(-Math.max(dt,0.001)*9); /* suave, sem pulo */
+  const d=(obj,axis,v)=>{if(obj)obj.rotation[axis]+=(v-obj.rotation[axis])*k;};
+  d(armL,"x",targets[0]);d(armL,"z",targets[1]);d(elL,"x",targets[2]);
+  d(armR,"x",targets[3]);d(armR,"z",targets[4]);d(elR,"x",targets[5]);
+  if(gun){
+    gun.rotation.x+=(targets[6]-gun.rotation.x)*k;
+    gun.position.x+=(targets[7]-gun.position.x)*k;
+    gun.position.y+=(targets[8]-gun.position.y)*k;
+    gun.position.z+=(targets[9]-gun.position.z)*k;
+  }
+}
 function buildPlayerModel(){
   if(playerModel){scene.remove(playerModel);playerModel=null;}
   const fem=profile.gender==="mulher",key=profile.clothing,skinKey=profile.skin;
@@ -7387,11 +7427,21 @@ function updatePlayerModel(dt){
   const P=playerParts;
   P.legL.rotation.x=sw;P.legR.rotation.x=-sw;
   P.kneeL.rotation.x=Math.max(0,-sw)*0.8;P.kneeR.rotation.x=Math.max(0,sw)*0.8;
-  P.armL.rotation.set(-sw*0.7-0.25,0,0);P.elL.rotation.x=-0.5;
-  P.armR.rotation.z=0;P.legL.rotation.z=0;P.legR.rotation.z=0;
+  P.legL.rotation.z=0;P.legR.rotation.z=0;
   P.head.rotation.set(0,0,0);
-  /* braço direito apontando a arma para a frente (atira visível) */
-  P.armR.rotation.x=-1.35+(G.recoil||0)*0.25;P.elR.rotation.x=-0.12;
+  /* 1.73 (Mabolinho): sem zumbi na mira, bracos pra baixo;
+     zumbi na mira, pistola nas duas maos ou arma pesada com
+     uma mao atras (coronha) e outra na frente (ponta). A
+     conta da mira e a mesma do tique/mira vermelha/acerto
+     (aimTargetNow; na sala de teste, o alvo no centro). */
+  const testCue=isTestRoom()?aimCueNow():null;
+  const aiming=!!aimTargetNow()||!!(testCue&&testCue.exact);
+  const wcat=(WEAPONS[G.weapon]||{}).cat;
+  const poseKind=!aiming?"idle":
+    wcat==="pistol"?"pistol":wcat==="faca"?"knife":"heavy";
+  const pose=armPoseTargets(poseKind,sw);
+  pose[6]+=(G.recoil||0)*0.22; /* recuo levanta a ponta da arma */
+  dampArmPose(P.armL,P.armR,P.elL,P.elR,P.gun,pose,dt);
   P.body.position.y=moving?Math.abs(Math.sin(G.time*(m.running?11:8)))*0.05:0;
   P.body.rotation.z=moving?Math.sin(G.time*(m.running?11:8))*0.03:0;
   const wlen={rifle:1,riflePrecisao:1.25,mg:1.1,mgPesada:1.2,pistol:0.55,
@@ -8411,7 +8461,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.72-correcao`;
+    `Versão 1.73-bracos`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -17944,10 +17994,15 @@ function updateRescue(dt){
       sv.position.set(r.x,0,r.z);
       sv.rotation.y=Math.atan2(0-r.x,-23-r.z)+Math.PI;
       if(parts){
-        if(parts.armR)parts.armR.rotation.x=
-          -1.15+Math.sin(r.animT)*0.45;
-        if(parts.armL)parts.armL.rotation.x=
-          -0.9+Math.cos(r.animT*0.8)*0.3;
+        /* 1.73: trabalhando no helicoptero, bracos pra FRENTE */
+        if(parts.armR){parts.armR.rotation.x=
+          1.15+Math.sin(r.animT)*0.45;parts.armR.rotation.z=0.08;
+          if(parts.armR.userData.elbow)
+            parts.armR.userData.elbow.rotation.x=0.35;}
+        if(parts.armL){parts.armL.rotation.x=
+          0.9+Math.cos(r.animT*0.8)*0.3;parts.armL.rotation.z=-0.08;
+          if(parts.armL.userData.elbow)
+            parts.armL.userData.elbow.rotation.x=0.35;}
         if(parts.legL)parts.legL.rotation.x=0;
         if(parts.legR)parts.legR.rotation.x=0;
         if(parts.pistol)parts.pistol.visible=false;
@@ -18270,13 +18325,32 @@ function updateRescue(dt){
       else if(dd>0.3)sv.rotation.y=Math.atan2(ddx,ddz)+Math.PI;
       const sw=moving>0.001?Math.sin(r.animT)*0.55:0;
       if(parts){
-        if(parts.armL)parts.armL.rotation.x=-sw*0.8-0.15;
-        /* braco da faca golpeia; no Aeroporto, braco da pistola
-           aponta ao atirar; senao balanca andando */
-        if(parts.armR)parts.armR.rotation.x=r.knifeAnimT>0?
-          -1.9+(0.28-r.knifeAnimT)*5.5:
-          ((m.kind==="aeroporto"||m.coop)&&(r.pistolAnimT>0||r.aimT>0))?
-          -1.45:sw*0.8-0.15;
+        /* 1.73 (Mabolinho): sobrevivente com a mesma regra de
+           bracos do personagem — sem alvo, bracos pra baixo
+           balancando andando; mirando/atirando, pistola nas
+           duas maos ou arma pesada com uma mao atras e outra
+           na frente; faca golpeando pra frente. Transicao
+           suave, igual ao personagem. */
+        const sElL=parts.armL&&parts.armL.userData.elbow;
+        const sElR=parts.armR&&parts.armR.userData.elbow;
+        const sAiming=!!(gunKey&&alvo&&alvoD<=gunRange&&
+          partnerAmmoOf(r,gunKey)>0)||r.aimT>0||r.pistolAnimT>0;
+        const sCat=gunKey?(WEAPONS[gunKey]||{}).cat:"pistol";
+        let sPose;
+        if(r.knifeAnimT>0){
+          sPose=armPoseTargets("knife",0);
+          sPose[3]=1.9-(0.28-r.knifeAnimT)*5.5; /* golpe pra frente */
+          sPose[5]=0.15;
+        }else if(sAiming&&(m.kind==="aeroporto"||m.coop)){
+          sPose=armPoseTargets(sCat==="pistol"?"pistol":"heavy",0);
+          sPose[6]+=(r.pistolAnimT>0?0.18:0); /* recuo do tiro dele */
+        }else sPose=armPoseTargets("idle",sw);
+        /* a arma visual dele e a pistola: alonga com arma pesada */
+        const sGun=parts.pistol&&parts.pistol.visible?parts.pistol:
+          parts.knife&&parts.knife.visible?parts.knife:null;
+        if(parts.pistol)parts.pistol.scale.z=
+          sCat==="pistol"?1:1.9;
+        dampArmPose(parts.armL,parts.armR,sElL,sElR,sGun,sPose,dt);
         if(parts.legL)parts.legL.rotation.x=sw;
         if(parts.legR)parts.legR.rotation.x=-sw;
       }
