@@ -9,7 +9,10 @@
   html,body{width:100%;height:100%;overflow:hidden;background:#070a14;
     font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#e8ecf4;
     touch-action:none;user-select:none;-webkit-user-select:none}
-  #gl{position:fixed;inset:0;display:block}
+  /* 1.69: o canvas ocupa exatamente a tela; sem isso, com
+     pixelRatio > 1 o centro da cena 3D deslocava pra direita
+     e a mira do centro nao alinhava com o personagem */
+  #gl{position:fixed;inset:0;width:100%;height:100%;display:block}
   .screen{position:fixed;inset:0;display:none;z-index:10}
   .screen.on{display:flex}
   /* ---------- MENU ---------- */
@@ -5537,7 +5540,14 @@ scene.add(camera);
 
 function resize(){
   const w=window.innerWidth,h=window.innerHeight;
-  renderer.setSize(w,h,false);
+  /* 1.69: updateStyle ligado (era false): com pixelRatio ate
+     1.25, o canvas ficava maior que a tela no CSS, o centro
+     da cena caia a ~62% da largura e o personagem aparecia
+     deslocado pra direita da mira, que fica no centro da
+     tela. Agora canvas CSS = tela, buffer = tela x pixelRatio,
+     e mira, personagem e direcao do tiro alinham no centro
+     em primeira e terceira pessoa, em todos os mapas. */
+  renderer.setSize(w,h,true);
   camera.aspect=w/h;camera.updateProjectionMatrix();
 }
 window.addEventListener("resize",resize);resize();
@@ -8205,7 +8215,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.68-sons-baixos`;
+    `Versão 1.69-mira-centro`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
