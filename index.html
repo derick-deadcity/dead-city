@@ -6131,8 +6131,12 @@ const ZLOOKS={
   mineiro:{shirt:0x5c4a36,pants:0x3a322a,helmet:0x8a6a2e,lamp:true},
   neve:{palette:[0x8a3a3a,0x2a5a7a,0x3a6a4a],pants:0x2c3038,beanie:true,scarf:0xc2b49a,femChance:0.4},
   luto:{fem:true,dress:true,shirt:0x16161c,pants:0x101014,veil:true},
-  aluno:{shirt:0xd8d4c8,pants:0x2c3a5a,tie:0x2c3a5a,backpack:0x5e3a2e},
-  professor:{shirt:0x4a3a2c,pants:0x2e2a26,suit:true},
+  aluno:{shirt:0xd8d4c8,pants:0x2c3a5a,tie:0x2c3a5a,backpack:0x5e3a2e,badge:true},
+  aluna:{fem:true,dress:true,skirt:0x2c3a5a,shirt:0xd8d4c8,pants:0x2c3a5a,
+    tie:0x2c3a5a,backpack:0x8a3a4e,badge:true},
+  professor:{shirt:0x4a3a2c,pants:0x2e2a26,suit:true,glasses:true,book:0x5e2e2e},
+  professora:{fem:true,shirt:0x5e3a4a,pants:0x2e2a30,suit:true,tie:0x8a6a2e,
+    glasses:true,book:0x2e4a5e},
   vendedor:{shirt:0x6a2a3a,pants:0x2c2c30,apron:0x2e2e34,badge:true},
   parqueFunc:{shirt:0xc2a018,pants:0x3a3630,cap:0xa02a2a},
   estivador:{shirt:0x5a5e62,pants:0x363a40,helmet:0xe8640c,vest:true},
@@ -6149,7 +6153,8 @@ const MAP_ZOMBIE_LOOKS={
   supermercado:[["funcionario",45],["mulher",20],[null,35]],
   hospital:[["enfermeira",30],["medico",25],["faxineiro",20],[null,25]],
   fabrica:[["operario",45],["operaria",25],[null,30]],
-  escola:[["aluno",40],["professor",15],["mulher",20],[null,25]],
+  escola:[["aluno",25],["aluna",25],["professor",15],
+    ["professora",15],["mulher",10],[null,10]],
   shopping:[["vendedor",30],["mulher",35],[null,35]],
   parque:[["parqueFunc",30],["mulher",30],[null,40]],
   praca:[["mulher",35],[null,65]],
@@ -6567,9 +6572,10 @@ function buildZombieMesh(type,lookKey){
         sideHair.scale.set(0.32,1.1,0.42);
         sideHair.position.set(sd*0.13,-0.4,-0.02);headGrp.add(sideHair);});
     }
-    if(look.dress){ /* vestido/saia */
+    if(look.dress){ /* vestido/saia (aluna: saia do uniforme) */
       const skirt=new THREE.Mesh(
-        new THREE.CylinderGeometry(0.22,0.52,0.95,16,1,true),shirtMat);
+        new THREE.CylinderGeometry(0.22,0.52,0.95,16,1,true),
+        look.skirt!=null?mat(look.skirt,0.97,0.04):shirtMat);
       skirt.position.y=0.68;body.add(skirt);
     }
     if(look.robe){ /* batina do padre / habito da freira */
@@ -6688,6 +6694,15 @@ function buildZombieMesh(type,lookKey){
       addBox(0.26,0.09,0.05,mat(0xf0ece2,0.9,0.08),
         0,0.13,0.1,0.2,0,headGrp);
     }
+    if(look.glasses){ /* oculos de professor/professora */
+      [-1,1].forEach(sd=>{
+        const ring=new THREE.Mesh(new THREE.TorusGeometry(0.045,0.009,6,16),
+          mat(0x14161a,0.6,0.1));
+        ring.position.set(sd*0.052,0.018,0.132);headGrp.add(ring);});
+      addBox(0.05,0.012,0.012,mat(0x14161a,0.6,0.1),0,0.026,0.132,0,0,headGrp);
+    }
+    if(look.book)addBox(0.2,0.28,0.07,mat(look.book,0.95,0.05),
+      -0.3,1.02,0.1,0.15,0.1); /* livro debaixo do braco */
     if(look.veil){ /* veu de luto */
       const veilMat=new THREE.MeshStandardMaterial({color:0x101014,
         roughness:0.8,transparent:true,opacity:0.55,
@@ -8215,7 +8230,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.69-mira-centro`;
+    `Versão 1.70-profundidade`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -11564,6 +11579,461 @@ function buildSurvivorModel(opts){
     armL:sArmL,armR:sArmR,legL:sLegL,legR:sLegR,knife:sKnife,
     pistol:sPistol}};
 }
+
+/* ===== 1.70 (Mabolinho): PROFUNDIDADE em todos os mapas, nos
+   dois modos (o cooperativo reaproveita os mesmos cenarios).
+   Ele gostou da cidade com predios ao longe e parede invisivel
+   que nao atravessa, e pediu o mesmo nas outras fases: navio
+   com mar ao longe e parapeito, neve com picos ao longe, e
+   cada lugar com seu fundo combinando. So visual: silhuetas
+   leves (material basico, sem luz nova, sem colisao nova),
+   fora dos limites — a parede invisivel continua sendo o
+   limite do mapa. Sem som novo e sem spoiler: o fundo nao
+   chama, nao guia e nao anuncia nada. O grupo do fundo fica
+   fora do raio da camera (noCamFade) pra nao pesar nem sumir. */
+const backdropMats={};
+function backdropMat(c){
+  if(!backdropMats[c])backdropMats[c]=
+    new THREE.MeshBasicMaterial({color:c,fog:false});
+  return backdropMats[c];
+}
+let backdropFacadeTex=null,backdropWindowTex=null;
+function buildBackdrop(kind,grp,B){
+  const bg=new THREE.Group();bg.userData.noCamFade=true;grp.add(bg);
+  let dst=bg;
+  let seed=9871+kind.length*131+kind.charCodeAt(0)*17;
+  const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;
+    return seed/0x7fffffff;};
+  const rr=(a,b)=>a+rnd()*(b-a);
+  const mesh=(geo,c,x,y,z,ry)=>{
+    const m=new THREE.Mesh(geo,backdropMat(c));
+    m.position.set(x,y,z);if(ry)m.rotation.y=ry;dst.add(m);return m;};
+  /* geometrias unitarias compartilhadas: fundo leve no WebView */
+  const unitBox=new THREE.BoxGeometry(1,1,1);
+  const unitCyl=new THREE.CylinderGeometry(0.5,0.5,1,10);
+  const unitCone=new THREE.ConeGeometry(0.5,1,10);
+  const unitSph=new THREE.SphereGeometry(0.5,12,9);
+  const box=(x,y,z,w,h,d,c,ry)=>{
+    const m=mesh(unitBox,c,x,y,z,ry);m.scale.set(w,h,d);return m;};
+  const cyl=(x,y,z,r,h,c)=>{
+    const m=mesh(unitCyl,c,x,y,z);m.scale.set(r*2,h,r*2);return m;};
+  const cone=(x,y,z,r,h,c)=>{
+    const m=mesh(unitCone,c,x,y,z);m.scale.set(r*2,h,r*2);return m;};
+  const sph=(x,y,z,r,c,sy)=>{
+    const m=mesh(unitSph,c,x,y,z);
+    m.scale.set(r*2,r*2*(sy||1),r*2);return m;};
+  if(!backdropFacadeTex){
+    backdropFacadeTex=canvasTex(128,256,(g,w,h)=>{
+      g.fillStyle="#1d2636";g.fillRect(0,0,w,h);
+      for(let r=0;r<16;r++)for(let cI=0;cI<6;cI++){
+        const lit=Math.random()<0.2;
+        g.fillStyle=lit?(Math.random()<0.7?"#ffd98a":"#9fd4ff"):"#121a28";
+        g.fillRect(8+cI*20,10+r*15,11,8);}
+    });
+  }
+  const facadeMats=[0xaebacd,0x93a2b8,0xbcc6d4,0x9aa8bc].map(c=>
+    new THREE.MeshBasicMaterial({map:backdropFacadeTex,color:c,fog:false}));
+  const building=(x,z,w,d,h,ry)=>{
+    const m=new THREE.Mesh(unitBox,
+      facadeMats[Math.floor(rnd()*facadeMats.length)]);
+    m.position.set(x,h/2,z);m.rotation.y=ry||0;
+    m.scale.set(w,h,d);dst.add(m);
+    if(rnd()<0.3){cyl(x,h+1.6,z,0.07,3.2,0x2c3440,5);
+      sph(x,h+3.3,z,0.22,0xff3b30);}
+    return m;};
+  const skyline=(n,rx,rz,h0,h1)=>{
+    for(let i=0;i<n;i++){
+      const a=i/n*Math.PI*2+rr(-0.07,0.07);
+      building(Math.sin(a)*rx*rr(0.92,1.14),
+        Math.cos(a)*rz*rr(0.92,1.14),rr(9,16),rr(9,14),rr(h0,h1),a);}};
+  const treeFar=(x,z,s,c)=>{
+    cone(x,3.4*s,z,1.8*s,6.8*s,c||0x1d3020);
+    cone(x,6.2*s,z,1.2*s,4.6*s,c||0x24382a);};
+  const treeRing=(n,rx,rz,s0,s1,c)=>{
+    for(let i=0;i<n;i++){
+      const a=i/n*Math.PI*2+rr(-0.1,0.1);
+      treeFar(Math.sin(a)*rx*rr(0.9,1.15),
+        Math.cos(a)*rz*rr(0.9,1.15),rr(s0,s1),c);}};
+  const hill=(x,z,r,h,c,snow)=>{
+    const m=cone(x,h/2-0.5,z,r,h,c);m.scale.z*=0.72;
+    if(snow){const cap=cone(x,h*0.82,z,r*0.34,h*0.38,0xdce8f2,9);
+      cap.scale.z*=0.72;}};
+  const hillRing=(n,rx,rz,r0,r1,h0,h1,c,snow)=>{
+    for(let i=0;i<n;i++){
+      const a=i/n*Math.PI*2+rr(-0.12,0.12);
+      hill(Math.sin(a)*rx*rr(0.9,1.2),Math.cos(a)*rz*rr(0.9,1.2),
+        rr(r0,r1),rr(h0,h1),c,snow);}};
+  const lightPole=(x,z,h)=>{
+    cyl(x,h/2,z,0.12,h,0x39424e,6);sph(x,h+0.2,z,0.34,0xffd98a);};
+  const ground=(c,size)=>{
+    const g=new THREE.Mesh(new THREE.PlaneGeometry(size||320,size||320),
+      backdropMat(c));
+    g.rotation.x=-Math.PI/2;g.position.y=-0.04;dst.add(g);};
+  const tower=(x,z,h,c,spire)=>{
+    box(x,h/2,z,7,h,7,c);cone(x,h+3.4,z,5.4,6.8,spire||0x3a2c34,4)
+      .rotation.y=Math.PI/4;
+    sph(x,h+7.2,z,0.4,0xffd98a);};
+  const RX=B.x+34,RZ=B.z+34;
+  switch(kind){
+  case "casarao":{
+    /* janelas altas com a noite la fora: lua, morros, pinheiros
+       e luzinhas de casas ao longe, entre as portas dos comodos */
+    if(!backdropWindowTex){
+      backdropWindowTex=canvasTex(256,384,(g,w,h)=>{
+        g.fillStyle="#0a1424";g.fillRect(0,0,w,h);
+        g.fillStyle="#e8ecf4";g.beginPath();g.arc(196,62,26,0,7);g.fill();
+        g.fillStyle="#cdd9f2";
+        for(let i=0;i<70;i++)g.fillRect(Math.random()*w,Math.random()*170,2,2);
+        g.fillStyle="#16283c";
+        g.beginPath();g.moveTo(0,250);
+        g.lineTo(70,190);g.lineTo(140,238);g.lineTo(205,196);
+        g.lineTo(w,242);g.lineTo(w,h);g.lineTo(0,h);g.fill();
+        g.fillStyle="#0d1c14";g.fillRect(0,h-70,w,70);
+        for(let i=0;i<9;i++){const x=14+i*28,y=h-58-(i%3)*16;
+          g.beginPath();g.moveTo(x,y-64);g.lineTo(x-15,y);
+          g.lineTo(x+15,y);g.fill();}
+        g.fillStyle="#ffd98a";
+        [[52,h-96],[150,h-118],[218,h-88]].forEach(pt=>
+          g.fillRect(pt[0],pt[1],7,9));
+      });
+    }
+    dst=grp; /* janela na parede: entra no raio da camera */
+    [0.39,1.18,2.36,3.93,5.11,5.89].forEach(a=>{
+      const x=Math.sin(a)*18.55,z=Math.cos(a)*18.55;
+      const win=new THREE.Mesh(new THREE.PlaneGeometry(2.6,3.8),
+        new THREE.MeshBasicMaterial({map:backdropWindowTex,fog:false}));
+      win.position.set(x,2.95,z);win.rotation.y=a+Math.PI;grp.add(win);
+      const fx=Math.sin(a)*18.42,fz=Math.cos(a)*18.42;
+      box(fx,2.95,fz,0.13,3.9,0.12,0x3a2f24,a);
+      box(fx,2.95,fz,2.7,0.13,0.12,0x3a2f24,a);
+      box(fx,4.92,fz,2.9,0.24,0.2,0x3a2f24,a);
+      box(fx,0.98,fz,2.9,0.24,0.2,0x3a2f24,a);
+    });
+    break;}
+  case "rua":
+    ground(0x141a22);
+    [-1,1].forEach(end=>{ /* a rua continua alem da barricada */
+      box(0,0.01,end*54,13,0.04,52,0x1c222c);
+      for(let d=36;d<78;d+=7)box(0,0.06,end*d,0.3,0.03,2.6,0x8a7c4e);
+      lightPole(-8.5,end*44,7);lightPole(8.5,end*58,7);
+      lightPole(-8.5,end*72,7);});
+    for(let z=-72;z<=72;z+=15){
+      building(-19-rr(0,5),z+rr(-3,3),rr(10,15),rr(10,14),rr(15,30),0);
+      building(19+rr(0,5),z+rr(-3,3),rr(10,15),rr(10,14),rr(15,30),0);}
+    skyline(10,RX+26,RZ+30,20,38);
+    break;
+  case "floresta":
+    ground(0x0e1710,340);
+    hillRing(9,86,112,26,42,16,28,0x14241c,false);
+    treeRing(30,44,64,1.7,2.5,0x16281a);
+    treeRing(22,62,88,2.3,3.3,0x101f14);
+    [[-38,-52],[30,-64],[48,30],[-52,42]].forEach(pt=>
+      sph(pt[0],2.4,pt[1],0.4,0xffc98a)); /* luzinha longe */
+    break;
+  case "supermercado":
+    ground(0x161a20);skyline(16,RX,RZ,12,26);skyline(10,RX+30,RZ+30,20,36);
+    for(let i=0;i<8;i++){const a=i/8*Math.PI*2+0.4;
+      lightPole(Math.sin(a)*(B.x+13),Math.cos(a)*(B.z+13),8);}
+    cyl(0,7,-(RZ+6),0.35,14,0x39424e,8); /* letreiro do mercado */
+    box(0,15.5,-(RZ+6),17,4.4,0.7,0x3a2c1c);
+    box(0,15.5,-(RZ+6)+0.45,15.4,3.2,0.3,0x8a6224);
+    cyl(RX+8,10,20,4.5,7,0x4a5560,12); /* caixa d'agua */
+    cyl(RX+8,4,20,0.4,8,0x39424e,8);
+    break;
+  case "hospital":
+    ground(0x151a20);skyline(16,RX,RZ,12,26);skyline(10,RX+30,RZ+30,20,36);
+    building(20,-(RZ+8),15,13,34,0); /* torre do hospital ao longe */
+    box(20,27,-(RZ+8)+6.8,1.6,6.4,0.5,0xd92b2b);
+    box(20,27,-(RZ+8)+6.8,4.8,1.6,0.5,0xd92b2b);
+    break;
+  case "fabrica":
+    ground(0x181a1c);
+    skyline(12,RX,RZ,9,17);
+    [[-34,-52],[26,-60],[52,18],[-54,30]].forEach(pt=>{
+      cyl(pt[0],13,pt[1],2.2,26,0x5e4238,12); /* chamine */
+      cyl(pt[0],26.6,pt[1],2.5,1.6,0x8a5a44,12);
+      sph(pt[0]+2,30,pt[1],3.4,0x3a414c,0.62); /* fumaca parada */
+      sph(pt[0]+6,33,pt[1]-2,4.6,0x333a44,0.55);
+      sph(pt[0]+11,36,pt[1]-4,5.8,0x2c333e,0.5);});
+    box(0,7,-(RZ+16),34,14,12,0x2c3138); /* galpao ao fundo */
+    cone(0,17,-(RZ+16),20,6,0x39424e,4).rotation.y=Math.PI/4;
+    break;
+  case "escola":
+    ground(0x161c18);
+    skyline(14,RX,RZ,8,16);treeRing(18,B.x+18,B.z+18,1.2,1.8,0x1d3020);
+    tower(-30,-(RZ+4),20,0x4a4238,0x5e3a3a); /* torre da igreja */
+    cyl(28,9,-(RZ+2),0.14,18,0x9aa2ac,6); /* mastro da bandeira */
+    box(30.2,16.8,-(RZ+2),4.4,2.4,0.18,0x2e6db0);
+    break;
+  case "shopping":
+    ground(0x151820);skyline(16,RX,RZ,14,30);skyline(10,RX+32,RZ+32,22,40);
+    [[-40,-54],[42,44]].forEach(pt=>{ /* outdoor vazio */
+      cyl(pt[0]-5,6,pt[1],0.3,12,0x39424e,8);
+      cyl(pt[0]+5,6,pt[1],0.3,12,0x39424e,8);
+      box(pt[0],14.5,pt[1],17,6,0.6,0x2c3440,pt[0]<0?0.5:-0.5);});
+    for(let i=0;i<8;i++){const a=i/8*Math.PI*2+0.2;
+      lightPole(Math.sin(a)*(B.x+13),Math.cos(a)*(B.z+13),8.5);}
+    break;
+  case "parque":
+    ground(0x14201a);
+    skyline(12,RX+24,RZ+26,16,30);
+    treeRing(22,B.x+16,B.z+16,1.4,2.1,0x1d3020);
+    { /* roda-gigante grande ao longe */
+      const wx=-42,wz=-(RZ+8);
+      const rim=mesh(new THREE.TorusGeometry(13,0.5,8,36),
+        0x4a3a4e,wx,15,wz);
+      for(let i=0;i<6;i++){const a=i/6*Math.PI;
+        const sp=cyl(wx,15,wz,0.22,25,0x3a3444,6);sp.rotation.z=a;}
+      for(let i=0;i<8;i++){const a=i/8*Math.PI*2;
+        box(wx+Math.cos(a)*13,15+Math.sin(a)*13-1.6,wz,2.4,2.4,2.4,
+          [0x6e3a4e,0x3a5a6e,0x6e5a2e,0x3a6e4e][i%4]);}
+      const legL=box(wx-6,7,wz,0.8,16,0.8,0x33303e);legL.rotation.z=0.42;
+      const legR=box(wx+6,7,wz,0.8,16,0.8,0x33303e);legR.rotation.z=-0.42;
+    }
+    { /* montanha-russa ao longe, do outro lado */
+      for(let i=0;i<7;i++){
+        const x=34+i*7,z=-(RZ+2)+Math.sin(i*1.1)*5;
+        const h=10+Math.sin(i*1.35)*5.5;
+        box(x,h/2,z,0.7,h,0.7,0x3c3644);
+        if(i<6){const nx=34+(i+1)*7,nz=-(RZ+2)+Math.sin((i+1)*1.1)*5;
+          const nh=10+Math.sin((i+1)*1.35)*5.5;
+          const track=box((x+nx)/2,(h+nh)/2,(z+nz)/2,7.6,0.5,0.9,0x554a66);
+          track.rotation.z=Math.atan2(nh-h,7);
+          track.rotation.y=-Math.atan2(nz-z,7);}}
+    }
+    break;
+  case "praca":
+    ground(0x161c1c);skyline(16,RX,RZ,13,27);skyline(10,RX+30,RZ+30,20,36);
+    treeRing(18,B.x+15,B.z+15,1.3,1.9,0x1d3020);
+    tower(34,-(RZ+6),24,0x4a4238,0x3a3a4e);
+    break;
+  case "cemiterio":
+    ground(0x12181a,340);
+    hillRing(9,82,108,26,44,14,26,0x16202a,false);
+    treeRing(20,B.x+17,B.z+17,1.6,2.3,0x141c18);
+    for(let i=0;i<10;i++){ /* mausoleus ao longe */
+      const a=i/10*Math.PI*2+0.31;
+      const x=Math.sin(a)*(B.x+24),z=Math.cos(a)*(B.z+24);
+      box(x,3.2,z,7,6.4,7,0x39424c,a);
+      cone(x,8.6,z,5.6,4.4,0x2c343e,4).rotation.y=a+Math.PI/4;}
+    tower(0,-(RZ+14),26,0x424a54,0x2c2c34); /* capela ao fundo */
+    break;
+  case "mina":{
+    ground(0x100c08,300);
+    /* caverna maior em volta: rocha, estalactites e cristais
+       brilhando longe, arcos do tunel recuando nas pontas */
+    for(let i=0;i<22;i++){
+      const a=i/22*Math.PI*2+rr(-0.1,0.1);
+      const x=Math.sin(a)*(B.x+22)*rr(0.9,1.25);
+      const z=Math.cos(a)*(B.z+22)*rr(0.9,1.25);
+      const rock=cone(x,rr(4,8),z,rr(5,9),rr(11,19),
+        i%2?0x241c14:0x2e241a,7);
+      rock.rotation.y=rr(0,3);}
+    for(let i=0;i<26;i++){ /* estalactites no alto */
+      const a=rr(0,Math.PI*2),rad=rr(26,64);
+      const st=cone(Math.sin(a)*rad,rr(15,21),Math.cos(a)*rad,
+        rr(1.2,2.6),rr(6,12),0x2a2118,7);
+      st.rotation.x=Math.PI;}
+    [[-30,-40,0x3cc8ff],[34,-30,0xb07aff],[-38,26,0x37d67a],
+     [30,44,0xe0a33e],[0,-64,0x3cc8ff]].forEach(pt=>{
+      cone(pt[0],3.4,pt[1],1.6,6.8,pt[2],6).rotation.z=0.2;
+      cone(pt[0]+2.4,2.4,pt[1]+1,1.1,4.8,pt[2],6).rotation.z=-0.25;});
+    [-1,1].forEach(end=>{
+      [44,62].forEach((d,k)=>{
+        const arch=mesh(new THREE.TorusGeometry(10+k*3,1.1,8,22,Math.PI),
+          k?0x1c150e:0x2a2118,0,0,end*d);
+        arch.scale.y*=1.25;});});
+    break;}
+  case "montanha":
+    ground(0x2a3648,360);
+    treeRing(28,B.x+17,B.z+17,1.5,2.2,0x1a2e28);
+    hillRing(12,74,100,20,34,24,44,0x33465e,true); /* picos nevados */
+    hill(-52,-70,30,38,0x3a4f68,true);
+    hill(56,-64,26,32,0x33465e,true);
+    hill(0,-112,40,48,0x2e4258,true);
+    [[-34,40],[38,52],[-58,-18]].forEach(pt=>
+      sph(pt[0],2.6,pt[1],0.45,0xffc98a)); /* cabana longe */
+    break;
+  case "igreja":
+    ground(0x16161e);skyline(15,RX,RZ,11,24);skyline(9,RX+30,RZ+30,18,34);
+    tower(36,-(RZ+8),30,0x4a4238,0x2c2c3c); /* torre sineira */
+    box(36,36.5,-(RZ+8),0.5,4.6,0.5,0xd8a83c);
+    box(36,37.3,-(RZ+8),2.6,0.5,0.5,0xd8a83c);
+    treeRing(14,B.x+16,B.z+16,1.2,1.8,0x1a2a1e);
+    break;
+  case "estacionamento":
+    ground(0x14181e);skyline(16,RX,RZ,14,30);skyline(10,RX+32,RZ+32,22,40);
+    [-1,1].forEach(sd=>{ /* predio-garagem dos lados */
+      for(let lv=0;lv<4;lv++)
+        box(sd*(B.x+22),3+lv*3.4,0,16,0.7,B.z*1.5,0x39424e);
+      for(let z=-B.z*0.7;z<=B.z*0.7;z+=9)
+        box(sd*(B.x+15.5),6.5,z,0.9,13,0.9,0x2e3642);});
+    for(let i=0;i<8;i++){const a=i/8*Math.PI*2;
+      lightPole(Math.sin(a)*(B.x+12),Math.cos(a)*(B.z+12),9);}
+    break;
+  case "trem":
+    ground(0x14201a,360);
+    hillRing(10,92,128,28,46,16,30,0x1a2c34,false);
+    treeRing(30,40,96,1.6,2.4,0x16281a);
+    for(let x=-46;x<=46;x+=14){ /* cidadezinha dos lados */
+      if(Math.abs(x)<20)continue;
+      building(x,-84,rr(9,14),rr(9,13),rr(10,20),0);
+      building(x,88,rr(9,14),rr(9,13),rr(10,20),0);}
+    [-1,1].forEach(end=>{ /* trilhos continuando nas pontas */
+      [-0.8,0.8].forEach(x=>box(x,0.18,end*82,0.22,0.22,52,0x6a7078));
+      for(let d=62;d<106;d+=4)box(0,0.08,end*d,2.6,0.14,0.7,0x3a2c1e);});
+    hill(0,-118,42,34,0x22343c,false); /* tunel na frente */
+    sph(0,7,-96,6.4,0x05080c,1.25);
+    [[-7,-78,0xff3b30],[7,78,0x37d67a]].forEach(pt=>{
+      cyl(pt[0],3.4,pt[1],0.16,6.8,0x39424e,7);
+      sph(pt[0],7.1,pt[1],0.42,pt[2]);});
+    for(let z=-84;z<=84;z+=16){ /* postes da linha */
+      if(Math.abs(z)<60)continue;
+      cyl(-9,3.6,z,0.14,7.2,0x2e2a24,6);
+      box(-9,6.9,z,3.2,0.22,0.22,0x2e2a24);}
+    break;
+  case "porto":
+    ground(0x0a1e30,360); /* agua em volta do cais */
+    for(let x=-64;x<=64;x+=15)building(x,RZ+24,rr(10,15),rr(10,14),
+      rr(13,28),0); /* cidade atras do porto */
+    [-1,1].forEach(sd=>{
+      for(let z=-40;z<=44;z+=15)
+        building(sd*(RX+22),z,rr(10,15),rr(10,14),rr(12,26),Math.PI/2);
+      /* guindaste longe */
+      const gx=sd*(B.x+20),gz=sd<0?-34:26;
+      box(gx,11,gz,1.2,22,1.2,0x8a6d1c);
+      box(gx-sd*8,21.5,gz,18,1.2,1.2,0x8a6d1c);
+      cyl(gx-sd*15,15,gz,0.09,12,0x22262c,5);
+      box(gx-sd*15,8,gz,5,3,3,0x6e3a2e);
+      /* pilha de conteineres fora do muro */
+      for(let lv=0;lv<3;lv++)
+        box(sd*(B.x+11),1.4+lv*2.8,sd<0?18:-16,7,2.7,3,
+          [0x7a3428,0x2e4a6e,0x2e5e44][lv]);});
+    { /* navio bem longe no mar + farol */
+      const hx=64,hz=-96;
+      box(hx,3,hz,44,6,8,0x27313d,-0.4);
+      box(hx-16,10,hz+6,8,9,7,0x9aa4ae,-0.4);
+      for(let k=0;k<4;k++)
+        box(hx-4+k*9,8,hz-2+k*3.4,7.6,4,5,
+          [0x7a3428,0x2e4a6e,0x2e5e44,0x8a6224][k],-0.4);
+      sph(hx-16,15.5,hz+6,0.55,0xffd98a);
+      const lx=-72,lz=-88;
+      cone(lx,3,lz,13,8,0x22303c,9);
+      cyl(lx,13,lz,2.2,13,0xd8dde2,12);
+      cyl(lx,16.5,lz,2.35,3,0xb03a2e,12);
+      sph(lx,20.6,lz,0.9,0xffe9a8);
+    }
+    break;
+  case "navio":{
+    /* parapeito em volta: chega ate ele, mas nao atravessa */
+    dst=grp;
+    const railC=0x46545e,postC=0x8a94a2;
+    [-1,1].forEach(sd=>{
+      box(sd*10.75,-0.25,0,0.55,1.15,61.4,0x2c3844); /* casco */
+      box(sd*10.55,0.55,0,0.2,1.1,61.4,railC); /* mureta */
+      box(sd*10.55,1.16,0,0.34,0.14,61.4,0x8a6a42); /* corrimao */
+      for(let z=-29;z<=29;z+=4.8)
+        box(sd*10.55,0.62,z,0.14,1.24,0.14,postC);
+      /* parapeito do convés de cima (ponte) */
+      box(sd*10.55,SHIP_Y+0.55,-21.5,0.2,1.1,15.6,railC);
+      box(sd*10.55,SHIP_Y+1.16,-21.5,0.34,0.14,15.6,0x8a6a42);
+      for(let z=-28.5;z<=-14.5;z+=4.6)
+        box(sd*10.55,SHIP_Y+0.62,z,0.14,1.24,0.14,postC);
+    });
+    [-1,1].forEach(end=>{
+      box(0,-0.25,end*30.75,21.9,1.15,0.55,0x2c3844);
+      box(0,0.55,end*30.55,21.4,1.1,0.2,railC);
+      box(0,1.16,end*30.55,21.4,0.14,0.34,0x8a6a42);
+      for(let x=-9.6;x<=9.6;x+=4.8)
+        box(x,0.62,end*30.55,0.14,1.24,0.14,postC);});
+    box(0,SHIP_Y+0.55,-30.55,21.4,1.1,0.2,railC); /* frente da ponte */
+    box(0,SHIP_Y+1.16,-30.55,21.4,0.14,0.34,0x8a6a42);
+    dst=bg;
+    /* mar ao longe: outro navio, farol numa ilha e ilhas baixas */
+    hillRing(8,150,170,34,58,10,22,0x122636,false);
+    const shipFar=(x,z,ry,s)=>{
+      box(x,2.6*s,z,40*s,5.2*s,7.5*s,0x27313d,ry);
+      box(x-Math.cos(ry)*14*s,8.6*s,z+Math.sin(ry)*14*s,
+        7.5*s,8*s,6.5*s,0x9aa4ae,ry);
+      for(let k=0;k<4;k++)
+        box(x+Math.cos(ry)*(-3+k*8.4)*s,6.8*s,
+          z-Math.sin(ry)*(-3+k*8.4)*s,7.4*s,3.8*s,5.4*s,
+          [0x7a3428,0x2e4a6e,0x2e5e44,0x8a6224][k],ry);
+      cyl(x-Math.cos(ry)*14*s,15*s,z+Math.sin(ry)*14*s,
+        0.3*s,6*s,0x39424e,6);
+      sph(x-Math.cos(ry)*14*s,18.4*s,z+Math.sin(ry)*14*s,0.6*s,0xffd98a);
+      for(let k=0;k<6;k++)
+        sph(x+Math.cos(ry)*(-16+k*6.4)*s,4.4*s,
+          z-Math.sin(ry)*(-16+k*6.4)*s+3.9*s,0.34*s,0xffd98a);};
+    shipFar(-78,-104,0.5,1.15);
+    shipFar(96,52,-0.7,0.8);
+    { const lx=82,lz=-92; /* farol */
+      cone(lx,2.6,lz,15,7.5,0x1d2c3a,9);
+      cyl(lx,11.5,lz,2.3,13,0xd8dde2,12);
+      cyl(lx,15.2,lz,2.45,3.2,0xb03a2e,12);
+      sph(lx,19.2,lz,1,0xffe9a8);
+      const glow=new THREE.Sprite(new THREE.SpriteMaterial({
+        map:lampGlowTex,color:0xffd98a,transparent:true,opacity:0.8,
+        depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
+      glow.scale.set(15,15,1);glow.position.set(lx,19.2,lz);bg.add(glow);
+    }
+    break;}
+  case "cidade":
+    ground(0x12161e);
+    skyline(18,RX,RZ,18,36);skyline(12,RX+36,RZ+36,28,52);
+    box(0,9,RZ+18,120,1.4,7,0x2c3440); /* viaduto ao fundo */
+    for(let x=-52;x<=52;x+=13)box(x,4.2,RZ+18,1.4,8.4,1.4,0x232b36);
+    break;
+  case "delegacia":
+    ground(0x14181c);skyline(16,RX,RZ,12,26);skyline(10,RX+30,RZ+30,20,36);
+    tower(-34,-(RZ+6),24,0x424a54,0x2c3a4e);
+    treeRing(14,B.x+15,B.z+15,1.2,1.8,0x1a2a1e);
+    for(let i=0;i<6;i++){const a=i/6*Math.PI*2+0.5;
+      lightPole(Math.sin(a)*(B.x+12),Math.cos(a)*(B.z+12),8);}
+    break;
+  case "aeroporto":
+    ground(0x121a24,360);
+    skyline(12,RX+26,RZ+44,14,28);
+    hillRing(8,110,140,30,50,12,24,0x1a2c3c,false);
+    box(0,0.01,-(B.z+44),17,0.04,84,0x1c242e); /* pista continuando */
+    for(let d=8;d<84;d+=8){
+      sph(-9.6,0.5,-(B.z+d),0.34,0xffd98a);
+      sph(9.6,0.5,-(B.z+d),0.34,0xffd98a);
+      box(0,0.06,-(B.z+d),0.4,0.03,3.4,0x9aa4ae);}
+    cyl(RX+16,14,-34,2.6,28,0x4a5560,12); /* torre de controle */
+    cyl(RX+16,29.5,-34,5.2,3.6,0x2c4a66,12);
+    sph(RX+16,32.2,-34,0.5,0xff3b30);
+    [[-58,-78,0.4],[52,-96,-0.3]].forEach(pt=>{ /* avioes longe */
+      const fus=cyl(pt[0],4.4,pt[1],2.6,34,0x8a96a4,14);
+      fus.rotation.z=Math.PI/2;fus.rotation.y=pt[2];
+      box(pt[0]-15,9.5,pt[1],5.5,9,0.7,0x2e4a6e,pt[2]);
+      box(pt[0],3,pt[1],9,0.5,13,0x7a8896,pt[2]);});
+    [[-44,30],[46,42]].forEach(pt=>{ /* hangares */
+      box(pt[0],5,pt[1],26,10,16,0x2e3844);
+      cone(pt[0],12.5,pt[1],17,5.5,0x394654,4).rotation.y=Math.PI/4;});
+    break;
+  case "arena":
+    ground(0x2a343e);
+    skyline(14,RX+22,RZ+22,15,30);
+    { const roof=mesh(new THREE.TorusGeometry(31,1.3,8,44),
+        0x5e6a78,0,19,0);
+      roof.rotation.x=Math.PI/2;roof.scale.set(1,1.28,1); }
+    [[-30,-38],[30,-38],[-30,38],[30,38]].forEach(pt=>{
+      cyl(pt[0],11,pt[1],0.35,22,0x4a5058,8);
+      box(pt[0],22.8,pt[1],6.5,2.2,0.8,0xfff2d8,
+        Math.atan2(pt[0],pt[1]));});
+    for(let i=0;i<10;i++){const a=i/10*Math.PI*2;
+      const x=Math.sin(a)*(B.x+13),z=Math.cos(a)*(B.z+13);
+      cyl(x,6,z,0.14,12,0x9aa2ac,6);
+      box(x+1.7,11,z,3.4,1.9,0.16,
+        [0xb03a2e,0x2e6db0,0xd9a41c,0x2e8b57][i%4],a);}
+    break;
+  default:
+    ground(0x151a20);skyline(16,RX,RZ,12,28);
+  }
+  return bg;
+}
+
 function buildIndoorMap(kind){
   const def=MAP_DEFS[kind],grp=new THREE.Group();grp.visible=false;
   scene.add(grp);indoorGroups[kind]=grp;
@@ -11578,11 +12048,17 @@ function buildIndoorMap(kind){
   const mkWall=(x,z,w,d,h,m)=>{
     const wall=new THREE.Mesh(new THREE.BoxGeometry(w,h||WH,d),m||wallMat);
     wall.position.set(x,(h||WH)/2,z);grp.add(wall);return wall;};
-  mkWall(0,-B.z-1.6,B.x*2+5,1.2);mkWall(0,B.z+1.6,B.x*2+5,1.2);
-  mkWall(-B.x-1.6,0,1.2,B.z*2+5);mkWall(B.x+1.6,0,1.2,B.z*2+5);
-  mkWall(0,-B.z-1.5,B.x*2+5,0.4,1.1,accMat).position.y=WH-0.45;
-  const sign=signSprite(def.sign,"#"+def.accent.toString(16).padStart(6,"0"));
-  sign.position.set(0,Math.min(3.6,WH-1),-B.z+0.6);grp.add(sign);
+  /* 1.70 (Mabolinho): navio sem parede solida em volta — a
+     pessoa chega ate o parapeito e ve o mar ao longe (o
+     parapeito e o fundo entram no buildBackdrop). A parede
+     invisivel continua sendo o limite do mapa: nao atravessa. */
+  if(kind!=="navio"){
+    mkWall(0,-B.z-1.6,B.x*2+5,1.2);mkWall(0,B.z+1.6,B.x*2+5,1.2);
+    mkWall(-B.x-1.6,0,1.2,B.z*2+5);mkWall(B.x+1.6,0,1.2,B.z*2+5);
+    mkWall(0,-B.z-1.5,B.x*2+5,0.4,1.1,accMat).position.y=WH-0.45;
+    const sign=signSprite(def.sign,"#"+def.accent.toString(16).padStart(6,"0"));
+    sign.position.set(0,Math.min(3.6,WH-1),-B.z+0.6);grp.add(sign);
+  }
   /* caixa temática com colisão */
   const box=(x,z,w,d,h,c,label,noCollide,floor)=>{
     const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));
@@ -12217,7 +12693,7 @@ function buildIndoorMap(kind){
       for(let i=0;i<9;i++)g.fillRect(12+i*28,66+(i%4)*9,4,5);});
     winTex.wrapS=THREE.RepeatWrapping;
     grp.userData.trainTex=winTex;
-    const winMat=new THREE.MeshBasicMaterial({map:winTex});
+    const winMat=new THREE.MeshBasicMaterial({map:winTex,transparent:true,opacity:0.86});
     for(let v=0;v<10;v++){
       const cz=50-v*11; /* centro do vagão */
       const bodyC=[0x6e3a44,0x3a5a6e,0x5a6e3a,0x6e5a3a][v%4];
@@ -12708,32 +13184,16 @@ function buildIndoorMap(kind){
         g.arc(cI*64+(r%2)*32,r*32+16,20,0.15*Math.PI,0.85*Math.PI);g.stroke();}
       g.fillStyle="#bfe3ff";
       for(let i=0;i<26;i++)g.fillRect((i*47)%w,(i*89)%h,3,2);});
-    seaTex.wrapS=seaTex.wrapT=THREE.RepeatWrapping;seaTex.repeat.set(2,7);
+    seaTex.wrapS=seaTex.wrapT=THREE.RepeatWrapping;seaTex.repeat.set(22,22);
     grp.userData.seaTex=seaTex;
-    [-19,19].forEach(x=>{
-      const sea=new THREE.Mesh(new THREE.PlaneGeometry(15,78),
-        new THREE.MeshStandardMaterial({map:seaTex,color:0x9fc8e8,
-          roughness:0.35,emissive:0x16344c,emissiveIntensity:0.7}));
-      sea.rotation.x=-Math.PI/2;sea.position.set(x,-0.55,0);grp.add(sea);});
-    /* vigias redondas com mar escuro nas paredes laterais */
-    const portMat=new THREE.MeshStandardMaterial({color:0x16344c,roughness:0.2,
-      emissive:0x2c6a9e,emissiveIntensity:0.75});
-    [-10.35,10.35].forEach(x=>{
-      [-24,-17,-10,-3,4,11,18,25].forEach(z=>{
-        const ring=new THREE.Mesh(new THREE.TorusGeometry(0.52,0.09,8,20),
-          mat(0x8a6a42));
-        ring.position.set(x,2.25,z);ring.rotation.y=Math.PI/2;grp.add(ring);
-        const glass=new THREE.Mesh(new THREE.CircleGeometry(0.5,20),portMat);
-        glass.position.set(x+(x<0?-0.04:0.04),2.25,z);
-        glass.rotation.y=x<0?Math.PI/2:-Math.PI/2;grp.add(glass);});
-      [-27,-21,-15].forEach(z=>{ /* vigias do convés de cima */
-        const ring=new THREE.Mesh(new THREE.TorusGeometry(0.52,0.09,8,20),
-          mat(0x8a6a42));
-        ring.position.set(x,SHIP_Y+2.1,z);ring.rotation.y=Math.PI/2;grp.add(ring);
-        const glass=new THREE.Mesh(new THREE.CircleGeometry(0.5,20),portMat);
-        glass.position.set(x+(x<0?-0.04:0.04),SHIP_Y+2.1,z);
-        glass.rotation.y=x<0?Math.PI/2:-Math.PI/2;grp.add(glass);});
-    });
+    /* 1.70: mar em volta do navio inteiro, ate o horizonte */
+    const sea=new THREE.Mesh(new THREE.PlaneGeometry(380,380),
+      new THREE.MeshStandardMaterial({map:seaTex,color:0x9fc8e8,
+        roughness:0.35,emissive:0x16344c,emissiveIntensity:0.7}));
+    sea.rotation.x=-Math.PI/2;sea.position.set(0,-0.55,0);
+    sea.userData.noCamFade=true;grp.add(sea);
+    /* 1.70: sem vigia falsa — dos lados agora e o parapeito
+       com o mar de verdade ao longe (buildBackdrop) */
     /* teto do convés de baixo (o convés de cima é a laje da ponte).
        1.22 (Mabolinho): o teto era uma laje INTEIRA por cima da
        escada (z -14.5..30.5): subindo, a camera atravessava o piso
@@ -12874,7 +13334,8 @@ function buildIndoorMap(kind){
       g.fillStyle="#0d1420";
       for(let i=0;i<7;i++)g.fillRect(i*76,0,10,h);});
     const bridgeWin=new THREE.Mesh(new THREE.PlaneGeometry(17,2.5),
-      new THREE.MeshBasicMaterial({map:winTex2}));
+      new THREE.MeshBasicMaterial({map:winTex2,transparent:true,
+        opacity:0.45,depthWrite:false}));
     bridgeWin.position.set(0,SHIP_Y+2.05,-29.9);grp.add(bridgeWin);
     /* console, leme (volante do navio), mesa de mapas e cadeira */
     box(0,-27.6,9.5,1.7,1.25,0x2e3a44,"console da ponte",false,1);
@@ -12935,9 +13396,15 @@ function buildIndoorMap(kind){
         grp.userData.arenaLamps.push(lamp);
       }}
   });
+  buildBackdrop(kind,grp,B); /* 1.70: fundo ao longe do mapa */
   return grp;
 }
 ["supermercado","hospital","fabrica","escola","shopping","parque","praca","cemiterio","mina","montanha","igreja","estacionamento","trem","porto","navio","cidade","delegacia","aeroporto","arena"].forEach(buildIndoorMap);
+/* 1.70: rua, floresta e casarao tambem ganham profundidade
+   (valem nas fases, no modo de chaves e no cooperativo) */
+buildBackdrop("rua",mapGroup,MAP_BOUNDS);
+buildBackdrop("floresta",forestGroup,FOREST_BOUNDS);
+buildBackdrop("casarao",houseGroup,{x:12.5,z:12.5});
 /* sala de teste: ambiente simples e CLARO, alvo parado à frente */
 const testGroup=new THREE.Group();testGroup.visible=false;scene.add(testGroup);
 (function buildTestRoom(){
@@ -23285,6 +23752,7 @@ const camFade={faded:new Map(),ray:null,lastAt:-9,
     });
     const walk=o=>{
       if(!o||!o.visible||skip.has(o))return;
+      if(o.userData&&o.userData.noCamFade)return; /* 1.70: fundo ao longe */
       if(o.isMesh&&o.material)meshes.push(o);
       (o.children||[]).forEach(walk);
     };
