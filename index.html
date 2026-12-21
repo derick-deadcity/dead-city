@@ -1451,16 +1451,25 @@
     <button class="btn" data-act="test-character">Sala de treino<small>Testar comandos • sem perigo</small></button>
     <button class="btn" data-act="train">Treino de sons<small>Esquerda, direita, frente, atrás</small></button>
     <button class="btn" data-act="arena" id="arenaBtn">Sobrevivência na Arena<small>Bloqueado</small></button>
-    <button class="btn" data-act="coop" id="coopBtn">Modo Cooperativo<small>Bloqueado</small></button>
-    <button class="btn primary" data-act="cooptest" id="coopTestBtn">Cooperativo teste<small>2 jogadores • casarão e cidade • com um amigo</small></button>
+    <button class="btn" data-act="coop" id="coopBtn">Cooperativo<small>Bloqueado</small></button>
     <button class="btn" data-act="back">Voltar</button>
+  </div>
+</div>
+
+<div id="coopchoice" class="screen">
+  <div class="card">
+    <h2>Cooperativo</h2>
+    <p>Cooperativo sobrevivência ou online?</p>
+    <button class="btn primary" data-act="coop-survival" id="coopSurvivalBtn">Cooperativo sobrevivência<small>Com o sobrevivente • rota completa</small></button>
+    <button class="btn primary" data-act="coop-online" id="coopOnlineBtn">Cooperativo online<small>Com um amigo • rota completa</small></button>
+    <button class="btn" data-act="back-coopchoice">Voltar</button>
   </div>
 </div>
 
 <div id="cooptest" class="screen">
   <div class="card">
-    <h2>Cooperativo teste</h2>
-    <p>Dois jogadores, do casarão até a cidade. A sala é o nome do jogador, sempre em caixa alta.</p>
+    <h2>Cooperativo online</h2>
+    <p>Dois jogadores, a rota completa do casarão até o aeroporto, com todas as missões. A sala é o nome do jogador, sempre em caixa alta.</p>
     <p>Seu nome: <span id="coopTestMyName">SEM NOME</span></p>
     <button class="btn primary" data-act="cooptest-create" id="coopTestCreateBtn">Criar sala com meu nome<small>Seu amigo digita seu nome e entra</small></button>
     <div class="coop-test-join">
@@ -1909,7 +1918,7 @@ profile.vest.owned=!!profile.vest.owned;
 profile.vest.level=clamp(profile.vest.level|0,0,5);
 profile.vest.equipped=profile.vest.owned&&!!profile.vest.equipped;
 if(profile.gender!=="homem")profile.gender="mulher"; /* sexo escolhido na criação (0.44) */
-profile.name=typeof profile.name==="string"?profile.name.trim().toUpperCase().slice(0,16):""; /* 1.78: nome sempre em caixa alta (e a sala do coop teste) */
+profile.name=typeof profile.name==="string"?profile.name.trim().toUpperCase().slice(0,16):""; /* 1.78: nome sempre em caixa alta (e a sala do coop online) */
 profile.charCreated=!!profile.charCreated;
 profile.createFull=!!profile.createFull; /* já escolheu sexo+nome (0.45) */
 if(profile.camera!=="terceira")profile.camera="primeira"; /* câmera nos mapas (0.39): padrão 1ª pessoa */
@@ -2040,31 +2049,47 @@ function refreshModesUI(){
     }
   }
   const b=document.getElementById("coopBtn");if(!b)return;
+  /* 1.79 (Mabolinho): uma opcao so, "Cooperativo" — dentro dela
+     pergunta sobrevivencia (sobrevivente da maquina) ou online
+     (amigo de verdade). A opcao inteira so abre pra quem zerou
+     o jogo, igual ao cooperativo da maquina; o teste solto pra
+     qualquer um deixou de existir. */
+  const stageNames={casarao:"Casarão",cidade:"Cidade",
+    supermercado:"Supermercado",fabrica:"Fábrica",mina:"Mina",
+    floresta:"Floresta",hospital:"Hospital",cemiterio:"Cemitério",
+    mata:"Mata",praca:"Praça Abandonada",parque:"Parque",
+    ruaDestruida:"Rua Destruída",posto:"Posto de Gasolina",
+    estacao:"Estação de Trem",tremViagem:"Trem",porto:"Porto",
+    navio:"Navio",montanha:"Montanhas Nevadas",
+    cidadeGrande:"Cidade Grande",shopping:"Shopping",
+    escola:"Escola",ruaNova:"Rua Nova",
+    estacionamento:"Estacionamento",delegacia:"Delegacia",
+    igreja:"Igreja",restaurante:"Restaurante",
+    ruaPrincipal:"Rua Principal",aeroporto:"Aeroporto"};
   if(coopPlayable()){
-    const cpStage=profile.coopCheckpoint&&profile.coopCheckpoint.stage;
-    const cpName={casarao:"Casarão",cidade:"Cidade",
-      supermercado:"Supermercado",fabrica:"Fábrica",mina:"Mina",
-      floresta:"Floresta",hospital:"Hospital",cemiterio:"Cemitério",
-      mata:"Mata",praca:"Praça Abandonada",parque:"Parque",
-      ruaDestruida:"Rua Destruída",posto:"Posto de Gasolina",
-      estacao:"Estação de Trem",tremViagem:"Trem",porto:"Porto",
-      navio:"Navio",montanha:"Montanhas Nevadas",
-      cidadeGrande:"Cidade Grande",shopping:"Shopping",
-      escola:"Escola",ruaNova:"Rua Nova",
-      estacionamento:"Estacionamento",delegacia:"Delegacia",
-      igreja:"Igreja",restaurante:"Restaurante",
-      ruaPrincipal:"Rua Principal",aeroporto:"Aeroporto"}[cpStage];
-    b.innerHTML="Modo Cooperativo<small>"+
-      (cpName?"Continuar: "+cpName:"Rota completa, do casarão ao aeroporto")+"</small>";
+    b.innerHTML="Cooperativo<small>Sobrevivência ou online • rota completa</small>";
     b.removeAttribute("aria-label");
     b.classList.add("primary");
+    const cpName=stageNames[profile.coopCheckpoint&&
+      profile.coopCheckpoint.stage];
+    const sb=document.getElementById("coopSurvivalBtn");
+    if(sb)sb.innerHTML="Cooperativo sobrevivência<small>"+
+      (cpName?"Continuar: "+cpName:
+       "Com o sobrevivente • rota completa")+"</small>";
+    const netName=stageNames[profile.netCoopCheckpoint&&
+      profile.netCoopCheckpoint.stage];
+    const ob=document.getElementById("coopOnlineBtn");
+    if(ob)ob.innerHTML="Cooperativo online<small>"+
+      (netName?"Continuar da sala: "+netName:
+       "Com um amigo • rota completa")+"</small>";
   }else if(coopUnlocked()){
-    b.innerHTML="Modo Cooperativo<small>Desbloqueado • zere o jogo para jogar</small>";
+    b.innerHTML="Cooperativo<small>Desbloqueado • zere o jogo para jogar</small>";
     b.removeAttribute("aria-label");
     b.classList.remove("primary");
   }else{
-    b.innerHTML="Modo Cooperativo<small>Bloqueado</small>";
+    b.innerHTML="Cooperativo<small>Bloqueado</small>";
     b.removeAttribute("aria-label");
+    b.classList.remove("primary");
   }
 }
 function grantCoopUnlock(){
@@ -8148,6 +8173,8 @@ function carriedWeapons(){
      tomado o lugar de uma arma abandonada no chao continua como
      estava ate recuperar a arma, pra nao duplicar nada. */
   const trio=trioWeapons();
+  if(G.map&&G.map.netLoadout&&G.map.netLoadout.length)
+    return G.map.netLoadout.slice(); /* 1.79 online: 2 armas + faca */
   if(G.map&&G.map.loadout){
     const load=G.map.loadout.slice();
     if(load.indexOf("faca")>=0&&G.map.abandoned)return load;
@@ -8630,7 +8657,7 @@ function currentAlleyKey(){return G.alleys[G.alleyIdx];}
 function resetLoot(){G.loot={coins:0,items:[]};G.coinsEarned=0;}
 function lootAddCoins(n){
   if(isTestRoom())return;
-  if(typeof isNetTest==="function"&&isNetTest())return; /* coop teste: sem saque */
+  if(typeof isNetTest==="function"&&isNetTest())return; /* coop online: sem saque */
   G.loot.coins+=n;G.coinsEarned=G.loot.coins;
 }
 function lootPending(kind,key){
@@ -8914,7 +8941,7 @@ setInterval(()=>{
 },1500);
 function isTestRoom(){return !!(G.map&&G.map.kind==="teste");}
 function refreshMenuMusic(screenId){
-  const menus=["menu","modes","waves","artilharia","howto","shop","inventory","character","create","difficulty","mapselect","gameover","stageclear","cooptest"];
+  const menus=["menu","modes","waves","artilharia","howto","shop","inventory","character","create","difficulty","mapselect","gameover","stageclear","cooptest","coopchoice"];
   /* na sala de teste a música do menu CONTINUA (ambiente calmo de
      treino, sem a música tensa da partida) */
   const on=profile.menuMusic&&(menus.indexOf(screenId)>=0||isTestRoom()||
@@ -8922,7 +8949,7 @@ function refreshMenuMusic(screenId){
   AudioSys.menuMusic(on);
 }
 function showScreen(id){
-  ["menu","modes","waves","artilharia","howto","hud","train","pause","gameover","stageclear","settings","shop","inventory","mapselect","knifeswap","character","create","difficulty","cooptest"].forEach(s=>{
+  ["menu","modes","waves","artilharia","howto","hud","train","pause","gameover","stageclear","settings","shop","inventory","mapselect","knifeswap","character","create","difficulty","cooptest","coopchoice"].forEach(s=>{
     $(s).classList.toggle("on",s===id);
   });
   /* 1.53: fundo transparente so na tela de morte; sair dela limpa */
@@ -8941,7 +8968,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.78-treino-som`;
+    `Versão 1.79-coop-completo`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -9068,7 +9095,7 @@ function updateHUD(){
     const t=Math.max(0,Math.ceil(G.map.timeLeft));
     const def=MAP_DEFS[G.map.kind];
     $("hudWave").textContent=G.map.coop?
-      (typeof isNetTest==="function"&&isNetTest()?"COOPERATIVO TESTE • ":"COOPERATIVO • ")+(G.map.coop.stage==="cidade"?"CIDADE":
+      (typeof isNetTest==="function"&&isNetTest()?"COOPERATIVO ONLINE • ":"COOPERATIVO • ")+(G.map.coop.stage==="cidade"?"CIDADE":
         G.map.coop.stage==="supermercado"?"SUPERMERCADO":
         G.map.coop.stage==="casarao"?
         "CASARÃO"+(G.map.floor?" • 2º ANDAR":" • TÉRREO"):
@@ -9080,7 +9107,9 @@ function updateHUD(){
       " • "+Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
     $("hudScore").textContent=(typeof isNetTest==="function"&&isNetTest())?
       "Você e "+(NET.friendName||NET.roomName||"seu amigo")+" • vida dele "+
-        Math.max(0,Math.ceil(NET.role==="host"?NET.remoteHp:(NET.remote?NET.remote.hp:100)))+"%":
+        Math.max(0,Math.ceil(100*(NET.role==="host"?
+          (NET.remoteHp||0)/(NET.remoteMax||100):
+          (NET.remote?NET.remote.hp:100)/(NET.remoteMax||100))))+"%":
       G.score+" pontos • saque "+G.loot.coins;
     const left=G.zombies.filter(z=>z.state!=="dead").length;
     $("hudLeft").textContent=""+G.kills+" mortos"+(left?" • "+left+
@@ -9204,8 +9233,9 @@ function spawnZombie(type,alleyKey,dist,mapPos){
     floor:(mapPos&&mapPos.floor)||0,
     y:mapPos&&mapPos.y!=null?mapPos.y:((mapPos&&mapPos.floor)?CHURCH_Y:0),
     screamT:0,screaming:0,screamCd:0};
-  if(typeof isNetHost==="function"&&isNetHost())
-    z.huntSurvivor=Math.random()<0.45; /* coop teste: parte dos zumbis vai no amigo */
+  if(typeof isNetHost==="function"&&isNetHost()&&
+     !(G.map&&G.map.coop&&G.map.coop.stage==="mata"))
+    z.huntSurvivor=Math.random()<0.45; /* coop online: parte dos zumbis vai no amigo */
   G.zombies.push(z);
   /* zumbi maior aparecendo: som do chefão escolhido pelo Gael */
   if(type==="grandao"&&G.mode==="game"&&audio)
@@ -9416,6 +9446,17 @@ function updateZombiePerception(step){
       else if(sameFloor&&dist<alcance&&ang<cone&&!atrasDele)
         vendo=true;
       if(m.running&&dist<6.2*dif.hear)vendo=true;
+      /* 1.79 online: o amigo tambem pode ser visto na Mata —
+         lanterna dele acesa denuncia igual, correndo faz barulho */
+      if(netR){
+        const alcR=netR.flash?15+7*dif.sight:5+2.2*dif.sight;
+        const toNet=Math.atan2(netR.x-p.x,netR.z-p.z);
+        const atrasNet=Math.abs(angDiff(toNet,z.faceA))>2.0;
+        if(netDist<1.6)vendo=true;
+        else if(netDist<alcR&&
+          Math.abs(angDiff(toNet,z.faceA))<cone&&!atrasNet)vendo=true;
+        if(netR.running&&netDist<6.2*dif.hear)vendo=true;
+      }
       if(vendo){
         const react=dif.react*(dist<1.6?0.35:
           0.55+0.9*Math.min(1,dist/alcance));
@@ -9751,8 +9792,10 @@ function hurtPlayer(dmg,z){
   if(G.hp<=maxPlayerHp()*0.32&&!G.lowHpWarned){G.lowHpWarned=true;
     speakAlways("Vida baixa! Cuidado!",3);}
   if(G.hp<=0){G.hp=0;
-    if(typeof isNetTest==="function"&&isNetTest())
-      netEndMatch("Você caiu. Fim do teste. Voltando pro menu.",true);
+    if(typeof isNetTest==="function"&&isNetTest()){
+      if(isNetHost())netRestartStage("Você caiu. Voltando ao começo da fase.");
+      /* convidado: quem manda o recomeco e o anfitriao */
+    }
     else gameOver();}
   updateHUD();
 }
@@ -10344,7 +10387,7 @@ function shoot(buffered){
   } /* 0.93: bala da shotgun sai do estoque salvo */
   if(silenced)wearSilencer(G.weapon,burst); /* comum gasta; premium nunca */
   if(typeof isNetGuest==="function"&&isNetGuest()){
-    /* coop teste: o tiro sai aqui (som, municao, mira) e quem
+    /* coop online: o tiro sai aqui (som, municao, mira) e quem
        confirma o acerto e o anfitriao, no mundo dele */
     netSend({t:"shot",weapon:G.weapon,burst:burst,silenced:silenced,
       yaw:G.yaw,x:G.map.x,z:G.map.z,y:G.map.y||0,floor:G.map.floor||0});
@@ -12446,7 +12489,8 @@ const MAP_DEFS={
 const MAP_ORDER=["casarao","rua","floresta","supermercado","hospital","fabrica","escola","shopping","parque","praca","cemiterio","mina","montanha","igreja","estacionamento","posto","estacao","trem","porto","navio","cidade","delegacia","aeroporto"];
 function mapUnlocked(kind){
   if(kind==="casarao"||kind==="teste")return true;
-  if(typeof isNetTest==="function"&&isNetTest()&&kind==="rua")return true; /* coop teste: cidade sem conceder desbloqueio */
+  if(typeof isNetTest==="function"&&isNetTest()&&kind!=="arena")
+    return true; /* coop online: rota inteira sem conceder desbloqueio */
   if(kind==="arena")return arenaUnlocked();
   return !!mapUnlock[kind];
 }
@@ -16193,7 +16237,8 @@ function updateMissionKeys(dt){
             m.rescue.state==="pronto")));
       }
     }
-    if(m.carryingComp&&hd<=3.6&&G.mode==="game"){
+    if(m.carryingComp&&hd<=3.6&&G.mode==="game"&&
+       !(typeof isNetGuest==="function"&&isNetGuest())){
       const comp=m.carryingComp;m.carryingComp=null;
       m.keysFound++;
       AudioSys.success();vibrate([60,40,60,40,140]);
@@ -16216,7 +16261,12 @@ function updateMissionKeys(dt){
            com ele vivo: helicoptero pronto, os dois escapam. */
         m.keySpawnT=null;m.idleT=0;
         const r=m.rescue;
-        if(r&&r.state==="seguindo"){
+        if(typeof isNetHost==="function"&&isNetHost()){
+          NET.repairing=true;NET.ready=false;
+          aliveZombies().forEach((z,i)=>{
+            if(i%2===0){z.huntSurvivor=true;z.aware=true;z.loseT=0;}});
+          netSend({t:"repair"});
+        }else if(r&&r.state==="seguindo"){
           r.state="reparando";r.x=2.9;r.z=-21.6;r.repairT=1;
           const grpR=indoorGroups.aeroporto;
           if(grpR&&grpR.userData.survivorParts){
@@ -16229,17 +16279,26 @@ function updateMissionKeys(dt){
           aliveZombies().forEach((z,i)=>{
             if(i%2===0){z.huntSurvivor=true;z.aware=true;z.loseT=0;}});
         }
-        speakAlways(comp.name+" entregue. Componentes completos. "+
-          "Sobrevivente reparando o helicóptero. Defenda ele.",3);
-        banner("COMPONENTES COMPLETOS!",
-          "Sobrevivente reparando — defenda ele!",3600);
-        toast("Ele está reparando o helicóptero. Defenda ele!",3600);
+        if(typeof isNetHost==="function"&&isNetHost()){
+          speakAlways(comp.name+" entregue. Componentes completos. "+
+            "Helicóptero em reparo. Defendam ele.",3);
+          banner("COMPONENTES COMPLETOS!",
+            "Helicóptero em reparo — defendam ele!",3600);
+          toast("Helicóptero em reparo. Defendam ele!",3600);
+        }else{
+          speakAlways(comp.name+" entregue. Componentes completos. "+
+            "Sobrevivente reparando o helicóptero. Defenda ele.",3);
+          banner("COMPONENTES COMPLETOS!",
+            "Sobrevivente reparando — defenda ele!",3600);
+          toast("Ele está reparando o helicóptero. Defenda ele!",3600);
+        }
       }
       updateHUD();
     }
   }
   /* 0.82: espaço bem curto e a próxima chave dropa em outro lugar */
-  if(m.keySpawnT!=null&&!m.keys.length&&m.keysFound<m.keysNeeded){
+  if(m.keySpawnT!=null&&!m.keys.length&&m.keysFound<m.keysNeeded&&
+     !(typeof isNetGuest==="function"&&isNetGuest())){
     m.keySpawnT-=dt;
     if(m.keySpawnT<=0&&spawnNextMissionKey(m.kind)){
       /* 1.20: a voz nao avisa que a chave nasceu — quem guia e o
@@ -17225,8 +17284,10 @@ function startMapGame(kind,noSting){
       capitao:{phase:0,returnAt:0,defeated:false,lastPos:null},
       copiloto:{phase:0,returnAt:Math.round(def.time*0.20),
         defeated:false,lastPos:null}};
-    spawnMapBossType("capitao",1);
-  }else if(mapBossDef(kind))spawnBride(1); /* 0.90/0.98: primeira aparição
+    if(!(typeof isNetGuest==="function"&&isNetGuest()))
+      spawnMapBossType("capitao",1);
+  }else if(mapBossDef(kind)&&
+     !(typeof isNetGuest==="function"&&isNetGuest()))spawnBride(1); /* 0.90/0.98: primeira aparição
        do boss do mapa em lugar sorteado. Ele volta no meio e mais
        para o fim da partida, cada vez em outro lugar; só na terceira
        morte morre de vez. */
@@ -17769,6 +17830,16 @@ function partnerApplyClothingVisual(parts){
       if(arm.userData.upper)arm.userData.upper.material=parts.top;
       if(arm.userData.fore)arm.userData.fore.material=parts.top;});}
 }
+/* 1.79 online: missao vale pros DOIS — anfitriao ou amigo
+   encostando no item/passagem conta, o anfitriao confirma */
+function coopNear(x,z,r){
+  const m=G.map;if(!m)return false;
+  if(Math.hypot(x-m.x,z-m.z)<=r)return true;
+  if(typeof isNetHost==="function"&&isNetHost()&&NET.remote&&
+     Math.abs((NET.remote.y||0)-(m.y||0))<3.4)
+    return Math.hypot(x-NET.remote.x,z-NET.remote.z)<=r;
+  return false;
+}
 function coopCheckpoint(){
   const cp=profile.coopCheckpoint;
   if(!cp||typeof cp!=="object")return null;
@@ -17777,7 +17848,16 @@ function coopCheckpoint(){
   try{return JSON.parse(JSON.stringify(cp));}catch(e){return null;}
 }
 function coopSaveCheckpoint(){
-  if(typeof isNetTest==="function"&&isNetTest())return; /* coop teste nao grava checkpoint */
+  if(typeof isNetTest==="function"&&isNetTest()){
+    /* 1.79 online: save por fase proprio, so o anfitriao grava
+       (a fase em que a rota esta); nao mexe no checkpoint do
+       cooperativo sobrevivencia */
+    if(isNetHost()&&G.map&&G.map.coop){
+      profile.netCoopCheckpoint={stage:G.map.coop.stage};
+      saveProfile();refreshModesUI();
+    }
+    return;
+  }
   const m=G.map;if(!m||!m.coop)return;
   const c=m.coop,r=m.rescue;
   profile.coopCheckpoint={v:1,stage:c.stage,
@@ -17931,11 +18011,14 @@ function coopTransition(enterFn,kind){
   },1150);
 }
 function coopGoToCity(){
-  if(typeof isNetTest==="function"&&isNetTest())return; /* quem manda a passagem e o anfitriao */
+  if(typeof isNetGuest==="function"&&isNetGuest())return;
   const m=G.map;if(!m||!m.coop||m.coop.stage!=="casarao")return;
-  /* estado que atravessa a ligacao, sem voltar ao menu */
   const keep=coopKeepFromCurrent();
-  coopTransition(()=>coopEnterCity(keep,null),"door"); /* saida do casarao: porta */
+  if(typeof isNetHost==="function"&&isNetHost()){
+    netSend({t:"stage",stage:"cidade"});
+    coopTransition(()=>netEnterStageOnline("cidade",keep),"door");return;
+  }
+  coopTransition(()=>coopEnterCity(keep,null),"door");
 }
 function coopEnterCity(keep,partner){
   clearCoopMeshes();
@@ -18011,7 +18094,7 @@ function coopEnterCity(keep,partner){
   updateHUD();refreshDirBanner(true);
 }
 function coopGoToSupermarket(){
-  if(typeof isNetTest==="function"&&isNetTest())return; /* teste acaba na porta do supermercado */
+  if(typeof isNetGuest==="function"&&isNetGuest())return;
   const m=G.map;if(!m||!m.coop||m.coop.stage!=="cidade")return;
   const r=m.rescue;
   const partner=r?{found:true,armed:true,hp:r.hp,
@@ -18019,7 +18102,12 @@ function coopGoToSupermarket(){
     pistolAmmo:r.pistolAmmo,flashBattery:r.flashBattery,
     partnerAmmo:Object.assign({},r.partnerAmmo||{})}:null;
   const keep=coopKeepFromCurrent();
-  coopTransition(()=>coopEnterSupermarket(keep,partner),"door"); /* porta do Mercado Bom Preco */
+  if(typeof isNetHost==="function"&&isNetHost()){
+    netSend({t:"stage",stage:"supermercado"});
+    coopTransition(()=>netEnterStageOnline("supermercado",keep),"door");
+    return;
+  }
+  coopTransition(()=>coopEnterSupermarket(keep,partner),"door");
 }
 function coopEnterSupermarket(keep,partner){
   clearCoopMeshes();
@@ -18244,12 +18332,18 @@ function coopPartnerFromCurrent(){
     partnerAmmo:Object.assign({},r.partnerAmmo||{})};
 }
 function coopGoToStage(nextId){
+  if(typeof isNetGuest==="function"&&isNetGuest())return;
   const m=G.map;if(!m||!m.coop||!nextId)return;
   const partner=coopPartnerFromCurrent();
   const keep=coopKeepFromCurrent();
   const def=COOP_ROUTE.find(d=>d.id===m.coop.stage);
   const kind=m.coop.stage==="supermercado"?"hole":
     (def?def.pass:undefined);
+  if(typeof isNetHost==="function"&&isNetHost()){
+    netSend({t:"stage",stage:nextId});
+    coopTransition(()=>netEnterStageOnline(nextId,keep),kind);
+    return;
+  }
   coopTransition(()=>coopEnterStage(nextId,keep,partner),kind);
 }
 function coopSetupPartner(n,partner,px,pz){
@@ -18391,6 +18485,15 @@ function coopMataSpotted(){
   const m=G.map,c=m&&m.coop;
   if(!c||!c.stealth||c.stealth.failed)return false;
   c.stealth.failed=true;c.stealth.restartT=1.6;
+  if(typeof isNetHost==="function"&&isNetHost()){
+    SpeechQ.clear();
+    speakAlways("Vocês foram vistos. Missão falhou.",3);
+    banner("VOCÊS FORAM VISTOS!","Voltando ao começo da Mata",3200);
+    vibrate([90,50,90,50,180]);
+    setTimeout(()=>{if(NET.active)netRestartStage(
+      "Vocês foram vistos. Voltando ao começo da Mata.");},1600);
+    return true;
+  }
   SpeechQ.clear();
   speakAlways("Você foi visto. Missão falhou.",3);
   banner("VOCÊ FOI VISTO!","Voltando ao começo da Mata",3200);
@@ -18528,6 +18631,7 @@ function updateFabricaMission(dt){
   const m=G.map,c=m.coop,f=c.fabrica;
   if(!f)return;
   const near=o=>Math.hypot(o.x-m.x,o.z-m.z);
+  const nearAny=o=>coopNear(o.x,o.z,1.9);
   const blink=(o,on)=>{
     if(!o.light)return;
     const lit=on&&(Math.sin(G.time*6+o.phase)>-0.25);
@@ -18538,7 +18642,7 @@ function updateFabricaMission(dt){
     if(f.gen.callT<=0){
       AudioSys.landmarkSound("gerador",f.gen.x,f.gen.z);
       f.gen.callT=clamp(2.6+near(f.gen)*0.06,2.6,4.2);}
-    if(near(f.gen)<=1.9){
+    if(nearAny(f.gen)){
       f.step=1;f.attractT=0;f.panel.callT=0.2;
       if(f.gen.light)f.gen.light.material.color.setHex(0x37d67a);
       if(f.gen.glow)f.gen.glow.material.color.setHex(0x37d67a);
@@ -18570,7 +18674,7 @@ function updateFabricaMission(dt){
     if(f.attractT<=0){ /* alarme tocando atrai zumbis pro painel */
       f.attractT=3;
       fabricaAttract(f.panel.x,f.panel.z,60,true); /* fabrica inteira */}
-    if(near(f.panel)<=1.9){
+    if(nearAny(f.panel)){
       f.step=2;
       if(f.panel.light)f.panel.light.material.color.setHex(0x37d67a);
       if(f.panel.glow)f.panel.glow.material.color.setHex(0x37d67a);
@@ -18617,7 +18721,7 @@ function updateFabricaMission(dt){
         if(rangiu)v.valveCallAt=G.time;
         v.valveCallT=rangiu?
           clamp(2.6+near(v)*0.05,2.6,4.0)+(v.phase%0.7):0.9;}
-      if(near(v)<=1.9){
+      if(nearAny(v)){
         v.closed=true;f.valvesClosed++;
         if(v.steam)v.steam.visible=false;
         if(v.light)v.light.visible=false;
@@ -18799,7 +18903,7 @@ function updateMinaMission(dt){
       const tocou=AudioSys.plankCall(pl.x,pl.z,d);
       pl.callT=tocou?clamp(3.2+d*0.07,3.2,5):0.9;
     }
-    if(d<=1.7){
+    if(coopNear(pl.x,pl.z,1.7)){
       pl.got=true;mi.got++;mi.carried++;
       scene.remove(pl.mesh);
       AudioSys.plankPickupSound();vibrate([45,35,80]);
@@ -18815,7 +18919,7 @@ function updateMinaMission(dt){
   mi.tunnels.forEach(tu=>{
     if(tu.closed)return;
     const d=Math.hypot(tu.x-m.x,tu.z-m.z);
-    if(d>2.6)return;
+    if(d>2.6&&!coopNear(tu.x,tu.z,2.6))return;
     if(mi.carried>=5){
       mi.carried-=5;mi.closed++;tu.closed=true;
       tu.boards.visible=true;
@@ -18834,7 +18938,7 @@ function updateMinaMission(dt){
       toast("Túnel fechado • "+mi.closed+" de 3 • tábuas "+
         mi.carried,3400);
       updateHUD();
-    }else if(G.time-tu.warnAt>6){
+    }else if(d<=2.6&&G.time-tu.warnAt>6){
       tu.warnAt=G.time;
       const faltaTab=5-mi.carried;
       speakAlways("Faltam tábuas. Você tem "+mi.carried+" de 5.",2);
@@ -18909,7 +19013,8 @@ function coopEnterStage(id,keep,partner){
     n.coop.stealth={failed:false,restartT:0,graceT:2,warnAt:-9};
     if(n.rescue)n.rescue.flashOn=false; /* lanterna dele apaga aqui */
     if(typeof partnerFlash!=="undefined")partnerFlash.intensity=0;
-    spawnMataGuards(true);
+    if(!(typeof isNetGuest==="function"&&isNetGuest()))
+      spawnMataGuards(true);
   }
   if(n.coop.exit)
     n.coop.exitMesh=coopExitMarker(n.coop.exit.x,n.coop.exit.z,
@@ -18983,13 +19088,17 @@ function updateCoopGeneric(dt){
     it.callT-=dt;
     if(it.callT<=0){coopItemCall(it,d);
       it.callT=clamp(2.6+d*0.06,2.6,4.2);}
-    if(d<=1.7){
+    if(coopNear(it.x,it.z,1.7)){
       it.got=true;c.itemsGot++;
       scene.remove(it.mesh);if(it.audio)it.audio.dispose();
       AudioSys.success();vibrate([60,40,60,40,140]);
       if(it.def.id==="cura"&&m.rescue){
         m.rescue.hp=100;m.rescue.warnHp50=false;
         m.rescue.warnHp25=false;
+        if(typeof isNetHost==="function"&&isNetHost()){
+          NET.remoteHp=100;NET._warn50=false;NET._warn25=false;
+          netSend({t:"hurt",hp:100});
+        }
       }
       speakAlways(it.def.say,3);
       banner(it.def.emoji+" "+it.def.name.toUpperCase()+"!","",3600);
@@ -19019,7 +19128,7 @@ function updateCoopGeneric(dt){
       else AudioSys.keyCall(c.exitAudio?c.exitAudio.panner:null,ed,0);
       c.exitCallT=clamp(2.6+ed*0.06,2.6,4.2);
     }
-    if(ed<=1.9)coopGoToStage(coopNextStageId(c.stage));
+    if(coopNear(c.exit.x,c.exit.z,1.9))coopGoToStage(coopNextStageId(c.stage));
   }else if(ed<=2.4&&G.time-c.lockedSayAt>6){
     c.lockedSayAt=G.time;
     const lockedTxt=def.mission==="fabrica"?fabricaLockedText(c):
@@ -19028,28 +19137,39 @@ function updateCoopGeneric(dt){
     banner(def.exitLabel+" — TRANCADO",lockedTxt,2400);
   }
 }
-/* ===== 1.78 (Mabolinho): COOPERATIVO TESTE com amigo de verdade =====
-   Dois jogadores, casarao -> cidade. A sala e o NOME do jogador,
-   sempre em caixa alta: quem cria, o nome dele vira a sala; quem
-   entra, digita o nome do amigo e cai direto na sala dele. Sem
-   codigo separado, sem conta, sem senha.
+/* ===== 1.79 (Mabolinho): COOPERATIVO ONLINE completo =====
+   A rota inteira e todas as missoes do cooperativo com o
+   sobrevivente da maquina, agora com um amigo de verdade no
+   outro celular. Fica dentro da mesma opcao "Cooperativo":
+   ao entrar, pergunta sobrevivencia ou online — e a opcao
+   inteira so abre pra quem zerou o jogo.
+   A sala e o NOME do jogador, sempre em caixa alta: quem cria,
+   o nome dele vira a sala; quem entra, digita o nome do amigo
+   e cai direto na sala dele. Sem codigo, conta ou senha.
    Conexao: PeerJS (WebRTC) com o broker publico do PeerJS, so
-   para apresentar os dois celulares; depois o jogo anda direto
-   de celular pra celular. A biblioteca so carrega ao entrar
-   neste modo — menu e resto do jogo nao dependem de internet.
-   Quem cria a sala e o ANFITRIAO: manda zumbis, drops, chave e
-   missao. O convidado anda/atira no celular dele e o anfitriao
-   confirma dano, coleta e passagem. Modo isolado: nao grava
-   checkpoint, nao mexe em desbloqueio, nao deposita saque e
-   devolve os consumiveis do perfil ao sair (igual sala de
-   teste). Se a conexao cair, avisa na tela e na voz e volta
-   pro menu sem travar. */
+   para apresentar os dois celulares; a biblioteca so carrega
+   ao entrar neste modo.
+   Quem cria a sala e o ANFITRIAO: manda zumbis, drops, itens
+   de missao, chefao, passagem e o relogio do aeroporto. O
+   convidado anda/vira/atira/faca/coleta no celular dele e o
+   anfitriao confirma dano, coleta e missao — qualquer um dos
+   dois cumpre a missao (coopNear). Save por fase proprio do
+   online (profile.netCoopCheckpoint, so a fase, gravado pelo
+   anfitriao): morreu um dos dois, os dois voltam ao comeco
+   daquela fase, vida cheia, perdendo so o progresso dela.
+   Cada jogador leva o proprio personagem e equipamento (loja
+   e mochila dele), com 2 armas + faca no carrossel, igual ao
+   parceiro do cooperativo da maquina. Saque/moedas nao
+   depositam e consumiveis do perfil voltam ao sair, pra nao
+   duplicar nada entre os dois celulares. */
 const NET={active:false,role:null,peer:null,conn:null,roomName:"",
   friendName:"",friendGender:"homem",stage:null,started:false,
-  remote:null,remoteHp:100,lastSeen:0,sendT:0,snapT:0,pingT:0,
-  avatar:null,parts:null,avatarAudio:null,callT:3,animT:0,
-  snapshotProfile:null,ended:false,connecting:false,libPromise:null,
-  guestZombies:{},guestDrops:{},seq:0,lastShotSeq:0};
+  remote:null,remoteHp:100,remoteMax:100,lastSeen:0,sendT:0,
+  snapT:0,pingT:0,avatar:null,parts:null,avatarAudio:null,
+  callT:3,animT:0,snapshotProfile:null,ended:false,
+  connecting:false,libPromise:null,guestZombies:{},guestDrops:{},
+  seq:0,entryKeep:null,missionDone:false,missionPrev:null,
+  repairing:false,ready:false,remoteCarrying:null,restarting:false};
 function isNetTest(){return !!NET.active;}
 function isNetHost(){return NET.active&&NET.role==="host";}
 function isNetGuest(){return NET.active&&NET.role==="guest";}
@@ -19060,20 +19180,27 @@ function netRoomId(name){
   const clean=netUpperName(name).normalize("NFD")
     .replace(/[̀-ͯ]/g,"").replace(/[^A-Z0-9]+/g,"-")
     .replace(/^-+|-+$/g,"");
-  return clean?"deadcity-teste-"+clean:"";
+  return clean?"deadcity-coop-"+clean:"";
 }
 function netStatus(msg,say){
   const el=document.getElementById("coopTestStatus");
   if(el)el.textContent=msg;
   if(say){speakAlways(msg,3);announceLive(msg);}
 }
+function netCheckpointStage(){
+  const cp=profile.netCoopCheckpoint;
+  return cp&&COOP_STAGE_IDS.indexOf(cp.stage)>=0?cp.stage:"casarao";
+}
 function openCoopTest(){
+  if(!coopPlayable())return; /* online so pra quem zerou */
   G.mode="cooptest";showScreen("cooptest");
   const mine=netUpperName(profile.name);
   const myEl=document.getElementById("coopTestMyName");
   if(myEl)myEl.textContent=mine||"SEM NOME";
+  const cp=netCheckpointStage();
   netStatus(mine?
-    "Sua sala é o seu nome: "+mine+". Crie a sala e peça pro seu amigo digitar "+mine+".":
+    "Sua sala é o seu nome: "+mine+". Crie a sala e peça pro seu amigo digitar "+mine+"."+
+    (cp!=="casarao"?" A rota continua de onde parou na sua sala.":""):
     "Você ainda não tem nome de personagem. Crie o personagem primeiro.",false);
   const inp=document.getElementById("coopTestFriend");
   if(inp&&document.activeElement!==inp)inp.value="";
@@ -19128,7 +19255,10 @@ function netCleanupConnection(){
 function netResetState(){
   NET.active=false;NET.role=null;NET.stage=null;NET.started=false;
   NET.remote=null;NET.remoteHp=100;NET.ended=false;
-  NET.guestZombies={};NET.guestDrops={};
+  NET.guestZombies={};NET.guestDrops={};NET.entryKeep=null;
+  NET.missionDone=false;NET.missionPrev=null;
+  NET.repairing=false;NET.ready=false;NET.remoteCarrying=null;
+  NET.restarting=false;
   if(NET.avatarAudio){NET.avatarAudio.dispose();NET.avatarAudio=null;}
   NET.avatar=null;NET.parts=null;
 }
@@ -19147,7 +19277,7 @@ function netFailLobby(msg){
   netStatus(msg,true);
 }
 async function netCreateRoom(){
-  if(NET.connecting||NET.active)return;
+  if(NET.connecting||NET.active||!coopPlayable())return;
   const mine=netUpperName(profile.name);
   if(!mine){netStatus("Você ainda não tem nome de personagem. Crie o personagem primeiro.",true);return;}
   NET.connecting=true;NET.role="host";NET.roomName=mine;
@@ -19160,7 +19290,7 @@ async function netCreateRoom(){
   NET.peer=peer;
   peer.on("open",()=>{
     NET.connecting=false;
-    netStatus("Sala "+mine+" aberta. Peça pro seu amigo entrar no Cooperativo teste e digitar "+mine+". Esperando ele entrar...",true);
+    netStatus("Sala "+mine+" aberta. Peça pro seu amigo entrar no Cooperativo online e digitar "+mine+". Esperando ele entrar...",true);
   });
   peer.on("connection",conn=>{
     if(NET.conn){try{conn.close();}catch(e){}return;}
@@ -19170,7 +19300,7 @@ async function netCreateRoom(){
   peer.on("disconnected",()=>{try{peer.reconnect();}catch(e){}});
 }
 async function netJoinRoom(){
-  if(NET.connecting||NET.active)return;
+  if(NET.connecting||NET.active||!coopPlayable())return;
   const inp=document.getElementById("coopTestFriend");
   const friend=netUpperName(inp?inp.value:"");
   if(inp)inp.value=friend;
@@ -19212,11 +19342,15 @@ function netPeerError(err,isHost){
     netFailLobby("Não consegui ligar os dois celulares. Confira a internet e tente de novo.");
   }
 }
+function netHelloMsg(){
+  return {t:"hello",name:netUpperName(profile.name),
+    gender:profile.gender==="homem"?"homem":"mulher",
+    hpMax:maxPlayerHp()};
+}
 function netBindConn(conn){
   conn.on("open",()=>{
     NET.lastSeen=performance.now();
-    netSend({t:"hello",name:netUpperName(profile.name),
-      gender:profile.gender==="homem"?"homem":"mulher"});
+    netSend(netHelloMsg());
     if(NET.role==="guest")
       netStatus("Ligado na sala de "+NET.roomName+". Começando...",true);
   });
@@ -19242,27 +19376,26 @@ function netOnData(d){
   if(d.t==="hello"){
     NET.friendName=netUpperName(d.name)||NET.roomName;
     NET.friendGender=d.gender==="mulher"?"mulher":"homem";
+    NET.remoteMax=Math.max(50,+d.hpMax||100);
+    NET.remoteHp=NET.remoteMax;
     if(NET.role==="host"&&!NET.started){
-      netSend({t:"hello",name:netUpperName(profile.name),
-        gender:profile.gender==="homem"?"homem":"mulher"});
-      netStartMatch();
-      netSend({t:"start",stage:"casarao"});
-    }else if(NET.role==="guest"&&!NET.started){
-      /* anfitriao confirma com start logo em seguida */
+      netSend(netHelloMsg());
+      const stage=netCheckpointStage();
+      netStartMatch(stage);
+      netSend({t:"start",stage:stage});
     }
     return;
   }
   if(d.t==="start"&&NET.role==="guest"&&!NET.started){
     if(NET._joinTimeout)clearTimeout(NET._joinTimeout);
-    netStartMatch();return;
+    netStartMatch(d.stage||"casarao");return;
   }
   if(d.t==="ping"){netSend({t:"pong"});return;}
   if(d.t==="pong")return;
   if(d.t==="pos"){
     NET.remote={x:+d.x||0,z:+d.z||0,y:+d.y||0,floor:d.floor|0,
-      yaw:+d.yaw||0,weapon:d.weapon||"pistola",hp:+d.hp||0,
-      running:!!d.running};
-    if(NET.role==="host")NET.remoteHp=NET.remote.hp;
+      yaw:+d.yaw||0,weapon:d.weapon||"pistol",hp:+d.hp||0,
+      running:!!d.running,flash:!!d.flash};
     return;
   }
   if(d.t==="shot"&&NET.role==="host"){netHostShot(d);return;}
@@ -19270,11 +19403,31 @@ function netOnData(d){
   if(d.t==="noise"&&NET.role==="host"){netHostNoise(d);return;}
   if(d.t==="snap"&&NET.role==="guest"){netApplySnapshot(d);return;}
   if(d.t==="stage"&&NET.role==="guest"){
-    if(d.stage==="cidade")
-      coopTransition(()=>netEnterCity(null),"door");
+    const keep=G.map?coopKeepFromCurrent():null;
+    const def=coopStageDef(d.stage);
+    const kind=d.stage==="cidade"?"door":
+      NET.stage==="supermercado"?"hole":
+      ((coopStageDef(NET.stage)||{}).pass||"door");
+    coopTransition(()=>netEnterStageOnline(d.stage,keep),kind);
+    return;
+  }
+  if(d.t==="restart"&&NET.role==="guest"){
+    NET.restarting=true;
+    if(d.msg){speakAlways(d.msg,3);banner("VOLTANDO AO COMEÇO DA FASE","",3200);}
+    const keep=NET.entryKeep?
+      JSON.parse(JSON.stringify(NET.entryKeep)):null;
+    coopTransition(()=>{netEnterStageOnline(d.stage||NET.stage,keep);
+      NET.restarting=false;},"door");
     return;
   }
   if(d.t==="dropGot"&&NET.role==="guest"){netApplyDrop(d);return;}
+  if(d.t==="heal"&&NET.role==="guest"){
+    G.hp=d.hp!=null?clamp(+d.hp,0,maxPlayerHp()):
+      clamp(G.hp+(+d.amount||35),0,maxPlayerHp());
+    if(G.hp>maxPlayerHp()*0.4)G.lowHpWarned=false;
+    AudioSys.backpackPickup();vibrate([50,40,90]);
+    updateHUD();return;
+  }
   if(d.t==="hurt"&&NET.role==="guest"){
     G.hp=clamp(+d.hp||0,0,maxPlayerHp());G.hurtFlash=1;
     AudioSys.playerHurt();vibrate([70,40,90]);
@@ -19282,59 +19435,127 @@ function netOnData(d){
       G.lowHpWarned=true;speakAlways("Vida baixa! Cuidado!",3);}
     updateHUD();return;
   }
+  if(d.t==="carry"&&NET.role==="guest"){
+    const m=G.map;
+    if(m){
+      m.carryingComp=d.comp||null;
+      if(d.comp){
+        AudioSys.success();vibrate([50,40,90]);
+        speakAlways(d.comp.name+". Leve ao helicóptero.",3);
+        banner(String(d.comp.name).toUpperCase(),
+          "Leve ao helicóptero",2600);
+      }
+      updateHUD();
+    }
+    return;
+  }
   if(d.t==="key"&&NET.role==="guest"){
     const m=G.map;
-    if(m&&m.coop){m.coop.keyGot=true;m.keysFound=m.keysNeeded;
-      clearMissionKeys();
+    if(m&&m.coop&&!m.coop.keyGot){m.coop.keyGot=true;
+      m.keysFound=m.keysNeeded;clearMissionKeys();
       speakAlways("Chave. Saída liberada.",3);
       banner("CHAVE NA MÃO!","Saída liberada — siga o som até a porta",3200);
       updateHUD();}
     return;
   }
   if(d.t==="end"){
-    netLeaveToMenu(d.msg||"O teste acabou. Voltando pro menu.");
+    netLeaveToMenu(d.msg||"A partida acabou. Voltando pro menu.");
     return;
   }
 }
-function netStartMatch(){
+function netStartMatch(stage){
   NET.active=true;NET.started=true;NET.ended=false;
   NET.connecting=false;NET.lastSeen=performance.now();
+  NET.remoteHp=NET.remoteMax||100;
   netSnapshotProfile();resetLoot();G.lootResult=null;
-  netEnterCasarao(null);
+  netEnterStageOnline(stage||"casarao",null);
   const who=NET.friendName||NET.roomName;
   setTimeout(()=>{
-    if(NET.active)speakAlways("Você e "+who+" estão juntos. Casarão. Encontre a chave e escape.",3);
-  },600);
+    if(NET.active)speakAlways("Você e "+who+" estão juntos.",3);
+  },900);
+}
+function netEnterStageOnline(stage,keep){
+  NET.repairing=false;NET.ready=false;NET.remoteCarrying=null;
+  if(stage==="casarao")coopEnterCasarao(keep);
+  else if(stage==="cidade"){
+    if(!keep&&G.map)keep=coopKeepFromCurrent();
+    coopEnterCity(keep,{found:true,armed:true,hp:NET.remoteHp||100});
+    const m=G.map;
+    if(m&&m.coop){
+      if(m.coop.weaponMesh){scene.remove(m.coop.weaponMesh);
+        m.coop.weaponMesh=null;}
+      m.coop.weapon=null;
+    }
+    SpeechQ.clear();
+    coopAnnouncePlace("CIDADE",
+      "Cidade. Entrem juntos no supermercado.",
+      "Entrem juntos no supermercado.");
+  }
+  else if(stage==="supermercado")
+    coopEnterSupermarket(keep,{found:true,armed:true,
+      hp:NET.remoteHp||100,knife:false,knifeWear:0,pistolAmmo:0});
+  else coopEnterStage(stage,keep,{found:true,armed:true,
+    hp:NET.remoteHp||100,knife:false,knifeWear:0,pistolAmmo:0});
+  netSetupStage(stage);
 }
 function netSetupStage(stage){
-  NET.stage=stage;
+  NET.stage=stage;NET.missionPrev=null;NET.missionDone=false;
   const m=G.map;if(!m||!m.coop)return;
-  m.coop.netTest=true;m.coop.partnerFound=true;m.coop.weaponGot=true;
-  m.timeLeft=9999;
+  const c=m.coop;
+  c.netOnline=true;c.partnerFound=true;c.weaponGot=true;
+  /* chefao da fase nasce dentro do startMap, antes do m.coop
+     existir: no online ele tem 4.000, como manda o cooperativo */
+  G.zombies.forEach(z=>{if(isMapBossType(z.type)&&z.state!=="dead"){
+    z.hp=4000;z.maxHp=4000;}});
+  if(stage!=="aeroporto")m.timeLeft=9999;
+  /* nascimento lado a lado: anfitriao no ponto da fase,
+     convidado do ladinho dele */
+  const hostPos={x:m.x,z:m.z,y:m.y||0,floor:m.floor||0};
   if(stage==="casarao"){
-    /* anfitriao acorda em 8,9.8; convidado do lado, em 6.4,9.8 */
-    if(NET.role==="guest"){m.x=6.4;m.z=9.8;m.floor=1;m.y=COOP_Y;}
-    NET.remote=NET.role==="host"?
-      {x:6.4,z:9.8,y:COOP_Y,floor:1,yaw:0,weapon:"pistol",hp:100,running:false}:
-      {x:8,z:9.8,y:COOP_Y,floor:1,yaw:0,weapon:"pistol",hp:100,running:false};
-    netMakeAvatar();
-  }else if(stage==="cidade"){
-    if(NET.role==="guest"){m.x=-1.3;m.z=24;}
-    else{m.x=0;m.z=24;}
-    NET.remote=NET.role==="host"?
-      {x:-1.3,z:24,y:0,floor:0,yaw:0,weapon:"pistol",hp:NET.remoteHp||100,running:false}:
-      {x:0,z:24,y:0,floor:0,yaw:0,weapon:"pistol",hp:100,running:false};
-    /* reaproveita o modelo do sobrevivente como o amigo */
-    NET.avatar=m.coop.survMesh;NET.parts=m.coop.survParts;
+    hostPos.x=8;hostPos.z=9.8;hostPos.y=COOP_Y;hostPos.floor=1;
+  }
+  const guestPos={x:hostPos.x-1.6,z:hostPos.z,
+    y:hostPos.y,floor:hostPos.floor};
+  if(stage!=="casarao"&&mapPointBlocked(m.kind,guestPos.x,guestPos.z,0))
+    guestPos.x=hostPos.x+1.6;
+  if(NET.role==="guest"){
+    m.x=guestPos.x;m.z=guestPos.z;m.y=guestPos.y;m.floor=guestPos.floor;
+  }else{
+    m.x=hostPos.x;m.z=hostPos.z;m.y=hostPos.y;m.floor=hostPos.floor;
+  }
+  const rPos=NET.role==="host"?guestPos:hostPos;
+  NET.remote={x:rPos.x,z:rPos.z,y:rPos.y,floor:rPos.floor,yaw:0,
+    weapon:"pistol",hp:NET.remoteHp||100,running:false,flash:false};
+  /* o amigo ocupa o lugar do sobrevivente: reaproveita o
+     modelo dele onde a fase ja tem um; no casarao, cria */
+  if(c.survMesh){
+    NET.avatar=c.survMesh;NET.parts=c.survParts;
     if(NET.parts){
       applySurvivorSkin(NET.parts,NET.friendGender);
       if(NET.parts.sign)NET.parts.sign.visible=false;
       if(NET.parts.pistol)NET.parts.pistol.visible=true;
       if(NET.parts.knife)NET.parts.knife.visible=false;
     }
-    if(m.rescue){m.rescue.state="net";m.rescue.x=NET.remote.x;m.rescue.z=NET.remote.z;}
-    NET.guestZombies={};NET.guestDrops={};
+    NET.avatar.visible=true;
+    NET.avatar.position.set(rPos.x,rPos.y,rPos.z);
+  }else netMakeAvatar();
+  if(m.rescue){
+    m.rescue.state="net";m.rescue.x=rPos.x;m.rescue.z=rPos.z;
+    m.rescue.hp=NET.remoteHp||100;
   }
+  /* 2 armas + faca do proprio equipamento: longo e curto do
+     trio dele; o medio fica guardado na mochila/reserva */
+  const trio=trioWeapons();
+  const guns=[...new Set([trio[0],trio[2]])];
+  const loadout=guns.concat(
+    (m.hasKnife||profile.knives>0)?["faca"]:[]);
+  m.netLoadout=loadout;m.loadout=loadout.slice();
+  if(loadout.indexOf(G.weapon)<0)G.weapon=guns[0];
+  showWeaponMesh(G.weapon);updateCarousel();
+  /* estado de entrada da fase: morreu, volta pra ele */
+  NET.entryKeep=coopKeepFromCurrent();
+  NET.entryKeep.hp=null;
+  NET.guestZombies={};NET.guestDrops={};
   NET.callT=3;NET.animT=0;
   updateHUD();
 }
@@ -19351,21 +19572,19 @@ function netMakeAvatar(){
   const m=G.map;
   if(m&&m.coop){m.coop.survMesh=sm.group;m.coop.survParts=sm.parts;}
 }
-function netEnterCasarao(keep){
-  coopEnterCasarao(keep);
-  netSetupStage("casarao");
-}
-function netEnterCity(keep){
-  if(!keep&&G.map)keep=coopKeepFromCurrent();
-  coopEnterCity(keep,{found:true,armed:true,hp:NET.remoteHp||100});
-  const m=G.map;
-  if(m&&m.coop){m.coop.partnerFound=true;m.coop.weaponGot=true;
-    if(m.coop.weaponMesh){scene.remove(m.coop.weaponMesh);m.coop.weaponMesh=null;}
-    m.coop.weapon=null;}
-  netSetupStage("cidade");
-  SpeechQ.clear();
-  coopAnnouncePlace("CIDADE","Cidade. Atravessem juntos até a entrada do supermercado.",
-    "Atravessem juntos até a entrada do supermercado.");
+function netRestartStage(msgHost,msgGuest){
+  if(!NET.active||NET.role!=="host"||NET.ended||NET.restarting)return;
+  NET.restarting=true;
+  NET.remoteHp=NET.remoteMax||100;
+  NET._warn50=false;NET._warn25=false;
+  netSend({t:"restart",stage:NET.stage,
+    msg:msgGuest||msgHost});
+  if(msgHost){speakAlways(msgHost,3);
+    banner("VOLTANDO AO COMEÇO DA FASE","",3200);}
+  const keep=NET.entryKeep?
+    JSON.parse(JSON.stringify(NET.entryKeep)):null;
+  coopTransition(()=>{netEnterStageOnline(NET.stage,keep);
+    NET.restarting=false;},"door");
 }
 function netEndMatch(msg,send){
   if(NET.ended)return;NET.ended=true;
@@ -19375,7 +19594,8 @@ function netEndMatch(msg,send){
 function netLocalPosMsg(){
   const m=G.map;if(!m)return null;
   return {t:"pos",x:m.x,z:m.z,y:m.y||0,floor:m.floor||0,
-    yaw:G.yaw,weapon:G.weapon,hp:G.hp,running:!!m.running};
+    yaw:G.yaw,weapon:G.weapon,hp:G.hp,running:!!m.running,
+    flash:!!(m.flashOn&&profile.flashBattery>0)};
 }
 function netUpdate(dt){
   if(!NET.active||!NET.started)return;
@@ -19399,8 +19619,9 @@ function netUpdate(dt){
 function netUpdateAvatar(dt){
   const r=NET.remote,m=G.map;
   if(!r||!m)return;
-  if(m.rescue&&NET.stage==="cidade"){
-    m.rescue.x=r.x;m.rescue.z=r.z;m.rescue.hp=NET.role==="host"?NET.remoteHp:r.hp;
+  if(m.rescue){
+    m.rescue.x=r.x;m.rescue.z=r.z;
+    m.rescue.hp=NET.role==="host"?NET.remoteHp:r.hp;
   }
   if(NET.avatar){
     const p=NET.avatar.position;
@@ -19438,39 +19659,181 @@ function netUpdateAvatar(dt){
     }
   }
 }
+/* convidado: chamadas pelo ouvido da missao espelhada —
+   passagem, mochilas, itens, fabrica e tabuas chamando onde
+   o anfitriao diz que estao; quem cumpre e o anfitriao */
+function netGuestCalls(dt){
+  const m=G.map,c=m.coop,def=coopStageDef(c.stage);
+  const dExit=c.exit?Math.hypot(c.exit.x-m.x,c.exit.z-m.z):99;
+  const done=NET.missionDone||c.stage==="cidade"||
+    (c.stage==="casarao"&&c.keyGot)||
+    (c.stage==="supermercado"&&c.bagsGot>=3);
+  if(c.exit&&done){
+    c.exitCallT-=dt;
+    if(c.exitCallT<=0){
+      if(!c.exitAudio&&AudioSys.ctx){
+        c.exitAudio=AudioSys.makePanner();
+        c.exitAudio.setPos(c.exit.x,1,c.exit.z);}
+      const pan=c.exitAudio?c.exitAudio.panner:null;
+      const pass=c.stage==="supermercado"?"hole":
+        (def?def.pass:"door");
+      if(pass==="door")AudioSys.doorCall(pan,dExit);
+      else if(pass==="hole")AudioSys.holeCall(pan,dExit);
+      else AudioSys.keyCall(pan,dExit,0);
+      c.exitCallT=clamp(2.6+dExit*0.06,2.6,4.2);
+    }
+  }else if(c.exit&&dExit<=2.4&&G.time-c.lockedSayAt>6&&def){
+    c.lockedSayAt=G.time;
+    const lockedTxt=def.mission==="fabrica"?fabricaLockedText(c):
+      def.mission==="mina"?minaLockedText(c):def.locked;
+    if(lockedTxt){speakAlways(lockedTxt,2);
+      banner(def.exitLabel+" — TRANCADO",lockedTxt,2400);}
+  }
+  (c.bags||[]).forEach(b=>{
+    if(b.got)return;
+    const bd=Math.hypot(b.x-m.x,b.z-m.z);
+    b.callT-=dt;
+    if(b.callT<=0){
+      AudioSys.backpackCall(b.audio?b.audio.panner:null,bd,0);
+      b.callT=clamp(2.8+bd*0.06,2.8,4.4);
+    }
+  });
+  (c.items||[]).forEach(it=>{
+    if(it.got)return;
+    const d=Math.hypot(it.x-m.x,it.z-m.z);
+    it.callT-=dt;
+    if(it.callT<=0){coopItemCall(it,d);
+      it.callT=clamp(2.6+d*0.06,2.6,4.2);}
+  });
+  if(c.fabrica){
+    const f=c.fabrica;
+    const near=o=>Math.hypot(o.x-m.x,o.z-m.z);
+    if(f.step===0){
+      f.gen.callT-=dt;
+      if(f.gen.callT<=0){
+        AudioSys.landmarkSound("gerador",f.gen.x,f.gen.z);
+        f.gen.callT=clamp(2.6+near(f.gen)*0.06,2.6,4.2);}
+    }else if(f.step===1){
+      f.panel.callT-=dt;
+      if(f.panel.callT<=0){
+        const tocou=AudioSys.factoryAlarmCall(f.panel.x,f.panel.z,
+          near(f.panel));
+        if(!tocou&&!(AudioSys.samples&&
+            AudioSys.samples.coopAlarmeFabrica))
+          AudioSys.landmarkSound("sirene",f.panel.x,f.panel.z);
+        f.panel.callT=tocou?
+          clamp(2.3+near(f.panel)*0.04,2.3,3.6):0.9;}
+    }else if(f.step===2){
+      f.valves.forEach(v=>{
+        if(v.closed)return;
+        if(v.steam){
+          const pu=0.5+0.5*Math.sin(G.time*7+v.phase);
+          v.steam.material.opacity=0.38+pu*0.3;
+          v.steam.scale.set(2.3+pu*0.9,3.1+pu*1.1,1);
+          v.steam.position.y=2.35+pu*0.45;}
+        if(v.wheel)v.wheel.rotation.z+=dt*0.7;
+        v.callT-=dt;
+        if(v.callT<=0){
+          const chiou=AudioSys.gasLeakCall(v.x,v.z,near(v));
+          if(!chiou&&!(AudioSys.samples&&
+              AudioSys.samples.coopGasVazando))
+            AudioSys.landmarkSound("vapor",v.x,v.z);
+          v.callT=chiou?clamp(2.4+near(v)*0.05,2.4,3.8):0.9;}
+        if(v.valveCallT==null)v.valveCallT=0.3+(v.phase%1.2);
+        v.valveCallT-=dt;
+        if(v.valveCallT<=0){
+          const rangiu=AudioSys.valveCall(v.x,v.z,near(v));
+          v.valveCallT=rangiu?
+            clamp(2.6+near(v)*0.05,2.6,4.0)+(v.phase%0.7):0.9;}
+      });
+    }
+  }
+  if(c.mina){
+    c.mina.planks.forEach(pl=>{
+      if(pl.got)return;
+      const d=Math.hypot(pl.x-m.x,pl.z-m.z);
+      pl.callT-=dt;
+      if(pl.callT<=0){
+        const tocou=AudioSys.plankCall(pl.x,pl.z,d);
+        pl.callT=tocou?clamp(3.2+d*0.07,3.2,5):0.9;
+      }
+    });
+  }
+}
 function netHostMission(dt){
-  const m=G.map;if(!m||!m.coop||NET.ended)return;
+  const m=G.map;if(!m||!m.coop||NET.ended||NET.restarting)return;
   const c=m.coop,r=NET.remote;
-  if(NET.stage==="casarao"){
-    if(!c.keyGot&&m.keysFound>=m.keysNeeded){
-      c.keyGot=true;netSend({t:"key"});
+  if(NET.stage==="casarao"&&!c.keyGot&&r&&(r.floor||0)===0&&
+     m.keys&&m.keys.length){
+    const ky=m.keys[0],p=ky.mesh.position;
+    if(Math.hypot(p.x-r.x,p.z-r.z)<=1.6){
+      scene.remove(ky.mesh);if(ky.audio)ky.audio.dispose();
+      m.keys.splice(0,1);m.keysFound=m.keysNeeded;c.keyGot=true;
+      AudioSys.success();vibrate([50,40,90]);
+      speakAlways("Chave. Saída liberada.",3);
+      banner("CHAVE NA MÃO!","Saída liberada — siga o som até a porta",3200);
+      netSend({t:"key"});updateHUD();
     }
-    /* convidado pegou a chave: anfitriao confirma */
-    if(!c.keyGot&&r&&(r.floor||0)===0&&m.keys&&m.keys.length){
+  }
+  if(NET.stage==="aeroporto"&&r){
+    /* componente: o amigo pega e entrega igual ao anfitriao */
+    if(!NET.remoteCarrying&&m.keys&&m.keys.length){
       const ky=m.keys[0],p=ky.mesh.position;
-      if(Math.hypot(p.x-r.x,p.z-r.z)<=1.6){
+      if(Math.hypot(p.x-r.x,p.z-r.z)<=1.6&&ky.comp){
+        NET.remoteCarrying=ky.comp;
         scene.remove(ky.mesh);if(ky.audio)ky.audio.dispose();
-        m.keys.splice(0,1);m.keysFound=m.keysNeeded;c.keyGot=true;
-        AudioSys.success();vibrate([50,40,90]);
-        speakAlways("Chave. Saída liberada.",3);
-        banner("CHAVE NA MÃO!","Saída liberada — siga o som até a porta",3200);
-        netSend({t:"key"});updateHUD();
+        m.keys.splice(0,1);m.keySpawnT=null;
+        netSend({t:"carry",comp:{id:ky.comp.id,
+          name:ky.comp.name,emoji:ky.comp.emoji}});
+        banner(String(ky.comp.name).toUpperCase(),
+          "Seu amigo está levando ao helicóptero",2600);
+        updateHUD();
       }
     }
-    if(c.keyGot){
-      const dHost=Math.hypot(c.exit.x-m.x,c.exit.z-m.z);
-      const dGuest=r?Math.hypot(c.exit.x-r.x,c.exit.z-r.z):99;
-      if(dHost<=1.7||dGuest<=1.7){
-        const keep=coopKeepFromCurrent();
-        netSend({t:"stage",stage:"cidade"});
-        coopTransition(()=>netEnterCity(keep),"door");
+    if(NET.remoteCarrying&&m.heli&&
+       Math.hypot(m.heli.x-r.x,m.heli.z-r.z)<=3.6){
+      const comp=NET.remoteCarrying;NET.remoteCarrying=null;
+      netSend({t:"carry",comp:null});
+      m.keysFound++;
+      AudioSys.success();vibrate([60,40,60,40,140]);
+      const faltaC=m.keysNeeded-m.keysFound;
+      if(faltaC>0){
+        m.keySpawnT=2.5;
+        speakAlways(comp.name+" entregue. "+
+          (faltaC===1?"Falta 1 componente.":
+           "Faltam "+faltaC+" componentes."),3);
+        banner(String(comp.name).toUpperCase()+" ENTREGUE",
+          faltaC===1?"Falta 1 componente":"Faltam "+faltaC+" componentes",
+          2600);
+      }else{
+        m.keySpawnT=null;m.idleT=0;
+        NET.repairing=true;NET.ready=false;
+        aliveZombies().forEach((z,i)=>{
+          if(i%2===0){z.huntSurvivor=true;z.aware=true;z.loseT=0;}});
+        speakAlways(comp.name+" entregue. Componentes completos. "+
+          "Helicóptero em reparo. Defendam ele.",3);
+        banner("COMPONENTES COMPLETOS!",
+          "Helicóptero em reparo — defendam ele!",3600);
       }
+      updateHUD();
     }
-  }else if(NET.stage==="cidade"){
-    const dHost=Math.hypot(c.exit.x-m.x,c.exit.z-m.z);
-    const dGuest=r?Math.hypot(c.exit.x-r.x,c.exit.z-r.z):99;
-    if(dHost<=1.9||dGuest<=1.9){
-      netEndMatch("Vocês chegaram juntos à entrada do supermercado. Fim do teste. Voltando pro menu.",true);
+    if(NET.repairing&&!NET.ready&&m.timeLeft<=60){
+      NET.ready=true;
+      speakAlways("Helicóptero pronto. Um minuto. "+
+        "Corram para o helicóptero!",3);
+      banner("HELICÓPTERO PRONTO!","1 minuto — corram para ele!",4000);
+      toast("Helicóptero pronto! Cheguem nele em 1 minuto!",4000);
+      vibrate([90,50,90,50,220]);
+      updateHUD();
+    }
+    if(NET.ready&&m.heli&&
+       Math.hypot(m.heli.x-m.x,m.heli.z-m.z)<=3.6&&
+       Math.hypot(m.heli.x-r.x,m.heli.z-r.z)<=3.6){
+      /* os dois no helicoptero: rota completa */
+      profile.netCoopCheckpoint=null;saveProfile();refreshModesUI();
+      netEndMatch("Vocês escaparam de helicóptero! "+
+        "Rota completa do cooperativo online. Voltando pro menu.",true);
+      return;
     }
   }
   NET.noiseT=(NET.noiseT||0)-dt;
@@ -19490,15 +19853,43 @@ function netHostMission(dt){
     }
   }
 }
+function netMissionState(){
+  const m=G.map,c=m.coop;
+  return {
+    keyGot:!!c.keyGot,bagsGot:c.bagsGot||0,
+    bags:(c.bags||[]).map(b=>[b.x,b.z,b.got?1:0]),
+    itemsGot:c.itemsGot||0,
+    items:(c.items||[]).map(it=>[it.def.id,it.x,it.z,it.got?1:0]),
+    fabrica:c.fabrica?{step:c.fabrica.step,
+      valvesClosed:c.fabrica.valvesClosed,
+      gen:[c.fabrica.gen.x,c.fabrica.gen.z],
+      panel:[c.fabrica.panel.x,c.fabrica.panel.z],
+      valves:c.fabrica.valves.map(v=>[v.x,v.z,v.closed?1:0])}:null,
+    mina:c.mina?{carried:c.mina.carried,got:c.mina.got,
+      closed:c.mina.closed,
+      planks:c.mina.planks.map(pl=>[pl.x,pl.z,pl.got?1:0]),
+      tunnels:c.mina.tunnels.map(tu=>tu.closed?1:0)}:null,
+    stealthFailed:!!(c.stealth&&c.stealth.failed),
+    missionDone:coopMissionDone(m),
+    left:c.left||0,
+    exit:c.exit?[c.exit.x,c.exit.z]:null,
+    brideDefeated:!!m.brideDefeated,bridePhase:m.bridePhase||0,
+    bossState:m.bossState?Object.fromEntries(
+      Object.entries(m.bossState).map(([k,v])=>
+        [k,{phase:v.phase||0,defeated:!!v.defeated}])):null,
+    repairing:!!NET.repairing,ready:!!NET.ready};
+}
 function netSendSnapshot(){
-  const m=G.map;if(!m)return;
+  const m=G.map;if(!m||!m.coop)return;
   G.zombies.forEach(z=>{if(z._netId==null)z._netId=++NET.seq;});
   G.drops.forEach(dr=>{if(dr._netId==null)dr._netId=++NET.seq;});
   const key=(m.keys&&m.keys.length)?{
     x:m.keys[0].mesh.position.x,z:m.keys[0].mesh.position.z,
-    floor:m.keys[0].floor||0}:null;
-  netSend({t:"snap",stage:NET.stage,
-    keyGot:!!(m.coop&&m.coop.keyGot),key:key,
+    floor:m.keys[0].floor||0,
+    compId:m.keys[0].comp?m.keys[0].comp.id:null}:null;
+  netSend({t:"snap",stage:NET.stage,key:key,
+    keysFound:m.keysFound||0,keysNeeded:m.keysNeeded||0,
+    timeLeft:m.timeLeft,mission:netMissionState(),
     zombies:G.zombies.map(z=>({id:z._netId,type:z.type,
       x:z.mesh.position.x,z:z.mesh.position.z,y:z.y||0,
       floor:z.floor||0,hp:z.hp,aware:!!z.aware,faceA:z.faceA,
@@ -19507,18 +19898,204 @@ function netSendSnapshot(){
       x:dr.mesh.position.x,z:dr.mesh.position.z,
       floor:dr.floor||0,contents:dr.contents||null}))});
 }
+function netApplyMission(d){
+  const m=G.map,c=m.coop,ms=d.mission;
+  if(!ms)return;
+  const prev=NET.missionPrev;
+  NET.missionDone=!!ms.missionDone;
+  m.brideDefeated=!!ms.brideDefeated;
+  if(ms.bridePhase!=null)m.bridePhase=ms.bridePhase;
+  if(ms.bossState&&m.bossState)
+    Object.entries(ms.bossState).forEach(([k,v])=>{
+      if(m.bossState[k]){m.bossState[k].phase=v.phase;
+        m.bossState[k].defeated=!!v.defeated;}});
+  if(ms.exit&&c.exit){c.exit.x=ms.exit[0];c.exit.z=ms.exit[1];
+    if(c.exitMesh)c.exitMesh.position.set(ms.exit[0],0,ms.exit[1]);}
+  if(ms.keyGot&&!c.keyGot)c.keyGot=true;
+  /* mochilas do supermercado */
+  (ms.bags||[]).forEach((sb,i)=>{
+    const b=(c.bags||[])[i];if(!b)return;
+    b.x=sb[0];b.z=sb[1];
+    if(b.mesh)b.mesh.position.set(sb[0],0,sb[1]);
+    if(b.audio)b.audio.setPos(sb[0],1,sb[1]);
+    if(sb[2]&&!b.got){b.got=true;
+      if(b.mesh)scene.remove(b.mesh);
+      if(b.audio)b.audio.dispose();}
+  });
+  c.bagsGot=ms.bagsGot||0;
+  /* itens de missao */
+  const def=coopStageDef(c.stage);
+  (ms.items||[]).forEach((si,i)=>{
+    let it=(c.items||[])[i];
+    if(!it){
+      const idef=def&&(def.items||[]).find(x=>x.id===si[0]);
+      if(!idef)return;
+      coopSpawnItem(c,idef,currentMapBounds(m.kind));
+      it=c.items[c.items.length-1];
+    }
+    it.x=si[1];it.z=si[2];
+    if(it.mesh)it.mesh.position.set(si[1],0,si[2]);
+    if(it.audio)it.audio.setPos(si[1],1,si[2]);
+    if(si[3]&&!it.got){it.got=true;
+      if(it.mesh)scene.remove(it.mesh);
+      if(it.audio)it.audio.dispose();}
+  });
+  c.itemsGot=ms.itemsGot||0;
+  /* fabrica */
+  if(ms.fabrica&&c.fabrica){
+    const f=c.fabrica,sf=ms.fabrica;
+    const place=(o,pt)=>{o.x=pt[0];o.z=pt[1];
+      if(o.mesh)o.mesh.position.set(pt[0],0,pt[1]);};
+    place(f.gen,sf.gen);place(f.panel,sf.panel);
+    (sf.valves||[]).forEach((sv,i)=>{
+      const v=f.valves[i];if(!v)return;
+      place(v,sv);v.closed=!!sv[2];
+      if(v.steam)v.steam.visible=sf.step===2&&!v.closed;
+      if(v.light)v.light.visible=sf.step===2&&!v.closed;
+      if(v.glow)v.glow.visible=sf.step===2&&!v.closed;
+    });
+    f.step=sf.step;f.valvesClosed=sf.valvesClosed;
+    if(sf.step>=1&&f.gen.light)
+      f.gen.light.material.color.setHex(0x37d67a);
+    if(sf.step>=2&&f.panel.light)
+      f.panel.light.material.color.setHex(0x37d67a);
+  }
+  /* mina */
+  if(ms.mina&&c.mina){
+    const mi=c.mina,sm=ms.mina;
+    (sm.planks||[]).forEach((sp,i)=>{
+      const pl=mi.planks[i];if(!pl)return;
+      pl.x=sp[0];pl.z=sp[1];
+      if(pl.mesh)pl.mesh.position.set(sp[0],0,sp[1]);
+      if(sp[2]&&!pl.got){pl.got=true;
+        if(pl.mesh)scene.remove(pl.mesh);}
+    });
+    (sm.tunnels||[]).forEach((st,i)=>{
+      const tu=mi.tunnels[i];if(!tu)return;
+      tu.closed=!!st;
+      if(tu.boards)tu.boards.visible=!!st;
+    });
+    mi.carried=sm.carried;mi.got=sm.got;mi.closed=sm.closed;
+  }
+  if(c.stealth)c.stealth.failed=!!ms.stealthFailed;
+  c.left=ms.left||0;
+  NET.repairing=!!ms.repairing;NET.ready=!!ms.ready;
+  /* avisos do progresso da missao, sem spoiler */
+  if(prev&&prev.stage===NET.stage){
+    if(ms.bagsGot>prev.bagsGot){
+      AudioSys.backpackPickup();vibrate([50,40,90]);
+      speakAlways(ms.bagsGot>=3?
+        "Mochila de suprimento. Três de três.":
+        "Mochila de suprimento. "+ms.bagsGot+" de três.",3);
+      banner("MOCHILA "+ms.bagsGot+" DE 3",
+        ms.bagsGot>=3?"Suprimentos completos":"Faltam "+(3-ms.bagsGot),2800);
+    }
+    if(ms.itemsGot>prev.itemsGot&&def){
+      const idef=(def.items||[])[ms.itemsGot-1];
+      AudioSys.success();vibrate([60,40,60,40,140]);
+      if(idef)speakAlways(idef.say,3);
+    }
+    if(ms.fabrica&&prev.fabrica){
+      if(ms.fabrica.step>prev.fabrica.step){
+        AudioSys.success();vibrate([70,40,90]);
+        if(ms.fabrica.step===1){
+          speakAlways("Gerador ligado. Desative o alarme.",3);
+          banner("GERADOR LIGADO!","O alarme disparou — desative o alarme",3600);
+        }else if(ms.fabrica.step===2){
+          speakAlways("Alarme desativado. Feche as três válvulas de vapor.",3);
+          banner("ALARME DESATIVADO!","O vapor escapou — feche as 3 válvulas",3800);
+        }else if(ms.fabrica.step>=3){
+          speakAlways("Válvulas fechadas. Passagem liberada.",3);
+          banner("VAPOR CONTROLADO!","Passagem pro túnel liberada",3800);
+        }
+      }else if(ms.fabrica.valvesClosed>prev.fabrica.valvesClosed){
+        const falta=3-ms.fabrica.valvesClosed;
+        AudioSys.success();vibrate([60,40,60,40,120]);
+        speakAlways("Válvula fechada. "+
+          (falta===1?"Falta uma.":"Faltam duas."),3);
+        banner("VÁLVULA FECHADA!",
+          falta===1?"Falta 1 válvula":"Faltam 2 válvulas",3000);
+      }
+    }
+    if(ms.mina&&prev.mina){
+      if(ms.mina.closed>prev.mina.closed){
+        const falta=3-ms.mina.closed;
+        AudioSys.success();vibrate([70,40,70,40,150]);
+        speakAlways(falta>0?"Túnel fechado. "+
+          (falta===1?"Falta um.":"Faltam dois."):
+          "Túneis fechados. Passagem liberada.",3);
+        banner("TÚNEL FECHADO!",
+          falta>0?(falta===1?"Falta 1 túnel":"Faltam 2 túneis"):
+          "Passagem pra saída liberada",3400);
+      }else if(ms.mina.got>prev.mina.got){
+        banner("TÁBUA!","Vocês têm "+ms.mina.carried+
+          (ms.mina.carried===1?" tábua":" tábuas")+
+          " • "+ms.mina.got+" de 15",2600);
+        if(ms.mina.carried===5||ms.mina.carried===10||
+           ms.mina.carried===15)
+          speakAlways(ms.mina.carried+" tábuas. Feche um túnel.",3);
+      }
+    }
+    if(NET.stage==="aeroporto"&&d.keysFound>prev.keysFound){
+      const faltaC=(d.keysNeeded||10)-d.keysFound;
+      if(faltaC>0&&!ms.repairing)
+        speakAlways("Componente entregue. "+
+          (faltaC===1?"Falta 1 componente.":
+           "Faltam "+faltaC+" componentes."),3);
+    }
+    if(ms.repairing&&!prev.repairing){
+      speakAlways("Componentes completos. "+
+        "Helicóptero em reparo. Defendam ele.",3);
+      banner("COMPONENTES COMPLETOS!",
+        "Helicóptero em reparo — defendam ele!",3600);
+      vibrate([80,50,80,50,180]);
+    }
+    if(ms.ready&&!prev.ready){
+      speakAlways("Helicóptero pronto. Um minuto. "+
+        "Corram para o helicóptero!",3);
+      banner("HELICÓPTERO PRONTO!","1 minuto — corram para ele!",4000);
+      vibrate([90,50,90,50,220]);
+    }
+    if(ms.missionDone&&!prev.missionDone&&
+       NET.stage!=="aeroporto"&&NET.stage!=="tremViagem"){
+      speakAlways("Passagem liberada.",3);
+      banner("PASSAGEM LIBERADA!","Sigam o som da passagem",3200);
+    }
+  }
+  NET.missionPrev={stage:NET.stage,bagsGot:ms.bagsGot||0,
+    itemsGot:ms.itemsGot||0,
+    fabrica:ms.fabrica?{step:ms.fabrica.step,
+      valvesClosed:ms.fabrica.valvesClosed}:null,
+    mina:ms.mina?{got:ms.mina.got,closed:ms.mina.closed}:null,
+    keysFound:d.keysFound||0,repairing:!!ms.repairing,
+    ready:!!ms.ready,missionDone:!!ms.missionDone};
+  updateHUD();
+}
 function netApplySnapshot(d){
-  const m=G.map;if(!m||d.stage!==NET.stage)return;
+  const m=G.map;if(!m||d.stage!==NET.stage||!m.coop)return;
+  m.keysFound=d.keysFound||0;
+  if(d.keysNeeded)m.keysNeeded=d.keysNeeded;
+  if(d.timeLeft!=null&&NET.stage==="aeroporto")
+    m.timeLeft=d.timeLeft;
   if(d.key&&m.keys&&m.keys.length){
     const ky=m.keys[0];
     ky.mesh.position.x=d.key.x;ky.mesh.position.z=d.key.z;
     ky.floor=d.key.floor||0;ky.baseY=0;
+    if(d.key.compId&&typeof AIRPORT_COMPONENTS!=="undefined"){
+      const comp=AIRPORT_COMPONENTS.find(x=>x.id===d.key.compId);
+      if(comp)ky.comp=comp;
+    }
     if(ky.audio)ky.audio.setPos(d.key.x,1,d.key.z);
     m.lastKeyPos={x:d.key.x,z:d.key.z,floor:ky.floor};
+  }else if(!d.key&&m.keys&&m.keys.length&&
+     (NET.stage==="aeroporto"||NET.stage==="casarao")){
+    /* anfitriao pegou: some daqui tambem (sem apagar o que
+       o convidado esta carregando) */
+    m.keys.forEach(ky=>{scene.remove(ky.mesh);
+      if(ky.audio)ky.audio.dispose();});
+    m.keys=[];
   }
-  if(d.keyGot&&m.coop&&!m.coop.keyGot){
-    m.coop.keyGot=true;m.keysFound=m.keysNeeded;clearMissionKeys();
-  }
+  netApplyMission(d);
   const seen={};
   (d.zombies||[]).forEach(sz=>{
     seen[sz.id]=true;
@@ -19754,22 +20331,27 @@ function netApplyDrop(d){
 }
 function netHurtRemote(dmg,z){
   /* anfitriao: zumbi bateu no convidado */
-  NET.remoteHp=clamp((NET.remoteHp||100)-dmg,0,1000);
+  NET.remoteHp=clamp((NET.remoteHp||100)-dmg,0,NET.remoteMax||100);
   netSend({t:"hurt",hp:NET.remoteHp});
-  if(NET.remoteHp<=50&&NET.remoteHp>25&&!NET._warn50){
+  const frac=NET.remoteHp/(NET.remoteMax||100);
+  if(frac<=0.5&&frac>0.25&&!NET._warn50){
     NET._warn50=true;
     banner("AMIGO MACHUCADO","Proteja ele!",2600);}
-  if(NET.remoteHp<=25&&NET.remoteHp>0&&!NET._warn25){
+  if(frac<=0.25&&NET.remoteHp>0&&!NET._warn25){
     NET._warn25=true;
     speakAlways("Seu amigo está quase morrendo! Proteja ele!",3);
     banner("AMIGO QUASE MORRENDO","Proteja ele!",3000);}
   if(NET.remoteHp<=0){
-    netEndMatch("Seu amigo caiu. Fim do teste. Voltando pro menu.",true);
+    netRestartStage("Seu amigo caiu. Voltando ao começo da fase.",
+      "Você caiu. Voltando ao começo da fase.");
   }
 }
 function updateCoop(dt){
   const m=G.map;if(!m||!m.coop||G.mode!=="game"||G.coopTransitioning)return;
   const c=m.coop;
+  if(typeof isNetGuest==="function"&&isNetGuest()){
+    netGuestCalls(dt);return; /* convidado: so chamadas pelo ouvido */
+  }
   if(c.stage==="casarao"){
     if(!c.keyGot&&m.keysFound>=m.keysNeeded)c.keyGot=true;
     const d=Math.hypot(c.exit.x-m.x,c.exit.z-m.z);
@@ -19781,7 +20363,7 @@ function updateCoop(dt){
         AudioSys.doorCall(c.exitAudio?c.exitAudio.panner:null,d);
         c.exitCallT=clamp(2.6+d*0.06,2.6,4.2);
       }
-      if(d<=1.7)coopGoToCity();
+      if(coopNear(c.exit.x,c.exit.z,1.7))coopGoToCity();
     }else if(d<=2.2&&G.time-c.lockedSayAt>6){
       c.lockedSayAt=G.time;
       speakAlways("Saída trancada. Ache a chave primeiro.",2);
@@ -19870,7 +20452,7 @@ function updateCoop(dt){
           AudioSys.doorCall(c.exitAudio?c.exitAudio.panner:null,ed);
           c.exitCallT=clamp(2.6+ed*0.06,2.6,4.2);
         }
-        if(ed<=1.9)coopGoToSupermarket();
+        if(coopNear(c.exit.x,c.exit.z,1.9))coopGoToSupermarket();
       }else if(ed<=2.4&&G.time-c.lockedSayAt>6){
         c.lockedSayAt=G.time;
         speakAlways(c.partnerFound?
@@ -19893,7 +20475,7 @@ function updateCoop(dt){
           AudioSys.holeCall(c.exitAudio?c.exitAudio.panner:null,ed);
           c.exitCallT=clamp(2.6+ed*0.06,2.6,4.2);
         }
-        if(ed<=1.9)coopGoToStage("fabrica");
+        if(coopNear(c.exit.x,c.exit.z,1.9))coopGoToStage("fabrica");
       }else if(ed<=2.4&&G.time-c.lockedSayAt>6){
         c.lockedSayAt=G.time;
         speakAlways("Buraco trancado. Faltam mochilas de suprimento.",2);
@@ -19908,10 +20490,15 @@ function updateCoop(dt){
         AudioSys.backpackCall(b.audio?b.audio.panner:null,bd,0);
         b.callT=clamp(2.8+bd*0.06,2.8,4.4);
       }
-      if(bd<=1.7){
+      if(coopNear(b.x,b.z,1.7)){
         b.got=true;c.bagsGot++;
         scene.remove(b.mesh);if(b.audio)b.audio.dispose();
-        G.hp=clamp(G.hp+35,0,maxPlayerHp());
+        if(bd<=1.7)G.hp=clamp(G.hp+35,0,maxPlayerHp());
+        if(typeof isNetHost==="function"&&isNetHost()&&NET.remote&&
+           Math.hypot(b.x-NET.remote.x,b.z-NET.remote.z)<=1.7){
+          NET.remoteHp=clamp((NET.remoteHp||100)+35,0,100);
+          netSend({t:"heal",amount:35,hp:NET.remoteHp});
+        }
         AudioSys.backpackPickup();vibrate([50,40,90]);
         if(c.bagsGot>=3){
           c.done=true;
@@ -21143,7 +21730,8 @@ function bossFinalDeath(z){
 function updateMap(dt){
   if(G.mode!=="game"||G.gameMode!=="mapa"||!G.map)return;
   const m=G.map;m.elapsed+=dt;
-  if(!isTestRoom()&&m.kind!=="arena"&&!(m.coop&&m.kind!=="aeroporto"))m.timeLeft-=dt; /* teste/Arena/cooperativo: sem contagem regressiva */
+  if(!isTestRoom()&&m.kind!=="arena"&&!(m.coop&&m.kind!=="aeroporto")&&
+     !(typeof isNetGuest==="function"&&isNetGuest()))m.timeLeft-=dt; /* teste/Arena/cooperativo: sem contagem regressiva */
   /* sala de teste: o alvo chama espacializado (HRTF) do lugar
      onde esta, com som de monstro diferente a cada acerto
      (1.74), para localizar pelo ouvido. Pausar para o relogio
@@ -21160,7 +21748,8 @@ function updateMap(dt){
       playTestTargetCall();
     }
   }
-  if(m.kind==="aeroporto"&&m.bossState){
+  if(m.kind==="aeroporto"&&m.bossState&&
+     !(typeof isNetGuest==="function"&&isNetGuest())){
     /* 1.32: cada boss retorna no seu horario escalonado */
     AIRPORT_BOSSES.forEach(bd=>{
       const bs=m.bossState[bd.type];
@@ -21169,7 +21758,7 @@ function updateMap(dt){
          !G.zombies.some(z=>z.type===bd.type&&z.state!=="dead"))
         spawnMapBossType(bd.type,(bs.phase||0)+1);
     });
-  }else{
+  }else if(!(typeof isNetGuest==="function"&&isNetGuest())){
     const returnDef=mapBossDef(m.kind);
     if(returnDef&&m.brideReturnAt!=null&&m.elapsed>=m.brideReturnAt&&
        m.timeLeft>8&&!G.zombies.some(z=>z.type===returnDef.type&&z.state!=="dead"))
@@ -21184,7 +21773,14 @@ function updateMap(dt){
         "Faltam "+sec+" segundos!",3);
       banner("⏱ "+(sec===120?"2 MINUTOS":sec===60?"1 MINUTO":sec+" SEGUNDOS"),"",1800);}
   });
-  if(m.timeLeft<=0){m.timeLeft=0;updateHUD();
+  if(m.timeLeft<=0&&!(typeof isNetGuest==="function"&&isNetGuest())){
+    m.timeLeft=0;updateHUD();
+    if(typeof isNetHost==="function"&&isNetHost()&&m.coop&&
+       m.kind==="aeroporto"){
+      /* online: tempo acabou sem escapar — recomeca a fase pros dois */
+      netRestartStage("O tempo acabou. Voltando ao começo do aeroporto.");
+      return;
+    }
     const def=MAP_DEFS[m.kind];
     let extraHtml,extraSay;
     const rescueOk=(m.kind!=="delegacia"&&m.kind!=="aeroporto")||
@@ -21568,7 +22164,7 @@ function updateMap(dt){
   }
   if(m.kind==="arena"){updateArena(dt);}
   else if(typeof isNetGuest==="function"&&isNetGuest()){
-    /* coop teste: quem nasce zumbi e o anfitriao; aqui so espelho */
+    /* coop online: quem nasce zumbi e o anfitriao; aqui so espelho */
   }else{
   m.spawnT-=dt;
   const zt=(MAP_DEFS[m.kind]&&MAP_DEFS[m.kind].zombies)||{};
@@ -26539,21 +27135,33 @@ function menuAction(act){
   else if(act==="camera-primeira")setCamera("primeira");
   else if(act==="camera-terceira")setCamera("terceira");
   else if(act==="train")startTraining();
-  else if(act==="cooptest"){openCoopTest();}
+  else if(act==="coop-survival"){
+    if(coopPlayable())startCoopGame();
+  }
+  else if(act==="coop-online"){
+    if(coopPlayable())openCoopTest();
+  }
+  else if(act==="back-coopchoice"){
+    G.mode="modes";refreshModesUI();showScreen("modes");}
   else if(act==="cooptest-create"){netCreateRoom();}
   else if(act==="cooptest-join"){netJoinRoom();}
   else if(act==="back-cooptest"){
     netCleanupConnection();netResetState();
-    G.mode="modes";refreshModesUI();showScreen("modes");}
-  else if(act==="coop"){ /* 1.45: aparece na Delegacia, jogavel so zerando */
+    G.mode="coopchoice";refreshModesUI();showScreen("coopchoice");}
+  else if(act==="coop"){ /* 1.79: pergunta sobrevivencia ou online;
+       a opcao inteira so abre pra quem zerou o jogo */
     if(coopPlayable()){
-      startCoopGame();
+      G.mode="coopchoice";refreshModesUI();showScreen("coopchoice");
+      if(talkBackOn()){
+        const sb=document.getElementById("coopSurvivalBtn");
+        if(sb)setTimeout(()=>sb.focus({preventScroll:true}),60);
+      }
     }else if(coopUnlocked()){
       toast("Cooperativo desbloqueado — zere o jogo para jogar",3800);
-      speakSetting("Modo Cooperativo desbloqueado. Para jogar, zere o jogo concluindo o Aeroporto.");
+      speakSetting("Cooperativo desbloqueado. Para jogar, zere o jogo concluindo o Aeroporto.");
     }else{
-      toast("Modo Cooperativo bloqueado",3200);
-      speakSetting("Modo Cooperativo bloqueado.");
+      toast("Cooperativo bloqueado",3200);
+      speakSetting("Cooperativo bloqueado.");
     }
   }
   else if(act==="howto"){G.mode="howto";showScreen("howto");const hs=$("howtoShotgun");if(hs)hs.style.display=hasShotgun()?"":"none"; /* 0.95: segredo até ganhar */}
@@ -27003,7 +27611,7 @@ function animate(nowMs){
     o.sm.position.y=o.baseY+Math.sin(G.time*0.14+o.phase)*1.3;
     o.sm.material.opacity=0.13+Math.sin(G.time*0.3+o.phase)*0.045;
   });
-  if(typeof netUpdate==="function")netUpdate(dt); /* coop teste */
+  if(typeof netUpdate==="function")netUpdate(dt); /* coop online */
   /* jogo */
   try{ /* 1.11: erro numa atualizacao nao congela a tela —
           o render abaixo acontece de qualquer jeito */
@@ -27087,7 +27695,7 @@ window.__DC={
   profile,saveProfile,carriedWeapons,OUTFITS,PIECES,outfitStats,refreshWeaponStats,
   vestOwned,vestLevel,vestEquipped,vestDefense,shopItemInfo,shopSections,invItems,invAction,renderShopDetail,renderInvDetail,clothingLevel,clothingAttrs,clothingUpgradeCost,clothingAttrText,charAttributes,charAttrsText,OUTFITS,
   startMapGame,startCoopGame,coopGoToCity,updateCoop,coopUnlocked,
-  NET,openCoopTest,netCreateRoom,netJoinRoom,netRoomId,netUpperName,netOnData,netSend,
+  NET,openCoopTest,netCreateRoom,netJoinRoom,netRoomId,netUpperName,netOnData,netSend,netEnterStageOnline,netRestartStage,netHurtRemote,coopPlayable,coopGoToStage,
   coopEnterStage,coopCheckpoint,coopMissionDone,updateZombiePerception,
   currentMapBounds,isCoopMata,mataGuardCap,spawnMataGuards,mapArt,
   isCoopMina,setupMinaMission,updateMinaMission,minaSpawnPoint,minaLockedText,
