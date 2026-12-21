@@ -7976,7 +7976,12 @@ function showWeaponMesh(key){
     pistolRapida:pistolRapidaMesh,balestra:balestraMesh,shotgun:shotgunMesh};
   ALL_WEAPON_MESHES.forEach(m=>m.visible=false);
   if(map[key])map[key].visible=true;
-  knifeMesh.visible=(key==="faca");
+  /* 1.80 (Mabolinho): a faca de primeira pessoa e filha direta da
+     camera (fora do weaponRig), entao em terceira pessoa ela
+     piscava no canto direito ao trocar: a animacao de troca chama
+     showWeaponMesh depois do esconder do frame e religava a faca.
+     Em terceira pessoa quem mostra a faca e o boneco, na mao. */
+  knifeMesh.visible=(key==="faca")&&!isThirdPerson();
 }
 
 /* fumaça do cano + cápsulas ejetadas */
@@ -8968,7 +8973,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.79-coop-completo`;
+    `Versão 1.80-faca`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
