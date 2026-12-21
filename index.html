@@ -8411,7 +8411,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.71-camera`;
+    `Versão 1.72-correcao`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -13641,11 +13641,6 @@ function buildIndoorMap(kind){
   return grp;
 }
 ["supermercado","hospital","fabrica","escola","shopping","parque","praca","cemiterio","mina","montanha","igreja","estacionamento","trem","porto","navio","cidade","delegacia","aeroporto","arena"].forEach(buildIndoorMap);
-/* 1.70: rua, floresta e casarao tambem ganham profundidade
-   (valem nas fases, no modo de chaves e no cooperativo) */
-buildBackdrop("rua",mapGroup,MAP_BOUNDS);
-buildBackdrop("floresta",forestGroup,FOREST_BOUNDS);
-buildBackdrop("casarao",houseGroup,{x:12.5,z:12.5});
 /* sala de teste: ambiente simples e CLARO, alvo parado à frente */
 const testGroup=new THREE.Group();testGroup.visible=false;scene.add(testGroup);
 (function buildTestRoom(){
@@ -13845,6 +13840,15 @@ scene.add(houseGroup);
     cl.position.set(pt[0],1.8,pt[1]);houseGroup.add(cl);
     houseGroup.userData.flicker.push({light:cl,base:0.55,phase:rand(0,9)});});
 })();
+/* 1.72 CORRECAO: profundidade da rua, floresta e casarao.
+   Na 1.70 estas chamadas ficavam ANTES da declaracao do
+   houseGroup (const mais abaixo): o erro "Cannot access
+   'houseGroup' before initialization" matava o script inteiro
+   no carregamento — menu sem cidade no fundo e sem clique.
+   Agora rodam depois que o casarao ja foi construido. */
+buildBackdrop("rua",mapGroup,MAP_BOUNDS);
+buildBackdrop("floresta",forestGroup,FOREST_BOUNDS);
+buildBackdrop("casarao",houseGroup,{x:12.5,z:12.5});
 function hideMapGroups(){
   mapGroup.visible=false;forestGroup.visible=false;testGroup.visible=false;
   houseGroup.visible=false;
