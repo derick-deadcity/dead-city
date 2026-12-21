@@ -58,6 +58,28 @@
   #cross.lock{border-color:#ff4747}
   #cross.lock:before,#cross.lock:after{background:#ff4747}
   #cross.lock .dot{background:#ff4747}
+  /* 1.76 (Mabolinho): mira desenhada por arma. A conta continua a
+     mesma — vermelha so com a mira de verdade no zumbi, tique e
+     acerto na mesma conta; muda so o desenho no meio da tela. */
+  #cross.cross-pistol{width:24px;height:24px;border-color:transparent;box-shadow:none}
+  #cross.cross-pistol .dot{display:none}
+  #cross.cross-mg{border-width:1px}
+  #cross.cross-mg:before{width:1px}
+  #cross.cross-mg:after{height:1px}
+  #cross.cross-mg .dot{width:4px;height:4px}
+  #cross.cross-shotgun{width:56px;height:38px;border-color:transparent;box-shadow:none}
+  #cross.cross-shotgun:before,#cross.cross-shotgun:after{
+    top:50%;width:16px;height:36px;background:transparent;box-shadow:none}
+  #cross.cross-shotgun:before{left:0;border-left:3px solid rgba(255,255,255,.92);
+    border-radius:50% 0 0 50%;transform:translateY(-50%)}
+  #cross.cross-shotgun:after{right:0;left:auto;border-right:3px solid rgba(255,255,255,.92);
+    border-radius:0 50% 50% 0;transform:translateY(-50%)}
+  #cross.cross-shotgun .dot{width:6px;height:6px}
+  #cross.cross-shotgun.lock:before,#cross.cross-shotgun.lock:after{
+    background:transparent;border-color:#ff4747}
+  #cross.cross-knife{width:14px;height:14px;border-color:transparent;box-shadow:none}
+  #cross.cross-knife:before,#cross.cross-knife:after{display:none}
+  #cross.cross-knife .dot{width:6px;height:6px}
   #hitmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(45deg);
     width:34px;height:34px;opacity:0}
   #hitmark:before,#hitmark:after{content:"";position:absolute;background:#ffd27a}
@@ -201,30 +223,78 @@
   #joyLbl{position:absolute;left:50%;bottom:-4.6vh;transform:translateX(-50%);
     font-size:2.3vh;font-weight:800;letter-spacing:.12em;color:#e8ecf4;
     text-shadow:0 1px 4px #000;white-space:nowrap}
-  /* carrossel de armas: 3 bolinhas, a do meio é a arma em uso */
-  #carousel{--slot-gap:17.5vh;position:absolute;right:3vw;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 4.2vh);
-    width:52vh;max-width:52vw;height:24vh;pointer-events:auto;touch-action:none}
-  .wslot{position:absolute;left:50%;top:44%;width:15vh;height:15vh;margin:-7.5vh 0 0 -7.5vh;
-    border-radius:50%;border:2.5px solid rgba(255,255,255,.45);
-    background:radial-gradient(circle at 38% 30%,rgba(70,78,92,.82),rgba(14,17,24,.88));
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2vh;
-    color:#dfe6f2;cursor:pointer;transition:transform .34s cubic-bezier(.3,1.35,.45,1),opacity .3s,border-color .25s;
-    box-shadow:0 5px 16px rgba(0,0,0,.55)}
-  .wslot svg{width:72%;height:44%;fill:#e8ecf4;filter:drop-shadow(0 2px 3px rgba(0,0,0,.8))}
-  .wslot .rng{font-size:2.1vh;font-weight:900;letter-spacing:.1em;line-height:1}
-  .wslot .nm{font-size:1.9vh;font-weight:700;color:#aebdd2;line-height:1}
-  .wslot.center{border-color:#ffd27a;border-width:3.5px;color:#ffe9bb;
-    background:radial-gradient(circle at 38% 30%,rgba(122,84,26,.9),rgba(46,30,8,.94));
-    box-shadow:0 0 22px rgba(255,190,80,.45),0 6px 18px rgba(0,0,0,.6);z-index:3}
-  .wslot.center svg{fill:#ffe9bb}
-  .wslot.center .nm{color:#ffd27a}
-  #ammoBox{position:absolute;right:0;top:-4.8vh;text-align:right;pointer-events:none;
+  /* 1.76 (Mabolinho): controle de armas inspirado na foto que ele
+     mandou, nas cores do Dead City — preto transparente, amarelo
+     e vermelho. Circulo grande no meio com a arma atual sobre uma
+     mira vermelha, anterior/proxima em circulos menores atras dos
+     lados e botao redondo de recarregar acima. A troca continua
+     igual: deslizar, tocar na lateral ou TalkBack. */
+  #carousel{--slot-gap:15.8vh;position:absolute;right:2.2vw;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 2.6vh);
+    width:54vh;max-width:54vw;height:31vh;pointer-events:auto;touch-action:none}
+  #reloadBtn{position:absolute;left:50%;top:0;z-index:5;width:9.5vh;height:9.5vh;
+    transform:translateX(-50%);border-radius:50%;cursor:pointer;
+    border:2px solid rgba(255,230,0,.82);color:#ffe600;
+    background:radial-gradient(circle at 38% 30%,rgba(70,58,0,.62),rgba(0,0,0,.82) 72%);
+    box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 16px rgba(255,230,0,.28),0 5px 14px rgba(0,0,0,.6);
+    font-family:inherit;font-size:5.2vh;font-weight:900;line-height:1;
+    display:flex;align-items:center;justify-content:center;padding:0;touch-action:none}
+  #reloadBtn:active{border-color:#ff2b2b;color:#ff4747;
+    box-shadow:0 0 0 2px rgba(255,230,0,.75),0 0 20px rgba(255,43,43,.65)}
+  .swap-chevrons{position:absolute;left:50%;top:9.7vh;z-index:4;
+    transform:translateX(-50%);pointer-events:none}
+  .swap-chevrons span{display:block;width:2.5vh;height:2.5vh;margin:-1.35vh auto 0;
+    border-left:.55vh solid #ff2b2b;border-top:.55vh solid #ffe600;
+    transform:rotate(45deg);filter:drop-shadow(0 1px 2px #000)}
+  .wslot{position:absolute;left:50%;top:60%;width:15.5vh;height:15.5vh;margin:-7.75vh 0 0 -7.75vh;
+    border-radius:50%;border:2px solid rgba(255,230,0,.72);
+    background:radial-gradient(circle at 38% 30%,rgba(58,48,0,.5),rgba(0,0,0,.82) 74%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1vh;
+    color:#ffe600;cursor:pointer;overflow:hidden;isolation:isolate;padding:0;font-family:inherit;
+    transition:transform .34s cubic-bezier(.3,1.35,.45,1),opacity .3s,border-color .25s,box-shadow .25s;
+    box-shadow:0 0 0 2px rgba(0,0,0,.5),inset 0 0 18px rgba(0,0,0,.72),0 5px 16px rgba(0,0,0,.58)}
+  .wslot:before{content:"";position:absolute;inset:3.2%;z-index:0;border-radius:50%;
+    background:repeating-conic-gradient(from -8deg,rgba(255,230,0,.78) 0 2deg,transparent 2deg 12deg);
+    -webkit-mask:radial-gradient(circle,transparent 60%,#000 61% 68%,transparent 69%);
+    mask:radial-gradient(circle,transparent 60%,#000 61% 68%,transparent 69%);opacity:.55}
+  .wslot:after{content:"";position:absolute;inset:11%;z-index:0;border-radius:50%;
+    background:
+      linear-gradient(transparent calc(50% - 1px),rgba(255,230,0,.34) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),
+      linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,230,0,.34) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),
+      radial-gradient(circle,transparent 0 33%,rgba(255,230,0,.42) 34% 37%,transparent 38%)}
+  .wslot>*{position:relative;z-index:2;pointer-events:none}
+  .wslot svg{width:84%;height:50%;margin-top:-1.2vh;fill:#ffe600;
+    filter:grayscale(.72) sepia(.88) saturate(2.4) hue-rotate(-8deg) brightness(1.55) contrast(1.08) drop-shadow(0 2px 3px rgba(0,0,0,.9))}
+  .wslot .rng{font-size:1.65vh;font-weight:900;letter-spacing:.1em;line-height:1;
+    color:#ff4747;text-shadow:0 1px 3px #000}
+  .wslot .nm{font-size:1.55vh;font-weight:800;color:#fff3a6;line-height:1.05;
+    max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    background:rgba(0,0,0,.48);border-radius:999px;padding:.12vh .65vh;text-shadow:0 1px 3px #000}
+  .wslot .swap-arrow{position:absolute;top:50%;z-index:3;transform:translateY(-54%);
+    font-size:4.6vh;font-weight:900;line-height:1;color:#ffe600;
+    text-shadow:0 0 7px rgba(255,43,43,.9),0 2px 3px #000}
+  .wslot[data-pos="-1"] .swap-arrow{left:3%}
+  .wslot[data-pos="1"] .swap-arrow{right:3%}
+  .wslot.center{border-color:#ff2b2b;border-width:3px;color:#ffe600;
+    background:radial-gradient(circle at 50% 42%,rgba(112,0,0,.52),rgba(0,0,0,.86) 74%);
+    box-shadow:0 0 0 2px rgba(255,230,0,.86),0 0 26px rgba(255,43,43,.58),inset 0 0 22px rgba(0,0,0,.78),0 7px 20px rgba(0,0,0,.65);z-index:3}
+  .wslot.center:before{opacity:1;
+    background:repeating-conic-gradient(from -8deg,rgba(255,230,0,.95) 0 3deg,transparent 3deg 12deg)}
+  .wslot.center:after{inset:8%;
+    background:
+      linear-gradient(transparent calc(50% - 1.5px),rgba(255,35,35,.94) calc(50% - 1.5px) calc(50% + 1.5px),transparent calc(50% + 1.5px)),
+      linear-gradient(90deg,transparent calc(50% - 1.5px),rgba(255,35,35,.94) calc(50% - 1.5px) calc(50% + 1.5px),transparent calc(50% + 1.5px)),
+      radial-gradient(circle,transparent 0 31%,rgba(255,35,35,.92) 32% 36%,transparent 37%)}
+  .wslot.center svg{fill:#ffe600;
+    filter:grayscale(.55) sepia(.95) saturate(2.8) hue-rotate(-10deg) brightness(1.75) contrast(1.1) drop-shadow(0 0 5px rgba(255,43,43,.72)) drop-shadow(0 3px 3px rgba(0,0,0,.92))}
+  .wslot.center .rng{color:#ff2b2b}
+  .wslot.center .nm{color:#ffe600}
+  #ammoBox{position:absolute;right:0;top:-8.4vh;text-align:right;pointer-events:none;
     text-shadow:0 1px 4px #000}
-  #hudWeapon{font-size:2.6vh;font-weight:900;letter-spacing:.08em}
-  #hudAmmo{font-size:5.6vh;font-weight:900;line-height:.95;display:inline-block}
-  #hudAmmo.low{color:#ff5a4e}
-  #hudReserve{font-size:2.7vh;font-weight:800;color:#ffd27a}
-  #hudReserve.empty{color:#ff5a4e}
+  #hudWeapon{font-size:2.6vh;font-weight:900;letter-spacing:.08em;color:#ff4747}
+  #hudAmmo{font-size:5.6vh;font-weight:900;line-height:.95;display:inline-block;color:#ffe600}
+  #hudAmmo.low{color:#ff2b2b}
+  #hudReserve{font-size:2.7vh;font-weight:800;color:#fff3a6}
+  #hudReserve.empty{color:#ff2b2b}
   /* 1.17: botoes da partida so para o leitor de tela (TalkBack):
       invisiveis na tela, alcancaveis deslizando o foco e ativados
       com toque duplo. So ficam ativos no modo Acessivel. */
@@ -718,9 +788,15 @@
     #dirText{font-size:2.2vh;white-space:normal}
     #dirBanner{min-width:70vw}
     #joy{width:30vw;height:30vw;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8vh)}
-    #carousel{--slot-gap:18.5vw;width:56vw;height:22vh;right:1vw}
-    .wslot{width:16vw;height:16vw;margin:-8vw 0 0 -8vw}
-    .wslot .rng{font-size:1.7vh}.wslot .nm{font-size:1.5vh}
+    #carousel{--slot-gap:16.8vw;width:58vw;height:29vh;right:1vw;
+      bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 2vh)}
+    #reloadBtn{width:11vw;height:11vw;font-size:6vw}
+    .swap-chevrons{top:11.4vw}
+    .swap-chevrons span{width:3vw;height:3vw;margin-top:-1.6vw;
+      border-left-width:.65vw;border-top-width:.65vw}
+    .wslot{width:17vw;height:17vw;margin:-8.5vw 0 0 -8.5vw}
+    .wslot .rng{font-size:1.55vh}.wslot .nm{font-size:1.4vh}
+    .wslot .swap-arrow{font-size:5vw}
     #lifeTop{width:58vw;top:calc(env(safe-area-inset-top,0px) + 6.4vh)}
     #hudTL{top:calc(env(safe-area-inset-top,0px) + 21.5vh)}
     #hudTL .wave{font-size:2.4vh}#hudTL .score{font-size:2vh}#hudTL .left{font-size:1.9vh}
@@ -732,7 +808,7 @@
     #dirBanner{top:calc(env(safe-area-inset-top,0px) + 13.5vh)}
     #banner{font-size:11vw;white-space:normal;width:94vw}
     #banner small{font-size:4.6vw}
-    #ammoBox{top:-6.5vh}
+    #ammoBox{top:-13vh}
     #speedRange{width:44vw;max-width:44vw}
     #speedVal{font-size:2.8vh;min-width:15vw}
     .speedwrap{align-items:flex-start;width:100%}
@@ -1306,9 +1382,11 @@
       <div id="hudWeapon">LONGO • RIFLE</div>
       <span id="hudAmmo">5</span> <span id="hudReserve">reserva 15</span>
     </div>
-    <button class="wslot" data-weapon="rifle"><svg viewBox="0 0 100 40"><path d="M2 18h34l4-6h14l3 6h24l14-3v6l-14 2v4h-9l-3 9h-8l2-9H45l-3 10H34l3-10H18l-4 8H6l4-9H2z"/></svg><span class="rng">LONGO</span><span class="nm">Rifle</span></button>
-    <button class="wslot" data-weapon="mg"><svg viewBox="0 0 100 40"><path d="M4 16h30l3-8h16l3 8h28l12-4v7l-12 3v3H66l1 10H55l-2-10H38l-2 8h-8l3-8H16l-3 7H5l3-8H4z"/></svg><span class="rng">MÉDIO</span><span class="nm">Metralhadora</span></button>
-    <button class="wslot" data-weapon="pistol"><svg viewBox="0 0 100 40"><path d="M18 10h58l8 3v7H52l-2 6 4 12H40l-4-13-6-2-3 6h-9l5-11H18z"/></svg><span class="rng">CURTO</span><span class="nm">Pistola</span></button>
+    <button id="reloadBtn" aria-label="Recarregar"><span aria-hidden="true">↻</span></button>
+    <div class="swap-chevrons" aria-hidden="true"><span></span><span></span></div>
+    <button class="wslot" data-weapon="rifle"><span class="swap-arrow" aria-hidden="true"></span><svg viewBox="0 0 100 40"><path d="M2 18h34l4-6h14l3 6h24l14-3v6l-14 2v4h-9l-3 9h-8l2-9H45l-3 10H34l3-10H18l-4 8H6l4-9H2z"/></svg><span class="rng">LONGO</span><span class="nm">Rifle</span></button>
+    <button class="wslot" data-weapon="mg"><span class="swap-arrow" aria-hidden="true"></span><svg viewBox="0 0 100 40"><path d="M4 16h30l3-8h16l3 8h28l12-4v7l-12 3v3H66l1 10H55l-2-10H38l-2 8h-8l3-8H16l-3 7H5l3-8H4z"/></svg><span class="rng">MÉDIO</span><span class="nm">Metralhadora</span></button>
+    <button class="wslot" data-weapon="pistol"><span class="swap-arrow" aria-hidden="true"></span><svg viewBox="0 0 100 40"><path d="M18 10h58l8 3v7H52l-2 6 4 12H40l-4-13-6-2-3 6h-9l5-11H18z"/></svg><span class="rng">CURTO</span><span class="nm">Pistola</span></button>
   </div>
   <div id="coopFade" aria-hidden="true" style="position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:60"></div>
   <div id="banner" aria-hidden="true"></div>
@@ -1479,7 +1557,7 @@
       <li><b>Colete de defesa:</b> na loja, categoria <b>Roupa</b>, por <b>3.000 moedas</b>. Comprou, é só ir na <b>Mochila</b> e <b>equipar</b>: você toma <b>20% menos dano</b> de zumbi, com qualquer roupa. <b>Aprimorar</b> é na aba <b>Aprimoramentos</b>: <b>1.000 moedas</b> cada upgrade, <b>+4% de defesa</b> por nível, até <b>5 upgrades</b>, chegando a <b>40% de defesa</b>. Guardado na Mochila, ele não protege.</li>
       <li><b>Artilharia:</b> no menu, o botão <b>Artilharia</b> junta seus equipamentos: a <b>Loja</b>, para <b>comprar</b> armas, roupas e extras, e a <b>Mochila</b>, com as <b>coisas que você tem</b>, para <b>montar</b> o trio, vestir roupas e equipar o silenciador. Aprimorar é na Loja, aba Aprimoramentos.</li>
       <li><b>Loja, dentro da Artilharia, só para comprar:</b> cartões grandes e espaçados, com letra maior, organizados em categorias: <b>ARMAS</b> (todas as armas da mais comum para a mais rara — <b>comum verde, média marrom, rara roxa e especial azul</b> — mais a munição, a faca, a lanterna e os silenciadores), <b>ROUPA</b> (só as skins de roupa, com atributos, e o colete de defesa) e <b>APRIMORAMENTOS</b> (dá para aprimorar tudo por essa aba: mochila, lanterna, faca, colete, armas e roupas — mas <b>arma e roupa só aprimora se você tiver ela</b>; se ainda não tiver, o cartão leva você para comprar primeiro na categoria <b>Armas</b> ou <b>Roupa</b>) e suas moedas no canto. Toque num cartão e o <b>pop-up abre direto na tela</b> (sem botão lá embaixo): item com escolha, como qual parte da arma aprimorar ou silenciador comum/premium, mostra as <b>opções no próprio pop-up</b> e depois pede a confirmação; com o leitor do seu celular, deslize pra ouvir e toque duas vezes pra escolher. O pop-up mostra o nome do item e o preço, perguntando <b>“Você tem certeza que quer comprar?”</b> — toque em <b>Sim, comprar</b> para confirmar ou em <b>Não</b> para voltar sem gastar nada. São 2 rifles, 2 metralhadoras e 3 pistolas, as roupas com atributos, o colete de defesa, silenciadores, faca e lanterna — <b>tudo liberado pra testar</b> com preço aparecendo. O personagem é o <b>das fotos</b> (mulher de preto ou homem o Caçador de Zumbis, conforme o sexo) e é criado <b>uma vez só</b>. Para trocar de personagem, só <b>resetando o jogo</b> nas Configurações e começando do início. Comprou, o item vai para a sua <b>Mochila</b>: <b>clicou em cima da arma, abre um pop-upzinho de opções</b> — <b>ir para a loja para upar ela</b>, <b>colocar ou tirar o silenciador</b> e <b>montar o trio</b> (só 3 armas, uma de cada alcance). Embaixo da tela fica só a <b>descrição da arma</b>, com nível e características, <b>sem botão nenhum</b>. <b>Aprimorar</b> é na loja, categoria <b>APRIMORAMENTOS</b>. O carrossel é <b>infinito</b> em todos os modos: deslizando pra qualquer lado sempre tem arma, do rifle chega na pistola e da pistola volta.</li>
-      <li><b>Upgrade de mochila (loja, aba EXTRAS, 5 mil moedas cada):</b> cada upgrade dá <b>+1 espaço na mochila</b> para levar <b>mais uma faca</b> — até <b>6 facas</b> no máximo (3 upgrades). As armas em uso são só o <b>trio</b>, montado dentro da <b>Mochila, aba Armas</b>: selecione uma arma da Mochila para substituir a do trio. Com <b>espaço comprado</b>, a <b>faca escondida do mapa</b> entra direto, <b>sem precisar trocar por uma arma</b>.</li>
+      <li><b>Upgrade de mochila (loja, aba EXTRAS, 5 mil moedas cada):</b> cada upgrade dá <b>+1 espaço na mochila</b> para levar <b>mais uma faca</b> — até <b>6 facas</b> no máximo (3 upgrades). As armas em uso são o <b>trio</b> montado dentro da <b>Mochila, aba Armas</b> — longo, médio e curto — <b>mais a faca</b> depois do curto, quando você tem faca: o carrossel gira pelos quatro, <b>sem precisar abandonar arma nenhuma</b>.</li>
       <li><b>Sons que guiam:</b> nos mapas, a <b>chave que está no mapa</b> (uma de cada vez) faz som de <b>chaves penduradas balançando</b> — siga o som, ele fica <b>mais alto ao aproximar</b>. O <b>saquinho de moedas</b> fica <b>balançando e tilintando</b> até você pegar, e a <b>mochila</b> chama com farfalhar de tecido; item em outro andar não se escuta de baixo — o som só chega subindo a escada. Na <b>loja</b>, comprar toca o <b>som de compra</b>; sem moedas para comprar/aprimorar, toca o <b>som de sem dinheiro</b>. E quando a <b>mira fica vermelha</b>, com zumbi na mira, o celular <b>vibra leve</b> (e repete de leve a cada segundo) — dá para <b>desligar a vibração nas Configurações</b>.</li>
       <li><b>Gemidos pra dar medo e música tensa</b> durante o jogo: a música acelera com zumbi perto e pesa com a vida baixa, sempre abaixando quando a voz fala, pra não cobrir voz nem sonar.</li>
       <li><b>Modo de jogo:</b> no menu, o botão <b>Modo de jogo</b> junta tudo que é jogar: <b>Modo de ondas</b> (fases de 5 ondas e ondas sem fim), <b>Modo de mapa</b> (todos os mapas da missão das chaves, para desbloquear e jogar), <b>Sala de treino</b> e <b>Treino de sons</b>.</li>
@@ -2401,6 +2479,14 @@ const SpeechQ={queue:[],speaking:false,current:null,log:[],seq:0,
     if(tag){
       this.queue=this.queue.filter(q=>q.tag!==tag);
       if(this.current&&this.current.tag===tag)this.cancelCurrent();
+      /* 1.76 (Mabolinho): nas ondas, virou de lugar e a voz achou
+         zumbi: corta a descricao que estiver falando e fala a
+         posicao na hora, sem fila atrasada. So um aviso critico
+         (prioridade 3) nao e cortado por ela. */
+      if(tag==="posicao-ondas"){
+        this.queue=this.queue.filter(q=>q.prio>=3);
+        if(this.current&&this.current.prio<3)this.cancelCurrent();
+      }
     }
     this.log.push({text,prio,rate:speechRate});
     if(this.log.length>80)this.log.shift();
@@ -8030,10 +8116,21 @@ function trioWeapons(){
 function extraWeapons(){return []; /* 1.35: reserva de armas removida */}
 function bagUsed(){return profile.knives|0;}
 function carriedWeapons(){
-  /* na partida do mapa, o carrossel pode ter a faca no lugar de uma
-     arma abandonada (loadout da partida; o da loja não muda) */
-  if(G.map&&G.map.loadout)return G.map.loadout.slice();
-  return trioWeapons().concat(extraWeapons());
+  /* 1.76 (Mabolinho): o carrossel do controle mostra o TRIO + A
+     FACA, nesta ordem — longo, medio, curto e depois a faca.
+     A faca so entra se ele tiver faca (comprada ou pega no mapa);
+     sem faca, continua so o trio. Save antigo em que a faca tinha
+     tomado o lugar de uma arma abandonada no chao continua como
+     estava ate recuperar a arma, pra nao duplicar nada. */
+  const trio=trioWeapons();
+  if(G.map&&G.map.loadout){
+    const load=G.map.loadout.slice();
+    if(load.indexOf("faca")>=0&&G.map.abandoned)return load;
+    if(load.indexOf("faca")>=0||G.map.hasKnife||profile.knives>0)
+      return trio.concat(["faca"]);
+    return load.length?load:trio;
+  }
+  return trio.concat(profile.knives>0?["faca"]:[]);
 }
 /* ROUPAS vestidas no personagem (0.49): Sobrevivente, Militar e
    Motoqueiro deixaram de ser "skin separada" e viraram roupa de
@@ -8750,6 +8847,17 @@ function switchAlley(dir){
   /* virar não anuncia nome nenhum: o aviso escrito atualiza o lado na
      hora e, se o zumbi ficou bem na frente, vem o tique + confirmação */
   refreshDirBanner(true);
+  /* 1.76 (Mabolinho): modo de ondas — trocou de lugar/virada e
+     tem zumbi, a voz corta a descricao que estiver falando e
+     fala imediatamente onde ele esta vindo: na sua frente, na
+     sua esquerda, na sua direita ou atras de voce. */
+  if(waveTurn){
+    const z=mostThreatening();
+    if(z){
+      const rel=relativeDir(z.alley);
+      speakAlways(rel.cap+"!",2,"posicao-ondas");
+    }
+  }
   /* 1.68: tique/confirmacao so com a mira de verdade no zumbi;
      virando ainda, nada de tique — ele vem quando centralizar */
   const front=G.mode==="train"?
@@ -8757,11 +8865,13 @@ function switchAlley(dir){
     aimTargetNow();
   if(front){
     AudioSys.aimTick(1);vibrate(22);
-    const now=performance.now();
-    const voiceBusy=SpeechQ.speaking&&SpeechQ.current&&SpeechQ.current.prio>=3;
-    if(now-lastFrontCueAt>800&&!voiceBusy){
-      lastFrontCueAt=now;
-      speakAlways("Na sua frente!",2);
+    if(!waveTurn){
+      const now=performance.now();
+      const voiceBusy=SpeechQ.speaking&&SpeechQ.current&&SpeechQ.current.prio>=3;
+      if(now-lastFrontCueAt>800&&!voiceBusy){
+        lastFrontCueAt=now;
+        speakAlways("Na sua frente!",2);
+      }
     }
   }
   updateAlleyHud();
@@ -8804,7 +8914,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.75-mata-furtiva`;
+    `Versão 1.76-controle-armas`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -8856,8 +8966,8 @@ function banner(main,sub,ms){
 }
 function updateCarousel(){
   const all=carriedWeapons();
-  /* sala de teste: 4 itens (3 armas + faca) numa janela de 3 bolinhas
-     centrada na arma em uso; nos outros modos são sempre 3 */
+  /* 1.76: trio + faca (4 itens) numa janela de 3 circulos
+     centrada na arma em uso; sem faca, sao so os 3 do trio */
   const selAll=Math.max(0,all.indexOf(G.weapon));
   const order=all.length>3?
     [all[(selAll+all.length-1)%all.length],all[selAll],
@@ -8870,20 +8980,38 @@ function updateCarousel(){
     const rng=el.querySelector(".rng"),nm=el.querySelector(".nm");
     if(rng)rng.textContent=w.rangeLabel;
     if(nm)nm.textContent=w.short;
+    /* 1.76 (Mabolinho): o desenho do circulo e pelo ALCANCE da
+       arma atual, nao por cada arma especifica — longo alcance
+       desenho do rifle pequenininho, medio metralhadora, curto
+       pistola e depois a faca. Trocado so quando o alcance
+       daquele lugar muda (updateHUD roda 2x/s). O nome escrito
+       embaixo continua sendo o da arma de verdade. */
+    const iconKey=key==="faca"?"faca":
+      w.rangeLabel==="LONGO"?"rifle":
+      w.rangeLabel==="MÉDIO"?"mg":"pistol";
+    if(el.dataset.artKey!==iconKey){
+      el.dataset.artKey=iconKey;
+      const oldSvg=el.querySelector("svg");
+      if(oldSvg)oldSvg.outerHTML=iconKey==="faca"?
+        extraArt("extra","facaLoja"):weaponArt(iconKey);
+    }
     const i=slotIdx;
     let off=i-sel;
     if(off>1)off-=3;if(off<-1)off+=3; /* carrossel gira: selecionada no meio */
-    const scale=off===0?1.28:0.82;
-    el.style.transform=`translate(calc(var(--slot-gap) * ${off}),${off===0?-1.2:0.8}vh) scale(${scale})`;
-    el.style.opacity=off===0?1:0.78;
+    el.dataset.pos=off;
+    const arrow=el.querySelector(".swap-arrow");
+    if(arrow)arrow.textContent=off<0?"‹":off>0?"›":"";
+    const scale=off===0?1.38:0.78;
+    el.style.transform=`translate(calc(var(--slot-gap) * ${off}),${off===0?-0.6:1}vh) scale(${scale})`;
+    el.style.opacity=off===0?1:0.88;
     el.style.zIndex=off===0?3:2;
     el.classList.toggle("center",off===0);
   });
 }
 function cycleWeapon(dir){
-  /* carrossel INFINITO entre as 3 carregadas, em todos os modos:
-     deslizar pra qualquer lado sempre tem arma — do rifle chega na
-     pistola, da pistola volta pro rifle, sem fim */
+  /* carrossel INFINITO entre as carregadas, em todos os modos:
+     longo, medio, curto e depois a faca — deslizar pra qualquer
+     lado sempre tem arma, sem fim */
   const order=carriedWeapons();
   const i=Math.max(0,order.indexOf(G.weapon));
   const ni=((i+dir)%order.length+order.length)%order.length;
@@ -8996,6 +9124,16 @@ function updateHUD(){
       fb.setAttribute("aria-label","Lanterna "+(on?"ligada":"desligada")+
         ", bateria "+pct+" por cento. Toque para "+(on?"desligar e economizar bateria":"ligar")+".");
     }
+  }
+  /* 1.76: desenho da mira por arma (pistola cruzinha, metralhadora
+     linha fina, shotgun parenteses abertos com bolinha, faca so
+     pontinho; rifle/balestra a mira de sempre) */
+  const crossEl=$("cross");
+  if(crossEl){
+    crossEl.classList.toggle("cross-pistol",w.cat==="pistol");
+    crossEl.classList.toggle("cross-mg",w.cat==="mg");
+    crossEl.classList.toggle("cross-shotgun",G.weapon==="shotgun");
+    crossEl.classList.toggle("cross-knife",G.weapon==="faca");
   }
   const hpMax=maxPlayerHp(),hpPct=clamp(G.hp/hpMax*100,0,100);
   $("hpNum").textContent=Math.max(0,Math.ceil(G.hp))+"/"+hpMax;
@@ -16296,11 +16434,13 @@ function openKnifeSwap(drop){
     speakAlways("Faca.",3);
     updateHUD();return;
   }
-  if(m.loadout.length<bagCapacity()&&m.loadout.indexOf("faca")<0){
-    /* espaço sobrando na mochila (upgrade): a faca entra direto,
-       sem precisar abandonar arma nenhuma (exemplo do Gael) */
+  if(m.loadout.indexOf("faca")<0){
+    /* 1.76 (Mabolinho): trio + faca — a faca achada entra como
+       quarta no carrossel, sem abandonar arma nenhuma */
     removeKnifeDrop(drop);
-    m.loadout.push("faca");m.hasKnife=true;
+    m.loadout=m.groundWeapon?
+      m.loadout.concat(["faca"]):trioWeapons().concat(["faca"]);
+    m.hasKnife=true;
     profile.knives=Math.max(1,profile.knives);profile.knifeWear=knifeMaxWear();saveProfile();
     AudioSys.knife();vibrate([40,30,80]);
     banner("FACA PEGA!","Entrou na mochila",3000);
@@ -16390,7 +16530,9 @@ function knifeAttack(){
   if(profile.knives<=0){ /* faca quebrou: buscar a arma deixada no chão */
     if(now-G.lastShot<0.6)return true;
     G.lastShot=now;AudioSys.emptyClick();vibrate(25);
-    speakAlways("Sua faca quebrou! Volte onde você deixou a arma para pegar de volta.",2);
+    speakAlways(G.map&&G.map.groundWeapon?
+      "Sua faca quebrou! Volte onde você deixou a arma para pegar de volta.":
+      "Sua faca quebrou e não tem mais nenhuma na mochila!",2);
     return true;
   }
   if(now-G.lastShot<w.rate)return false;
@@ -16399,19 +16541,14 @@ function knifeAttack(){
   const st=stealthTarget();
   let target=st;
   if(!target){
-    /* 1.58 (Mabolinho): facada sem mira — inimigo encostando/colado
-       no personagem (distancia de ataque dele: 1,75m, cachorro
-       1,5m) acerta garantido, esteja na frente, do lado ou atras.
-       Mais de um encostado: o mais perto (empate, o mais na frente). */
+    /* 1.58 + 1.76 (Mabolinho): a faca acerta QUALQUER zumbi perto
+       de voce — nas costas, do lado ou na frente, nao importa o
+       lado nem a mira. Vale o mais perto dentro do alcance da
+       facada (2,6m, mesmo andar). */
     target=aliveZombies().filter(z=>Math.abs((z.y||0)-playerY())<1.7&&
-      zombieDist(z)<(z.type==="cachorro"?1.5:1.75))
+      zombieDist(z)<=2.6)
       .sort((a,b)=>(zombieDist(a)-zombieDist(b))||
         (angleToZombie(a)-angleToZombie(b)))[0]||null;
-  }
-  if(!target){ /* golpe de frente / zumbi já ciente: vale, mas ele percebe */
-    target=aliveZombies().filter(z=>zombieDist(z)<=2.6&&angleToZombie(z)<0.7&&
-      Math.abs((z.y||0)-playerY())<1.7)
-      .sort((a,b)=>zombieDist(a)-zombieDist(b))[0]||null;
   }
   if(!target){
     const m=G.map;
@@ -16490,6 +16627,11 @@ function wearKnife(){
         if(G.weapon==="faca"&&m.loadout.length){
           G.weapon=m.loadout[0];G.switchAnim=0.34;showWeaponMesh(G.weapon);}
       }
+    }else if(G.weapon==="faca"){
+      /* 1.76: nas ondas a faca tambem entra no carrossel; quebrou
+         a ultima, volta pra primeira arma do trio */
+      G.weapon=trioWeapons()[0];G.switchAnim=0.34;
+      showWeaponMesh(G.weapon);
     }
   }
   updateHUD();
@@ -16904,15 +17046,10 @@ function startMapGame(kind,noSting){
   G.yaw=0;G.yawTarget=0;
   clearMissionKeys();clearKnife();clearGroundWeapon();clearFlashItems();clearRescue();
   if(G.map&&G.map.testTargetAudio)G.map.testTargetAudio.dispose();G.map=null;
-  const loadout=carriedWeapons();
-  let abandoned=null,hasKnife=false;
-  if(profile.knives>0){ /* comprou faca na loja: já entra com ela.
-       Com espaço sobrando (upgrade de mochila), entra no espaço
-       extra sem trocar arma nenhuma; mochila cheia, entra no lugar
-       da pistola, que fica no chão no início para buscar depois */
-    if(loadout.length<bagCapacity()){loadout.push("faca");hasKnife=true;}
-    else{abandoned=loadout[2];loadout[2]="faca";hasKnife=true;}
-  }
+  /* 1.76 (Mabolinho): trio + faca no carrossel — a faca comprada
+     entra como quarta, sem abandonar arma nenhuma */
+  const loadout=trioWeapons().concat(profile.knives>0?["faca"]:[]);
+  let abandoned=null,hasKnife=profile.knives>0;
   G.map={kind:kind,x:0,z:kind==="trem"?52:kind==="navio"?24:kind==="casarao"?11:12,y:0,floor:0,stairHintAt:-9,timeLeft:def.time,elapsed:0,spawnT:2.2,endSide:1,
     joyX:0,joyY:0,stepAcc:0,collideT:0,warned:{},lastTapAt:0,
     keysNeeded:def.keys,keysFound:0,keys:[],keySpawnT:null,lastKeyPos:null,
@@ -16975,7 +17112,7 @@ function startMapGame(kind,noSting){
        do boss do mapa em lugar sorteado. Ele volta no meio e mais
        para o fim da partida, cada vez em outro lugar; só na terceira
        morte morre de vez. */
-  if(hasKnife&&abandoned) /* pistola trocada pela faca da loja fica no chão no início */
+  if(hasKnife&&abandoned) /* save antigo: arma abandonada no chao */
     spawnGroundWeapon(abandoned,0,G.map.z,2,true);
   G.weapon=loadout[0];
   initMatchAmmo(loadout.concat(abandoned?[abandoned]:[]));
@@ -17551,6 +17688,11 @@ function coopApplyKeep(keep){
   if(keep.reserve)G.reserve=Object.assign({},G.reserve,keep.reserve);
   if(keep.loadout&&keep.loadout.length)m.loadout=keep.loadout.slice();
   if(keep.hasKnife!=null)m.hasKnife=!!keep.hasKnife;
+  /* 1.76: checkpoint antigo normaliza pra trio + faca */
+  if(m.hasKnife||profile.knives>0||(m.loadout||[]).indexOf("faca")>=0){
+    m.hasKnife=true;
+    if(!m.abandoned)m.loadout=trioWeapons().concat(["faca"]);
+  }
   if(keep.flashOn!=null)m.flashOn=!!keep.flashOn;
   if(keep.elapsed!=null)m.elapsed=keep.elapsed;
   if(keep.weapon&&(m.loadout||[]).indexOf(keep.weapon)>=0)
@@ -19042,7 +19184,7 @@ function startTestRoom(){
     flashlight:profile.flashlight,flashBattery:profile.flashBattery,
     coins:profile.coins,
     silencers:JSON.parse(JSON.stringify(profile.silencers||{}))};
-  const loadout=carriedWeapons().concat(["faca"]); /* 3 armas + faca */
+  const loadout=trioWeapons().concat(["faca"]); /* 1.76: trio + faca, sem duplicar */
   G.mode="game";G.gameMode="mapa";
   G.hp=maxPlayerHp();G.score=0;G.kills=0;resetLoot();G.lootResult=null;G.wave=1;
   G.yaw=0;G.yawTarget=0;
@@ -25642,6 +25784,12 @@ document.querySelectorAll(".speed-opt").forEach(b=>{
     setSpeechRate(parseFloat(b.dataset.speed),true);});
 });
 $("pauseBtn").addEventListener("click",()=>{unlockAudio();pauseGame();});
+/* 1.76: botao redondo de recarregar acima do carrossel, igual ao
+   da foto; o deslize pra cima continua recarregando do mesmo jeito */
+$("reloadBtn").addEventListener("click",()=>{
+  unlockAudio();
+  if(G.mode==="game")startReload(true);
+});
 $("flashBtn").addEventListener("click",()=>{
   unlockAudio();
   if(G.mode==="game"&&((G.gameMode==="mapa"&&G.map)||isWaveMode()))
