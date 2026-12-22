@@ -1,7 +1,7 @@
 {
-  "version": 184,
-  "versionName": "1.90-presenca",
+  "version": 185,
+  "versionName": "1.91-presente",
   "url": "index.html",
-  "sha256": "51f202a666c361f29d33924d4af14672fc48ecffba9f375547f8a7ee3ff299f3",
-  "notes": "Amigos online de verdade: presenca e solicitacao chegam sem depender da ligacao direta entre os celulares. Tocando num amigo abre mensagem privada e excluir amigo. Armas sempre na mesma posicao, deslize continua na mesma direcao, troca instantanea e trocar ou recarregar nao gasta bala."
+  "sha256": "163b31dac7e15c164048b7164f4b3e24248cd2e0034405a76355c9719882974d",
+  "notes": "Escolheu o presente pra um amigo, abre na hora um pop-up igual ao das informacoes do item na loja, com as informacoes do presente, perguntando se quer realmente enviar pra esse amigo: Enviar ou Cancelar. Nada de confirmacao em lista embaixo."
 }

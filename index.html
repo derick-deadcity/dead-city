@@ -9953,7 +9953,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.90-presenca`;
+    `Versão 1.91-presente`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -23496,15 +23496,6 @@ function renderGiftOptions(){
   const el=document.getElementById("correioGiftOptions");
   if(!el)return;
   if(!SOCIAL.giftTo){el.innerHTML="";return;}
-  if(SOCIAL.giftChoice){
-    const g=SOCIAL.giftChoice;
-    el.innerHTML="<p>Enviar "+socialEsc(giftLabel(g))+" para "+
-      socialEsc(SOCIAL.giftTo)+"? O presente sai da sua mochila ou do seu ouro.</p>"+
-      '<button class="btn" data-social="gift-confirm">Confirmar envio para '+
-      socialEsc(SOCIAL.giftTo)+"</button>"+
-      '<button class="btn" data-social="gift-cancel">Cancelar</button>';
-    return;
-  }
   const opts=giftOptions();
   if(!opts.length){
     el.innerHTML="<p>Você não tem ouro nem item da mochila para presentear agora.</p>";
@@ -23534,6 +23525,31 @@ function renderGiftOptions(){
     }).join("");
   }
   el.innerHTML=html;
+}
+/* 1.91 (Mabolinho): escolheu o presente, abre na hora um
+   pop-up igual ao que mostra as informacoes do item na loja,
+   com as informacoes do presente, perguntando se quer
+   realmente enviar pra esse amigo especifico. Nada de
+   confirmacao em lista embaixo. Cancelar nao envia nada e
+   volta pra lista pra escolher outro. */
+function openGiftPopup(){
+  const g=SOCIAL.giftChoice,to=SOCIAL.giftTo;
+  if(!g||!to)return;
+  const label=giftLabel(g)+
+    (g.source==="partner"?" \u2022 do sobrevivente":"");
+  askChoiceConfirm({
+    title:label,
+    price:"Presente para "+to,
+    detail:"Você quer realmente enviar "+label+" para "+to+
+      "? Informações: "+shopGiftAttrsText(g,false)+
+      " O presente sai da sua mochila ou do seu ouro e chega "+
+      "no Correio dele. O que você quer fazer?",
+    cancelToast:"Presente cancelado. Nada foi enviado.",
+    focusDetail:true,
+    onCancel:()=>{SOCIAL.giftChoice=null;},
+    options:[{label:"Enviar presente para "+to,
+      aria:"Enviar presente para "+to,
+      run:()=>socialSendGift()}]});
 }
 async function socialDeliverGift(g){
   const r=await socialSendPresence(g.to,{t:"gift",gift:g},12000);
@@ -23727,11 +23743,8 @@ function socialAction(act,el){
   else if(act==="gift-pick"){
     const opts=giftOptions();
     SOCIAL.giftChoice=opts[parseInt(el.dataset.idx,10)]||null;
-    renderGiftOptions();
+    if(SOCIAL.giftChoice)openGiftPopup();
   }
-  else if(act==="gift-confirm")socialSendGift();
-  else if(act==="gift-cancel"){
-    SOCIAL.giftChoice=null;renderGiftOptions();}
   else if(act==="shop-announce-open"){openShopBackpack();}
   else if(act==="shop-announce-confirm")shopAnnounceConfirm();
   else if(act==="shop-announce-cancel"){
@@ -29089,7 +29102,7 @@ function askBuyConfirm(info,run){
   if(pendingBuyConfirm&&buyConfirmVisible())return;
   pendingBuyConfirm=null;
   pendingBuyConfirm={run:run,returnFocus:document.activeElement,
-    cancelToast:info.cancelToast};
+    cancelToast:info.cancelToast,onCancel:info.onCancel};
   $("buyConfirmTitle").textContent=info.title;
   $("buyConfirmPrice").textContent=info.price;
   $("buyConfirmText").textContent=(info.question||
@@ -29120,6 +29133,7 @@ function closeBuyConfirm(confirmed){
   $("buyConfirmYes").style.display="";
   if(confirmed){pending.run();return;}
   toast(pending.cancelToast||"Compra cancelada.",2200);
+  if(pending.onCancel)pending.onCancel();
   if(pending.returnFocus&&document.contains(pending.returnFocus))
     pending.returnFocus.focus({preventScroll:true});
 }
@@ -29132,7 +29146,7 @@ function askChoiceConfirm(info){
   if(pendingBuyConfirm&&buyConfirmVisible())return;
   pendingBuyConfirm=null;
   pendingBuyConfirm={run:null,returnFocus:document.activeElement,
-    cancelToast:info.cancelToast};
+    cancelToast:info.cancelToast,onCancel:info.onCancel};
   $("buyConfirmTitle").textContent=info.title;
   $("buyConfirmPrice").textContent=info.price||"";
   const detailEl=$("buyConfirmText");
