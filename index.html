@@ -1515,6 +1515,72 @@
     #stageGrid{grid-template-columns:repeat(3,1fr);max-height:52vh}
     #waves p{font-size:2.4vh}
   }
+
+  /* 1.87 (Mabolinho): Interacao organizada igual ao menu inicial.
+     Antes o titulo ficava de um lado, os botoes do outro e os
+     textos das secoes em posicoes diferentes, tudo baguncadinho.
+     Agora Correio, Chat, Loja entre amigos e Amigos moram numa
+     coluna so, a direita como os comandos do menu, com todas as
+     letrinhas comecando na mesma posicao: titulo branco com brilho
+     vermelho, explicacao amarela, secoes amarelas com risco
+     vermelho, botoes transparentes sobre a cidade e foco
+     emoldurado em branco, igualzinho ao menu. */
+  #interacao,#correio,#chat,#lojaAmigos{
+    background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.26) 58%,rgba(0,0,0,.46));
+    padding:calc(env(safe-area-inset-top,0px) + 2vh) 4vw 3vh}
+  #interacao .card,#correio .card,#chat .card,#lojaAmigos .card{
+    width:min(560px,92vw);margin:0 0 0 auto;text-align:left}
+  #interacao h2,#correio h2,#chat h2,#lojaAmigos h2{
+    font-size:min(5.4vh,8.5vw);line-height:1.05;font-weight:900;
+    letter-spacing:.04em;color:#fff;padding:0 1.4vw;margin:0 0 .6vh;
+    text-shadow:0 0 26px rgba(217,43,43,.6),0 4px 0 #000}
+  #interacao .card>p:first-of-type,#correio .card>p:first-of-type,
+  #chat .card>p:first-of-type,#lojaAmigos .card>p:first-of-type{
+    color:#ffd27a;font-size:min(2.9vh,5vw);line-height:1.4;
+    padding:0 1.4vw;margin:0 0 1.8vh;max-width:none}
+  #interacao h3,#correio h3,#chat h3,#lojaAmigos h3{
+    font-size:min(3.4vh,6vw);font-weight:900;color:#ffd21f;
+    background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.18));
+    box-shadow:inset 0 -3px 0 #d92b2b;
+    padding:.8vh 1.4vw;margin:2.4vh 0 1vh}
+  #interacao p,#correio p,#chat p,#lojaAmigos p{
+    color:#fff;font-size:min(2.9vh,5vw);line-height:1.45;
+    padding:0 1.4vw;margin:.7vh 0;max-width:none}
+  #interacao .btn,#correio .btn,#chat .btn,#lojaAmigos .btn{
+    width:100%;margin:.4vh 0 0;font-size:min(3.8vh,6.8vw)}
+  #interacao .btn small,#correio .btn small,
+  #chat .btn small,#lojaAmigos .btn small{
+    color:#ffd27a;font-size:min(2.5vh,4.6vw)}
+  #interacao .btn[data-act^="back-"],#correio .btn[data-act^="back-"],
+  #chat .btn[data-act^="back-"],#lojaAmigos .btn[data-act^="back-"]{
+    margin-top:2.2vh}
+  #interacao .social-list,#correio .social-list,
+  #chat .social-list,#lojaAmigos .social-list,
+  #chat .chat-thread{width:100%;margin:0}
+  #interacao label,#correio label,#chat label,#lojaAmigos label{
+    display:block;width:100%;margin:1.6vh 0 .5vh;padding:0 1.4vw;
+    color:#ffd27a;font-size:min(2.9vh,5vw);font-weight:800;
+    text-transform:uppercase;text-shadow:0 2px 9px rgba(0,0,0,.8)}
+  #interacao .social-input,#correio .social-input,
+  #chat .social-input,#lojaAmigos .social-input{
+    width:100%;margin:0;background:rgba(0,0,0,.55);
+    border-color:rgba(255,210,31,.6);font-size:min(3.4vh,6vw)}
+  #interacao .social-input:focus,#correio .social-input:focus,
+  #chat .social-input:focus,#lojaAmigos .social-input:focus{
+    border-color:#ffd21f;outline:2px solid rgba(255,210,31,.7);
+    outline-offset:-5px}
+  #interacaoStatus,#correioStatus,#chatStatus,#lojaStatus{
+    color:#ffd27a;font-size:min(2.9vh,5vw);line-height:1.45;
+    padding:0 1.4vw;margin:1.6vh 0 0;max-width:none}
+  #correio .mail-item{border-top:2px solid rgba(255,210,31,.35);
+    padding:1.2vh 0 .6vh;margin-top:1.2vh}
+  #chat .chat-msg{max-width:100%;padding:0 1.4vw}
+  #chat .chat-msg p{padding:0;margin:.4vh 0}
+  #chat .chat-avatar{border-color:rgba(255,210,31,.75)}
+  @media (orientation:portrait){
+    #interacao .card,#correio .card,#chat .card,#lojaAmigos .card{
+      margin:0 auto}
+  }
 </style>
 </head>
 <body>
@@ -1655,7 +1721,7 @@
 <div id="interacao" class="screen">
   <div class="card">
     <h2>Interação</h2>
-    <p>Correio, chat, amigos, presentes e loja entre amigos. Para falar, presentear, chamar ou comprar, a outra pessoa precisa estar online, com o jogo aberto.</p>
+    <p>Correio, chat, amigos, presentes e loja entre amigos abertos para todo mundo, mesmo antes de zerar o jogo. Para falar, presentear ou comprar, a outra pessoa precisa estar online, com o jogo aberto. Jogar juntos no cooperativo online só depois que os dois zerarem.</p>
     <button class="btn" data-act="correio" id="interacaoCorreioBtn">Correio<small>Solicitações • convites • presentes</small></button>
     <button class="btn" data-act="chat" id="interacaoChatBtn">Chat com amigos<small>Global • um pra um • grupo</small></button>
     <button class="btn" data-act="loja-amigos">Loja entre amigos<small>Minha loja • loja dos amigos</small></button>
@@ -1664,7 +1730,7 @@
       <label for="interacaoFriend">Nome do amigo</label>
       <input id="interacaoFriend" class="social-input" type="text" maxlength="16" autocomplete="off" placeholder="NOME DO AMIGO">
       <button class="btn" data-act="interacao-add-friend">Adicionar amigo<small>Digite o nome dele aqui em cima • a solicitação vai pro Correio dele</small></button>
-      <h3>Amigos online para chamar</h3>
+      <h3>Amigos online</h3>
       <div id="interacaoFriendsOnline"><p>Procurando amigos online...</p></div>
       <button class="btn" data-act="interacao-refresh-friends">Atualizar amigos online</button>
     </div>
@@ -1833,7 +1899,7 @@
       <li><b>Balestra (loja, 40 mil moedas):</b> arma <b>silenciosa</b> de longo alcance — <b>os zumbis não ouvem o disparo</b>, sem precisar de silenciador, perfeita para os mapas escuros. É <b>semiautomática</b>: dá alguns disparos e para para <b>recarregar</b>. Começa com <b>20 flechas</b> no pente e o <b>dano varia por flecha</b>: na <b>maioria das vezes é médio</b> (130), <b>raramente mínimo</b> (65) e <b>raramente headshot</b>, flechada na cabeça de dano <b>alto</b> (260, derruba até grandão de uma flecha) — a voz avisa <b>“Headshot!”</b>. Sem upgrade as chances são <b>mínimo 10%, médio 80% e headshot 10%</b>. <b>Quanto mais aprimorar, mais ela acerta os golpes bons</b>: a chance de mínimo cai e a de headshot sobe nível a nível, até <b>mínimo 2%, médio 70% e headshot 28%</b> no nível máximo — e os valores das três faixas sobem juntos. Cada aprimoramento soma <b>5 flechas ao pente</b> (até 45), junto com o resto e o aprimoramento dela é um só, até 5 vezes, custando só moedas: <b>500, depois 1.000, depois 1.500</b>, subindo de 500 em 500. <b>Flecha é raríssima no drop</b>: <b>1% de chance</b> no zumbi do mapa e na mochila ao lado do saquinho, vindo com <b>10 flechas</b>. O jeito garantido é o <b>pack de 50 por 800 moedas na loja</b>. Acabaram os dardos, a voz avisa para comprar o pack.</li>
       <li><b>Faca da loja e lanterna:</b> a faca custa <b>100 moedas</b> e é <b>acumulável até 3</b> na mochila, ou mais com espaços de mochila comprados (até 6) — quem comprou já entra no mapa com ela, mas ela <b>quebra depois de 12 golpes</b>; quebraram todas, ache a faca escondida no mapa. A <b>lanterna custa 200 moedas</b> ou pode ser <b>encontrada em qualquer mapa</b>: os mapas são escuros e ela ilumina a frente, mas a <b>bateria acaba</b> — ache <b>baterias escondidas nos mapas</b> para recarregar — e nas <b>ondas/fases</b> a lanterna comprada <b>funciona também</b> (botão): <b>baterias caem aleatoriamente</b> — de vez em quando e ao matar zumbi — chamando pelo som: vire para o lado dela para pegar e recarregar — se a lanterna já é sua, ela <b>reacende sozinha</b> ao pegar a bateria — e desligue no botão para economizar. Na loja, aba <b>EXTRAS</b>, tem <b>aprimoramento da lanterna</b> (a bateria <b>demora mais para descarregar</b>: cada nível <b>+20% de duração</b>, até o dobro) e <b>aprimoramento da faca</b> (ela <b>demora mais para quebrar</b> e <b>bate mais forte</b>: cada nível <b>+6 golpes</b>, até 42, e <b>+1% de dano</b>, de 24 até 25,20 no máximo, vale para a comprada e a achada no mapa). Os dois têm <b>5 níveis</b>, cada nível mais caro de <b>500 em 500</b> — <b>500, 1.000, 1.500, 2.000 e 2.500 moedas</b>, cobradas de verdade; sem moedas, toca o som de sem dinheiro.</li>
       <li><b>Mapas sombrios:</b> <b>nenhum mapa é de manhã ou claro</b> — todos são <b>escuros, feios e assustadores</b>, de noite fechada. A <b>lanterna</b> é sua amiga: sem ela, só uns <b>pontinhos de luz falhando e piscando</b> aqui e ali para você se guiar no escuro. Na <b>Floresta</b>, as árvores são <b>tortas e retorcidas, com galhos secos</b> e cores mortas — nada de árvore bonitinha. O clima é de medo, mas dá para se guiar pelo som e pelas luzinhas mesmo se a bateria acabar.</li>
-      <li><b>Mapas em cadeia:</b> <b>Casarão (1 chave, o primeiro mapa, para explorar)</b> → Rua Fechada (2) → Floresta (3) → Supermercado (4) → Hospital (10 chaves, porque o Fugitivo do Manicômio é a dificuldade) → Fábrica (6) → Escola (7) → Shopping (8) → Parque de Diversões (10 chaves, porque o Zumbi Palhaço é a dificuldade) → Praça Abandonada (10) → Cemitério (10 chaves, porque a Zumbi Chorona é a dificuldade) → Mina de Mineração (12) → Montanhas de Neve (10 chaves, porque o Alpinista Congelado é a dificuldade) → Igreja (10 chaves, porque a noiva é a dificuldade) → Estacionamento (10) → Trem (6 chaves, porque ir e vir nos vagões toda hora fica chato; em compensação os zumbis de lá são um pouco mais difíceis) → Porto (10 chaves, porque o Operador de Máquina é a dificuldade) → Navio Abandonado (13) → Cidade Grande (14) → Delegacia (missão de resgate do sobrevivente) → <b>Aeroporto (10 componentes do helicóptero, 8 minutos, dois boss — o último)</b>. Quem já tinha mapas desbloqueados <b>mantém todos</b>, e o Casarão fica liberado para todo mundo. Do Parque em diante são <b>5 minutos</b> por mapa. Nas <b>Montanhas de Neve</b>, os seus passos e os passos dos zumbis fazem o som de <b>pisando na neve</b>. No <b>Trem</b>, os seus passos são em <b>tapete/carpete</b>; no <b>Casarão</b> e na <b>Igreja</b>, em <b>chão de madeira</b>. No <b>Porto</b> e no <b>Navio Abandonado</b>, fica de fundo o som de <b>água e barco</b>. <b>Virando no próprio eixo</b> (para a esquerda ou para a direita, parado no lugar), você ouve os <b>seus pés arrastando no chão do mapa</b>, no ritmo do giro; parou de girar, o som para. Só desbloqueia o próximo <b>achando todas as chaves e sobrevivendo o tempo todo</b>.</li>
+      <li><b>Mapas em cadeia:</b> <b>Casarão (1 chave, o primeiro mapa, para explorar)</b> → Rua Fechada (2) → Floresta (3) → Supermercado (4) → Hospital (5 chaves e 5 minutos; o Fugitivo do Manicômio é a dificuldade) → Fábrica (6) → Escola (7) → Shopping (8) → Parque de Diversões (9 chaves, porque o Zumbi Palhaço é a dificuldade) → Praça Abandonada (10) → Cemitério (10 chaves, porque a Zumbi Chorona é a dificuldade) → Mina de Mineração (12) → Montanhas de Neve (10 chaves, porque o Alpinista Congelado é a dificuldade) → Igreja (10 chaves, porque a noiva é a dificuldade) → Estacionamento (10) → Trem (6 chaves, porque ir e vir nos vagões toda hora fica chato; em compensação os zumbis de lá são um pouco mais difíceis) → Porto (10 chaves, porque o Operador de Máquina é a dificuldade) → Navio Abandonado (13) → Cidade Grande (14) → Delegacia (missão de resgate do sobrevivente) → <b>Aeroporto (10 componentes do helicóptero, 8 minutos, dois boss — o último)</b>. Quem já tinha mapas desbloqueados <b>mantém todos</b>, e o Casarão fica liberado para todo mundo. Do Parque em diante são <b>5 minutos</b> por mapa. Nas <b>Montanhas de Neve</b>, os seus passos e os passos dos zumbis fazem o som de <b>pisando na neve</b>. No <b>Trem</b>, os seus passos são em <b>tapete/carpete</b>; no <b>Casarão</b> e na <b>Igreja</b>, em <b>chão de madeira</b>. No <b>Porto</b> e no <b>Navio Abandonado</b>, fica de fundo o som de <b>água e barco</b>. <b>Virando no próprio eixo</b> (para a esquerda ou para a direita, parado no lugar), você ouve os <b>seus pés arrastando no chão do mapa</b>, no ritmo do giro; parou de girar, o som para. Só desbloqueia o próximo <b>achando todas as chaves e sobrevivendo o tempo todo</b>.</li>
       <li><b>Chaves uma de cada vez:</b> nos mapas, as chaves <b>não aparecem todas juntas</b>. Aparece <b>uma chave</b>; pegou ela, dá um <b>espaço bem curto</b> e <b>outra chave aparece em outro lugar</b>, e assim por diante até completar o total do mapa. Ao pegar uma chave, a voz só diz <b>quantas faltam</b> — ela não avisa que a próxima vai nascer nem que nasceu; siga o <b>som das chaves balançando</b>, que só toca na chave que está no mapa. Na <b>Delegacia</b>, a <b>chave da cela</b> continua sendo a missão especial do resgate, separada das chaves do mapa. <b>Depois de pegar todas as chaves, não fique parado:</b> se o personagem ficar <b>mais de 90 segundos sem se mexer</b>, o <b>zumbi mais próximo acorda e vem até você</b>, mesmo que estivesse desatento — a voz avisa. Continuou parado, depois de <b>mais 90 segundos</b> vem outro. <b>Andar ou girar zera a contagem.</b></li>
       <li><b>Os mapas vão ficando mais difíceis, misturando aos poucos:</b> <b>Casarão: quase só zumbis normais</b>, bem tranquilo para explorar. <b>Rua Fechada: só zumbis normais</b>. Floresta: normais e corredores. Supermercado: entra um grandão bem raro. Hospital: menos normais, mais corredores e grandões. <b>Fábrica: só corredores</b>. Escola: corredores e grandão raro. <b>Shopping: só grandões</b> — são poucos, mas aguentam muito tiro e batem forte, então prefira a <b>faca furtiva</b> e o <b>silenciador</b>. Parque: grandões e poucos corredores. Praça e Cemitério: grandões, corredores e <b>cachorros zumbis</b>. <b>Mina: grandões, corredores, zumbis cegos e gritadores, sem cachorro</b> — cachorro não entra em mina. <b>Montanhas de Neve: grandões, corredores, zumbis cegos, gritadores e cachorros</b>; <b>Igreja: grandões, corredores, cegos e gritadores, sem cachorro</b> — não faz sentido cachorro dentro da igreja. Zero zumbi normal nesses mapas. E o <b>Estacionamento é só de cachorros zumbis</b> — rápidos e baixos, ouça o rosnado. A tela de escolha mostra o perigo de cada mapa e a voz avisa ao entrar.</li>
       <li><b>Igreja, Estacionamento e Trem:</b> a <b>Igreja</b> é bem grandona, bonita e detonada, com <b>dois andares</b>: bancos quebrados, altar com cruz, vitrais coloridos quebrados, sino, órgão e velas. Cada chave aparece <b>uma de cada vez</b>, podendo vir <b>nos dois andares</b> — suba a <b>escada larga do lado esquerdo</b> até o <b>mezanino/coro</b>; a voz avisa quando você sobe e quando desce, e ao pegar uma chave ela só diz <b>quantas faltam</b>. No <b>Navio Abandonado</b> é o mesmo: a escada do lado direito é <b>aberta, com a abertura livre no teto</b>, então você enxerga a ponte de comando subindo e o convés de baixo descendo, sem piso tampando a visão. No <b>Estacionamento</b> de um prédio bem grande tem fileiras de carros abandonados, pilares, rampa, guarita com cancela quebrada e luzes piscando — e <b>só cachorros zumbis</b>. No <b>Trem</b>, o último mapa, você joga <b>dentro de um trem bem grande, com 10 vagões</b> ligados em <b>linha reta</b>: bancos dos lados, bagageiros, janelas com a paisagem escura passando, portas entre os vagões e a <b>locomotiva no fim</b>, com apito distante. Na tela <b>Modo de mapa</b>, os mapas ficam em <b>quadradinhos lado a lado</b>, cada um com uma <b>miniatura do lugar</b>, nome, cadeado, chaves e tempo.</li>
@@ -2149,7 +2215,7 @@ const PROFILE_DEFAULT={coins:1000,loadout:{rifle:"rifle",mg:"mg",pistol:"pistol"
   pieceEquipped:{},
   weaponParts:{},clothParts:{},vest:{owned:false,equipped:false,level:0}, /* colete de defesa */
   clothingLevels:{sobrevivente:0,motoqueiro:0,militar:0,parkaAlpinista:0},piecesRefunded126:true,clothingLevelsFixed127:true, /* 1.26: nivel da roupa; pecas fora. 1.27: roupa/arma comprada comeca nivel 0 */
-  silencers:{},darts:0,shotgunShells:0,knives:0,knifeWear:12,flashlight:false,flashBattery:100,flashUpgrade:0,knifeUpgrade:0,maquinistaLantern:false,maquinistaLanternLevel:0, /* 0.61: aprimoramentos da lanterna e da faca */menuMusic:true,turnSens:"medio",friends:[],mail:[],giftOutbox:[],shopListings:[],shopPayments:[],shopPaidTx:[],coopUnlocked:false,gameCompleted:false,coopCheckpoint:null,partnerGear:null, /* 1.51: equipamento do sobrevivente (loja do cooperativo) */ /* 1.47: save por fase do cooperativo */arenaUnlocked:false,arenaBest:0,arenaMilestones:{},tutorialSeen:false,difficulty:null,difficultyRechoose99:false};
+  silencers:{},darts:0,shotgunShells:0,knives:0,knifeWear:12,flashlight:false,flashBattery:100,flashUpgrade:0,knifeUpgrade:0,maquinistaLantern:false,maquinistaLanternLevel:0, /* 0.61: aprimoramentos da lanterna e da faca */menuMusic:true,turnSens:"medio",friends:[],mail:[],giftOutbox:[],updateGift187:false,shopListings:[],shopPayments:[],shopPaidTx:[],coopUnlocked:false,gameCompleted:false,coopCheckpoint:null,partnerGear:null, /* 1.51: equipamento do sobrevivente (loja do cooperativo) */ /* 1.47: save por fase do cooperativo */arenaUnlocked:false,arenaBest:0,arenaMilestones:{},tutorialSeen:false,difficulty:null,difficultyRechoose99:false};
 const rawProfile=store.get("profile",null);
 let profile=Object.assign({},PROFILE_DEFAULT,rawProfile||{});
 profile.loadout=Object.assign({},PROFILE_DEFAULT.loadout,profile.loadout||{});
@@ -2188,6 +2254,7 @@ profile.name=typeof profile.name==="string"?profile.name.trim().toUpperCase().sl
 profile.friends=Array.isArray(profile.friends)?
   Array.from(new Set(profile.friends.map(n=>String(n||"").toUpperCase().replace(/\s+/g," ").trim().slice(0,16)).filter(n=>n&&n!==profile.name))).slice(0,100):[];
 profile.mail=Array.isArray(profile.mail)?profile.mail.filter(m=>m&&typeof m==="object"&&m.id&&m.from).slice(0,50):[];
+profile.updateGift187=profile.updateGift187===true; /* 1.87: saco presente aceito uma unica vez */
 profile.giftOutbox=Array.isArray(profile.giftOutbox)?profile.giftOutbox.filter(g=>g&&typeof g==="object"&&g.id&&g.to).slice(0,20):[];
 profile.shopListings=Array.isArray(profile.shopListings)?profile.shopListings.filter(l=>l&&typeof l==="object"&&l.id&&l.item).slice(0,30):[];
 profile.shopPayments=Array.isArray(profile.shopPayments)?profile.shopPayments.filter(l=>l&&typeof l==="object"&&l.tx&&l.seller).slice(0,20):[];
@@ -3427,21 +3494,28 @@ const AudioSys={
      intervalo mínimo) pra muitos zumbis não virarem uma parede de
      som cobrindo a voz; a frequência por zumbi continua a de sempre
      (groanEvery). Sem sample decodificado, cai no gemido sintetizado. */
-  zombieGrowl(dest,type,vol){
+  zombieGrowl(dest,type,vol,prio){
     const names=this.zombieGrowls.filter(n=>this.samples[n]);
     if(!names.length)return false;
     const now=this.now();
-    if(this._growlActive>=2||now-this._lastGrowlAt<0.55)return true;
+    /* 1.87 (Mabolinho): zumbi atacando/encostado tem prioridade e
+       fura o teto comum (2 -> ate 4 vozes); bloqueado NAO conta
+       como tocado — quem chamou tenta de novo em seguida, em vez
+       de reiniciar o relogio do zumbi e deixa-lo mudo apanhando. */
+    if(this._growlActive>=(prio?4:2)||
+       now-this._lastGrowlAt<(prio?0.18:0.55))return "blocked";
     const i=this._growlIdx++;
     const pitches=[0.88,1.0,0.94,1.1,0.82,1.05];
     const offsets=[0,2.8,1.4,4.0];
     const typeRate=type==="grandao"?0.78:type==="corredor"?1.22:1;
-    const dur=type==="grandao"?4.2:type==="corredor"?2.0:3.2;
-    const peak=(vol==null?0.6:vol)*(type==="grandao"?0.85:type==="corredor"?0.45:0.55);
+    const dur=prio?(type==="grandao"?1.8:type==="corredor"?1.0:1.4):
+      type==="grandao"?4.2:type==="corredor"?2.0:3.2;
+    const peak=(vol==null?0.6:vol)*(type==="grandao"?0.85:type==="corredor"?0.45:0.55)*
+      (prio?1.15:1);
     const played=this.playSampleTo(names[i%names.length],peak,
       pitches[i%pitches.length]*typeRate,dest,
       {offset:offsets[i%offsets.length],dur:dur,fadeIn:0.12,fadeOut:0.5});
-    if(!played)return false;
+    if(!played)return "blocked";
     this._lastGrowlAt=now;this._growlActive++;
     played.src.onended=()=>{this._growlActive=Math.max(0,this._growlActive-1);};
     return true;
@@ -4284,12 +4358,29 @@ const AudioSys={
     g.gain.exponentialRampToValueAtTime(0.0001,t+dur);},
   /* gemido de zumbi (destino = panner do zumbi): rosnado real
      escolhido pelo Gael; se não decodificar, o sintetizado antigo */
-  groan(dest,type,vol){
-    if(type==="cachorro"){this.dogBark(dest,vol);return;}
-    if(type==="cego"){this.blindSound(dest,vol);return;}
-    if(isMapBossType(type)){this.bossVoice(dest,type,vol);return;}
-    if(this.zombieGrowl(dest,type,vol))return;
-    this.groanSynth(dest,type,vol);
+  groan(dest,type,vol,prio){
+    /* mesmo zumbi ja rosnando agora ha pouco: nao empilha outro
+       por cima (o som dele ja esta marcando a direcao) */
+    if(prio&&dest&&this._lastGroanDest===dest&&
+       this.now()-(this._lastGroanDestAt||-9)<0.45)return true;
+    let tocou;
+    if(type==="cachorro"){this.dogBark(dest,vol);tocou=true;}
+    else if(type==="cego"){this.blindSound(dest,vol);tocou=true;}
+    else if(isMapBossType(type))tocou=this.bossVoice(dest,type,vol,false,prio);
+    else{
+      const r=this.zombieGrowl(dest,type,vol,prio);
+      if(r===true)tocou=true;
+      else if(r==="blocked"&&!prio)return false; /* tenta de novo ja ja */
+      else{
+        /* sem sample, ou atacando com o teto cheio: gemido
+           sintetizado espacializado garante a direcao do ataque */
+        this.groanSynth(dest,type,prio?(vol||1)*0.8:vol);
+        tocou=true;
+      }
+    }
+    if(tocou&&dest){this._lastGroanDest=dest;
+      this._lastGroanDestAt=this.now();}
+    return tocou;
   },
   /* NOIVA ZUMBI (0.96, som gravado pelo Gael): a voz dela na partida
      é o sample brideVoice (noiva-previa.mp3, byte a byte),
@@ -4307,8 +4398,8 @@ const AudioSys={
      palhaco usa o mesmo efeito do fugitivo (pedido dele); o
       Operador tem voz propria desde a 1.13. Sem
      sample decodificado, cai no sintetizado antigo. */
-  bossVoice(dest,type,vol,longo){
-    if(!this.ctx||!dest)return;
+  bossVoice(dest,type,vol,longo,prio){
+    if(!this.ctx||!dest)return false;
     const sample=(type==="noiva"||type==="copiloto")?"brideVoice":
       type==="chorona"?"choronaVoice":
       /* 1.28: Perseguidor usa o mesmo audio do Operador (Mabolinho);
@@ -4325,15 +4416,25 @@ const AudioSys={
     if(this.samples[sample]){
       const nowV=this.now();
       this._lastBossVoiceAt=this._lastBossVoiceAt||{};
-      if(!longo&&nowV-(this._lastBossVoiceAt[type]||-99)<gap)return;
+      if(!longo&&nowV-(this._lastBossVoiceAt[type]||-99)<gap){
+        /* 1.87: atacando, o boss nao fica mudo esperando o intervalo
+           da voz longa — gemido curto espacializado marca a direcao */
+        if(!prio)return false;
+        if(type==="noiva"||type==="chorona"||type==="copiloto")
+          this.brideCrySynth(dest,(vol||0.8)*0.85,false);
+        else this.groanSynth(dest,"grandao",(vol||0.8)*0.9);
+        return true;
+      }
       if(this.playSampleTo(sample,(vol||0.8)*1.15,1,dest,
         {fadeIn:0.03,fadeOut:0.25})){
         this._lastBossVoiceAt[type]=nowV;
         if(type==="noiva")this._lastBrideVoiceAt=nowV;
-        return;}
+        return true;}
+      if(!prio&&!longo)return false;
     }
     if(type==="noiva"||type==="chorona"||type==="copiloto")this.brideCrySynth(dest,vol,longo);
     else this.groanSynth(dest,"grandao",vol);
+    return true;
   },
   brideCry(dest,vol,longo){this.bossVoice(dest,"noiva",vol,longo);},
   brideCrySynth(dest,vol,longo){
@@ -9596,7 +9697,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.86-amigos`;
+    `Versão 1.87-interacao`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -9962,7 +10063,7 @@ function zombiePerceive(z,how){
      que mata na hora, sem ninguem ouvir, continua furtiva. */
   if(typeof isCoopMata==="function"&&isCoopMata()&&z.hp>0)
     coopMataSpotted();
-  if(z.audio)AudioSys.groan(z.audio.panner,z.type,1);
+  if(z.audio)AudioSys.groan(z.audio.panner,z.type,1,true);
   const m=G.map;
   /* gritador percebeu: para, enche o peito e grita (dá tempo de
      matar antes). Grito de outro gritador não dispara o dele. */
@@ -10043,7 +10144,7 @@ function callZombie(alto){
   const z=cands[0],pp=playerPos(),p=z.mesh.position;
   z.investigate={x:pp.x,z:pp.z,search:0,searchDir:Math.random()<0.5?-1:1,arrived:false};
   z.faceA=Math.atan2(pp.x-p.x,pp.z-p.z);z.seeT=0;
-  if(z.audio)AudioSys.groan(z.audio.panner,z.type,1);
+  if(z.audio)AudioSys.groan(z.audio.panner,z.type,1,true);
   if(z.type==="cego"){
     speakAlways("O zumbi cego ouviu você e está vindo.",2);
     showDirection("O ZUMBI CEGO OUVIU VOCÊ E ESTÁ VINDO",true,3000);
@@ -10122,7 +10223,7 @@ function updateZombiePerception(step){
           st.warnAt=G.time;
           showDirection("UM ZUMBI ESTÁ TE VENDO!",true,2400);
           vibrate([45,30,45]);
-          if(z.audio)AudioSys.groan(z.audio.panner,z.type,1);
+          if(z.audio)AudioSys.groan(z.audio.panner,z.type,1,true);
           speakAlways("Cuidado!",3);
         }
         if(z.seeT>=react)zombiePerceive(z,"visao");
@@ -10397,6 +10498,12 @@ function updateZombies(dt){
         AudioSys.stopDogHowl(z);
         if(z.groanT>0.6)z.groanT=Math.min(z.groanT,0.6);
       }
+      /* 1.87 (Mabolinho): quem esta atacando/encostado faz barulho
+         o tempo todo — a pessoa ouve de onde vem o ataque. Perto
+         tambem chama mais seguido; longe segue o ritmo de sempre. */
+      const groanPrio=attacking||targetDist<=3.5;
+      if(attacking&&z.groanT>0.3)z.groanT=0.3;
+      else if(targetDist<=3.5&&z.groanT>0.8)z.groanT=0.8;
       if(z.groanT<=0){
         if(z.type==="cachorro"&&dist>18){
           const howl=AudioSys.dogHowl(z.audio.panner,dist,z);
@@ -10405,9 +10512,13 @@ function updateZombies(dt){
           else{AudioSys.dogBark(z.audio.panner,1);
             z.groanT=rand(t.groanEvery[0],t.groanEvery[1]);}
         }else{
-          AudioSys.groan(z.audio.panner,z.type,1);
-          if(z.type==="corredor")AudioSys.breath(z.audio.panner);
-          z.groanT=rand(t.groanEvery[0],t.groanEvery[1]);
+          const tocou=AudioSys.groan(z.audio.panner,z.type,
+            groanPrio?1.05:1,groanPrio);
+          if(z.type==="corredor"&&tocou)AudioSys.breath(z.audio.panner);
+          z.groanT=!tocou?rand(0.25,0.5):
+            attacking?rand(0.7,1.1):
+            targetDist<=3.5?rand(1.0,1.6):
+            rand(t.groanEvery[0],t.groanEvery[1]);
         }
       }
       /* 0.97 (Mabolinho): passos de TODOS os zumbis se movendo no
@@ -10447,6 +10558,10 @@ function updateZombies(dt){
           z.type==="cego"?0.9:z.type==="gritador"?1.2:
           z.type==="alpinista"?1.45:isMapBossType(z.type)?0.95:1.05;
         if(z.type==="alpinista"&&z.audio)AudioSys.pickaxeHit(z.audio.panner);
+        /* 1.87: todo golpe vem com o barulho do zumbi espacializado
+           nele — apanhando, a pessoa sabe de quem e de onde */
+        if(z.audio){AudioSys.groan(z.audio.panner,z.type,1.05,true);
+          z.groanT=Math.max(z.groanT,rand(0.7,1.1));}
         if(huntSurv&&typeof isNetHost==="function"&&isNetHost())
           netHurtRemote(t.dmg,z);
         else if(huntSurv)hurtSurvivor(t.dmg,z);else hurtPlayer(t.dmg,z);
@@ -13347,7 +13462,7 @@ const MAP_DEFS={
       {id:"caixa",name:"caixas registradoras",say:"das caixas registradoras, no meio do mercado",x:0,z:-2,every:4.6},
       {id:"geladeira",name:"geladeiras",say:"das geladeiras zumbindo",x:-10,z:-11,every:5.6},
       {id:"fogueira",name:"padaria",say:"da padaria, com forno estalando",x:10,z:9,every:7.2})},
-  hospital:{name:"Hospital",emoji:"",keys:10,time:240, /* 1.23 (Mabolinho): mapa com boss e sempre 10 chaves */
+  hospital:{name:"Hospital",emoji:"",keys:5,time:300, /* 1.87 (Mabolinho): Hospital com 5 chaves e 5 minutos; era 10 chaves em 4 minutos e ficava pouco tempo pra muita chave */
     zombies:{comum:40,corredor:45,grandao:15,max:6,spawn:0.95,label:"corredores e grandões chegando",warn:"Menos normais, mais corredores, e os grandões começam a aparecer. Fique esperto!"},
     bounds:{x:12,z:26},next:"fabrica",indoor:true,
     floor:0xc4ccd2,wall:0xe4e9ec,accent:0xc22e2e,sign:"HOSPITAL",
@@ -13383,7 +13498,7 @@ const MAP_DEFS={
       {id:"rio",name:"fonte",say:"da fonte, na praça central do shopping",x:0,z:-2,every:4.6},
       {id:"musica",name:"lojas",say:"das lojas com musiquinha ambiente",x:-10,z:-11,every:6.2},
       {id:"gerador",name:"escada rolante",say:"da escada rolante com motor falhando",x:10,z:9,every:7.2})},
-  parque:{name:"Parque de Diversões",emoji:"",keys:10,time:300, /* 1.23: boss = 10 chaves */
+  parque:{name:"Parque de Diversões",emoji:"",keys:9,time:300, /* 1.87 (Mabolinho): Parque desce pra 9 chaves, era 10; tempo continua 5 minutos */
     zombies:{comum:0,corredor:30,grandao:70,max:4,spawn:1.35,label:"grandões e poucos corredores",warn:"Grandões com poucos corredores misturados, nenhum zumbi normal. Aguentam muito tiro e batem forte: prefira a faca furtiva e o silenciador!"},
     bounds:{x:12,z:26},next:"praca",indoor:true,outdoor:true,
     floor:0x5d5648,wall:0x3d3a4a,accent:0xd94f7a,sign:"PARQUE",
@@ -20699,7 +20814,12 @@ function netFailLobby(msg){
    numero de transacao — reenviar nao duplica. Aceitou, entra
    direto na mochila/ouro de quem recebeu, que pode vender ou
    presentear outro amigo. Recusou presente, ele volta pro
-   Correio de quem mandou (so sai daqui quando o outro confirma). */
+   Correio de quem mandou (so sai daqui quando o outro confirma).
+   1.87 (Mabolinho): amigos, Correio, chat, presente e loja entre
+   amigos abertos mesmo antes de zerar. Convite de partida e jogar
+   juntos continuam exigindo os dois com o cooperativo jogavel.
+   Solicitacao de amizade recebida toca o sino suave escolhido,
+   so nas telas de menu, nunca em gameplay. */
 const SOCIAL={peer:null,starting:false,online:{},probing:false,
   giftTo:"",giftChoice:null,pendingInvite:"",
   chatWith:"",chatGroupId:"",chatGroupPick:[],chatDraft:null,chatGlobal:false};
@@ -20794,6 +20914,24 @@ function socialStoreMail(item){
 function socialRemoveMail(id){
   profile.mail=(profile.mail||[]).filter(m=>m.id!==id);
   saveProfile();updateCorreioBtn();
+}
+/* 1.87 (Mabolinho): saco presente desta atualizacao no Correio,
+   com 3.000 moedas para aceitar uma unica vez. O marcador fica no
+   perfil depois de aceito, entao nao volta nas proximas versoes. */
+const UPDATE_GIFT_187_ID="update-gift-1.87";
+const UPDATE_GIFT_187_COINS=3000;
+function ensureUpdateGift187(){
+  profile.mail=Array.isArray(profile.mail)?profile.mail:[];
+  if(profile.updateGift187===true){
+    const before=profile.mail.length;
+    profile.mail=profile.mail.filter(m=>m.id!==UPDATE_GIFT_187_ID);
+    if(profile.mail.length!==before){saveProfile();updateCorreioBtn();}
+    return false;
+  }
+  if(profile.mail.some(m=>m.id===UPDATE_GIFT_187_ID))return false;
+  return socialStoreMail({id:UPDATE_GIFT_187_ID,type:"updateGift",
+    from:"Dead City",at:Date.now(),
+    amount:UPDATE_GIFT_187_COINS})==="received";
 }
 /* ---- presente: o que pode, rotulo, tirar de quem envia, entregar ---- */
 function giftWeaponOk(key){
@@ -21345,11 +21483,13 @@ function renderCoopFriendsOnline(){
   }
   el.innerHTML=names.map(n=>{
     const info=SOCIAL.online[n]||{};
+    const canCall=coopPlayable()&&info.canPlay&&!info.busy;
     const sub=info.busy?"online • em partida agora":
       info.canPlay?"online • toque para chamar pra sua sala":
-      "online • ainda não pode jogar o cooperativo";
+      "online • vocês já podem conversar • jogar juntos só quando ele zerar o jogo";
     return '<button class="btn social-btn" data-social="call" data-name="'+
-      socialEsc(n)+'">Chamar '+socialEsc(n)+"<small>"+sub+"</small></button>";
+      socialEsc(n)+'">'+(canCall?"Chamar "+socialEsc(n):socialEsc(n)+" está online")+
+      "<small>"+sub+"</small></button>";
   }).join("");
 }
 function renderInteracaoFriends(){
@@ -21366,11 +21506,14 @@ function renderInteracaoFriends(){
   }
   el.innerHTML=names.map(n=>{
     const info=SOCIAL.online[n]||{};
+    const canCall=coopPlayable()&&info.canPlay&&!info.busy;
     const sub=info.busy?"online • em partida agora":
+      !coopPlayable()?"online • vocês já podem conversar • jogar juntos só depois que os dois zerarem":
       info.canPlay?"online • toque para chamar pra sua sala":
-      "online • ainda não pode jogar o cooperativo";
+      "online • vocês já podem conversar • jogar juntos só quando ele zerar o jogo";
     return '<button class="btn" data-social="call-interacao" data-name="'+
-      socialEsc(n)+'">Chamar '+socialEsc(n)+"<small>"+sub+"</small></button>";
+      socialEsc(n)+'">'+(canCall?"Chamar "+socialEsc(n):socialEsc(n)+" está online")+
+      "<small>"+sub+"</small></button>";
   }).join("");
 }
 function interacaoStatus(msg,say){
@@ -21412,7 +21555,7 @@ async function socialSendInvite(name){
   else if(r.status==="ack"&&r.data.status==="busy")
     netStatus(name+" está em uma partida agora. Chame quando ele voltar pro menu.",true);
   else if(r.status==="ack"&&r.data.status==="cannot")
-    netStatus(name+" ainda não pode jogar o cooperativo online.",true);
+    netStatus(name+" ainda não zerou o jogo. Vocês já podem ser amigos e conversar; jogar juntos só quando ele zerar.",true);
   else if(r.status==="ack"&&r.data.status==="not-friend")
     netStatus(name+" ainda não aceitou sua solicitação de amizade.",true);
   else if(r.status==="offline"){
@@ -21423,22 +21566,21 @@ async function socialSendInvite(name){
 }
 function socialCallFriend(name,fromInteracao){
   name=netUpperName(name);
-  if(fromInteracao){
-    if(!coopPlayable()){
-      interacaoStatus("O cooperativo online só abre depois de zerar o jogo.",true);
-      return;
-    }
-    openCoopTest();
+  const status=fromInteracao?interacaoStatus:netStatus;
+  if(!coopPlayable()){
+    status("Vocês já podem ser amigos e conversar. Jogar juntos no cooperativo online só depois que você zerar o jogo.",true);
+    return;
   }
   const info=SOCIAL.online[name];
   if(info&&info.busy){
-    netStatus(name+" está em uma partida agora. Chame quando ele voltar pro menu.",true);
+    status(name+" está em uma partida agora. Chame quando ele voltar pro menu.",true);
     return;
   }
   if(info&&!info.canPlay){
-    netStatus(name+" ainda não pode jogar o cooperativo online.",true);
+    status(name+" ainda não zerou o jogo. Vocês já podem ser amigos e conversar; jogar juntos só quando ele zerar.",true);
     return;
   }
+  if(fromInteracao)openCoopTest();
   if(NET.peer&&NET.role==="host"&&!NET.started){
     socialSendInvite(name);return;
   }
@@ -22024,12 +22166,16 @@ function renderCorreio(){
       text=m.from+" te mandou um presente: "+giftLabel(m.gift)+".";
       accept="Aceitar presente de "+m.from;
       refuse="Recusar presente de "+m.from+" e devolver";
+    }else if(m.type==="updateGift"){
+      text="Você recebeu um saco presente de atualização com 3.000 moedas.";
+      accept="Aceitar saco presente de atualização com 3.000 moedas";
+      refuse="";
     }else return "";
     return '<div class="mail-item"><p>'+socialEsc(text)+"</p>"+
       '<button class="btn" data-social="mail-accept" data-id="'+
         socialEsc(m.id)+'">'+socialEsc(accept)+"</button>"+
-      '<button class="btn" data-social="mail-refuse" data-id="'+
-        socialEsc(m.id)+'">'+socialEsc(refuse)+"</button></div>";
+      (refuse?'<button class="btn" data-social="mail-refuse" data-id="'+
+        socialEsc(m.id)+'">'+socialEsc(refuse)+"</button>":"")+"</div>";
   }).join("");
   const out=(profile.giftOutbox||[]).slice();
   if(out.length){
@@ -22151,7 +22297,7 @@ async function socialMailAccept(id){
       return;
     }
     if(!coopPlayable()){
-      correioStatus("O cooperativo online só abre depois de zerar o jogo.",true);
+      correioStatus("Vocês já podem ser amigos e conversar. Jogar juntos no cooperativo online só depois que você zerar o jogo.",true);
       return;
     }
     socialRemoveMail(id);
@@ -22159,6 +22305,21 @@ async function socialMailAccept(id){
     openCoopTest();
     netJoinRoom(m.from);
     return;
+  }
+  if(m.type==="updateGift"){
+    if(profile.updateGift187===true){
+      socialRemoveMail(id);
+      correioStatus("Este saco presente já foi aceito.",true);
+      renderCorreio();return;
+    }
+    profile.updateGift187=true;
+    profile.coins=(profile.coins|0)+UPDATE_GIFT_187_COINS;
+    profile.mail=(profile.mail||[]).filter(x=>x.id!==id);
+    saveProfile();updateCorreioBtn();refreshWeaponStats();updateMenuRec();
+    try{AudioSys.shopBuy();}catch(e){}
+    correioStatus("Saco presente aceito: 3.000 moedas entraram para você. Agora você tem "+
+      profile.coins.toLocaleString("pt-BR")+" moedas.",true);
+    renderCorreio();return;
   }
   if(m.type==="gift"){
     const r=giftApplyToReceiver(m.gift);
@@ -22187,6 +22348,10 @@ async function socialMailRefuse(id){
     renderCorreio();
     socialSendPresence(m.from,{t:"invite-refused"},7000);
     return;
+  }
+  if(m.type==="updateGift"){
+    correioStatus("Este saco presente fica no seu Correio até você aceitar.",true);
+    renderCorreio();return;
   }
   if(m.type==="gift"){
     correioStatus("Devolvendo o presente para "+m.from+"...",true);
@@ -22661,7 +22826,7 @@ function netPeerError(err,isHost){
 function netHelloMsg(){
   return {t:"hello",name:netUpperName(profile.name),
     gender:profile.gender==="homem"?"homem":"mulher",
-    hpMax:maxPlayerHp()};
+    hpMax:maxPlayerHp(),canPlay:coopPlayable()};
 }
 function netBindConn(conn){
   conn.on("open",()=>{
@@ -22694,6 +22859,19 @@ function netOnData(d){
     NET.friendGender=d.gender==="mulher"?"mulher":"homem";
     NET.remoteMax=Math.max(50,+d.hpMax||100);
     NET.remoteHp=NET.remoteMax;
+    if(!coopPlayable()||d.canPlay!==true){
+      const who=NET.friendName||"Seu amigo";
+      const msg=!coopPlayable()?
+        "Jogar juntos no cooperativo online só depois que você zerar o jogo. Vocês já podem ser amigos e conversar em Interação.":
+        who+" ainda não zerou o jogo. Vocês já podem ser amigos e conversar em Interação; jogar juntos só quando ele zerar.";
+      if(NET.role==="host"&&!NET.started){
+        netSend({t:"cannot-play",msg:"Jogar juntos no cooperativo online só depois que você zerar o jogo. Vocês já podem ser amigos e conversar em Interação."});
+        const conn=NET.conn;NET.conn=null;
+        setTimeout(()=>{try{if(conn)conn.close();}catch(e){}},250);
+        netStatus(msg+" Sua sala continua aberta.",true);
+      }else netFailLobby(msg);
+      return;
+    }
     if(NET.role==="host"&&!NET.started){
       netSend(netHelloMsg());
       const stage=netCheckpointStage();
@@ -22702,7 +22880,15 @@ function netOnData(d){
     }
     return;
   }
+  if(d.t==="cannot-play"&&!NET.started){
+    netFailLobby(d.msg||"Jogar juntos no cooperativo online só depois que os dois zerarem o jogo.");
+    return;
+  }
   if(d.t==="start"&&NET.role==="guest"&&!NET.started){
+    if(!coopPlayable()){
+      netFailLobby("Jogar juntos no cooperativo online só depois que você zerar o jogo. Vocês já podem ser amigos e conversar em Interação.");
+      return;
+    }
     if(NET._joinTimeout)clearTimeout(NET._joinTimeout);
     netStartMatch(d.stage||"casarao");return;
   }
@@ -23664,15 +23850,22 @@ function netGuestZombieVisual(dt){
     if(z.audio){
       z.audio.setPos(p.x,(z.y||0)+(z.type==="cachorro"?0.6:1.35*t.scale),p.z);
       z.groanT-=dt;z.stepT-=dt;
+      const groanPrio=dist<=3.5;
+      if(dist<=2&&z.groanT>0.3)z.groanT=0.3;
+      else if(groanPrio&&z.groanT>0.8)z.groanT=0.8;
       if(z.groanT<=0){
         if(z.type==="cachorro"&&dist>18){
           const howl=AudioSys.dogHowl(z.audio.panner,dist,z);
           z.groanT=howl==="played"?rand(7,11):rand(1.5,3);
         }else{
           if(z.type==="cachorro")AudioSys.stopDogHowl(z);
-          AudioSys.groan(z.audio.panner,z.type,1);
-          if(z.type==="corredor")AudioSys.breath(z.audio.panner);
-          z.groanT=rand(t.groanEvery[0],t.groanEvery[1]);
+          const tocou=AudioSys.groan(z.audio.panner,z.type,
+            groanPrio?1.05:1,groanPrio);
+          if(z.type==="corredor"&&tocou)AudioSys.breath(z.audio.panner);
+          z.groanT=!tocou?rand(0.25,0.5):
+            dist<=2?rand(0.7,1.1):
+            groanPrio?rand(1.0,1.6):
+            rand(t.groanEvery[0],t.groanEvery[1]);
         }
       }
       const sameEnv=Math.abs((z.y||0)-playerY())<1.7&&dist<=24;
@@ -25051,8 +25244,8 @@ function updateRescue(dt){
    sempre no altar. A voz e o banner NÃO dizem onde ela está, para
    não acabar com o mistério; a voz espacializada dela é o único aviso. */
 /* retorno do boss: meio e mais para o fim do tempo do mapa
-   (igreja 300s: ~150s e ~235s, como sempre; hospital 240s:
-   ~120s e ~187s), sempre pelo menos 25s depois de cair */
+   (igreja 300s: ~150s e ~235s, como sempre; hospital 300s:
+   ~150s e ~234s), sempre pelo menos 25s depois de cair */
 function bossReturnAt(phase){
   const def=G.map&&MAP_DEFS[G.map.kind];
   const total=def?def.time:300;
@@ -30341,9 +30534,11 @@ function setCamera(mode){
 function resetAllProgress(){
   socialStopPresence();
   const keepMusic=profile.menuMusic;
+  const keepUpdateGift187=profile.updateGift187===true;
   speechRate=1.1;store.set("rate",speechRate); /* 1.23: reset volta ao padrao */
   profile=JSON.parse(JSON.stringify(PROFILE_DEFAULT));
   profile.menuMusic=keepMusic;
+  profile.updateGift187=keepUpdateGift187; /* presente da 1.87 nao volta depois de aceito, nem resetando */
   profile.stageUnlocked=1;profile.stageCleared=0;profile.stageStars={};profile.stageMig51=true;profile.stageMig53=true;
   profile.houseCleared=false;profile.houseSeen=false;profile.houseMapSeen=false;
   saveProfile();
@@ -30353,7 +30548,7 @@ function resetAllProgress(){
   resetLoot();refreshWeaponStats();
   $("resetConfirm").classList.remove("on");
   updateSettingsUI();updateMenuRec();renderCharacter();refreshModesUI();
-  updateCorreioBtn();
+  ensureUpdateGift187();updateCorreioBtn();
   const msg="Tudo resetado. Você recomeçou do início, com mil moedas. Crie seu personagem: escolha sexo e nome. Depois escolha a dificuldade de novo.";
   speakSetting(msg);toast(msg,5200);
   openCreate("novo");
@@ -31618,7 +31813,12 @@ else showScreen("menu");
 try{unlockAudio();}catch(e){}
 [300,1000,2500].forEach(ms=>setTimeout(()=>{try{unlockAudio();}catch(e){}},ms));
 /* 1.86: presenca dos amigos/Correio ao abrir o jogo (com nome) */
+const updateGift187Arrived=ensureUpdateGift187();
 updateCorreioBtn();socialStartPresence();
+if(updateGift187Arrived&&G.mode==="menu"){
+  socialMailNotificationSound();
+  socialNotify("Você recebeu um saco presente de atualização com 3.000 moedas. Ele está no Correio, em Interação.");
+}
 requestAnimationFrame(animate);
 
 /* hooks de teste (inofensivos) */
@@ -31641,7 +31841,7 @@ window.__DC={
   currentMapBounds,isCoopMata,mataGuardCap,spawnMataGuards,mapArt,
   isCoopMina,setupMinaMission,updateMinaMission,minaSpawnPoint,minaLockedText,
   setupSoloMission,updateSoloMission,nearestSoloItem,soloMissionDefs,survivorAimTarget,applyFriendlyShotLocal,applyFriendlyShotFromGuest,friendlyFireLimit,difficultyTier,guideSoundsOff,survivorDisplayName,setupPostoMission,updatePostoMission,postoDoneState,postoTargetState,postoLockedTextState,POSTO_FILL_PER_GALAO,POSTO_TIME,startTestRoom,exitTestRoom,testMark,TEST_COMMANDS,updateRescue,hurtSurvivor,setupRescue,setupAirportEscort,applySurvivorSkin,spawnDrop,clearDrops,collectDrop,openChest,nearChest,nearCoinSack,maybeDrop,updateMap,AIRPORT_COMPONENTS,AIRPORT_BOSSES,bossDefForType,spawnMapBossType,airportBossesDefeated,componentRemainingNames,updateMissionKeys,updateDrops,
-  socialStartPresence,socialOnPresenceData,socialSendPresence,socialProbeFriends,socialIsFriend,socialAddFriend,socialStoreMail,socialMailAccept,socialMailRefuse,giftOptions,giftLabel,giftValid,giftTakeFromSender,giftApplyToReceiver,giftRestoreToSender,socialDeliverGift,shopOnPresenceData,shopAnnounceConfirm,shopCancelListing,shopOpenFriend,shopBuy,shopPayAndReceive,giftApplyBlock,renderCorreio,openInteracao,openChat,openLojaAmigos,chatStoreMessage,chatStoreGroup,chatStoreGroupMessage,chatNormalizeGroup,chatUnreadCount,renderChat,chatSendFlow,chatCreateGroup,globalChatPush,globalChatSend,globalChatStart,chatMsgHtml,chatMyAvatar,GLOBAL_CHAT,GLOBAL_CHAT_MAX,SOCIAL,openCorreio,SOCIAL,GIFT_GOLD_AMOUNTS,
+  socialStartPresence,socialOnPresenceData,socialSendPresence,socialProbeFriends,socialIsFriend,socialAddFriend,socialStoreMail,socialMailAccept,socialMailRefuse,socialCallFriend,renderInteracaoFriends,ensureUpdateGift187,UPDATE_GIFT_187_ID,UPDATE_GIFT_187_COINS,giftOptions,giftLabel,giftValid,giftTakeFromSender,giftApplyToReceiver,giftRestoreToSender,socialDeliverGift,shopOnPresenceData,shopAnnounceConfirm,shopCancelListing,shopOpenFriend,shopBuy,shopPayAndReceive,giftApplyBlock,renderCorreio,openInteracao,openChat,openLojaAmigos,chatStoreMessage,chatStoreGroup,chatStoreGroupMessage,chatNormalizeGroup,chatUnreadCount,renderChat,chatSendFlow,chatCreateGroup,globalChatPush,globalChatSend,globalChatStart,chatMsgHtml,chatMyAvatar,GLOBAL_CHAT,GLOBAL_CHAT_MAX,SOCIAL,openCorreio,SOCIAL,GIFT_GOLD_AMOUNTS,
   arenaUnlocked,grantArenaUnlock,formatArenaTime,arenaSpawnInterval,arenaBossCount,arenaAliveCap,arenaGrandaoChance,arenaLightLevel,arenaLightLabel,arenaNextMilestone,arenaRecordBonus,claimArenaMilestones,finalizeArenaRun,arenaSummary,spawnArenaZombie,updateArena,updateArenaLight,ARENA_MILESTONES,ARENA_BOSS_TYPES,isArena,
   mapUnlock,refreshMapSelect,nearestMissionKey,attractByNoise,MAP_DEFS,MAP_ORDER,mapUnlocked,indoorGroups,silencerActive,setFlashlight,wearKnife,
   renderShop,shopAction,openShop,selectShop,previewShop,shopPreviewText,shopFire,openCreate,confirmCreate,needsCreation,DIFFICULTIES,difficulty,difficultyLabel,isAccessibleDifficulty,needsDifficulty,openDifficulty,chooseDifficulty,accessibleCanSpawn,accessibleAliveCounts,shopState(){return{tab:shopTab,sel:Object.assign({},shopSel),preview:shopPreviewKey};},nearestLandmark,relativeDirTo,playerPos,mapGroup,forestGroup,FOREST_TREES,mapDisplayName,
