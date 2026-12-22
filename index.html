@@ -262,8 +262,8 @@
      arma em amarelo por dentro. Sem mira atras nem enfeite a
      mais. Carrossel trio+faca, desenhos por alcance, setinhas e
      recargazinha em cima continuam iguais. */
-  #carousel{--slot-gap:13.4vh;position:absolute;right:2.2vw;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 2.6vh);
-    width:58vh;max-width:58vw;height:31vh;pointer-events:auto;touch-action:none}
+  #carousel{--slot-gap:15.8vh;position:absolute;right:2.2vw;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 2.6vh);
+    width:54vh;max-width:54vw;height:31vh;pointer-events:auto;touch-action:none}
   #reloadBtn{position:absolute;left:50%;top:0;z-index:5;width:9.5vh;height:9.5vh;
     transform:translateX(-50%);border-radius:50%;cursor:pointer;
     border:2px solid #ffe600;color:#ffe600;background:rgba(0,0,0,.55);
@@ -278,7 +278,7 @@
   .swap-chevrons span{display:block;width:2.9vh;height:2.9vh;margin:-1.55vh auto 0;
     border-left:.7vh solid #ffe600;border-top:.7vh solid #ffe600;
     transform:rotate(45deg)}
-  .wslot{position:absolute;left:50%;top:60%;width:12.8vh;height:12.8vh;margin:-6.4vh 0 0 -6.4vh;
+  .wslot{position:absolute;left:50%;top:60%;width:15.5vh;height:15.5vh;margin:-7.75vh 0 0 -7.75vh;
     border-radius:50%;border:2px solid #ffe600;background:rgba(0,0,0,.55);
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1vh;
     color:#ffe600;cursor:pointer;overflow:hidden;padding:0;font-family:inherit;
@@ -799,13 +799,13 @@
     #dirText{font-size:2.2vh;white-space:normal}
     #dirBanner{min-width:70vw}
     #joy{width:30vw;height:30vw;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8vh)}
-    #carousel{--slot-gap:14.6vw;width:62vw;height:29vh;right:1vw;
+    #carousel{--slot-gap:16.8vw;width:58vw;height:29vh;right:1vw;
       bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 2vh)}
     #reloadBtn{width:11vw;height:11vw;font-size:6vw}
     .swap-chevrons{top:11.4vw}
     .swap-chevrons span{width:3vw;height:3vw;margin-top:-1.6vw;
       border-left-width:.65vw;border-top-width:.65vw}
-    .wslot{width:14vw;height:14vw;margin:-7vw 0 0 -7vw}
+    .wslot{width:17vw;height:17vw;margin:-8.5vw 0 0 -8.5vw}
        .wslot .swap-arrow{font-size:5vw}
     #lifeTop{width:58vw;top:calc(env(safe-area-inset-top,0px) + 6.4vh)}
     #hudTL{top:calc(env(safe-area-inset-top,0px) + 21.5vh)}
@@ -1837,7 +1837,6 @@
     <button class="wslot" data-weapon="rifle"><svg viewBox="0 0 100 40"><path d="M2 18h34l4-6h14l3 6h24l14-3v6l-14 2v4h-9l-3 9h-8l2-9H45l-3 10H34l3-10H18l-4 8H6l4-9H2z"/></svg></button>
     <button class="wslot" data-weapon="mg"><svg viewBox="0 0 100 40"><path d="M4 16h30l3-8h16l3 8h28l12-4v7l-12 3v3H66l1 10H55l-2-10H38l-2 8h-8l3-8H16l-3 7H5l3-8H4z"/></svg></button>
     <button class="wslot" data-weapon="pistol"><svg viewBox="0 0 100 40"><path d="M18 10h58l8 3v7H52l-2 6 4 12H40l-4-13-6-2-3 6h-9l5-11H18z"/></svg></button>
-    <button class="wslot" data-weapon="faca"><svg viewBox="0 0 100 40"><path d="M8 30L70 8l22-4-8 14L30 34l-6 2-4-8-12 2z"/></svg></button>
   </div>
   <div id="coopFade" aria-hidden="true" style="position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:60"></div>
   <div id="banner" aria-hidden="true"></div>
@@ -9953,7 +9952,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.91-presente`;
+    `Versão 1.92-armas`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -10005,22 +10004,33 @@ function banner(main,sub,ms){
 }
 function updateCarousel(){
   const all=carriedWeapons();
-  /* 1.90 (Mabolinho): as armas ficam SEMPRE na mesma posicao,
-     nesta ordem da esquerda pra direita: longa, media, curta
-     e a faca por ultimo. Nada de janela girando com a arma em
-     uso no meio — trocou, voltou, cada uma esta no seu lugar.
-     Sem faca, o circulo da faca some e o trio fica no lugar. */
+  /* 1.92 (Mabolinho): o design e o de antes — 3 circulos, a arma
+     em uso no meio em destaque. O que fica corrigido e a ORDEM:
+     ela e sempre a mesma (longa, media, curta e a faca), entao
+     os vizinhos de cada arma sao sempre os mesmos. Foi pra um
+     lado e voltou, e a mesma arma; continuou pro mesmo lado, e a
+     proxima da ordem, sem trocar de lugar. Sem faca, sao so os
+     3 do trio. */
+  const selAll=Math.max(0,all.indexOf(G.weapon));
+  const order=all.length>3?
+    [all[(selAll+all.length-1)%all.length],all[selAll],
+     all[(selAll+1)%all.length]]:all;
+  const sel=all.length>3?1:selAll;
   document.querySelectorAll("#carousel .wslot").forEach((el,slotIdx)=>{
-    const key=all[slotIdx];
+    const key=order[slotIdx];
     if(!key){el.style.display="none";return;}
     el.style.display="";
     const w=WEAPONS[key];
     el.dataset.weapon=key;
-    /* botao so com desenho; o rotulo fica so pro leitor de tela */
+    /* 1.77: botao so com desenho; o rotulo fica so pro leitor
+       de tela saber qual arma e aquela (nada escrito na tela) */
     el.setAttribute("aria-label",key==="faca"?"Faca":
       w.rangeLabel.toLowerCase()+" alcance, "+w.name);
-    /* desenho pelo ALCANCE daquela posicao: longo rifle
-       pequenininho, medio metralhadora, curto pistola, faca */
+    /* 1.76 (Mabolinho): o desenho do circulo e pelo ALCANCE da
+       arma atual, nao por cada arma especifica — longo alcance
+       desenho do rifle pequenininho, medio metralhadora, curto
+       pistola e depois a faca. Trocado so quando o alcance
+       daquele lugar muda (updateHUD roda 2x/s). */
     const iconKey=key==="faca"?"faca":
       w.rangeLabel==="LONGO"?"rifle":
       w.rangeLabel==="MÉDIO"?"mg":"pistol";
@@ -10030,14 +10040,15 @@ function updateCarousel(){
       if(oldSvg)oldSvg.outerHTML=iconKey==="faca"?
         extraArt("extra","facaLoja"):weaponArt(iconKey);
     }
-    const off=slotIdx-(all.length-1)/2;
-    const sel=key===G.weapon;
+    const i=slotIdx;
+    let off=i-sel;
+    if(off>1)off-=3;if(off<-1)off+=3; /* carrossel gira: selecionada no meio */
     el.dataset.pos=off;
-    el.style.transform=
-      `translate(calc(var(--slot-gap) * ${off}),${sel?-0.6:1}vh) scale(${sel?1.34:0.84})`;
-    el.style.opacity=sel?1:0.88;
-    el.style.zIndex=sel?3:2;
-    el.classList.toggle("center",sel);
+    const scale=off===0?1.38:0.78;
+    el.style.transform=`translate(calc(var(--slot-gap) * ${off}),${off===0?-0.6:1}vh) scale(${scale})`;
+    el.style.opacity=off===0?1:0.88;
+    el.style.zIndex=off===0?3:2;
+    el.classList.toggle("center",off===0);
   });
 }
 function cycleWeapon(dir){
@@ -32789,9 +32800,10 @@ document.addEventListener("pointermove",e=>{
     /* dedo voltando no mesmo deslize: absorve, nao troca de volta */
     p.sx=e.clientX;p.sy=e.clientY;
   }else if(swipeStep&&swipeStep.axis==="x"){
-    /* deslizar pra direita anda pra direita na ordem fixa
+    /* deslizar pra direita anda pra direita na ordem lembrada
        (longa, media, curta, faca); pra esquerda, o contrario.
-       Continuar deslizando continua na mesma direcao. */
+       Continuar deslizando continua na mesma direcao, sem voltar
+       pra arma anterior no meio do caminho. */
     if(p.shotTimer){clearTimeout(p.shotTimer);p.shotTimer=0;}
     p.swipeAxis="x";p.swipeDir=swipeStep.dir;
     if(G.mode==="game")cycleWeapon(swipeStep.dir);

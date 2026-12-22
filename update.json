@@ -1,7 +1,7 @@
 {
-  "version": 185,
-  "versionName": "1.91-presente",
+  "version": 186,
+  "versionName": "1.92-armas",
   "url": "index.html",
-  "sha256": "163b31dac7e15c164048b7164f4b3e24248cd2e0034405a76355c9719882974d",
-  "notes": "Escolheu o presente pra um amigo, abre na hora um pop-up igual ao das informacoes do item na loja, com as informacoes do presente, perguntando se quer realmente enviar pra esse amigo: Enviar ou Cancelar. Nada de confirmacao em lista embaixo."
+  "sha256": "fc436411c15a229e10e11d671590bcb0f42613d0f046970acd131aca710cacb3",
+  "notes": "Design das armas de volta ao de antes: 3 circulos, arma em uso no meio em destaque, so desenho, circulo amarelo e fundo preto meio transparente. A ordem e sempre lembrada: vizinhos de cada arma sempre os mesmos, foi e voltou e a mesma arma, continuar deslizando segue na mesma direcao sem voltar. Deslizou trocou na hora, e trocar ou recarregar nao gasta bala nem atira sozinho."
 }
