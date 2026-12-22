@@ -262,8 +262,8 @@
      arma em amarelo por dentro. Sem mira atras nem enfeite a
      mais. Carrossel trio+faca, desenhos por alcance, setinhas e
      recargazinha em cima continuam iguais. */
-  #carousel{--slot-gap:15.8vh;position:absolute;right:2.2vw;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 2.6vh);
-    width:54vh;max-width:54vw;height:31vh;pointer-events:auto;touch-action:none}
+  #carousel{--slot-gap:13.4vh;position:absolute;right:2.2vw;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 2.6vh);
+    width:58vh;max-width:58vw;height:31vh;pointer-events:auto;touch-action:none}
   #reloadBtn{position:absolute;left:50%;top:0;z-index:5;width:9.5vh;height:9.5vh;
     transform:translateX(-50%);border-radius:50%;cursor:pointer;
     border:2px solid #ffe600;color:#ffe600;background:rgba(0,0,0,.55);
@@ -278,11 +278,11 @@
   .swap-chevrons span{display:block;width:2.9vh;height:2.9vh;margin:-1.55vh auto 0;
     border-left:.7vh solid #ffe600;border-top:.7vh solid #ffe600;
     transform:rotate(45deg)}
-  .wslot{position:absolute;left:50%;top:60%;width:15.5vh;height:15.5vh;margin:-7.75vh 0 0 -7.75vh;
+  .wslot{position:absolute;left:50%;top:60%;width:12.8vh;height:12.8vh;margin:-6.4vh 0 0 -6.4vh;
     border-radius:50%;border:2px solid #ffe600;background:rgba(0,0,0,.55);
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1vh;
     color:#ffe600;cursor:pointer;overflow:hidden;padding:0;font-family:inherit;
-    transition:transform .34s cubic-bezier(.3,1.35,.45,1),opacity .3s}
+    transition:transform .14s ease-out,opacity .14s}
   .wslot>*{position:relative;pointer-events:none}
   .wslot svg{width:92%;height:64%}
   /* 1.81 (Mabolinho): arma em cinza claro por dentro (a amarela
@@ -799,13 +799,13 @@
     #dirText{font-size:2.2vh;white-space:normal}
     #dirBanner{min-width:70vw}
     #joy{width:30vw;height:30vw;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8vh)}
-    #carousel{--slot-gap:16.8vw;width:58vw;height:29vh;right:1vw;
+    #carousel{--slot-gap:14.6vw;width:62vw;height:29vh;right:1vw;
       bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 2vh)}
     #reloadBtn{width:11vw;height:11vw;font-size:6vw}
     .swap-chevrons{top:11.4vw}
     .swap-chevrons span{width:3vw;height:3vw;margin-top:-1.6vw;
       border-left-width:.65vw;border-top-width:.65vw}
-    .wslot{width:17vw;height:17vw;margin:-8.5vw 0 0 -8.5vw}
+    .wslot{width:14vw;height:14vw;margin:-7vw 0 0 -7vw}
        .wslot .swap-arrow{font-size:5vw}
     #lifeTop{width:58vw;top:calc(env(safe-area-inset-top,0px) + 6.4vh)}
     #hudTL{top:calc(env(safe-area-inset-top,0px) + 21.5vh)}
@@ -1680,6 +1680,40 @@
   #mailPopup .btn.focused,#mailPopup .btn:focus-visible{
     border-color:#fff;outline:2px solid rgba(255,255,255,.75);
     outline-offset:-6px}
+  /* 1.90 (Mabolinho): tocou no amigo em Seus amigos, abre
+     pop-up grande com mensagem privada ou excluir amigo */
+  #friendPopup{position:fixed;inset:0;z-index:40;display:none;
+    align-items:center;justify-content:center;
+    padding:calc(env(safe-area-inset-top,0px) + 2vh)
+      calc(env(safe-area-inset-right,0px) + 4vw)
+      calc(env(safe-area-inset-bottom,0px) + 2vh)
+      calc(env(safe-area-inset-left,0px) + 4vw);
+    background:rgba(0,0,0,.82)}
+  #friendPopup.on{display:flex}
+  #friendPopup .friend-popup-card{width:min(92vw,720px);
+    max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    background:rgba(8,10,18,.97);
+    border:3px solid #ffd21f;border-radius:2.4vh;
+    padding:3vh 4vw;box-shadow:0 18px 60px rgba(0,0,0,.75);
+    text-align:left}
+  #friendPopupTitle{font-size:min(4.8vh,8vw);line-height:1.25;
+    font-weight:900;color:#fff;overflow-wrap:anywhere;
+    text-shadow:0 0 22px rgba(217,43,43,.55),0 3px 0 #000;
+    outline:none}
+  #friendPopupStatus{font-size:min(3.2vh,5.6vw);color:#ffd27a;
+    margin-top:1vh;overflow-wrap:anywhere}
+  #friendPopup .btn{display:block;width:100%;min-height:9vh;
+    margin-top:2vh;padding:1.6vh 3vw;text-align:center;
+    font-size:min(4vh,7vw);text-transform:none;
+    overflow-wrap:anywhere}
+  #friendPopupChat,#friendPopupCall{border-color:#ffd21f;
+    background:rgba(74,52,20,.92)}
+  #friendPopupRemove{border-color:rgba(255,71,71,.85);
+    background:rgba(74,12,12,.92)}
+  #friendPopupClose{background:rgba(0,0,0,.55)}
+  #friendPopup .btn.focused,#friendPopup .btn:focus-visible{
+    border-color:#fff;outline:2px solid rgba(255,255,255,.75);
+    outline-offset:-6px}
 
   /* 1.88 (Mabolinho): opcoes da Interacao em grade 2x2, nao em
      lista: Correio, Chat, Loja entre amigos e Amigos. */
@@ -1803,6 +1837,7 @@
     <button class="wslot" data-weapon="rifle"><svg viewBox="0 0 100 40"><path d="M2 18h34l4-6h14l3 6h24l14-3v6l-14 2v4h-9l-3 9h-8l2-9H45l-3 10H34l3-10H18l-4 8H6l4-9H2z"/></svg></button>
     <button class="wslot" data-weapon="mg"><svg viewBox="0 0 100 40"><path d="M4 16h30l3-8h16l3 8h28l12-4v7l-12 3v3H66l1 10H55l-2-10H38l-2 8h-8l3-8H16l-3 7H5l3-8H4z"/></svg></button>
     <button class="wslot" data-weapon="pistol"><svg viewBox="0 0 100 40"><path d="M18 10h58l8 3v7H52l-2 6 4 12H40l-4-13-6-2-3 6h-9l5-11H18z"/></svg></button>
+    <button class="wslot" data-weapon="faca"><svg viewBox="0 0 100 40"><path d="M8 30L70 8l22-4-8 14L30 34l-6 2-4-8-12 2z"/></svg></button>
   </div>
   <div id="coopFade" aria-hidden="true" style="position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:60"></div>
   <div id="banner" aria-hidden="true"></div>
@@ -1947,6 +1982,22 @@
       data-social="mail-popup-refuse">Recusar</button>
     <button class="btn" id="mailPopupClose"
       data-social="mail-popup-close">Fechar</button>
+  </div>
+</div>
+
+<div id="friendPopup" role="dialog" aria-modal="true"
+     aria-labelledby="friendPopupTitle" aria-hidden="true">
+  <div class="friend-popup-card">
+    <h2 id="friendPopupTitle" tabindex="-1"></h2>
+    <p id="friendPopupStatus"></p>
+    <button class="btn" id="friendPopupChat"
+      data-social="friend-popup-chat">Mensagem privada</button>
+    <button class="btn" id="friendPopupCall"
+      data-social="friend-popup-call">Chamar pra partida</button>
+    <button class="btn" id="friendPopupRemove"
+      data-social="friend-popup-remove">Excluir dos amigos</button>
+    <button class="btn" id="friendPopupClose"
+      data-social="friend-popup-close">Fechar</button>
   </div>
 </div>
 
@@ -9902,7 +9953,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.89-amigos`;
+    `Versão 1.90-presenca`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -9954,25 +10005,22 @@ function banner(main,sub,ms){
 }
 function updateCarousel(){
   const all=carriedWeapons();
-  /* 1.76: trio + faca (4 itens) numa janela de 3 circulos
-     centrada na arma em uso; sem faca, sao so os 3 do trio */
-  const selAll=Math.max(0,all.indexOf(G.weapon));
-  const order=all.length>3?
-    [all[(selAll+all.length-1)%all.length],all[selAll],
-     all[(selAll+1)%all.length]]:all;
-  const sel=all.length>3?1:selAll;
+  /* 1.90 (Mabolinho): as armas ficam SEMPRE na mesma posicao,
+     nesta ordem da esquerda pra direita: longa, media, curta
+     e a faca por ultimo. Nada de janela girando com a arma em
+     uso no meio — trocou, voltou, cada uma esta no seu lugar.
+     Sem faca, o circulo da faca some e o trio fica no lugar. */
   document.querySelectorAll("#carousel .wslot").forEach((el,slotIdx)=>{
-    const key=order[slotIdx],w=WEAPONS[key];
+    const key=all[slotIdx];
+    if(!key){el.style.display="none";return;}
+    el.style.display="";
+    const w=WEAPONS[key];
     el.dataset.weapon=key;
-    /* 1.77: botao so com desenho; o rotulo fica so pro leitor
-       de tela saber qual arma e aquela (nada escrito na tela) */
+    /* botao so com desenho; o rotulo fica so pro leitor de tela */
     el.setAttribute("aria-label",key==="faca"?"Faca":
       w.rangeLabel.toLowerCase()+" alcance, "+w.name);
-    /* 1.76 (Mabolinho): o desenho do circulo e pelo ALCANCE da
-       arma atual, nao por cada arma especifica — longo alcance
-       desenho do rifle pequenininho, medio metralhadora, curto
-       pistola e depois a faca. Trocado so quando o alcance
-       daquele lugar muda (updateHUD roda 2x/s). */
+    /* desenho pelo ALCANCE daquela posicao: longo rifle
+       pequenininho, medio metralhadora, curto pistola, faca */
     const iconKey=key==="faca"?"faca":
       w.rangeLabel==="LONGO"?"rifle":
       w.rangeLabel==="MÉDIO"?"mg":"pistol";
@@ -9982,15 +10030,14 @@ function updateCarousel(){
       if(oldSvg)oldSvg.outerHTML=iconKey==="faca"?
         extraArt("extra","facaLoja"):weaponArt(iconKey);
     }
-    const i=slotIdx;
-    let off=i-sel;
-    if(off>1)off-=3;if(off<-1)off+=3; /* carrossel gira: selecionada no meio */
+    const off=slotIdx-(all.length-1)/2;
+    const sel=key===G.weapon;
     el.dataset.pos=off;
-    const scale=off===0?1.38:0.78;
-    el.style.transform=`translate(calc(var(--slot-gap) * ${off}),${off===0?-0.6:1}vh) scale(${scale})`;
-    el.style.opacity=off===0?1:0.88;
-    el.style.zIndex=off===0?3:2;
-    el.classList.toggle("center",off===0);
+    el.style.transform=
+      `translate(calc(var(--slot-gap) * ${off}),${sel?-0.6:1}vh) scale(${sel?1.34:0.84})`;
+    el.style.opacity=sel?1:0.88;
+    el.style.zIndex=sel?3:2;
+    el.classList.toggle("center",sel);
   });
 }
 function cycleWeapon(dir){
@@ -11672,7 +11719,8 @@ function shoot(buffered){
   /* atira mesmo com a animação de troca de arma ainda rolando:
      trocar de arma e já tocar atira na hora, sem travar */
   if(G.reloading>0){
-    if(buffered&&G.reloading<0.3)G.pendingShotUntil=now+G.reloading+0.2;
+    /* 1.90: toque durante a recarga nao fica guardado pra
+       atirar sozinho quando ela terminar */
     return false;
   }
   if(now-G.lastShot<w.rate){
@@ -11982,6 +12030,10 @@ function cancelPendingShots(){
   G.pendingShotUntil=0;
   try{pointers.forEach(p=>{
     if(p.shotTimer){clearTimeout(p.shotTimer);p.shotTimer=0;}
+    /* 1.90: dedo ja encostado quando troca de arma ou
+       recarrega nao atira a arma nova sozinho segurando;
+       so atira de novo levantando e tocando outra vez */
+    if(p.role==="right")p.suppressFire=true;
   });}catch(e){}
 }
 function selectWeapon(key){
@@ -11993,7 +12045,8 @@ function selectWeapon(key){
       (G.ammo[key]===1?" flecha.":" flechas."):
       (G.ammo[key]===1?" bala.":" balas."));
   if(key===G.weapon){speakAlways(sayWeapon(),2,"arma");return;}
-  G.weapon=key;G.switchAnim=0.34;G.reloading=0;G.pendingShotUntil=0;
+  G.weapon=key;G.switchAnim=0.14;G.reloading=0;G.pendingShotUntil=0;
+  showWeaponMesh(key); /* 1.90: deslizou, trocou na hora */
   if(isTestRoom())testMark("trocar");
   AudioSys.click(1100,0.2,0.05,0);AudioSys.click(1600,0.2,0.05,0.09);
   /* 1.65: a voz da arma nova corta a da anterior na hora */
@@ -18290,7 +18343,7 @@ function pickupGroundWeapon(){
     const knifeSlot=m.loadout.indexOf("faca");
     if(knifeSlot<0){gw.needLeave=true;return;}
     m.loadout[knifeSlot]=gw.key;m.abandoned=null;
-    if(G.weapon==="faca"){G.weapon=gw.key;G.switchAnim=0.34;showWeaponMesh(gw.key);}
+    if(G.weapon==="faca"){G.weapon=gw.key;G.switchAnim=0.14;showWeaponMesh(gw.key);}
     if(profile.knives>0){
       /* faca ainda boa: troca de volta, ela fica no chão neste lugar */
       profile.knives--;saveProfile();m.hasKnife=false;
@@ -18420,7 +18473,7 @@ function chooseKnife(slot){
   spawnGroundWeapon(abandoned,kp.x,kp.z,slot,true);
   profile.knives=Math.max(1,profile.knives);profile.knifeWear=knifeMaxWear();saveProfile();
   G.mode="game";showScreen("game");
-  if(G.weapon===abandoned){G.weapon="faca";G.switchAnim=0.34;showWeaponMesh("faca");}
+  if(G.weapon===abandoned){G.weapon="faca";G.switchAnim=0.14;showWeaponMesh("faca");}
   AudioSys.knife();vibrate([40,30,80]);
   banner("FACA PEGA!","Abandonou "+WEAPONS[abandoned].name.toLowerCase(),3000);
   speakAlways("Faca.",3);
@@ -18580,12 +18633,12 @@ function wearKnife(){
         /* faca quebrada sai do carrossel */
         m.loadout=m.loadout.filter(k=>k!=="faca");
         if(G.weapon==="faca"&&m.loadout.length){
-          G.weapon=m.loadout[0];G.switchAnim=0.34;showWeaponMesh(G.weapon);}
+          G.weapon=m.loadout[0];G.switchAnim=0.14;showWeaponMesh(G.weapon);}
       }
     }else if(G.weapon==="faca"){
       /* 1.76: nas ondas a faca tambem entra no carrossel; quebrou
          a ultima, volta pra primeira arma do trio */
-      G.weapon=trioWeapons()[0];G.switchAnim=0.34;
+      G.weapon=trioWeapons()[0];G.switchAnim=0.14;
       showWeaponMesh(G.weapon);
     }
   }
@@ -21569,6 +21622,336 @@ function giftRestoreToSender(g){
   saveProfile();refreshWeaponStats();updateMenuRec();
 }
 
+
+/* ===== 1.90 (Mabolinho): PRESENCA E CORREIO SEM DEPENDER DE
+   WEBRTC ENTRE OS DOIS CELULARES =====
+   Bug relatado na 1.89: procurar amigo dizia "nao esta online"
+   sempre, com o celular online. O caminho inteiro (presenca,
+   solicitacao, aceite, convite, chat, presente, loja e chat
+   global) dependia de ligacao WebRTC direta entre os dois
+   aparelhos: se a rede de um dos dois nao fecha a ligacao
+   (NAT de operadora, TURN fora do ar, WebView sem WebRTC),
+   tudo parecia "amigo offline", mesmo com os dois no jogo.
+   Agora presenca e mensagens vao por MQTT sobre WebSocket
+   (broker publico, cliente proprio embutido, sem biblioteca):
+   cada jogador publica a presenca retida (com aviso automatico
+   de queda) e assina a propria caixa de correio; quem manda
+   publica na caixa do amigo e espera a confirmacao de volta.
+   So precisa de internet no aparelho, nao de ligacao direta.
+   O PeerJS continua como caminho reserva e e quem carrega a
+   partida cooperativa online, como antes. Sem servidor nosso:
+   broker publico e confianca entre jogadores, igual ao resto. */
+const MQTT_BROKERS=[
+  "wss://broker.emqx.io:8084/mqtt",
+  "wss://broker.hivemq.com:8884/mqtt",
+  "wss://mqtt.eclipseprojects.io:443/mqtt"];
+const MQTT={ws:null,connected:false,connecting:false,brokerIdx:0,
+  retryTimer:null,retryCount:0,pingTimer:null,presenceTimer:null,
+  buf:new Uint8Array(0),pending:{},presence:{},name:"",
+  packetId:1,seenTx:{},seenTxOrder:[],stopping:false};
+function mqttTopicId(name){
+  const r=netRoomId(name);
+  return r?r.replace("deadcity-coop-",""):"";
+}
+function mqttPresenceTopic(name){
+  return "deadcity/v1/presence/"+mqttTopicId(name);}
+function mqttMailTopic(name){
+  return "deadcity/v1/mail/"+mqttTopicId(name);}
+function mqttAckTopic(name){
+  return "deadcity/v1/ack/"+mqttTopicId(name);}
+const MQTT_GLOBAL_TOPIC="deadcity/v1/global";
+function mqttEncLen(n){
+  const out=[];
+  do{let d=n%128;n=Math.floor(n/128);if(n)d|=0x80;out.push(d);}
+  while(n);
+  return out;
+}
+function mqttEncStr(str){
+  const b=new TextEncoder().encode(String(str));
+  const out=[(b.length>>8)&255,b.length&255];
+  b.forEach(x=>out.push(x));
+  return out;
+}
+function mqttPacket(type,body){
+  return new Uint8Array([type].concat(mqttEncLen(body.length),body));
+}
+function mqttSendRaw(bytes){
+  if(!MQTT.ws||MQTT.ws.readyState!==1)return false;
+  try{MQTT.ws.send(bytes);return true;}catch(e){return false;}
+}
+function mqttPublish(topic,payload,retain,qos){
+  const body=mqttEncStr(topic);
+  let pid=0;
+  if(qos){
+    pid=MQTT.packetId=(MQTT.packetId%65535)+1;
+    body.push((pid>>8)&255,pid&255);
+  }
+  const data=typeof payload==="string"?payload:JSON.stringify(payload);
+  new TextEncoder().encode(data).forEach(x=>body.push(x));
+  const type=0x30|(qos?0x02:0)|(retain?0x01:0);
+  return mqttSendRaw(mqttPacket(type,body));
+}
+function mqttSubscribe(topics){
+  const pid=MQTT.packetId=(MQTT.packetId%65535)+1;
+  const body=[(pid>>8)&255,pid&255];
+  topics.forEach(t=>{
+    mqttEncStr(t).forEach(x=>body.push(x));body.push(1);
+  });
+  return mqttSendRaw(mqttPacket(0x82,body));
+}
+function mqttPresencePayload(online){
+  return {online:!!online,name:MQTT.name,
+    canPlay:typeof coopPlayable==="function"?!!coopPlayable():false,
+    busy:!!(NET.active||NET.started),at:Date.now(),v:190};
+}
+function mqttPublishPresence(online){
+  if(!MQTT.name)return false;
+  return mqttPublish(mqttPresenceTopic(MQTT.name),
+    mqttPresencePayload(online),true,1);
+}
+function mqttPresenceFresh(name){
+  const p=MQTT.presence[netUpperName(name)];
+  if(!p||!p.online)return null;
+  /* broker publico nem sempre entrega a presenca retida pra
+     quem assina depois: quem manda e o batimento de 8s.
+     Fresco = chegou agora aqui e nao e retida velha. */
+  if(Date.now()-(p.recvAt||0)>30000)return null;
+  if(Date.now()-(p.at||0)>120000)return null;
+  return p;
+}
+function mqttOnlineCount(){
+  let n=0;
+  Object.keys(MQTT.presence).forEach(k=>{
+    if(mqttPresenceFresh(k))n++;
+  });
+  return Math.max(1,n);
+}
+function mqttOnPresence(name,data){
+  name=netUpperName(name);
+  if(!name||!data||typeof data!=="object")return;
+  const was=!!mqttPresenceFresh(name);
+  MQTT.presence[name]=Object.assign({},data,{recvAt:Date.now()});
+  const now=!!mqttPresenceFresh(name);
+  if(name===MQTT.name)return;
+  if(socialIsFriend(name)&&was!==now){
+    if(now)SOCIAL.online[name]={canPlay:!!data.canPlay,busy:!!data.busy};
+    else delete SOCIAL.online[name];
+    renderCoopFriendsOnline();renderInteracaoFriends();
+    renderGiftFriends();renderShopFriends();renderChatFriends();
+  }
+  if(typeof renderChatGlobalInfo==="function")renderChatGlobalInfo();
+}
+function mqttOnMail(payload){
+  let d=null;
+  try{d=JSON.parse(payload);}catch(e){return;}
+  if(!d||!d.msg||!d.id)return;
+  const from=netUpperName(d.msg.from);
+  if(!from||from===MQTT.name)return;
+  const ack=socialOnPresenceData(d.msg);
+  mqttPublish(mqttAckTopic(from),{id:d.id,ack:ack},false,1);
+}
+function mqttOnAck(payload){
+  let d=null;
+  try{d=JSON.parse(payload);}catch(e){return;}
+  if(!d||!d.id)return;
+  const resolve=MQTT.pending[d.id];
+  if(resolve){delete MQTT.pending[d.id];resolve(d.ack||null);}
+}
+function mqttOnGlobal(payload){
+  let d=null;
+  try{d=JSON.parse(payload);}catch(e){return;}
+  if(!d||netUpperName(d.from)===MQTT.name)return;
+  const msg=globalChatCleanMsg(d,netUpperName(d.from));
+  if(msg)globalChatPush(msg);
+}
+function mqttHandlePacket(type,flags,body){
+  if(type===2){ /* CONNACK */
+    if(body.length>=2&&body[1]===0){
+      MQTT.connected=true;MQTT.connecting=false;MQTT.retryCount=0;
+      mqttSubscribe([mqttMailTopic(MQTT.name),
+        mqttAckTopic(MQTT.name),
+        "deadcity/v1/presence/+",MQTT_GLOBAL_TOPIC]);
+      mqttPublishPresence(true);
+      clearInterval(MQTT.pingTimer);
+      MQTT.pingTimer=setInterval(()=>{
+        mqttSendRaw(mqttPacket(0xC0,[]));
+      },15000);
+      clearInterval(MQTT.presenceTimer);
+      MQTT.presenceTimer=setInterval(()=>{
+        if(MQTT.connected)mqttPublishPresence(true);
+        else mqttStart();
+      },8000);
+      if(typeof renderChatGlobalInfo==="function")
+        renderChatGlobalInfo();
+      socialRefreshOnline();
+    }else{
+      /* broker recusou: tenta o proximo da lista */
+      MQTT.brokerIdx=(MQTT.brokerIdx+1)%MQTT_BROKERS.length;
+      try{if(MQTT.ws)MQTT.ws.close();}catch(e){}
+    }
+    return;
+  }
+  if(type===3){ /* PUBLISH */
+    if(body.length<2)return;
+    const tlen=(body[0]<<8)|body[1];
+    if(body.length<2+tlen)return;
+    const topic=new TextDecoder().decode(body.slice(2,2+tlen));
+    let off=2+tlen;
+    const qos=(flags>>1)&3;
+    let pid=0;
+    if(qos>0){
+      if(body.length<off+2)return;
+      pid=(body[off]<<8)|body[off+1];off+=2;
+    }
+    const payload=new TextDecoder().decode(body.slice(off));
+    if(qos===1)
+      mqttSendRaw(mqttPacket(0x40,[(pid>>8)&255,pid&255]));
+    if(topic===MQTT_GLOBAL_TOPIC){mqttOnGlobal(payload);return;}
+    if(topic===mqttMailTopic(MQTT.name)){mqttOnMail(payload);return;}
+    if(topic===mqttAckTopic(MQTT.name)){mqttOnAck(payload);return;}
+    if(topic.indexOf("deadcity/v1/presence/")===0){
+      let data=null;
+      try{data=JSON.parse(payload);}catch(e){}
+      if(data)mqttOnPresence(data.name||topic.split("/").pop(),data);
+    }
+  }
+}
+function mqttFeed(data){
+  const chunk=new Uint8Array(data);
+  const buf=new Uint8Array(MQTT.buf.length+chunk.length);
+  buf.set(MQTT.buf);buf.set(chunk,MQTT.buf.length);
+  MQTT.buf=buf;
+  for(;;){
+    if(MQTT.buf.length<2)return;
+    let mult=1,len=0,off=1,ok=false;
+    while(off<MQTT.buf.length&&off<6){
+      const d=MQTT.buf[off++];
+      len+=(d&127)*mult;mult*=128;
+      if(!(d&128)){ok=true;break;}
+    }
+    if(!ok)return;
+    if(MQTT.buf.length<off+len)return;
+    const first=MQTT.buf[0];
+    const body=MQTT.buf.slice(off,off+len);
+    MQTT.buf=MQTT.buf.slice(off+len);
+    try{mqttHandlePacket(first>>4,first&15,body);}catch(e){}
+  }
+}
+function mqttScheduleRetry(){
+  if(MQTT.retryTimer||MQTT.stopping)return;
+  MQTT.retryCount++;
+  const wait=Math.min(2000*MQTT.retryCount,20000);
+  MQTT.retryTimer=setTimeout(()=>{
+    MQTT.retryTimer=null;mqttStart();
+  },wait);
+}
+function mqttStart(){
+  const mine=socialMyName();
+  if(!mine||!mqttTopicId(mine))return;
+  if(MQTT.name&&MQTT.name!==mine)mqttStop();
+  MQTT.name=mine;MQTT.stopping=false;
+  if(MQTT.connected||MQTT.connecting)return;
+  if(typeof WebSocket==="undefined")return;
+  MQTT.connecting=true;
+  let ws;
+  try{ws=new WebSocket(MQTT_BROKERS[MQTT.brokerIdx],"mqtt");}
+  catch(e){
+    MQTT.connecting=false;
+    MQTT.brokerIdx=(MQTT.brokerIdx+1)%MQTT_BROKERS.length;
+    mqttScheduleRetry();return;
+  }
+  MQTT.ws=ws;MQTT.buf=new Uint8Array(0);
+  try{ws.binaryType="arraybuffer";}catch(e){}
+  ws.onopen=()=>{
+    if(MQTT.ws!==ws)return;
+    /* CONNECT: sessao limpa, keepalive 30s, aviso de queda
+       retido na presenca (se o jogo fechar sem avisar, o broker
+       publica online:false sozinho) */
+    const cid="dc190-"+Math.random().toString(36).slice(2,14);
+    const willTopic=mqttPresenceTopic(mine);
+    const willPayload=JSON.stringify(
+      {online:false,name:mine,canPlay:false,busy:false,
+       at:Date.now(),v:190});
+    const vh=mqttEncStr("MQTT").concat([4,0x02|0x04|0x08|0x20,0,30]);
+    const payload=mqttEncStr(cid)
+      .concat(mqttEncStr(willTopic),mqttEncStr(willPayload));
+    mqttSendRaw(mqttPacket(0x10,vh.concat(payload)));
+  };
+  ws.onmessage=e=>{
+    if(MQTT.ws!==ws)return;
+    if(e.data instanceof ArrayBuffer)mqttFeed(e.data);
+    else if(e.data&&e.data.arrayBuffer)
+      e.data.arrayBuffer().then(b=>mqttFeed(b)).catch(()=>{});
+  };
+  const drop=()=>{
+    if(MQTT.ws!==ws)return;
+    const wasConnected=MQTT.connected;
+    MQTT.ws=null;MQTT.connected=false;MQTT.connecting=false;
+    clearInterval(MQTT.pingTimer);clearInterval(MQTT.presenceTimer);
+    Object.keys(MQTT.pending).forEach(id=>{
+      const resolve=MQTT.pending[id];
+      delete MQTT.pending[id];resolve(null);
+    });
+    if(!wasConnected)
+      MQTT.brokerIdx=(MQTT.brokerIdx+1)%MQTT_BROKERS.length;
+    if(typeof renderChatGlobalInfo==="function")
+      renderChatGlobalInfo();
+    mqttScheduleRetry();
+  };
+  ws.onclose=drop;
+  ws.onerror=()=>{try{ws.close();}catch(e){drop();}};
+}
+function mqttStop(){
+  MQTT.stopping=true;
+  clearTimeout(MQTT.retryTimer);MQTT.retryTimer=null;
+  clearInterval(MQTT.pingTimer);clearInterval(MQTT.presenceTimer);
+  if(MQTT.connected&&MQTT.name)mqttPublishPresence(false);
+  try{mqttSendRaw(mqttPacket(0xE0,[]));}catch(e){}
+  try{if(MQTT.ws)MQTT.ws.close();}catch(e){}
+  MQTT.ws=null;MQTT.connected=false;MQTT.connecting=false;
+  MQTT.name="";MQTT.presence={};
+}
+/* manda pra caixa do amigo e espera a confirmacao dele.
+   null = nao confirmou por este caminho (quem chama tenta o
+   caminho reserva); nunca afirma offline sozinho. */
+async function mqttSendMail(target,msg,timeoutMs){
+  target=netUpperName(target);
+  if(!target||!mqttTopicId(target)||target===socialMyName())
+    return null;
+  mqttStart();
+  for(let i=0;i<12&&!MQTT.connected;i++)
+    await new Promise(r=>setTimeout(r,250));
+  if(!MQTT.connected)return null;
+  const fresh=!!mqttPresenceFresh(target);
+  const wait=Math.min(timeoutMs||9000,
+    msg&&msg.t==="presence-ping"?(fresh?5000:2500):(fresh?7000:4000));
+  const id=(msg&&msg.txid)||
+    ("tx-"+socialMyName()+"-"+Date.now()+"-"+
+     Math.floor(Math.random()*1e9));
+  const full=Object.assign({},msg,{from:socialMyName(),txid:id});
+  return new Promise(resolve=>{
+    const timer=setTimeout(()=>{
+      delete MQTT.pending[id];resolve(null);
+    },wait);
+    MQTT.pending[id]=ack=>{
+      clearTimeout(timer);
+      if(ack&&netUpperName(ack.from)===target)resolve(ack);
+      else resolve(null);
+    };
+    if(!mqttPublish(mqttMailTopic(target),
+        {id:id,msg:full},false,1)){
+      delete MQTT.pending[id];clearTimeout(timer);resolve(null);
+    }
+  });
+}
+function mqttPublishGlobal(msg){
+  if(!MQTT.connected)return false;
+  return mqttPublish(MQTT_GLOBAL_TOPIC,msg,false,0);
+}
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden)mqttStart();
+});
+
 /* ---- presenca: quem esta com o jogo aberto ---- */
 function socialPresenceScheduleRetry(ms){
   if(SOCIAL.presenceRetryTimer)return;
@@ -21577,6 +21960,7 @@ function socialPresenceScheduleRetry(ms){
   },ms||5000);
 }
 async function socialStartPresence(){
+  mqttStart();
   globalChatStart();
   const mine=socialMyName();
   if(!mine||!socialPresenceId(mine))return;
@@ -21653,6 +22037,7 @@ async function socialStartPresence(){
   });
 }
 function socialStopPresence(){
+  mqttStop();
   if(SOCIAL.presenceRetryTimer)clearTimeout(SOCIAL.presenceRetryTimer);
   SOCIAL.presenceRetryTimer=null;
   try{if(SOCIAL.peer)SOCIAL.peer.destroy();}catch(e){}
@@ -21660,7 +22045,7 @@ function socialStopPresence(){
   SOCIAL.presenceOpen=false;SOCIAL.presenceName="";
   globalChatStop();
 }
-function socialOnPresenceData(d){
+function socialOnPresenceDataReal(d){
   const ack={t:"social-ack",status:"ok",from:socialMyName()};
   if(!d||typeof d!=="object")return ack;
   const from=netUpperName(d.from);
@@ -21761,11 +22146,28 @@ function socialOnPresenceData(d){
   }
   ack.status="invalid";return ack;
 }
+function socialOnPresenceData(d){
+  if(d&&d.txid&&MQTT.seenTx[d.txid])
+    return JSON.parse(JSON.stringify(MQTT.seenTx[d.txid]));
+  const ack=socialOnPresenceDataReal(d);
+  if(d&&d.txid&&ack){
+    MQTT.seenTx[d.txid]=JSON.parse(JSON.stringify(ack));
+    MQTT.seenTxOrder.push(d.txid);
+    while(MQTT.seenTxOrder.length>300)
+      delete MQTT.seenTx[MQTT.seenTxOrder.shift()];
+  }
+  return ack;
+}
 /* manda uma mensagem pra presenca da pessoa e espera a confirmacao.
    offline = certeza que nao chegou; timeout = pode ter chegado. */
 async function socialSendPresence(target,msg,timeoutMs){
   target=netUpperName(target);
+  if(msg&&!msg.txid)
+    msg.txid="tx-"+socialMyName()+"-"+Date.now()+"-"+
+      Math.floor(Math.random()*1e9);
   socialStartPresence();
+  const mqttAck=await mqttSendMail(target,msg,timeoutMs);
+  if(mqttAck)return {status:"ack",data:mqttAck};
   const ok=await netLoadPeerJs();
   if(!ok||!target||!socialPresenceId(target))return {status:"offline"};
   return new Promise(resolve=>{
@@ -21908,6 +22310,10 @@ async function socialProbeFriends(){
           socialSendFriendMsg(name,{t:"friend-accepted"});
         }
       }
+    }else{
+      const fresh=mqttPresenceFresh(name);
+      if(fresh)online[name]={canPlay:!!fresh.canPlay,
+        busy:!!fresh.busy};
     }
   }));
   SOCIAL.online=online;
@@ -21965,8 +22371,7 @@ function renderInteracaoFriends(){
     if(!info){
       const checking=!!SOCIAL.probing;
       return '<button class="btn friend-grid-card offline'+
-        (checking?" checking":"")+'" data-social="'+
-        (checking?"friend-checking":"friend-offline")+'" data-name="'+
+        (checking?" checking":"")+'" data-social="friend-open" data-name="'+
         socialEsc(n)+'"><span class="friend-status-dot" aria-hidden="true"></span>'+
         socialEsc(n)+"<small>"+
         (checking?"procurando online...":"offline agora")+
@@ -21977,9 +22382,9 @@ function renderInteracaoFriends(){
       !coopPlayable()?"online • vocês já podem conversar • jogar juntos só depois que os dois zerarem":
       info.canPlay?"online • toque para chamar pra sua sala":
       "online • vocês já podem conversar • jogar juntos só quando ele zerar o jogo";
-    return '<button class="btn friend-grid-card" data-social="call-interacao" data-name="'+
+    return '<button class="btn friend-grid-card" data-social="friend-open" data-name="'+
       socialEsc(n)+'"><span class="friend-status-dot" aria-hidden="true"></span>'+
-      (canCall?"Chamar "+socialEsc(n):socialEsc(n)+" está online")+
+      socialEsc(n)+" está online"+
       "<small>"+sub+"</small></button>";
   }).join("");
 }
@@ -22015,6 +22420,8 @@ async function socialAddFriendFlow(fromInteracao){
   }
   if(r.status==="ack")
     status("Solicitação enviada para "+name+". Ela aparece no Correio dele para aceitar ou recusar.",true);
+  else if(r.status==="offline"&&!MQTT.connected&&!SOCIAL.presenceOpen)
+    status("Você ainda não conectou. Confira a internet do seu celular, espera um pouquinho no menu e tente de novo.",true);
   else if(r.status==="offline")
     status(name+" não está online agora. A solicitação só chega com o jogo aberto no celular dele. Tente quando ele estiver jogando.",true);
   else
@@ -22074,6 +22481,10 @@ function socialCallFriend(name,fromInteracao){
    As mensagens vivem so na memoria, no maximo GLOBAL_CHAT_MAX:
    as que sobem pra fora da tela somem e nao da pra recuperar. */
 function globalChatInfoText(){
+  if(MQTT.connected){
+    const n=mqttOnlineCount();
+    return n+(n===1?" pessoa online agora":" pessoas online agora");
+  }
   if(GLOBAL_CHAT.role==="hub"||GLOBAL_CHAT.role==="client")
     return (GLOBAL_CHAT.online||1)+
       ((GLOBAL_CHAT.online||1)===1?" pessoa online agora":" pessoas online agora");
@@ -22152,6 +22563,7 @@ function globalChatStop(){
   GLOBAL_CHAT.msgs=[];GLOBAL_CHAT.unread=0;
 }
 async function globalChatStart(){
+  mqttStart();
   const mine=socialMyName();
   if(!mine||GLOBAL_CHAT.peer||GLOBAL_CHAT.starting)return;
   GLOBAL_CHAT.starting=true;
@@ -22298,6 +22710,7 @@ async function globalChatSend(text){
       Math.floor(Math.random()*1e9),global:true,text:text,delivered:[]};
   const msg=Object.assign({id:draft.id,from:mine,text:text,at:Date.now()},
     chatMyAvatar());
+  if(mqttPublishGlobal(msg)){globalChatPush(msg);return true;}
   if(GLOBAL_CHAT.role==="hub"){
     globalChatPush(msg);globalChatRelay(msg,null);
     return true;
@@ -22849,6 +23262,177 @@ if(mailPopupEl){
     btns[next].focus({preventScroll:true});
   });
 }
+
+/* 1.90 (Mabolinho): em Seus amigos, tocar no amigo abre
+   pop-up com mensagem privada ou excluir amigo (excluir pede
+   confirmacao no mesmo pop-up). Chamar pra partida continua
+   ali quando os dois podem jogar. */
+let friendPopupName="",friendPopupConfirm=false;
+let friendPopupReturnFocus=null,friendPopupOpenedAt=0;
+function friendPopupFocusables(){
+  const popup=document.getElementById("friendPopup");
+  if(!popup)return[];
+  return Array.from(popup.querySelectorAll("button"))
+    .filter(b=>b.style.display!=="none");
+}
+function openFriendPopup(name,opener){
+  name=netUpperName(name);
+  const popup=document.getElementById("friendPopup");
+  const title=document.getElementById("friendPopupTitle");
+  const status=document.getElementById("friendPopupStatus");
+  const chat=document.getElementById("friendPopupChat");
+  const call=document.getElementById("friendPopupCall");
+  const remove=document.getElementById("friendPopupRemove");
+  const close=document.getElementById("friendPopupClose");
+  if(!name||!popup||!title||!status||!chat||!call||!remove||!close)
+    return false;
+  friendPopupName=name;friendPopupConfirm=false;
+  friendPopupReturnFocus=opener||document.activeElement;
+  friendPopupOpenedAt=Date.now();
+  const info=SOCIAL.online[name];
+  const canCall=!!(info&&coopPlayable()&&info.canPlay&&!info.busy);
+  title.textContent=name;
+  status.textContent=info?
+    (info.busy?"Online, em partida agora.":
+     canCall?"Online agora.":
+     "Online agora. Vocês já podem conversar; jogar juntos só quando os dois zerarem."):
+    (SOCIAL.probing?"Procurando "+name+" online...":
+     "Offline agora. A mensagem privada abre a conversa de vocês.");
+  chat.textContent="Mensagem privada para "+name;
+  chat.style.display="";
+  call.textContent="Chamar "+name+" pra partida";
+  call.style.display=canCall?"":"none";
+  remove.textContent="Excluir "+name+" dos amigos";
+  close.textContent="Fechar";
+  popup.classList.add("on");
+  popup.removeAttribute("aria-hidden");
+  const interacao=document.getElementById("interacao");
+  if(interacao){
+    interacao.inert=true;
+    interacao.setAttribute("aria-hidden","true");
+  }
+  try{title.focus({preventScroll:true});}catch(e){
+    try{title.focus();}catch(e2){}}
+  setTimeout(()=>{
+    if(friendPopupName===name&&popup.classList.contains("on")){
+      try{title.focus({preventScroll:true});}catch(e){}
+    }
+  },60);
+  return true;
+}
+function closeFriendPopup(restoreFocus){
+  const popup=document.getElementById("friendPopup");
+  const wasOpen=!!friendPopupName||
+    !!(popup&&popup.classList.contains("on"));
+  friendPopupName="";friendPopupConfirm=false;
+  if(popup){
+    popup.classList.remove("on");
+    popup.setAttribute("aria-hidden","true");
+  }
+  const interacao=document.getElementById("interacao");
+  if(interacao){
+    interacao.inert=false;
+    interacao.removeAttribute("aria-hidden");
+  }
+  const back=friendPopupReturnFocus;
+  friendPopupReturnFocus=null;
+  if(wasOpen&&restoreFocus!==false&&G.mode==="interacao"){
+    let target=back&&document.contains(back)?back:null;
+    if(!target)target=document.querySelector(
+      "#interacaoFriendsOnline .friend-grid-card, #interacao .btn");
+    if(target){
+      try{target.focus({preventScroll:true});}catch(e){
+        try{target.focus();}catch(e2){}}
+    }
+  }
+}
+function friendPopupChat(){
+  const name=friendPopupName;
+  if(!name||Date.now()-friendPopupOpenedAt<700)return;
+  closeFriendPopup(false);
+  G.mode="chat";showScreen("chat");
+  SOCIAL.chatWith=name;SOCIAL.chatGroupId="";
+  SOCIAL.chatGlobal=false;SOCIAL.chatDraft=null;
+  setChatPanel("",false);
+  socialStartPresence();renderChat();socialRefreshOnline();
+  chatStatus("Conversa com "+name+" aberta.",true);
+  const inp=document.getElementById("chatInput");
+  if(inp&&talkBackOn())
+    setTimeout(()=>inp.focus({preventScroll:true}),60);
+}
+function friendPopupCall(){
+  const name=friendPopupName;
+  if(!name||Date.now()-friendPopupOpenedAt<700)return;
+  closeFriendPopup(false);
+  socialCallFriend(name,true);
+}
+function removeFriend(name){
+  name=netUpperName(name);
+  const before=(profile.friends||[]).length;
+  profile.friends=(profile.friends||[]).filter(n=>n!==name);
+  if(profile.friends.length===before)return false;
+  delete SOCIAL.online[name];
+  saveProfile();
+  renderCoopFriendsOnline();renderInteracaoFriends();
+  renderGiftFriends();renderShopFriends();renderChatFriends();
+  renderChatGroupPick();updateCorreioBtn();
+  return true;
+}
+function friendPopupRemove(){
+  const name=friendPopupName;
+  if(!name||Date.now()-friendPopupOpenedAt<700)return;
+  const title=document.getElementById("friendPopupTitle");
+  const status=document.getElementById("friendPopupStatus");
+  const chat=document.getElementById("friendPopupChat");
+  const call=document.getElementById("friendPopupCall");
+  const remove=document.getElementById("friendPopupRemove");
+  const close=document.getElementById("friendPopupClose");
+  if(!friendPopupConfirm){
+    friendPopupConfirm=true;
+    friendPopupOpenedAt=Date.now();
+    if(title)title.textContent="Excluir "+name+" dos amigos?";
+    if(status)status.textContent=
+      name+" sai da sua lista de amigos. Dá pra adicionar de novo depois, pelo nome.";
+    if(chat)chat.style.display="none";
+    if(call)call.style.display="none";
+    if(remove)remove.textContent="Excluir "+name;
+    if(close)close.textContent="Cancelar";
+    if(title){
+      try{title.focus({preventScroll:true});}catch(e){}
+    }
+    return;
+  }
+  closeFriendPopup(false);
+  if(removeFriend(name))
+    interacaoStatus(name+" saiu da sua lista de amigos.",true);
+  const target=document.querySelector(
+    "#interacaoFriendsOnline .friend-grid-card, #interacao .btn");
+  if(target&&G.mode==="interacao"){
+    try{target.focus({preventScroll:true});}catch(e){}
+  }
+}
+const friendPopupEl=document.getElementById("friendPopup");
+if(friendPopupEl){
+  friendPopupEl.addEventListener("click",e=>{
+    if(e.target!==friendPopupEl)return;
+    if(Date.now()-friendPopupOpenedAt<900)return;
+    closeFriendPopup(true);
+  });
+  friendPopupEl.addEventListener("keydown",e=>{
+    if(e.key==="Escape"){
+      e.preventDefault();closeFriendPopup(true);return;
+    }
+    if(e.key!=="Tab")return;
+    const btns=friendPopupFocusables();
+    if(!btns.length)return;
+    e.preventDefault();
+    const i=btns.indexOf(document.activeElement);
+    const next=e.shiftKey?
+      (i<=0?btns.length-1:i-1):
+      (i<0||i>=btns.length-1?0:i+1);
+    btns[next].focus({preventScroll:true});
+  });
+}
 function renderCorreio(){
   socialPruneMail();updateCorreioBtn();
   const el=document.getElementById("correioList");
@@ -23094,6 +23678,13 @@ function socialAction(act,el){
   const name=el?el.dataset.name:"",id=el?el.dataset.id:"";
   if(act==="call")socialCallFriend(name);
   else if(act==="call-interacao")socialCallFriend(name,true);
+  else if(act==="friend-open")openFriendPopup(name,el);
+  else if(act==="friend-popup-chat")friendPopupChat();
+  else if(act==="friend-popup-call")friendPopupCall();
+  else if(act==="friend-popup-remove")friendPopupRemove();
+  else if(act==="friend-popup-close"){
+    if(Date.now()-friendPopupOpenedAt>=700)closeFriendPopup(true);
+  }
   else if(act==="friend-offline")
     interacaoStatus(name+" está offline agora. Só dá para chamar, conversar ou presentear com o jogo aberto no celular dele.",true);
   else if(act==="friend-checking")
@@ -32080,7 +32671,30 @@ function joyRelease(){
    O leitor de tela é só dos menus e nunca segura o toque de atirar. */
 const FIRE_GRACE_MS=85; /* 1.58: era 190ms — tiro quase na hora do dedo */
 const FIRE_CANCEL_PX=14; /* mexeu mais que isso na janelinha = deslize */
-const SWIPE_X_PX=52,SWIPE_Y_PX=48; /* 1.58: recarregar reconhece mais cedo (era 60px) */
+const SWIPE_X_PX=36,SWIPE_Y_PX=40; /* 1.90: deslizou, trocou o mais rapido possivel */
+/* 1.90 (Mabolinho): num mesmo deslize, a troca continua sempre
+   na mesma direcao e no mesmo eixo ate levantar o dedo. Era o
+   dedo voltando um pouco no fim do deslize que trocava de volta
+   pra arma anterior no meio do caminho (faca -> metralhadora ->
+   tentar a pistola e voltar pra faca). Movimento contrario no
+   mesmo toque e absorvido, nao troca. */
+function weaponSwipeStep(p,dx,dy,accessible){
+  const thX=accessible?28:SWIPE_X_PX;
+  const thY=accessible?30:SWIPE_Y_PX;
+  if(Math.abs(dx)>thX&&Math.abs(dx)>Math.abs(dy)*1.1){
+    const dir=dx>0?1:-1;
+    if(p.swipeAxis&&p.swipeAxis!=="x")return null;
+    if(p.swipeDir&&p.swipeDir!==dir)return {reset:true};
+    return {axis:"x",dir:dir};
+  }
+  if(Math.abs(dy)>thY&&Math.abs(dy)>Math.abs(dx)*1.15){
+    const dir=dy>0?1:-1;
+    if(p.swipeAxis&&p.swipeAxis!=="y")return null;
+    if(p.swipeDirY&&p.swipeDirY!==dir)return {reset:true};
+    return {axis:"y",dir:dir};
+  }
+  return null;
+}
 document.addEventListener("pointerdown",e=>{
   unlockAudio();
   window.__dcPointerDownAt=performance.now();
@@ -32138,7 +32752,7 @@ document.addEventListener("pointerdown",e=>{
   if(p.canFire){
     p.shotTimer=setTimeout(()=>{
       p.shotTimer=0;
-      if(p.shotDone||p.gestured||p.moved>FIRE_CANCEL_PX)return;
+      if(p.shotDone||p.gestured||p.suppressFire||p.moved>6)return;
       p.shotDone=true;shoot(true);
     },isAccessibleDifficulty()?32:FIRE_GRACE_MS); /* 1.58: era 70/190ms */
   }
@@ -32153,20 +32767,27 @@ document.addEventListener("pointermove",e=>{
   const dx=e.clientX-p.sx,dy=e.clientY-p.sy;
   p.moved=Math.max(p.moved,Math.hypot(dx,dy));
   p.x=e.clientX;p.y=e.clientY;
-  if(p.shotTimer&&p.moved>FIRE_CANCEL_PX){
+  if(p.shotTimer&&p.moved>6){
     clearTimeout(p.shotTimer);p.shotTimer=0; /* virou deslize: sem tiro */
   }
-  if(Math.abs(dx)>(isAccessibleDifficulty()?30:SWIPE_X_PX)&&Math.abs(dx)>Math.abs(dy)*1.1){ /* 1.41 (Mabolinho): no modo acessibilidade trocar de arma estava duro — deslize mais curto e rapido (30px); fora dele continua 52px */
-    /* deslizar direita = pistola (menor alcance); esquerda = rifle (maior) */
+  const swipeStep=weaponSwipeStep(p,dx,dy,isAccessibleDifficulty());
+  if(swipeStep&&swipeStep.reset){
+    /* dedo voltando no mesmo deslize: absorve, nao troca de volta */
+    p.sx=e.clientX;p.sy=e.clientY;
+  }else if(swipeStep&&swipeStep.axis==="x"){
+    /* deslizar pra direita anda pra direita na ordem fixa
+       (longa, media, curta, faca); pra esquerda, o contrario.
+       Continuar deslizando continua na mesma direcao. */
     if(p.shotTimer){clearTimeout(p.shotTimer);p.shotTimer=0;}
-    if(G.mode==="game")cycleWeapon(dx>0?1:-1);
+    p.swipeAxis="x";p.swipeDir=swipeStep.dir;
+    if(G.mode==="game")cycleWeapon(swipeStep.dir);
     p.gestured=true;p.sx=e.clientX;p.sy=e.clientY;
-  }else if(Math.abs(dy)>(isAccessibleDifficulty()?34:SWIPE_Y_PX)&&
-      Math.abs(dy)>Math.abs(dx)*1.15){ /* 1.58: recarga acessivel em 34px */
+  }else if(swipeStep&&swipeStep.axis==="y"){
     if(p.shotTimer){clearTimeout(p.shotTimer);p.shotTimer=0;}
+    p.swipeAxis="y";p.swipeDirY=swipeStep.dir;
     p.gestured=true;p.sx=e.clientX;p.sy=e.clientY;
     if(G.mode==="game"){
-      if(dy<0){startReload(true);}
+      if(swipeStep.dir<0){startReload(true);}
       /* 1.20 (Mabolinho): puxar para baixo repetindo a posicao do
          zumbi e SO no modo de ondas; no mapa, fala a reserva da
          arma selecionada (sala de teste mantem o resumo do alvo) */
@@ -32230,7 +32851,7 @@ function endPointer(e,cancelled){
      esperar o timer. Mexeu alem do cancelamento = era deslize de
      trocar/recarregar: nunca atira, nao desperdica bala (0.97). */
   if(p.shotTimer){clearTimeout(p.shotTimer);p.shotTimer=0;}
-  if(!p.shotDone&&p.moved<=FIRE_CANCEL_PX){
+  if(!p.shotDone&&!p.suppressFire&&p.moved<=FIRE_CANCEL_PX){
     p.shotDone=true;shoot(true);
   }
 }
@@ -32246,13 +32867,14 @@ setInterval(()=>{
   if(G.mode!=="game")return;
   const now=performance.now();
   for(const p of pointers.values()){
-    if(p.role!=="right"||p.gestured||p.control||!p.canFire)continue;
+    if(p.role!=="right"||p.gestured||p.control||!p.canFire||
+       p.suppressFire)continue;
     /* 1.58: era espera de 150ms + poll de 25ms (ate 175ms de
        atraso segurando); agora comeca logo depois da janela do
        toque e confere a cada 10ms — o ritmo da arma continua
        mandando no intervalo entre tiros */
     if(now-p.t<(isAccessibleDifficulty()?64:110))continue;
-    if(p.moved>FIRE_CANCEL_PX)continue; /* 0.97: deslizando nao atira segurando */
+    if(p.moved>(p.shotDone?FIRE_CANCEL_PX:6))continue; /* deslizando nao atira segurando */
     if(shoot()){p.shotDone=true;
       if(p.shotTimer){clearTimeout(p.shotTimer);p.shotTimer=0;}}
   }
@@ -32780,9 +33402,8 @@ function animate(nowMs){
   weaponRig.rotation.z=-turnSway*1.4;
   if(G.switchAnim>0){
     G.switchAnim-=dt;
-    const k=Math.sin(clamp(1-G.switchAnim/0.34,0,1)*Math.PI);
-    weaponRig.position.y-=k*0.34;weaponRig.rotation.x-=k*0.9;
-    if(G.switchAnim<=0.17)showWeaponMesh(G.weapon);
+    const k=Math.sin(clamp(1-G.switchAnim/0.14,0,1)*Math.PI);
+    weaponRig.position.y-=k*0.18;weaponRig.rotation.x-=k*0.45;
   }
   if(G.reloading>0&&G.weapon!=="faca"){
     G.reloading-=dt;

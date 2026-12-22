@@ -1,7 +1,7 @@
 {
-  "notes": "Correcao para conseguir adicionar amigos online. A presenca de cada jogador se recupera sozinha se a ligacao cair ou se o nome ainda estiver preso na sessao anterior, tentando de novo em poucos segundos. A confirmacao da solicitacao nao se perde mais se a ligacao ainda estiver abrindo. Mandar solicitacao nao e tentativa unica: se a ligacao direta entre os dois celulares nao fechar, ela vai pela ponte do chat global e tenta direto de novo. Solicitar de novo avisa a outra pessoa outra vez, sem duplicar no Correio. Se o aceite se perder no caminho, ele e reenviado sozinho quando os dois estiverem online. Os dois precisam estar nesta versao, com o jogo aberto, para a solicitacao chegar. Packs de municao na loja principal, categoria Armas, para todas as armas: pistola 36 balas por 200 moedas, metralhadora 60 por 250, rifle 20 por 250 e Magnum 6 por 450. Precos dos packs que ja existiam equilibrados: shotgun 50 por 750 e balestra 50 por 750. O estoque comprado fica guardado na mochila, entra na reserva ao comecar a partida e so e gasto depois da municao gratuita e da coletada; o que nao gastar continua guardado para a proxima partida. Da para vender, presentear e anunciar na loja entre amigos.",
-  "sha256": "c8ebdbded555406665e78875318ec4bc41b7db1f7cae4a3f76e25064fa47adea",
+  "version": 184,
+  "versionName": "1.90-presenca",
   "url": "index.html",
-  "version": 183,
-  "versionName": "1.89-amigos"
+  "sha256": "51f202a666c361f29d33924d4af14672fc48ecffba9f375547f8a7ee3ff299f3",
+  "notes": "Amigos online de verdade: presenca e solicitacao chegam sem depender da ligacao direta entre os celulares. Tocando num amigo abre mensagem privada e excluir amigo. Armas sempre na mesma posicao, deslize continua na mesma direcao, troca instantanea e trocar ou recarregar nao gasta bala."
 }
