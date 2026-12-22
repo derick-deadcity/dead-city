@@ -1596,6 +1596,19 @@
   #howto .card{overflow-y:auto;-webkit-overflow-scrolling:touch}
   #train>#exitTrain{right:auto}
 
+  /* 1.93 (Mabolinho): o Voltar das outras telas esta perfeito e nao
+     muda; o de dentro da mochila estava pequeno. O Voltar da mochila
+     e o da loja (mesmo botao, na barra de cima) ganham exatamente a
+     mesma medida do Voltar das outras telas: mesma fonte, mesmo
+     respiro dos lados e mesmo tamanho minimo. So o tamanho muda: o
+     visual da barra, as abas e as moedas ficam como estavam. A barra
+     de cima cresce so o necessario para caber o botao sem cortar nem
+     sobrepor o conteudo de baixo. */
+  .shop-top{height:auto;min-height:9.5vh}
+  #shop .btn.shop-back,#inventory .btn.shop-back{flex:none;align-self:center;width:auto;min-width:104px;
+    min-height:44px;margin:0;padding:1vh 18px;text-align:center;
+    font-size:clamp(15px,3vh,20px);border-radius:12px}
+
   /* 1.88 (Mabolinho): amigos em grade na Interacao, nao em lista;
      quantias de moedas do presente tambem em grade, com um
      bauzinho ao lado de cada numero. O bau e so desenho
@@ -9952,7 +9965,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.92-armas`;
+    `Versão 1.93-voltar`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){

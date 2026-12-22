@@ -1,7 +1,7 @@
 {
-  "version": 186,
-  "versionName": "1.92-armas",
+  "version": 187,
+  "versionName": "1.93-voltar",
   "url": "index.html",
-  "sha256": "fc436411c15a229e10e11d671590bcb0f42613d0f046970acd131aca710cacb3",
-  "notes": "Design das armas de volta ao de antes: 3 circulos, arma em uso no meio em destaque, so desenho, circulo amarelo e fundo preto meio transparente. A ordem e sempre lembrada: vizinhos de cada arma sempre os mesmos, foi e voltou e a mesma arma, continuar deslizando segue na mesma direcao sem voltar. Deslizou trocou na hora, e trocar ou recarregar nao gasta bala nem atira sozinho."
+  "sha256": "03207214fb210ed712023445130fd6d9e31fa04d1ff257b539d0ce6b73f325db",
+  "notes": "Botao Voltar da mochila e da loja do mesmo tamanho do Voltar das outras telas, que nao mudou: mesma fonte, mesmo respiro e mesmo tamanho minimo. A barra de cima, as abas e as moedas continuam no lugar, sem quebrar o layout."
 }
