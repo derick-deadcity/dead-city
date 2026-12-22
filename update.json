@@ -1,7 +1,7 @@
 {
-  "version": 187,
-  "versionName": "1.93-voltar",
+  "version": 188,
+  "versionName": "1.94-gesto",
   "url": "index.html",
-  "sha256": "03207214fb210ed712023445130fd6d9e31fa04d1ff257b539d0ce6b73f325db",
-  "notes": "Botao Voltar da mochila e da loja do mesmo tamanho do Voltar das outras telas, que nao mudou: mesma fonte, mesmo respiro e mesmo tamanho minimo. A barra de cima, as abas e as moedas continuam no lugar, sem quebrar o layout."
+  "sha256": "677962bf9098a8e14da2ea08d817f6acc9f02b52b29ed627bb353c334b640f1b",
+  "notes": "No modo acessivel, arrastar bem rapido pra cima nos menus e nas listas volta pra tela anterior, igual ao botao Voltar. Arrastar de medio a lento rola a lista normal, pra navegar na loja, mochila, Correio e amigos. Fora do acessivel nada muda."
 }
