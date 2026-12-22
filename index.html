@@ -1389,6 +1389,52 @@
     outline:1px solid rgba(255,255,255,.55);outline-offset:-5px}
   #coopTestStatus{margin-top:1.4vh;font-size:3vh;line-height:1.45;
     color:#ffd27a;text-shadow:0 1px 8px #000;max-width:62ch}
+  /* 1.86: Correio (solicitacoes, convites e presentes) e amigos online,
+     mesma cara transparente do cooperativo online */
+  #correio,#interacao,#chat,#lojaAmigos{align-items:stretch;justify-content:flex-start;
+    padding:calc(env(safe-area-inset-top,0px) + 2.4vh) 4vw 3vh;overflow-y:auto}
+  #correio .card,#interacao .card,#chat .card,#lojaAmigos .card{background:transparent;border:none;border-radius:0;
+    box-shadow:none;text-align:left;width:100%;max-height:none;
+    overflow:visible;padding:0;margin-left:auto}
+  #correio h2,#correio h3,#interacao h2,#interacao h3,#chat h2,#chat h3,#lojaAmigos h2,#lojaAmigos h3{text-transform:uppercase;letter-spacing:.06em;
+    text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  #correio p,#interacao p,#chat p,#lojaAmigos p{color:#e6edf7;text-shadow:0 1px 7px #000;max-width:62ch}
+  #correio .btn,#interacao .btn,#chat .btn,#lojaAmigos .btn,#cooptest .social-btn{background:transparent;border:2px solid transparent;
+    border-radius:.4vh;box-shadow:none;text-align:left;
+    text-transform:uppercase;text-shadow:0 2px 9px rgba(0,0,0,.8);
+    padding:1.1vh 1.4vw;width:min(560px,92vw);font-size:3.8vh;
+    margin-top:.6vh;margin-left:auto;display:block}
+  #correio .btn small,#interacao .btn small,#chat .btn small,#lojaAmigos .btn small,#cooptest .social-btn small{text-transform:none;color:#dbe5f2}
+  #correio .btn.focused,#correio .btn:focus-visible,
+  #interacao .btn.focused,#interacao .btn:focus-visible,
+  #chat .btn.focused,#chat .btn:focus-visible,
+  #lojaAmigos .btn.focused,#lojaAmigos .btn:focus-visible,
+  #cooptest .social-btn.focused,#cooptest .social-btn:focus-visible{
+    border-color:#fff;outline:1px solid rgba(255,255,255,.55);
+    outline-offset:-5px;background:rgba(255,255,255,.08)}
+  .social-list{width:min(560px,92vw);margin:1vh 0 0 auto}
+  .social-list p{margin:.8vh 0}
+  .mail-item{border-top:2px solid rgba(255,255,255,.35);padding-top:1vh;margin-top:1vh}
+  #correioStatus,#interacaoStatus,#chatStatus,#lojaStatus{margin-top:1.4vh;font-size:3vh;line-height:1.45;
+    color:#ffd27a;text-shadow:0 1px 8px #000;max-width:62ch}
+  .chat-thread{width:min(560px,92vw);margin:1vh 0 0 auto}
+  .chat-thread p{margin:.7vh 0;overflow-wrap:anywhere}
+  .chat-msg{display:flex;gap:2.4vw;align-items:flex-start;margin:1vh auto 1vh 0;
+    max-width:94%}
+  .chat-msg.mine{flex-direction:row-reverse;margin:1vh 0 1vh auto;text-align:right}
+  .chat-msg p{margin:.4vh 0}
+  .chat-avatar{flex:none;width:7.5vh;height:7.5vh;object-fit:cover;
+    object-position:50% 0;border-radius:50%;
+    border:2px solid rgba(255,255,255,.65);background:rgba(0,0,0,.45)}
+  #interacao label,#chat label{display:block;font-size:3vh;font-weight:800;
+    text-transform:uppercase;text-shadow:0 2px 9px rgba(0,0,0,.8);
+    margin:1vh 0 .4vh auto;width:min(560px,92vw)}
+  .social-input{width:min(560px,92vw);font-size:3.6vh;font-weight:800;
+    font-family:inherit;color:#fff;background:rgba(0,0,0,.45);
+    border:2px solid rgba(255,255,255,.55);border-radius:.6vh;
+    padding:1.1vh 1.4vw;outline:none;margin:.6vh 0 .6vh auto;display:block}
+  .social-input:focus{border-color:#fff;
+    outline:1px solid rgba(255,255,255,.55);outline-offset:-5px}
   /* 1.81 (Mabolinho): foto aprovada na escolha do cooperativo,
      igual a mochila e a loja — esquerda sobrevivencia, direita
      online, personagens originais, sem wi-fi. A foto e so
@@ -1547,6 +1593,7 @@
     <div class="right" id="menuBtns">
     <button class="btn primary" data-act="modes">Modo de jogo<small>Ondas • mapas • sala de treino</small></button>
     <button class="btn" data-act="artilharia">Artilharia<small>Loja • mochila</small></button>
+    <button class="btn" data-act="interacao" id="interacaoBtn">Interação<small>Correio • chat • amigos • loja</small></button>
     <button class="btn" data-act="howto">Como jogar<small>Controles e dicas</small></button>
     <button class="btn" data-act="settings">Configurações<small>Voz de ajuda • giro • vibração • fala • reset</small></button>
     </div>
@@ -1586,7 +1633,7 @@
 <div id="cooptest" class="screen">
   <div class="card">
     <h2>Cooperativo online</h2>
-    <p>Dois jogadores, a rota completa do casarão até o aeroporto, com todas as missões. A sala é o nome do jogador, sempre em caixa alta.</p>
+    <p>Dois jogadores, a rota completa do casarão até o aeroporto, com todas as missões. A sala é o nome do jogador, sempre em caixa alta. Adicione amigos pelo nome aqui ou em Interação: a solicitação chega no Correio da outra pessoa. Para chamar, só aparecem os amigos online, com o jogo aberto.</p>
     <p>Seu nome: <span id="coopTestMyName">SEM NOME</span></p>
     <button class="btn primary" data-act="cooptest-create" id="coopTestCreateBtn">Criar sala com meu nome<small>Seu amigo digita seu nome e entra</small></button>
     <div class="coop-test-join">
@@ -1594,8 +1641,108 @@
       <input id="coopTestFriend" type="text" maxlength="16" autocomplete="off" placeholder="NOME DO AMIGO">
     </div>
     <button class="btn primary" data-act="cooptest-join" id="coopTestJoinBtn">Entrar na sala do amigo<small>Digite o nome dele aqui em cima</small></button>
+    <button class="btn" data-act="cooptest-add-friend" id="coopAddFriendBtn">Adicionar amigo<small>Digite o nome dele aqui em cima • a solicitação vai pro Correio dele</small></button>
+    <div class="social-list">
+      <h3>Amigos online para chamar</h3>
+      <div id="coopFriendsOnline"><p>Procurando amigos online...</p></div>
+      <button class="btn social-btn" data-act="cooptest-refresh-friends">Atualizar amigos online</button>
+    </div>
     <p id="coopTestStatus" aria-live="polite"></p>
     <button class="btn" data-act="back-cooptest">Voltar</button>
+  </div>
+</div>
+
+<div id="interacao" class="screen">
+  <div class="card">
+    <h2>Interação</h2>
+    <p>Correio, chat, amigos, presentes e loja entre amigos. Para falar, presentear, chamar ou comprar, a outra pessoa precisa estar online, com o jogo aberto.</p>
+    <button class="btn" data-act="correio" id="interacaoCorreioBtn">Correio<small>Solicitações • convites • presentes</small></button>
+    <button class="btn" data-act="chat" id="interacaoChatBtn">Chat com amigos<small>Global • um pra um • grupo</small></button>
+    <button class="btn" data-act="loja-amigos">Loja entre amigos<small>Minha loja • loja dos amigos</small></button>
+    <div class="social-list">
+      <h3>Amigos</h3>
+      <label for="interacaoFriend">Nome do amigo</label>
+      <input id="interacaoFriend" class="social-input" type="text" maxlength="16" autocomplete="off" placeholder="NOME DO AMIGO">
+      <button class="btn" data-act="interacao-add-friend">Adicionar amigo<small>Digite o nome dele aqui em cima • a solicitação vai pro Correio dele</small></button>
+      <h3>Amigos online para chamar</h3>
+      <div id="interacaoFriendsOnline"><p>Procurando amigos online...</p></div>
+      <button class="btn" data-act="interacao-refresh-friends">Atualizar amigos online</button>
+    </div>
+    <p id="interacaoStatus" aria-live="polite"></p>
+    <button class="btn" data-act="back-interacao">Voltar</button>
+  </div>
+</div>
+
+<div id="correio" class="screen">
+  <div class="card">
+    <h2>Correio</h2>
+    <p>Solicitações de amizade, convites de partida e presentes dos seus amigos.</p>
+    <div class="social-list" id="correioList"><p>Nenhuma mensagem.</p></div>
+    <div class="social-list">
+      <h3>Enviar presente</h3>
+      <p>Escolha um amigo online. O presente sai da sua mochila ou do seu ouro e chega no Correio dele.</p>
+      <div id="correioGiftFriends"><p>Procurando amigos online...</p></div>
+      <div id="correioGiftOptions"></div>
+      <button class="btn" data-act="correio-refresh-gifts">Atualizar amigos online</button>
+    </div>
+    <p id="correioStatus" aria-live="polite"></p>
+    <button class="btn" data-act="back-correio">Voltar</button>
+  </div>
+</div>
+
+<div id="chat" class="screen">
+  <div class="card">
+    <h2>Chat com amigos</h2>
+    <p>Converse de texto no chat global, com um amigo ou em grupo com vários amigos. Todo mundo precisa estar online, com o jogo aberto, para a mensagem chegar na hora.</p>
+    <div class="social-list">
+      <h3>Chat global</h3>
+      <p>Todos online conversam juntos. Só ficam as últimas mensagens na tela: conforme as mensagens sobem, elas somem e não dá para recuperar.</p>
+      <div id="chatGlobalInfo"><p>Ligando ao chat global...</p></div>
+      <button class="btn" data-act="chat-global-open" id="chatGlobalBtn">Abrir chat global<small>todos online • sem histórico</small></button>
+    </div>
+    <div class="social-list">
+      <h3>Conversar com um amigo</h3>
+      <div id="chatFriends"><p>Procurando amigos online...</p></div>
+      <button class="btn" data-act="chat-refresh">Atualizar amigos online</button>
+    </div>
+    <div class="social-list">
+      <h3>Conversa em grupo</h3>
+      <p>Escolha dois ou mais amigos online e crie o grupo. Todos do grupo veem as mensagens.</p>
+      <div id="chatGroupPick"><p>Procurando amigos online...</p></div>
+      <label for="chatGroupName">Nome do grupo</label>
+      <input id="chatGroupName" class="social-input" type="text" maxlength="40" autocomplete="off" placeholder="NOME DO GRUPO">
+      <button class="btn" data-act="chat-group-create">Criar conversa em grupo</button>
+      <div id="chatGroups"></div>
+    </div>
+    <div class="chat-thread">
+      <h3 id="chatThreadTitle">Nenhuma conversa aberta</h3>
+      <div id="chatThread"><p>Escolha um amigo ou um grupo aqui em cima.</p></div>
+      <label for="chatInput">Mensagem</label>
+      <input id="chatInput" class="social-input" type="text" maxlength="300" autocomplete="off" placeholder="ESCREVA A MENSAGEM">
+      <button class="btn" data-act="chat-send">Enviar mensagem</button>
+    </div>
+    <p id="chatStatus" aria-live="polite"></p>
+    <button class="btn" data-act="back-chat">Voltar</button>
+  </div>
+</div>
+
+<div id="lojaAmigos" class="screen">
+  <div class="card">
+    <h2>Loja entre amigos</h2>
+    <div class="social-list">
+      <h3>Minha loja</h3>
+      <p>Anuncie um item da sua mochila pelo preço que você escolher, com o upgrade que ele já tem. O item sai da sua mochila e fica na sua loja até vender ou você cancelar o anúncio.</p>
+      <div id="correioMyShop"></div>
+      <div id="correioShopAnnounce"></div>
+    </div>
+    <div class="social-list">
+      <h3>Loja dos amigos</h3>
+      <p>Veja a loja de um amigo online e compre se interessar. As moedas saem da sua carteira e caem na carteira dele.</p>
+      <div id="correioShopFriends"><p>Procurando amigos online...</p></div>
+      <div id="correioShopList"></div>
+    </div>
+    <p id="lojaStatus" aria-live="polite"></p>
+    <button class="btn" data-act="back-loja-amigos">Voltar</button>
   </div>
 </div>
 
@@ -2002,7 +2149,7 @@ const PROFILE_DEFAULT={coins:1000,loadout:{rifle:"rifle",mg:"mg",pistol:"pistol"
   pieceEquipped:{},
   weaponParts:{},clothParts:{},vest:{owned:false,equipped:false,level:0}, /* colete de defesa */
   clothingLevels:{sobrevivente:0,motoqueiro:0,militar:0,parkaAlpinista:0},piecesRefunded126:true,clothingLevelsFixed127:true, /* 1.26: nivel da roupa; pecas fora. 1.27: roupa/arma comprada comeca nivel 0 */
-  silencers:{},darts:0,shotgunShells:0,knives:0,knifeWear:12,flashlight:false,flashBattery:100,flashUpgrade:0,knifeUpgrade:0,maquinistaLantern:false,maquinistaLanternLevel:0, /* 0.61: aprimoramentos da lanterna e da faca */menuMusic:true,turnSens:"medio",coopUnlocked:false,gameCompleted:false,coopCheckpoint:null,partnerGear:null, /* 1.51: equipamento do sobrevivente (loja do cooperativo) */ /* 1.47: save por fase do cooperativo */arenaUnlocked:false,arenaBest:0,arenaMilestones:{},tutorialSeen:false,difficulty:null,difficultyRechoose99:false};
+  silencers:{},darts:0,shotgunShells:0,knives:0,knifeWear:12,flashlight:false,flashBattery:100,flashUpgrade:0,knifeUpgrade:0,maquinistaLantern:false,maquinistaLanternLevel:0, /* 0.61: aprimoramentos da lanterna e da faca */menuMusic:true,turnSens:"medio",friends:[],mail:[],giftOutbox:[],shopListings:[],shopPayments:[],shopPaidTx:[],coopUnlocked:false,gameCompleted:false,coopCheckpoint:null,partnerGear:null, /* 1.51: equipamento do sobrevivente (loja do cooperativo) */ /* 1.47: save por fase do cooperativo */arenaUnlocked:false,arenaBest:0,arenaMilestones:{},tutorialSeen:false,difficulty:null,difficultyRechoose99:false};
 const rawProfile=store.get("profile",null);
 let profile=Object.assign({},PROFILE_DEFAULT,rawProfile||{});
 profile.loadout=Object.assign({},PROFILE_DEFAULT.loadout,profile.loadout||{});
@@ -2036,6 +2183,47 @@ profile.vest.level=clamp(profile.vest.level|0,0,5);
 profile.vest.equipped=profile.vest.owned&&!!profile.vest.equipped;
 if(profile.gender!=="homem")profile.gender="mulher"; /* sexo escolhido na criação (0.44) */
 profile.name=typeof profile.name==="string"?profile.name.trim().toUpperCase().slice(0,16):""; /* 1.78: nome sempre em caixa alta (e a sala do coop online) */
+/* 1.86: amigos/Correio/presentes no perfil; save antigo ganha vazio,
+   sem apagar progresso. Nome sempre em caixa alta, sem duplicar. */
+profile.friends=Array.isArray(profile.friends)?
+  Array.from(new Set(profile.friends.map(n=>String(n||"").toUpperCase().replace(/\s+/g," ").trim().slice(0,16)).filter(n=>n&&n!==profile.name))).slice(0,100):[];
+profile.mail=Array.isArray(profile.mail)?profile.mail.filter(m=>m&&typeof m==="object"&&m.id&&m.from).slice(0,50):[];
+profile.giftOutbox=Array.isArray(profile.giftOutbox)?profile.giftOutbox.filter(g=>g&&typeof g==="object"&&g.id&&g.to).slice(0,20):[];
+profile.shopListings=Array.isArray(profile.shopListings)?profile.shopListings.filter(l=>l&&typeof l==="object"&&l.id&&l.item).slice(0,30):[];
+profile.shopPayments=Array.isArray(profile.shopPayments)?profile.shopPayments.filter(l=>l&&typeof l==="object"&&l.tx&&l.seller).slice(0,20):[];
+profile.shopPaidTx=Array.isArray(profile.shopPaidTx)?profile.shopPaidTx.slice(-100):[];
+/* 1.86 Interacao/chat: conversas um pra um e em grupo no perfil;
+   save antigo ganha vazio, sem apagar progresso. */
+profile.chat=(profile.chat&&typeof profile.chat==="object"&&!Array.isArray(profile.chat))?profile.chat:{};
+Object.keys(profile.chat).forEach(k=>{
+  const name=String(k||"").toUpperCase().replace(/\s+/g," ").trim().slice(0,16);
+  const list=Array.isArray(profile.chat[k])?profile.chat[k]:[];
+  if(name!==k)delete profile.chat[k];
+  if(!name)return;
+  profile.chat[name]=list.filter(m=>m&&typeof m==="object"&&m.id&&m.from&&typeof m.text==="string")
+    .map(m=>({id:String(m.id).slice(0,120),
+      from:String(m.from).toUpperCase().slice(0,16),
+      text:m.text.slice(0,300),at:+m.at||0,read:!!m.read,
+      gender:m.gender==="homem"?"homem":"mulher",
+      clothing:["sobrevivente","motoqueiro","militar","parkaAlpinista"].indexOf(m.clothing)>=0?m.clothing:"sobrevivente"})).slice(-100);
+});
+profile.chatGroups=Array.isArray(profile.chatGroups)?profile.chatGroups
+  .filter(g=>g&&typeof g==="object"&&g.id&&Array.isArray(g.members))
+  .map(g=>({id:String(g.id).slice(0,120),
+    name:String(g.name||"Grupo").slice(0,40),
+    members:Array.from(new Set(g.members.map(n=>String(n||"").toUpperCase().replace(/\s+/g," ").trim().slice(0,16)).filter(Boolean))).slice(0,8),
+    createdBy:String(g.createdBy||"").toUpperCase().slice(0,16),at:+g.at||0}))
+  .filter(g=>g.members.length>=3).slice(-30):[];
+profile.chatGroupMsgs=(profile.chatGroupMsgs&&typeof profile.chatGroupMsgs==="object"&&!Array.isArray(profile.chatGroupMsgs))?profile.chatGroupMsgs:{};
+Object.keys(profile.chatGroupMsgs).forEach(k=>{
+  const list=Array.isArray(profile.chatGroupMsgs[k])?profile.chatGroupMsgs[k]:[];
+  profile.chatGroupMsgs[k]=list.filter(m=>m&&typeof m==="object"&&m.id&&m.from&&typeof m.text==="string")
+    .map(m=>({id:String(m.id).slice(0,120),
+      from:String(m.from).toUpperCase().slice(0,16),
+      text:m.text.slice(0,300),at:+m.at||0,read:!!m.read,
+      gender:m.gender==="homem"?"homem":"mulher",
+      clothing:["sobrevivente","motoqueiro","militar","parkaAlpinista"].indexOf(m.clothing)>=0?m.clothing:"sobrevivente"})).slice(-100);
+});
 profile.survivorName=typeof profile.survivorName==="string"?
   profile.survivorName.replace(/[<>"'\\]/g,"").replace(/\s+/g," ").trim().slice(0,20):""; /* 1.83: nome escolhido pro sobrevivente */
 profile.charCreated=!!profile.charCreated;
@@ -2798,7 +2986,7 @@ const AudioSys={
     silencer:0.003,emptyGun:0.058,balestra:0.060,balestraReload:0.040,
     giro180Fem:0.100,giro180Masc:0.041,facada1:0.026,facada2:0.023,
     facada3:0.021,brideHurt:0.710,operadorHurt:0.370},
-  _criticalSamples:{pistol:1,mg:1,mgRajada:1,rifle:1,shotgun:1,
+  _criticalSamples:{notificacaoCorreio:1,pistol:1,mg:1,mgRajada:1,rifle:1,shotgun:1,
     silencer:1,balestra:1,balestraReload:1,reload:1,emptyGun:1,
     zombieHurt:1,dogHurt:1,brideHurt:1,choronaHurt:1,operadorHurt:1,alpinistaHurt:1,
     giro180Fem:1,giro180Masc:1,facada1:1,facada2:1,facada3:1,
@@ -2964,6 +3152,12 @@ const AudioSys={
        Wikimedia Commons), so o sopro cortado em 1,05s com
        fade no fim; byte a byte de sons-coop/apito-bomba.mp3 */
     postoApito:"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",
+    /* 1.86 (Mabolinho): sino suave unico escolhido por ele
+       para Correio/convite no menu. Arquivo aprovado inteiro,
+       byte a byte de sons-coop/notificacao-correio.mp3; a
+       previa tocava duas vezes para demonstrar, mas cada
+       notificacao toca um sino so. */
+    notificacaoCorreio:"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VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTdj/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZN2P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBk3Y/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTdj/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZN2P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBk3Y/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTdj/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZN2P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBk3Y/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTdj/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZN2P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBk3Y/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTdj/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//sQZN2P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+xBk3Y/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTdj/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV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AAGkAAAAIAAANIAAAASqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqv/7EGTdj/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//sQZN2P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/+xBk3Y/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAASqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqv/7EGTdj/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//sQZN2P8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAEqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo=",
     pistol:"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qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/+3DEbYPAAAGkAAAAIAAANIAAAASqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
     mg:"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",
     mgRajada:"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",
@@ -3128,7 +3322,7 @@ const AudioSys={
        arquivo gigante e a tela engasgava. Agora os sons de acao
        decodificam primeiro; o resto entra depois, em lotes
        pequenos, sem travar o dedo nem atrasar o efeito. */
-    const critical=["pistol","mgRajada","mg","rifle","shotgun",
+    const critical=["notificacaoCorreio","pistol","mgRajada","mg","rifle","shotgun",
       "silencer","balestra","reload","emptyGun","zombieHurt",
       "dogHurt","giro180Fem","giro180Masc","facada1","facada2",
       "facada3","brideHurt","choronaHurt","operadorHurt","alpinistaHurt",
@@ -3152,7 +3346,7 @@ const AudioSys={
         const bin=atob(this.sampleData[name]);
         const bytes=new Uint8Array(bin.length);
         for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-        const done=buf=>{if(buf){this.samples[name]=buf;if(name==="forestAmbience"&&this._forestWanted)this.forestAmbience(true);if(name==="waterAmbience"&&this._waterWanted)this.waterAmbience(true);if(name==="trainAmbience"&&this._trainWanted)this.trainAmbience(true);if(name==="blizzardAmbience"&&this._blizzardWanted)this.blizzardAmbience(true);if(name==="menuMusic"&&this._menuWanted)this.menuMusic(true);if(name==="bossMusic"&&this._bossWanted)this.bossMusic(true);if(name==="coopBuraco"&&this._cityWindWanted)this.cityWindAmbience(true);if(name==="ruaRain"&&this._ruaRainWanted)this.ruaRainAmbience(true);}settle();};
+        const done=buf=>{if(buf){this.samples[name]=buf;if(name==="forestAmbience"&&this._forestWanted)this.forestAmbience(true);if(name==="waterAmbience"&&this._waterWanted)this.waterAmbience(true);if(name==="trainAmbience"&&this._trainWanted)this.trainAmbience(true);if(name==="blizzardAmbience"&&this._blizzardWanted)this.blizzardAmbience(true);if(name==="menuMusic"&&this._menuWanted)this.menuMusic(true);if(name==="bossMusic"&&this._bossWanted)this.bossMusic(true);if(name==="coopBuraco"&&this._cityWindWanted)this.cityWindAmbience(true);if(name==="ruaRain"&&this._ruaRainWanted)this.ruaRainAmbience(true);if(name==="notificacaoCorreio")this.flushMailNotification();}settle();};
         const p=ctx.decodeAudioData(bytes.buffer,done,settle);
         if(p&&p.then)p.then(done).catch(settle);
       }catch(e){settle();}
@@ -6183,7 +6377,59 @@ const AudioSys={
       p.connect(pg);this.connectAmbience(pg);p.start(t+0.24);p.stop(t+0.38);
     }
   },
-  uiClick(){this.click(1500,0.12,0.04,0);},
+  uiClick(){this.click(1500,0.5,0.04,0);} /* 1.86: clique de selecao alto (menu/mochila), exemplo 1 aprovado */,
+  /* 1.86 (Mabolinho): notificacao de Correio/convite so no menu,
+     nunca em gameplay. Se o audio/sample ainda estiver acordando,
+     o pedido vale por poucos segundos e confere a tela de novo
+     antes de tocar; entrar na partida cancela e corta o sino. */
+  _mailNotificationVoice:null,_mailNotificationWantedUntil:0,
+  mailNotification(){
+    this.lastMailNotification={at:performance.now(),
+      mode:(typeof G!=="undefined"&&G)?G.mode:null};
+    if(typeof socialMenuScreen!=="function"||!socialMenuScreen())
+      return false;
+    this.init();
+    if(!this.ctx)return false;
+    this._mailNotificationWantedUntil=Date.now()+8000;
+    if(this.ctx.state!=="running"){
+      try{
+        const p=this.ctx.resume();
+        if(p&&p.then)p.then(()=>this.flushMailNotification())
+          .catch(()=>{});
+      }catch(e){}
+    }
+    return this.flushMailNotification();
+  },
+  flushMailNotification(){
+    if(!this._mailNotificationWantedUntil||
+       Date.now()>this._mailNotificationWantedUntil){
+      this._mailNotificationWantedUntil=0;return false;}
+    if(typeof socialMenuScreen!=="function"||!socialMenuScreen()){
+      this._mailNotificationWantedUntil=0;return false;}
+    if(!this.ctx||this.ctx.state!=="running"||
+       !this.samples.notificacaoCorreio)return false;
+    this._mailNotificationWantedUntil=0;
+    this.stopMailNotification(false);
+    const voice=this.playSampleTo("notificacaoCorreio",0.8,1,
+      this.master,{dur:1.45,fadeIn:0.005,fadeOut:0.1});
+    this._mailNotificationVoice=voice;
+    if(voice&&voice.src)voice.src.addEventListener("ended",()=>{
+      if(this._mailNotificationVoice===voice)
+        this._mailNotificationVoice=null;});
+    return !!voice;
+  },
+  stopMailNotification(clearPending){
+    if(clearPending!==false)this._mailNotificationWantedUntil=0;
+    const voice=this._mailNotificationVoice;
+    this._mailNotificationVoice=null;
+    if(!voice||!this.ctx)return;
+    try{
+      const t=this.ctx.currentTime;
+      voice.gain.gain.cancelScheduledValues(t);
+      voice.gain.gain.setTargetAtTime(0.0001,t,0.015);
+      voice.src.stop(t+0.06);
+    }catch(e){}
+  },
   success(){
     if(!this.ctx)return;const ctx=this.ctx,t=ctx.currentTime;
     [660,880,1320].forEach((fr,i)=>{
@@ -9319,7 +9565,7 @@ setInterval(()=>{
 },1500);
 function isTestRoom(){return !!(G.map&&G.map.kind==="teste");}
 function refreshMenuMusic(screenId){
-  const menus=["menu","modes","waves","artilharia","howto","shop","inventory","character","create","difficulty","mapselect","gameover","stageclear","cooptest","coopchoice"];
+  const menus=["menu","modes","waves","artilharia","howto","shop","inventory","character","create","difficulty","mapselect","gameover","stageclear","cooptest","coopchoice","interacao","correio","chat","lojaAmigos"];
   /* na sala de teste a música do menu CONTINUA (ambiente calmo de
      treino, sem a música tensa da partida) */
   const on=profile.menuMusic&&(menus.indexOf(screenId)>=0||isTestRoom()||
@@ -9327,7 +9573,11 @@ function refreshMenuMusic(screenId){
   AudioSys.menuMusic(on);
 }
 function showScreen(id){
-  ["menu","modes","waves","artilharia","howto","hud","train","pause","gameover","stageclear","settings","shop","inventory","mapselect","knifeswap","character","create","difficulty","cooptest","coopchoice"].forEach(s=>{
+  const notificationMenus=["menu","modes","waves","artilharia","howto","shop","inventory","character","create","difficulty","mapselect","cooptest","coopchoice","interacao","correio","chat","lojaAmigos"];
+  if(notificationMenus.indexOf(id)<0&&
+     !(id==="settings"&&G.settingsReturn!=="pause"))
+    AudioSys.stopMailNotification();
+  ["menu","modes","waves","artilharia","howto","hud","train","pause","gameover","stageclear","settings","shop","inventory","mapselect","knifeswap","character","create","difficulty","cooptest","coopchoice","interacao","correio","chat","lojaAmigos"].forEach(s=>{
     $(s).classList.toggle("on",s===id);
   });
   /* 1.53: fundo transparente so na tela de morte; sair dela limpa */
@@ -9346,7 +9596,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.85-posto`;
+    `Versão 1.86-amigos`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -20339,6 +20589,7 @@ function netCheckpointStage(){
 function openCoopTest(){
   if(!coopPlayable())return; /* online so pra quem zerou */
   G.mode="cooptest";showScreen("cooptest");
+  socialStartPresence();renderCoopFriendsOnline();socialRefreshOnline();
   const mine=netUpperName(profile.name);
   const myEl=document.getElementById("coopTestMyName");
   if(myEl)myEl.textContent=mine||"SEM NOME";
@@ -20418,9 +20669,1924 @@ function netLeaveToMenu(msg){
   return wasActive;
 }
 function netFailLobby(msg){
+  SOCIAL.pendingInvite="";
   netCleanupConnection();netResetState();
   netStatus(msg,true);
 }
+
+/* ===== 1.86 (Mabolinho): INTERACAO — AMIGOS, CORREIO, CHAT, CONVITE, PRESENTE E LOJA =====
+   Adicionar amigo pelo nome: a solicitacao chega no Correio da
+   outra pessoa, pra aceitar ou recusar por la. Convite de partida
+   tambem vai pro Correio ("fulano esta te chamando para uma
+   partida do modo cooperativo online"). So da pra chamar quem
+   estiver online, com o jogo aberto: quem nao responde a presenca
+   nem aparece na lista de convite. Entrar digitando o nome do
+   anfitriao continua funcionando igual.
+   Presenca: cada jogador com nome abre um PeerJS com id proprio
+   (deadcity-presence-NOME) ao abrir o jogo; e por ele que chegam
+   solicitacao, convite e presente. Sem servidor: se a pessoa
+   estiver com o jogo fechado, nada chega — tenta de novo com ela
+   online.
+   Presente pelo Correio: ouro em quantias pre-definidas e tudo da
+   mochila que da pra vender (armas, roupas, municao, silenciador,
+   colete, faca, lanterna, upgrade de mochila e niveis de
+   aprimoramento), inclusive itens do sobrevivente. Nao presenteia
+   o que nao da pra recomprar: shotgun da Noiva, Parka do
+   Alpinista, Lanterna de maquinista e item gratis/inicial.
+   Anti-duplicacao: o presente SAI de quem envia antes de mandar
+   (fica guardado na caixa de saida do perfil) e so sai da caixa
+   quando o Correio do amigo confirma que recebeu, com o mesmo
+   numero de transacao — reenviar nao duplica. Aceitou, entra
+   direto na mochila/ouro de quem recebeu, que pode vender ou
+   presentear outro amigo. Recusou presente, ele volta pro
+   Correio de quem mandou (so sai daqui quando o outro confirma). */
+const SOCIAL={peer:null,starting:false,online:{},probing:false,
+  giftTo:"",giftChoice:null,pendingInvite:"",
+  chatWith:"",chatGroupId:"",chatGroupPick:[],chatDraft:null,chatGlobal:false};
+/* chat global: efemero, so memoria. Ficam so as ultimas mensagens
+   visiveis; as que sobem somem de vez, sem historico no perfil. */
+const GLOBAL_CHAT_MAX=12;
+const GLOBAL_CHAT={peer:null,conn:null,clients:{},role:"",starting:false,
+  msgs:[],seen:{},seenOrder:[],unread:0,online:0,pending:{},
+  retryTimer:null,lastSendAt:0};
+const GIFT_GOLD_AMOUNTS=[100,500,1000,5000,10000];
+function socialEsc(v){return String(v==null?"":v)
+  .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+  .replace(/"/g,"&quot;");}
+function socialMyName(){return netUpperName(profile.name);}
+function socialPresenceId(name){
+  const room=netRoomId(name);
+  return room?room.replace("deadcity-coop-","deadcity-presence-"):"";
+}
+function socialIsFriend(name){
+  return (profile.friends||[]).indexOf(netUpperName(name))>=0;
+}
+function socialAddFriend(name){
+  name=netUpperName(name);
+  if(!name||name===socialMyName())return false;
+  profile.friends=profile.friends||[];
+  if(profile.friends.indexOf(name)>=0)return false;
+  profile.friends.push(name);saveProfile();return true;
+}
+function socialPruneMail(){
+  const now=Date.now();
+  profile.mail=(profile.mail||[]).filter(m=>
+    !(m.type==="invite"&&m.expires&&m.expires<now));
+}
+function socialMailCount(){socialPruneMail();return (profile.mail||[]).length;}
+function chatUnreadCount(){
+  let n=0;
+  Object.keys(profile.chat||{}).forEach(k=>{
+    (profile.chat[k]||[]).forEach(m=>{if(!m.read&&m.from!==socialMyName())n++;});
+  });
+  Object.keys(profile.chatGroupMsgs||{}).forEach(k=>{
+    (profile.chatGroupMsgs[k]||[]).forEach(m=>{if(!m.read&&m.from!==socialMyName())n++;});
+  });
+  return n+(GLOBAL_CHAT.unread||0);
+}
+function updateCorreioBtn(){
+  const mail=socialMailCount(),chat=chatUnreadCount(),n=mail+chat;
+  const b=document.getElementById("interacaoBtn");
+  if(b){
+    b.innerHTML="Interação<small>"+(n?
+      n+(n===1?" mensagem nova":" mensagens novas")+" • toque para abrir":
+      "Correio • chat • amigos • loja")+"</small>";
+    b.removeAttribute("aria-label");
+  }
+  const cb=document.getElementById("interacaoCorreioBtn");
+  if(cb)cb.innerHTML="Correio<small>"+(mail?
+    mail+(mail===1?" mensagem nova":" mensagens novas")+" • toque para abrir":
+    "Solicitações • convites • presentes")+"</small>";
+  const hb=document.getElementById("interacaoChatBtn");
+  if(hb)hb.innerHTML="Chat com amigos<small>"+(chat?
+    chat+(chat===1?" mensagem nova":" mensagens novas")+" • toque para abrir":
+    "Global • um pra um • grupo")+"</small>";
+}
+function socialMenuScreen(){
+  const menus=["menu","modes","waves","artilharia","howto","shop","inventory","character","create","difficulty","mapselect","cooptest","coopchoice","interacao","correio","chat","lojaAmigos"];
+  return menus.indexOf(G.mode)>=0||
+    (G.mode==="settings"&&G.settingsReturn!=="pause");
+}
+function socialMailNotificationSound(){
+  if(!socialMenuScreen())return false;
+  try{return AudioSys.mailNotification();}catch(e){return false;}
+}
+function socialNotify(msg){
+  toast(msg,5200);speakAlways(msg,3);announceLive(msg);vibrate([60,40,90]);
+  updateCorreioBtn();
+  if(G.mode==="correio")renderCorreio();
+  if(G.mode==="interacao")renderInteracaoFriends();
+  if(G.mode==="chat")renderChat();
+}
+function socialStoreMail(item){
+  socialPruneMail();
+  profile.mail=profile.mail||[];
+  if(profile.mail.some(m=>m.id===item.id))return "duplicate";
+  /* uma solicitacao/convite por pessoa: o novo substitui o velho */
+  if(item.type==="friend"||item.type==="invite")
+    profile.mail=profile.mail.filter(m=>
+      !(m.type===item.type&&m.from===item.from));
+  profile.mail.unshift(item);
+  profile.mail=profile.mail.slice(0,50);
+  saveProfile();updateCorreioBtn();
+  return "received";
+}
+function socialRemoveMail(id){
+  profile.mail=(profile.mail||[]).filter(m=>m.id!==id);
+  saveProfile();updateCorreioBtn();
+}
+/* ---- presente: o que pode, rotulo, tirar de quem envia, entregar ---- */
+function giftWeaponOk(key){
+  const w=WEAPONS[key];
+  return !!w&&key!=="shotgun"&&key!=="faca"&&w.price>0;
+}
+function giftClothingOk(key){
+  return !!OUTFITS[key]&&key!=="parkaAlpinista"&&OUTFITS[key].price>0;
+}
+function giftLabel(g){
+  if(!g)return "presente";
+  if(g.kind==="gold")return g.amount.toLocaleString("pt-BR")+" ouros";
+  if(g.kind==="weapon")return WEAPONS[g.key].name+
+    (g.level>0?" nível "+g.level+" de 5":"");
+  if(g.kind==="clothing")return clothingName(g.key)+
+    (g.level>0?" nível "+g.level+" de 10":"");
+  if(g.kind==="silencer")return "Silenciador "+
+    (g.silType==="premium"?"premium":"comum")+" — "+WEAPONS[g.key].name+
+    (g.silType==="comum"?" ("+g.shots+" tiros)":"");
+  if(g.kind==="vest")return "Colete de defesa"+
+    (g.level>0?" nível "+g.level+" de 5":"");
+  if(g.kind==="knife")return g.source==="partner"?
+    "Faca definitiva do sobrevivente"+
+      (g.level>0?" nível "+g.level+" de 5":""):"uma faca";
+  if(g.kind==="flashlight")return (g.source==="partner"?
+    "Lanterna do sobrevivente":"Lanterna")+
+    (g.level>0?" nível "+g.level+" de 5":"");
+  if(g.kind==="darts")return g.amount+" dardos da balestra";
+  if(g.kind==="shells")return g.amount+" balas da shotgun";
+  if(g.kind==="bagUpgrade")return "um upgrade de mochila";
+  if(g.kind==="flashUpgrade")return "um nível do aprimoramento da lanterna";
+  if(g.kind==="knifeUpgrade")return "um nível do aprimoramento da faca";
+  return "presente";
+}
+function giftValid(g){
+  if(!g||typeof g!=="object")return false;
+  if(g.kind==="gold")return GIFT_GOLD_AMOUNTS.indexOf(g.amount|0)>=0;
+  if(g.kind==="weapon")return giftWeaponOk(g.key);
+  if(g.kind==="clothing")return giftClothingOk(g.key);
+  if(g.kind==="silencer")return giftWeaponOk(g.key)&&
+    (g.silType==="comum"||g.silType==="premium");
+  if(g.kind==="vest"||g.kind==="knife"||g.kind==="flashlight"||
+     g.kind==="bagUpgrade"||g.kind==="flashUpgrade"||
+     g.kind==="knifeUpgrade")return true;
+  if(g.kind==="darts"||g.kind==="shells")
+    return (g.amount|0)>0&&(g.amount|0)<=100000;
+  return false;
+}
+function giftOptions(){
+  const out=[];
+  GIFT_GOLD_AMOUNTS.forEach(a=>{
+    if(profile.coins>=a)out.push({kind:"gold",amount:a});});
+  Object.keys(WEAPONS).forEach(k=>{
+    if(giftWeaponOk(k)&&hasWeaponInBackpack(k))
+      out.push({kind:"weapon",key:k,level:weaponUpgradeLevel(k),
+        dropLevel:dropLevel(k),source:"main"});});
+  CLOTHES.forEach(k=>{
+    if(giftClothingOk(k)&&isOwned("clothing",k))
+      out.push({kind:"clothing",key:k,level:clothingLevel(k),
+        source:"main"});});
+  Object.keys(profile.silencers||{}).forEach(k=>{
+    const sl=silencerOf(k);
+    if(sl&&giftWeaponOk(k))out.push({kind:"silencer",key:k,
+      silType:sl.type==="premium"?"premium":"comum",
+      shots:sl.type==="premium"?0:Math.max(0,sl.shots|0),source:"main"});});
+  if(vestOwned())out.push({kind:"vest",level:vestLevel(),source:"main"});
+  if(profile.knives>0)out.push({kind:"knife",level:knifeUpgradeLevel(),
+    source:"main"});
+  if(profile.flashlight&&!maquinistaLanternOwned())
+    out.push({kind:"flashlight",level:flashUpgradeLevel(),
+      battery:Math.round(profile.flashBattery),source:"main"});
+  if(profile.darts>0)out.push({kind:"darts",amount:profile.darts,
+    source:"main"});
+  if(profile.shotgunShells>0)out.push({kind:"shells",
+    amount:profile.shotgunShells,source:"main"});
+  if(profile.bagUpgrades>0&&profile.knives<=bagCapacity()-1)
+    out.push({kind:"bagUpgrade",source:"main"});
+  if(flashUpgradeLevel()>0)out.push({kind:"flashUpgrade",source:"main"});
+  if(knifeUpgradeLevel()>0)out.push({kind:"knifeUpgrade",source:"main"});
+  if(coopPlayable()){
+    const g=partnerGear();
+    g.ownedWeapons.forEach(k=>{
+      if(giftWeaponOk(k))out.push({kind:"weapon",key:k,
+        level:partnerWeaponLevel(k),dropLevel:0,source:"partner"});});
+    g.ownedClothing.forEach(k=>{
+      if(giftClothingOk(k))out.push({kind:"clothing",key:k,
+        level:partnerClothingLevel(k),source:"partner"});});
+    if(partnerKnifeOwned())out.push({kind:"knife",
+      level:partnerKnifeLevel(),source:"partner"});
+    if(partnerFlashOwned())out.push({kind:"flashlight",
+      level:partnerFlashLevel(),
+      battery:Math.round(g.flashBattery),source:"partner"});
+  }
+  return out;
+}
+/* tira o presente de quem envia (antes de mandar). false = nao tem mais */
+function giftTakeFromSender(g){
+  if(g.kind==="gold"){
+    if(profile.coins<g.amount)return false;
+    profile.coins-=g.amount;return true;
+  }
+  if(g.source==="partner"){
+    const pg=partnerGear();
+    if(g.kind==="weapon"){
+      if(!partnerOwnsWeapon(g.key))return false;
+      pg.ownedWeapons=pg.ownedWeapons.filter(k=>k!==g.key);
+      pg.weapons=pg.weapons.filter(k=>k!==g.key);
+      pg.levels[g.key]=0;delete pg.ammo[g.key];return true;
+    }
+    if(g.kind==="clothing"){
+      if(!partnerOwnsClothing(g.key))return false;
+      pg.ownedClothing=pg.ownedClothing.filter(k=>k!==g.key);
+      delete pg.clothingOwned[g.key];pg.clothingLevels[g.key]=0;
+      if(pg.clothing===g.key)pg.clothing="sobrevivente";
+      return true;
+    }
+    if(g.kind==="knife"){
+      if(!partnerKnifeOwned())return false;
+      pg.knifeOwned=false;pg.knifeLevel=0;
+      const cp=profile.coopCheckpoint;
+      if(cp&&cp.partner){cp.partner.knife=false;cp.partner.knifeWear=0;}
+      return true;
+    }
+    if(g.kind==="flashlight"){
+      if(!partnerFlashOwned())return false;
+      pg.flashlight=false;pg.flashLevel=0;pg.flashBattery=100;
+      return true;
+    }
+    return false;
+  }
+  if(g.kind==="weapon"){
+    const w=WEAPONS[g.key];
+    if(!giftWeaponOk(g.key)||!hasWeaponInBackpack(g.key))return false;
+    delete profile.owned[ownedKey("weapon",g.key)];
+    profile.upgrades[g.key]={damage:0,mag:0,reload:0,rate:0};
+    if(profile.dropUpgrades)profile.dropUpgrades[g.key]=0;
+    if(profile.weaponParts)profile.weaponParts[g.key]=0;
+    profile.extraLoadout=(profile.extraLoadout||[])
+      .filter(k=>k!==g.key);
+    if(profile.loadout[w.cat]===g.key){
+      const other=weaponsOfCat(w.cat)
+        .filter(k=>k!==g.key&&hasWeaponInBackpack(k))[0]||
+        weaponsOfCat(w.cat).filter(k=>WEAPONS[k].price===0)[0];
+      if(other)profile.loadout[w.cat]=other;
+    }
+    const cp=profile.coopCheckpoint;
+    if(cp){
+      if(Array.isArray(cp.loadout))
+        cp.loadout=cp.loadout.map(k=>k===g.key?profile.loadout[w.cat]:k);
+      if(cp.weapon===g.key)cp.weapon=profile.loadout[w.cat];
+    }
+    return true;
+  }
+  if(g.kind==="clothing"){
+    if(!giftClothingOk(g.key)||!isOwned("clothing",g.key))return false;
+    delete profile.owned[ownedKey("clothing",g.key)];
+    delete profile.owned[ownedKey("outfit",g.key)];
+    if(profile.clothingLevels)profile.clothingLevels[g.key]=0;
+    if(profile.clothing===g.key){
+      profile.clothing="sobrevivente";profile.outfit="sobrevivente";}
+    return true;
+  }
+  if(g.kind==="silencer"){
+    if(!silencerOf(g.key))return false;
+    delete profile.silencers[g.key];return true;
+  }
+  if(g.kind==="vest"){
+    if(!vestOwned())return false;
+    profile.vest={owned:false,equipped:false,level:0};return true;
+  }
+  if(g.kind==="knife"){
+    if(!(profile.knives>0))return false;
+    profile.knives=Math.max(0,profile.knives-1);return true;
+  }
+  if(g.kind==="flashlight"){
+    if(!profile.flashlight||maquinistaLanternOwned())return false;
+    profile.flashlight=false;profile.flashUpgrade=0;
+    profile.flashBattery=100;return true;
+  }
+  if(g.kind==="darts"){
+    if(profile.darts<g.amount)return false;
+    profile.darts-=g.amount;return true;
+  }
+  if(g.kind==="shells"){
+    if(profile.shotgunShells<g.amount)return false;
+    profile.shotgunShells-=g.amount;return true;
+  }
+  if(g.kind==="bagUpgrade"){
+    if(!(profile.bagUpgrades>0)||profile.knives>bagCapacity()-1)
+      return false;
+    profile.bagUpgrades=Math.max(0,profile.bagUpgrades-1);return true;
+  }
+  if(g.kind==="flashUpgrade"){
+    if(flashUpgradeLevel()<=0)return false;
+    profile.flashUpgrade=Math.max(0,flashUpgradeLevel()-1);return true;
+  }
+  if(g.kind==="knifeUpgrade"){
+    if(knifeUpgradeLevel()<=0)return false;
+    profile.knifeUpgrade=Math.max(0,knifeUpgradeLevel()-1);
+    profile.knifeWear=clamp(profile.knifeWear,1,knifeMaxWear());
+    return true;
+  }
+  return false;
+}
+/* entrega na mochila/ouro de quem aceitou. {ok,msg} */
+function giftApplyToReceiver(g){
+  if(!giftValid(g))return {ok:false,msg:"Este presente não dá para receber."};
+  const lv=clamp(g.level|0,0,10);
+  if(g.kind==="gold"){
+    profile.coins=(profile.coins|0)+g.amount;
+    return {ok:true,msg:giftLabel(g)+" entraram no seu ouro. Agora você tem "+
+      profile.coins.toLocaleString("pt-BR")+" ouros."};
+  }
+  if(g.kind==="weapon"){
+    const had=hasWeaponInBackpack(g.key);
+    markOwned("weapon",g.key);
+    const nl=Math.max(weaponUpgradeLevel(g.key),clamp(lv,0,5));
+    profile.upgrades[g.key]={damage:nl,mag:nl,reload:nl,rate:nl};
+    profile.dropUpgrades=profile.dropUpgrades||{};
+    profile.dropUpgrades[g.key]=Math.max(dropLevel(g.key),
+      clamp(g.dropLevel|0,0,10));
+    return {ok:true,msg:WEAPONS[g.key].name+(had?
+      " você já tinha: ficou no nível "+nl+" de 5 na sua mochila.":
+      " entrou na sua mochila"+(nl>0?", nível "+nl+" de 5":"")+".")};
+  }
+  if(g.kind==="clothing"){
+    const had=isOwned("clothing",g.key);
+    markOwned("clothing",g.key);markOwned("outfit",g.key);
+    profile.clothingLevels=profile.clothingLevels||{};
+    profile.clothingLevels[g.key]=Math.max(clothingLevel(g.key),lv);
+    return {ok:true,msg:clothingName(g.key)+(had?
+      " você já tinha: ficou no nível "+
+        profile.clothingLevels[g.key]+" de 10 na sua mochila.":
+      " entrou na sua mochila.")};
+  }
+  if(g.kind==="silencer"){
+    const cur=silencerOf(g.key);
+    const better=!cur||(g.silType==="premium"&&cur.type!=="premium")||
+      (g.silType==="comum"&&cur.type==="comum"&&(g.shots|0)>(cur.shots|0));
+    if(!better)return {ok:false,msg:"Você já tem um silenciador igual ou melhor para a "+
+      WEAPONS[g.key].name+". Recuse para devolver o presente."};
+    profile.silencers[g.key]=g.silType==="premium"?
+      {type:"premium",equipped:true}:
+      {type:"comum",shots:clamp(g.shots|0,1,SILENCER_MAX_SHOTS),equipped:true};
+    return {ok:true,msg:giftLabel(g)+" entrou na sua mochila."};
+  }
+  if(g.kind==="vest"){
+    const nl=Math.max(vestLevel(),clamp(lv,0,5));
+    profile.vest={owned:true,equipped:vestEquipped(),level:nl};
+    return {ok:true,msg:"Colete de defesa entrou na sua mochila, nível "+
+      nl+" de 5."};
+  }
+  if(g.kind==="knife"){
+    if(profile.knives>=knifeCapacity())
+      return {ok:false,msg:"Sua mochila já está cheia de facas. Venda ou use uma antes de aceitar, ou recuse para devolver."};
+    profile.knives=(profile.knives|0)+1;
+    if(g.source==="partner"&&lv>knifeUpgradeLevel())
+      profile.knifeUpgrade=clamp(lv,0,5);
+    return {ok:true,msg:"Uma faca entrou na sua mochila. Agora você tem "+
+      profile.knives+(profile.knives===1?" faca.":" facas.")};
+  }
+  if(g.kind==="flashlight"){
+    if(maquinistaLanternOwned())
+      return {ok:false,msg:"Você já tem a sua lanterna especial. Recuse para devolver o presente."};
+    const had=!!profile.flashlight;
+    profile.flashlight=true;
+    profile.flashUpgrade=Math.max(flashUpgradeLevel(),clamp(lv,0,5));
+    profile.flashBattery=Math.max(profile.flashBattery||0,
+      clamp(g.battery==null?100:g.battery,0,100));
+    return {ok:true,msg:"Lanterna "+(had?"aprimorada":"entrou")+
+      " na sua mochila, nível "+profile.flashUpgrade+" de 5."};
+  }
+  if(g.kind==="darts"){
+    profile.darts=(profile.darts|0)+g.amount;
+    return {ok:true,msg:giftLabel(g)+" entraram na sua mochila."};
+  }
+  if(g.kind==="shells"){
+    profile.shotgunShells=(profile.shotgunShells|0)+g.amount;
+    return {ok:true,msg:giftLabel(g)+" entraram na sua mochila."};
+  }
+  if(g.kind==="bagUpgrade"){
+    if(profile.bagUpgrades>=BAG_MAX_UPGRADES)
+      return {ok:false,msg:"Sua mochila já está no tamanho máximo. Recuse para devolver o presente."};
+    profile.bagUpgrades=(profile.bagUpgrades|0)+1;
+    return {ok:true,msg:"Upgrade de mochila aplicado: agora você leva até "+
+      knifeCapacity()+" facas."};
+  }
+  if(g.kind==="flashUpgrade"){
+    if(flashUpgradeLevel()>=5)
+      return {ok:false,msg:"O aprimoramento da sua lanterna já está no máximo. Recuse para devolver o presente."};
+    profile.flashUpgrade=flashUpgradeLevel()+1;
+    return {ok:true,msg:"Aprimoramento da lanterna subiu para o nível "+
+      profile.flashUpgrade+" de 5."};
+  }
+  if(g.kind==="knifeUpgrade"){
+    if(knifeUpgradeLevel()>=5)
+      return {ok:false,msg:"O aprimoramento da sua faca já está no máximo. Recuse para devolver o presente."};
+    profile.knifeUpgrade=knifeUpgradeLevel()+1;
+    return {ok:true,msg:"Aprimoramento da faca subiu para o nível "+
+      profile.knifeUpgrade+" de 5."};
+  }
+  return {ok:false,msg:"Este presente não dá para receber."};
+}
+/* devolve pra quem enviou quando a entrega nao aconteceu de verdade
+   (amigo offline ou nao e amigo): o presente volta pra mochila dele */
+function giftRestoreToSender(g){
+  const back=Object.assign({},g);
+  if(back.kind==="gold"){profile.coins=(profile.coins|0)+back.amount;}
+  else if(back.source==="partner"){
+    const pg=partnerGear();
+    if(back.kind==="weapon"){
+      if(pg.ownedWeapons.indexOf(back.key)<0)pg.ownedWeapons.push(back.key);
+      pg.levels[back.key]=Math.max(pg.levels[back.key]|0,back.level|0);
+    }else if(back.kind==="clothing"){
+      if(pg.ownedClothing.indexOf(back.key)<0)pg.ownedClothing.push(back.key);
+      pg.clothingOwned[back.key]=true;
+      pg.clothingLevels[back.key]=Math.max(
+        pg.clothingLevels[back.key]|0,back.level|0);
+    }else if(back.kind==="knife"){
+      pg.knifeOwned=true;
+      pg.knifeLevel=Math.max(pg.knifeLevel|0,back.level|0);
+    }else if(back.kind==="flashlight"){
+      pg.flashlight=true;
+      pg.flashLevel=Math.max(pg.flashLevel|0,back.level|0);
+      pg.flashBattery=clamp(back.battery==null?100:back.battery,0,100);
+    }
+  }else{
+    const r=giftApplyToReceiver(back);
+    if(!r.ok&&back.kind==="knife")profile.knives=(profile.knives|0)+1;
+    if(!r.ok&&back.kind==="bagUpgrade")
+      profile.bagUpgrades=Math.min(BAG_MAX_UPGRADES,
+        (profile.bagUpgrades|0)+1);
+  }
+  saveProfile();refreshWeaponStats();updateMenuRec();
+}
+
+/* ---- presenca: quem esta com o jogo aberto ---- */
+async function socialStartPresence(){
+  globalChatStart();
+  const mine=socialMyName();
+  if(!mine||SOCIAL.peer||SOCIAL.starting)return;
+  SOCIAL.starting=true;
+  const ok=await netLoadPeerJs();
+  SOCIAL.starting=false;
+  if(!ok||SOCIAL.peer)return;
+  let peer;
+  try{peer=new window.Peer(socialPresenceId(mine),{debug:0});}
+  catch(e){return;}
+  SOCIAL.peer=peer;
+  peer.on("connection",conn=>{
+    conn.on("data",d=>{
+      const reply=socialOnPresenceData(d);
+      try{if(conn.open)conn.send(reply);}catch(e){}
+    });
+  });
+  peer.on("error",err=>{
+    const type=err&&err.type?String(err.type):"";
+    if(type==="unavailable-id"){
+      /* outro aparelho com o mesmo nome, ou presenca antiga ainda
+         nao caiu: tenta de novo mais tarde, sem travar o jogo */
+      try{peer.destroy();}catch(e){}
+      if(SOCIAL.peer===peer)SOCIAL.peer=null;
+      setTimeout(socialStartPresence,45000);
+    }
+  });
+  peer.on("disconnected",()=>{try{peer.reconnect();}catch(e){}});
+}
+function socialStopPresence(){
+  try{if(SOCIAL.peer)SOCIAL.peer.destroy();}catch(e){}
+  SOCIAL.peer=null;SOCIAL.online={};
+  globalChatStop();
+}
+function socialOnPresenceData(d){
+  const ack={t:"social-ack",status:"ok",from:socialMyName()};
+  if(!d||typeof d!=="object")return ack;
+  const from=netUpperName(d.from);
+  if(!from||from===socialMyName()){ack.status="invalid";return ack;}
+  if(d.t==="presence-ping"){
+    ack.status="online";ack.canPlay=coopPlayable();
+    ack.busy=!!(NET.active||NET.started);
+    ack.friend=socialIsFriend(from);
+    return ack;
+  }
+  if(d.t==="friend-request"){
+    if(socialIsFriend(from)){ack.status="already";return ack;}
+    ack.status=socialStoreMail({id:"friend-"+from,type:"friend",
+      from:from,at:Date.now()});
+    if(ack.status==="received"){
+      socialMailNotificationSound();
+      socialNotify(from+" quer ser seu amigo. A solicitação está no Correio.");
+    }
+    return ack;
+  }
+  if(d.t==="friend-accepted"){
+    socialAddFriend(from);
+    socialNotify(from+" aceitou sua solicitação de amizade.");
+    return ack;
+  }
+  if(d.t==="friend-refused"){
+    socialNotify(from+" recusou sua solicitação de amizade.");
+    return ack;
+  }
+  if(d.t==="invite"){
+    if(!socialIsFriend(from)){ack.status="not-friend";return ack;}
+    if(NET.active||NET.started){ack.status="busy";return ack;}
+    if(!coopPlayable()){ack.status="cannot";return ack;}
+    ack.status=socialStoreMail({id:"invite-"+from+"-"+Date.now(),
+      type:"invite",from:from,at:Date.now(),
+      expires:Date.now()+10*60*1000});
+    if(ack.status==="received"){
+      socialMailNotificationSound();
+      socialNotify(from+" está te chamando para uma partida do modo cooperativo online. O convite está no Correio.");
+    }
+    return ack;
+  }
+  if(d.t==="invite-refused"){
+    const msg=from+" recusou o convite da partida.";
+    if(G.mode==="cooptest")netStatus(msg,true);
+    else socialNotify(msg);
+    return ack;
+  }
+  if(d.t==="shop-list"||d.t==="shop-buy"||
+     d.t==="shop-cancel-reserve"||d.t==="shop-pay"){
+    return shopOnPresenceData(d,from);
+  }
+  if(d.t==="chat"){
+    if(!socialIsFriend(from)){ack.status="not-friend";return ack;}
+    const text=typeof d.text==="string"?d.text.trim().slice(0,300):"";
+    if(!text||!d.id){ack.status="invalid";return ack;}
+    ack.status=chatStoreMessage(from,Object.assign({id:String(d.id).slice(0,120),
+      from:from,text:text,at:Date.now()},chatCleanAvatar(d),{
+      read:G.mode==="chat"&&SOCIAL.chatWith===from&&!SOCIAL.chatGroupId}));
+    if(ack.status==="received")
+      socialNotify(from+": "+text);
+    return ack;
+  }
+  if(d.t==="chat-group-create"||d.t==="chat-group"){
+    if(!socialIsFriend(from)){ack.status="not-friend";return ack;}
+    const group=chatNormalizeGroup(d.group);
+    if(!group||group.members.indexOf(socialMyName())<0||
+       group.members.indexOf(from)<0){ack.status="invalid";return ack;}
+    const isNew=chatStoreGroup(group);
+    if(d.t==="chat-group-create"){
+      ack.status=isNew?"received":"duplicate";
+      if(isNew)socialNotify(from+" criou o grupo "+group.name+" no chat.");
+      return ack;
+    }
+    const text=typeof d.text==="string"?d.text.trim().slice(0,300):"";
+    if(!text||!d.id){ack.status="invalid";return ack;}
+    ack.status=chatStoreGroupMessage(group.id,Object.assign({id:String(d.id).slice(0,120),
+      from:from,text:text,at:Date.now()},chatCleanAvatar(d),
+      {read:G.mode==="chat"&&SOCIAL.chatGroupId===group.id}));
+    if(ack.status==="received")
+      socialNotify(from+" no grupo "+group.name+": "+text);
+    return ack;
+  }
+  if(d.t==="gift"||d.t==="gift-return"){
+    if(!socialIsFriend(from)){ack.status="not-friend";return ack;}
+    if(!d.gift||!d.gift.id||!giftValid(d.gift)){
+      ack.status="invalid";return ack;}
+    ack.status=socialStoreMail({id:String(d.gift.id),type:"gift",
+      from:from,at:Date.now(),gift:d.gift});
+    if(ack.status==="received"){
+      socialMailNotificationSound();
+      socialNotify(from+" te mandou um presente: "+
+        giftLabel(d.gift)+". Está no Correio.");
+    }
+    return ack;
+  }
+  ack.status="invalid";return ack;
+}
+/* manda uma mensagem pra presenca da pessoa e espera a confirmacao.
+   offline = certeza que nao chegou; timeout = pode ter chegado. */
+async function socialSendPresence(target,msg,timeoutMs){
+  target=netUpperName(target);
+  const ok=await netLoadPeerJs();
+  if(!ok||!target)return {status:"offline"};
+  return new Promise(resolve=>{
+    let peer=null,sent=false,done=false;
+    const finish=r=>{
+      if(done)return;done=true;
+      clearTimeout(timer);
+      try{if(peer)peer.destroy();}catch(e){}
+      resolve(r);
+    };
+    const timer=setTimeout(()=>
+      finish({status:sent?"timeout":"offline"}),timeoutMs||9000);
+    try{peer=new window.Peer(undefined,{debug:0});}
+    catch(e){finish({status:"offline"});return;}
+    peer.on("open",()=>{
+      let conn;
+      try{conn=peer.connect(socialPresenceId(target),{reliable:true});}
+      catch(e){finish({status:"offline"});return;}
+      conn.on("open",()=>{
+        sent=true;
+        try{conn.send(Object.assign({},msg,{from:socialMyName()}));}
+        catch(e){finish({status:"timeout"});}
+      });
+      conn.on("data",d=>{
+        if(d&&d.t==="social-ack")finish({status:"ack",data:d});
+      });
+      conn.on("error",()=>finish({status:sent?"timeout":"offline"}));
+    });
+    peer.on("error",err=>{
+      const type=err&&err.type?String(err.type):"";
+      if(type==="peer-unavailable"&&!sent)finish({status:"offline"});
+      else if(!sent&&(type==="network"||type==="server-error"||
+        type==="socket-error"||type==="socket-closed"))
+        finish({status:"offline"});
+    });
+  });
+}
+async function socialProbeFriends(){
+  const friends=(profile.friends||[]).slice();
+  const online={};
+  await Promise.all(friends.map(async name=>{
+    const r=await socialSendPresence(name,{t:"presence-ping"},7000);
+    if(r.status==="ack"&&r.data&&r.data.status==="online"){
+      online[name]={canPlay:!!r.data.canPlay,busy:!!r.data.busy};
+      /* ele ja me tem como amigo: reconcilia a minha lista */
+      if(r.data.friend)socialAddFriend(name);
+    }
+  }));
+  SOCIAL.online=online;
+  return online;
+}
+function socialOnlineNames(){
+  return (profile.friends||[]).filter(n=>SOCIAL.online[n]);
+}
+async function socialRefreshOnline(){
+  if(SOCIAL.probing)return SOCIAL.online;
+  SOCIAL.probing=true;
+  try{await socialProbeFriends();}
+  finally{SOCIAL.probing=false;}
+  renderCoopFriendsOnline();renderInteracaoFriends();renderGiftFriends();renderShopFriends();renderChatFriends();renderChatGroupPick();
+  return SOCIAL.online;
+}
+function renderCoopFriendsOnline(){
+  const el=document.getElementById("coopFriendsOnline");
+  if(!el)return;
+  const names=socialOnlineNames();
+  if(!(profile.friends||[]).length){
+    el.innerHTML="<p>Você ainda não tem amigos na lista. Digite o nome da pessoa aqui em cima e toque em Adicionar amigo.</p>";
+    return;
+  }
+  if(!names.length){
+    el.innerHTML="<p>Nenhum amigo online agora. Só aparece aqui quem está com o jogo aberto.</p>";
+    return;
+  }
+  el.innerHTML=names.map(n=>{
+    const info=SOCIAL.online[n]||{};
+    const sub=info.busy?"online • em partida agora":
+      info.canPlay?"online • toque para chamar pra sua sala":
+      "online • ainda não pode jogar o cooperativo";
+    return '<button class="btn social-btn" data-social="call" data-name="'+
+      socialEsc(n)+'">Chamar '+socialEsc(n)+"<small>"+sub+"</small></button>";
+  }).join("");
+}
+function renderInteracaoFriends(){
+  const el=document.getElementById("interacaoFriendsOnline");
+  if(!el)return;
+  const names=socialOnlineNames();
+  if(!(profile.friends||[]).length){
+    el.innerHTML="<p>Você ainda não tem amigos na lista. Digite o nome da pessoa aqui em cima e toque em Adicionar amigo.</p>";
+    return;
+  }
+  if(!names.length){
+    el.innerHTML="<p>Nenhum amigo online agora. Só aparece aqui quem está com o jogo aberto.</p>";
+    return;
+  }
+  el.innerHTML=names.map(n=>{
+    const info=SOCIAL.online[n]||{};
+    const sub=info.busy?"online • em partida agora":
+      info.canPlay?"online • toque para chamar pra sua sala":
+      "online • ainda não pode jogar o cooperativo";
+    return '<button class="btn" data-social="call-interacao" data-name="'+
+      socialEsc(n)+'">Chamar '+socialEsc(n)+"<small>"+sub+"</small></button>";
+  }).join("");
+}
+function interacaoStatus(msg,say){
+  const el=document.getElementById("interacaoStatus");
+  if(el)el.textContent=msg;
+  if(say){speakAlways(msg,3);announceLive(msg);}
+}
+async function socialAddFriendFlow(fromInteracao){
+  const inp=document.getElementById(fromInteracao?"interacaoFriend":"coopTestFriend");
+  const status=fromInteracao?interacaoStatus:netStatus;
+  const name=netUpperName(inp?inp.value:"");
+  if(inp)inp.value=name;
+  if(!name){status("Digite o nome da pessoa para adicionar como amigo.",true);
+    if(inp)inp.focus({preventScroll:true});return;}
+  if(name===socialMyName()){
+    status("Esse é o seu próprio nome.",true);return;}
+  if(socialIsFriend(name)){
+    status(name+" já está na sua lista de amigos.",true);return;}
+  status("Mandando a solicitação para "+name+"...",true);
+  const r=await socialSendPresence(name,{t:"friend-request"});
+  if(r.status==="ack"&&r.data.status==="already"){
+    socialAddFriend(name);
+    status(name+" já tinha você como amigo. Agora está na sua lista também.",true);
+    socialRefreshOnline();return;
+  }
+  if(r.status==="ack")
+    status("Solicitação enviada para "+name+". Ela aparece no Correio dele para aceitar ou recusar.",true);
+  else if(r.status==="offline")
+    status(name+" não está online agora. A solicitação só chega com o jogo aberto no celular dele. Tente quando ele estiver jogando.",true);
+  else
+    status("Não consegui confirmar a solicitação para "+name+". Confira a internet e tente de novo.",true);
+}
+async function socialSendInvite(name){
+  name=netUpperName(name);
+  netStatus("Chamando "+name+"...",true);
+  const r=await socialSendPresence(name,{t:"invite"});
+  if(r.status==="ack"&&r.data.status==="received")
+    netStatus("Convite enviado para "+name+". Ele aceita ou recusa no Correio dele. Esperando ele entrar na sala "+socialMyName()+"...",true);
+  else if(r.status==="ack"&&r.data.status==="busy")
+    netStatus(name+" está em uma partida agora. Chame quando ele voltar pro menu.",true);
+  else if(r.status==="ack"&&r.data.status==="cannot")
+    netStatus(name+" ainda não pode jogar o cooperativo online.",true);
+  else if(r.status==="ack"&&r.data.status==="not-friend")
+    netStatus(name+" ainda não aceitou sua solicitação de amizade.",true);
+  else if(r.status==="offline"){
+    delete SOCIAL.online[name];renderCoopFriendsOnline();
+    netStatus(name+" não está mais online. O convite não chegou.",true);
+  }else
+    netStatus("Não consegui confirmar o convite para "+name+". Tente de novo.",true);
+}
+function socialCallFriend(name,fromInteracao){
+  name=netUpperName(name);
+  if(fromInteracao){
+    if(!coopPlayable()){
+      interacaoStatus("O cooperativo online só abre depois de zerar o jogo.",true);
+      return;
+    }
+    openCoopTest();
+  }
+  const info=SOCIAL.online[name];
+  if(info&&info.busy){
+    netStatus(name+" está em uma partida agora. Chame quando ele voltar pro menu.",true);
+    return;
+  }
+  if(info&&!info.canPlay){
+    netStatus(name+" ainda não pode jogar o cooperativo online.",true);
+    return;
+  }
+  if(NET.peer&&NET.role==="host"&&!NET.started){
+    socialSendInvite(name);return;
+  }
+  if(NET.connecting||NET.active){
+    netStatus("Você já está ligando ou em partida. Volte e crie a sala para chamar.",true);
+    return;
+  }
+  SOCIAL.pendingInvite=name;
+  netStatus("Criando sua sala para chamar "+name+"...",true);
+  netCreateRoom();
+}
+
+
+/* ---- chat global de todos online, sem historico ----
+   Sem servidor: um jogador online vira a ponte do chat global e
+   repassa as mensagens pros outros; se ele fechar, outro assume.
+   As mensagens vivem so na memoria, no maximo GLOBAL_CHAT_MAX:
+   as que sobem pra fora da tela somem e nao da pra recuperar. */
+function globalChatInfoText(){
+  if(GLOBAL_CHAT.role==="hub"||GLOBAL_CHAT.role==="client")
+    return (GLOBAL_CHAT.online||1)+
+      ((GLOBAL_CHAT.online||1)===1?" pessoa online agora":" pessoas online agora");
+  return "Ligando ao chat global...";
+}
+function renderChatGlobalInfo(){
+  const el=document.getElementById("chatGlobalInfo");
+  if(el)el.innerHTML="<p>"+socialEsc(globalChatInfoText())+"</p>";
+  const b=document.getElementById("chatGlobalBtn");
+  if(b)b.innerHTML="Abrir chat global<small>todos online • sem histórico"+
+    (GLOBAL_CHAT.unread?" • "+GLOBAL_CHAT.unread+
+      (GLOBAL_CHAT.unread===1?" mensagem nova":" mensagens novas"):"")+"</small>";
+}
+function globalChatPush(msg){
+  if(!msg||!msg.id||GLOBAL_CHAT.seen[msg.id])return false;
+  GLOBAL_CHAT.seen[msg.id]=1;GLOBAL_CHAT.seenOrder.push(msg.id);
+  while(GLOBAL_CHAT.seenOrder.length>200)
+    delete GLOBAL_CHAT.seen[GLOBAL_CHAT.seenOrder.shift()];
+  GLOBAL_CHAT.msgs.push(msg);
+  GLOBAL_CHAT.msgs=GLOBAL_CHAT.msgs.slice(-GLOBAL_CHAT_MAX);
+  const viewing=G.mode==="chat"&&SOCIAL.chatGlobal;
+  if(viewing){
+    renderChatThread();renderChatGlobalInfo();
+    if(msg.from!==socialMyName()){
+      announceLive(msg.from+": "+msg.text);vibrate([40]);
+    }
+  }else if(msg.from!==socialMyName()){
+    GLOBAL_CHAT.unread++;updateCorreioBtn();renderChatGlobalInfo();
+  }
+  return true;
+}
+function globalChatCleanMsg(d,from){
+  const text=typeof d.text==="string"?d.text.trim().slice(0,300):"";
+  if(!text||!d.id||!from)return null;
+  return Object.assign({id:String(d.id).slice(0,120),from:from,text:text,at:Date.now()},
+    chatCleanAvatar(d));
+}
+function globalChatBroadcastOnline(){
+  GLOBAL_CHAT.online=Object.keys(GLOBAL_CHAT.clients).length+1;
+  Object.values(GLOBAL_CHAT.clients).forEach(c=>{
+    try{if(c.conn.open)c.conn.send({t:"global-online",count:GLOBAL_CHAT.online});}catch(e){}
+  });
+  renderChatGlobalInfo();
+}
+function globalChatRelay(msg,exceptPeer){
+  Object.keys(GLOBAL_CHAT.clients).forEach(pid=>{
+    if(pid===exceptPeer)return;
+    const c=GLOBAL_CHAT.clients[pid];
+    try{if(c.conn.open)c.conn.send({t:"global-chat",id:msg.id,from:msg.from,text:msg.text,gender:msg.gender,clothing:msg.clothing});}catch(e){}
+  });
+}
+function globalChatScheduleRestart(ms){
+  if(GLOBAL_CHAT.retryTimer)return;
+  GLOBAL_CHAT.retryTimer=setTimeout(()=>{
+    GLOBAL_CHAT.retryTimer=null;globalChatStart();
+  },ms||15000);
+}
+function globalChatTeardown(){
+  try{if(GLOBAL_CHAT.conn)GLOBAL_CHAT.conn.close();}catch(e){}
+  try{if(GLOBAL_CHAT.peer)GLOBAL_CHAT.peer.destroy();}catch(e){}
+  GLOBAL_CHAT.peer=null;GLOBAL_CHAT.conn=null;GLOBAL_CHAT.clients={};
+  GLOBAL_CHAT.role="";GLOBAL_CHAT.online=0;
+  Object.keys(GLOBAL_CHAT.pending).forEach(id=>{
+    try{GLOBAL_CHAT.pending[id](false);}catch(e){}
+  });
+  GLOBAL_CHAT.pending={};
+}
+function globalChatStop(){
+  if(GLOBAL_CHAT.retryTimer)clearTimeout(GLOBAL_CHAT.retryTimer);
+  GLOBAL_CHAT.retryTimer=null;
+  globalChatTeardown();
+  GLOBAL_CHAT.msgs=[];GLOBAL_CHAT.unread=0;
+}
+async function globalChatStart(){
+  const mine=socialMyName();
+  if(!mine||GLOBAL_CHAT.peer||GLOBAL_CHAT.starting)return;
+  GLOBAL_CHAT.starting=true;
+  const ok=await netLoadPeerJs();
+  GLOBAL_CHAT.starting=false;
+  if(!ok||GLOBAL_CHAT.peer){globalChatScheduleRestart(15000);return;}
+  let peer;
+  try{peer=new window.Peer("deadcity-global-chat-v1",{debug:0});}
+  catch(e){globalChatScheduleRestart(15000);return;}
+  GLOBAL_CHAT.peer=peer;
+  peer.on("open",()=>{
+    if(GLOBAL_CHAT.peer!==peer)return;
+    GLOBAL_CHAT.role="hub";globalChatBroadcastOnline();
+  });
+  peer.on("connection",conn=>{
+    conn.on("data",d=>{
+      if(!d||typeof d!=="object")return;
+      if(d.t==="global-register"){
+        const name=netUpperName(d.from);
+        if(!name)return;
+        GLOBAL_CHAT.clients[conn.peer]=Object.assign(
+          {conn:conn,name:name,lastAt:0},chatCleanAvatar(d));
+        try{conn.send({t:"global-online",
+          count:Object.keys(GLOBAL_CHAT.clients).length+1});}catch(e){}
+        globalChatBroadcastOnline();return;
+      }
+      if(d.t==="global-chat"){
+        const client=GLOBAL_CHAT.clients[conn.peer];
+        if(!client)return;
+        const now=Date.now();
+        if(now-client.lastAt<500)return;
+        client.lastAt=now;
+        const msg=globalChatCleanMsg(Object.assign({},d,client),client.name);
+        if(!msg)return;
+        globalChatPush(msg);
+        globalChatRelay(msg,conn.peer);
+        try{conn.send({t:"global-ack",id:msg.id});}catch(e){}
+      }
+    });
+    const drop=()=>{
+      if(GLOBAL_CHAT.clients[conn.peer]){
+        delete GLOBAL_CHAT.clients[conn.peer];globalChatBroadcastOnline();
+      }
+    };
+    conn.on("close",drop);conn.on("error",drop);
+  });
+  peer.on("error",err=>{
+    const type=err&&err.type?String(err.type):"";
+    if(GLOBAL_CHAT.peer!==peer)return;
+    if(type==="unavailable-id"){
+      /* ja tem ponte: entra como cliente dela */
+      globalChatTeardown();globalChatJoinHub();
+    }else{
+      globalChatTeardown();renderChatGlobalInfo();
+      globalChatScheduleRestart(15000);
+    }
+  });
+  peer.on("disconnected",()=>{try{peer.reconnect();}catch(e){}});
+}
+async function globalChatJoinHub(){
+  const mine=socialMyName();
+  if(!mine||GLOBAL_CHAT.peer)return;
+  const ok=await netLoadPeerJs();
+  if(!ok||GLOBAL_CHAT.peer){globalChatScheduleRestart(15000);return;}
+  let peer;
+  try{peer=new window.Peer(undefined,{debug:0});}
+  catch(e){globalChatScheduleRestart(15000);return;}
+  GLOBAL_CHAT.peer=peer;
+  peer.on("open",()=>{
+    if(GLOBAL_CHAT.peer!==peer)return;
+    let conn;
+    try{conn=peer.connect("deadcity-global-chat-v1",{reliable:true});}
+    catch(e){globalChatTeardown();globalChatScheduleRestart(2000);return;}
+    GLOBAL_CHAT.conn=conn;
+    conn.on("open",()=>{
+      GLOBAL_CHAT.role="client";
+      try{conn.send(Object.assign({t:"global-register",from:mine},chatMyAvatar()));}catch(e){}
+      renderChatGlobalInfo();
+    });
+    conn.on("data",d=>{
+      if(!d||typeof d!=="object")return;
+      if(d.t==="global-online"){
+        GLOBAL_CHAT.online=Math.max(1,d.count|0);renderChatGlobalInfo();return;
+      }
+      if(d.t==="global-ack"){
+        const resolve=GLOBAL_CHAT.pending[d.id];
+        if(resolve){delete GLOBAL_CHAT.pending[d.id];resolve(true);}
+        return;
+      }
+      if(d.t==="global-chat"){
+        const msg=globalChatCleanMsg(d,netUpperName(d.from));
+        if(msg)globalChatPush(msg);
+      }
+    });
+    const drop=()=>{
+      if(GLOBAL_CHAT.peer!==peer)return;
+      /* a ponte caiu: tenta assumir ou achar a nova ponte */
+      globalChatTeardown();renderChatGlobalInfo();
+      globalChatScheduleRestart(800+Math.floor(Math.random()*1700));
+    };
+    conn.on("close",drop);conn.on("error",drop);
+  });
+  peer.on("error",err=>{
+    const type=err&&err.type?String(err.type):"";
+    if(GLOBAL_CHAT.peer!==peer)return;
+    globalChatTeardown();renderChatGlobalInfo();
+    globalChatScheduleRestart(type==="peer-unavailable"?
+      800+Math.floor(Math.random()*1700):15000);
+  });
+  peer.on("disconnected",()=>{try{peer.reconnect();}catch(e){}});
+}
+async function globalChatSend(text){
+  const mine=socialMyName();
+  let draft=SOCIAL.chatDraft;
+  if(!draft||!draft.global||draft.text!==text)
+    draft=SOCIAL.chatDraft={id:"global-"+mine+"-"+Date.now()+"-"+
+      Math.floor(Math.random()*1e9),global:true,text:text,delivered:[]};
+  const msg=Object.assign({id:draft.id,from:mine,text:text,at:Date.now()},
+    chatMyAvatar());
+  if(GLOBAL_CHAT.role==="hub"){
+    globalChatPush(msg);globalChatRelay(msg,null);
+    return true;
+  }
+  if(GLOBAL_CHAT.role==="client"&&GLOBAL_CHAT.conn&&GLOBAL_CHAT.conn.open){
+    const ack=await new Promise(resolve=>{
+      GLOBAL_CHAT.pending[msg.id]=resolve;
+      try{GLOBAL_CHAT.conn.send(Object.assign({t:"global-chat",id:msg.id,from:mine,text:text},chatMyAvatar()));}
+      catch(e){delete GLOBAL_CHAT.pending[msg.id];resolve(false);return;}
+      setTimeout(()=>{
+        if(GLOBAL_CHAT.pending[msg.id]){
+          delete GLOBAL_CHAT.pending[msg.id];resolve(false);
+        }
+      },6000);
+    });
+    if(ack)globalChatPush(msg);
+    return ack;
+  }
+  globalChatStart();
+  return false;
+}
+/* ---- Interacao: aba com Correio, chat, amigos e loja ---- */
+function openInteracao(){
+  G.mode="interacao";showScreen("interacao");
+  socialStartPresence();updateCorreioBtn();
+  renderInteracaoFriends();socialRefreshOnline();
+  if(talkBackOn()){
+    const b=document.getElementById("interacaoCorreioBtn");
+    if(b)setTimeout(()=>b.focus({preventScroll:true}),60);
+  }
+}
+function openLojaAmigos(){
+  G.mode="lojaAmigos";showScreen("lojaAmigos");
+  socialStartPresence();renderMyShop();renderShopFriends();renderShopList();
+  socialRefreshOnline();
+  if(talkBackOn()){
+    const b=document.querySelector("#lojaAmigos .btn");
+    if(b)setTimeout(()=>b.focus({preventScroll:true}),60);
+  }
+}
+/* ---- chat de texto entre amigos (um pra um e em grupo) ----
+   Mesmo caminho da presenca: so chega com os dois online, com o
+   jogo aberto. Grupo: quem manda entrega pra cada amigo do grupo;
+   quem esta offline nao recebe aquela mensagem (sem servidor). */
+function chatNormalizeGroup(g){
+  if(!g||typeof g!=="object"||!g.id||!Array.isArray(g.members))return null;
+  const members=Array.from(new Set(g.members.map(n=>netUpperName(n)).filter(Boolean))).slice(0,8);
+  if(members.length<3)return null;
+  return {id:String(g.id).slice(0,120),
+    name:String(g.name||"Grupo").trim().slice(0,40)||"Grupo",
+    members:members,
+    createdBy:netUpperName(g.createdBy)||"",at:+g.at||Date.now()};
+}
+function chatStoreGroup(group){
+  profile.chatGroups=profile.chatGroups||[];
+  const old=profile.chatGroups.find(g=>g.id===group.id);
+  if(old){
+    old.name=group.name;old.members=group.members;
+    saveProfile();return false;
+  }
+  profile.chatGroups.push(group);
+  profile.chatGroups=profile.chatGroups.slice(-30);
+  saveProfile();updateCorreioBtn();return true;
+}
+function chatGroupById(id){
+  return (profile.chatGroups||[]).find(g=>g.id===id)||null;
+}
+function chatStoreMessage(friend,msg){
+  profile.chat=profile.chat||{};
+  const list=profile.chat[friend]=profile.chat[friend]||[];
+  if(list.some(m=>m.id===msg.id))return "duplicate";
+  list.push(msg);profile.chat[friend]=list.slice(-100);
+  saveProfile();updateCorreioBtn();return "received";
+}
+function chatStoreGroupMessage(groupId,msg){
+  profile.chatGroupMsgs=profile.chatGroupMsgs||{};
+  const list=profile.chatGroupMsgs[groupId]=profile.chatGroupMsgs[groupId]||[];
+  if(list.some(m=>m.id===msg.id))return "duplicate";
+  list.push(msg);profile.chatGroupMsgs[groupId]=list.slice(-100);
+  saveProfile();updateCorreioBtn();return "received";
+}
+function chatMarkRead(){
+  let changed=false;
+  if(SOCIAL.chatGroupId){
+    ((profile.chatGroupMsgs||{})[SOCIAL.chatGroupId]||[]).forEach(m=>{
+      if(!m.read){m.read=true;changed=true;}});
+  }else if(SOCIAL.chatWith){
+    ((profile.chat||{})[SOCIAL.chatWith]||[]).forEach(m=>{
+      if(!m.read){m.read=true;changed=true;}});
+  }
+  if(changed){saveProfile();updateCorreioBtn();}
+}
+function chatMyAvatar(){
+  return {gender:profile.gender==="homem"?"homem":"mulher",
+    clothing:CLOTHES.indexOf(profile.clothing)>=0?profile.clothing:"sobrevivente"};
+}
+function chatCleanAvatar(d){
+  return {gender:d&&d.gender==="homem"?"homem":"mulher",
+    clothing:d&&CLOTHES.indexOf(d.clothing)>=0?d.clothing:"sobrevivente"};
+}
+function chatMsgHtml(m){
+  const av=chatCleanAvatar(m);
+  let clothing=av.clothing;
+  /* recompensa secreta nao aparece pra quem ainda nao ganhou */
+  if(clothing==="parkaAlpinista"&&m.from!==socialMyName()&&
+     !(typeof isOwned==="function"&&isOwned("clothing","parkaAlpinista")))
+    clothing="sobrevivente";
+  const src=(OUTFIT_ART[av.gender]&&OUTFIT_ART[av.gender][clothing])||
+    OUTFIT_ART.mulher.sobrevivente;
+  return '<div class="chat-msg'+(m.from===socialMyName()?" mine":"")+
+    '"><img class="chat-avatar" src="'+src+
+    '" alt="" aria-hidden="true" draggable="false"><p>'+
+    socialEsc(m.from)+": "+socialEsc(m.text)+"</p></div>";
+}
+function chatStatus(msg,say){
+  const el=document.getElementById("chatStatus");
+  if(el)el.textContent=msg;
+  if(say){speakAlways(msg,3);announceLive(msg);}
+}
+function openChat(){
+  G.mode="chat";showScreen("chat");
+  socialStartPresence();renderChat();socialRefreshOnline();
+  if(talkBackOn()){
+    const b=document.querySelector("#chatFriends .btn, #chat .btn");
+    if(b)setTimeout(()=>b.focus({preventScroll:true}),60);
+  }
+}
+function renderChat(){
+  renderChatGlobalInfo();
+  renderChatFriends();renderChatGroupPick();renderChatGroups();renderChatThread();
+  updateCorreioBtn();
+}
+function renderChatFriends(){
+  const el=document.getElementById("chatFriends");
+  if(!el)return;
+  const friends=(profile.friends||[]).slice();
+  if(!friends.length){
+    el.innerHTML="<p>Você ainda não tem amigos na lista. Adicione em Interação, pelo nome da pessoa.</p>";
+    return;
+  }
+  const online=socialOnlineNames();
+  const withHistory=friends.filter(n=>online.indexOf(n)<0&&
+    ((profile.chat||{})[n]||[]).length);
+  if(!online.length&&!withHistory.length){
+    el.innerHTML="<p>Nenhum amigo online agora. Só dá para conversar com quem está com o jogo aberto.</p>";
+    return;
+  }
+  el.innerHTML=online.map(n=>{
+    const unread=((profile.chat||{})[n]||[]).filter(m=>!m.read&&m.from!==socialMyName()).length;
+    return '<button class="btn" data-social="chat-open" data-name="'+socialEsc(n)+
+      '">Conversar com '+socialEsc(n)+"<small>online agora"+
+      (unread?" • "+unread+(unread===1?" mensagem nova":" mensagens novas"):"")+
+      "</small></button>";
+  }).join("")+withHistory.map(n=>{
+    const unread=((profile.chat||{})[n]||[]).filter(m=>!m.read&&m.from!==socialMyName()).length;
+    return '<button class="btn" data-social="chat-open" data-name="'+socialEsc(n)+
+      '">Ver conversa com '+socialEsc(n)+"<small>offline agora"+
+      (unread?" • "+unread+(unread===1?" mensagem nova":" mensagens novas"):"")+
+      "</small></button>";
+  }).join("");
+}
+function renderChatGroupPick(){
+  const el=document.getElementById("chatGroupPick");
+  if(!el)return;
+  SOCIAL.chatGroupPick=(SOCIAL.chatGroupPick||[]).filter(n=>SOCIAL.online[n]);
+  const names=socialOnlineNames();
+  if(!(profile.friends||[]).length){
+    el.innerHTML="<p>Você ainda não tem amigos na lista. Adicione em Interação, pelo nome da pessoa.</p>";
+    return;
+  }
+  if(!names.length){
+    el.innerHTML="<p>Nenhum amigo online agora. O grupo só se cria com os amigos com o jogo aberto.</p>";
+    return;
+  }
+  el.innerHTML=names.map(n=>{
+    const picked=SOCIAL.chatGroupPick.indexOf(n)>=0;
+    return '<button class="btn" data-social="chat-group-pick" data-name="'+socialEsc(n)+
+      '" aria-pressed="'+(picked?"true":"false")+'">'+
+      (picked?"Tirar "+socialEsc(n)+" do grupo":"Selecionar "+socialEsc(n)+" para o grupo")+
+      "<small>"+(picked?"selecionado • online agora":"online agora")+"</small></button>";
+  }).join("");
+}
+function renderChatGroups(){
+  const el=document.getElementById("chatGroups");
+  if(!el)return;
+  const groups=(profile.chatGroups||[]).slice();
+  if(!groups.length){el.innerHTML="";return;}
+  el.innerHTML="<h3>Meus grupos</h3>"+groups.map(g=>{
+    const unread=((profile.chatGroupMsgs||{})[g.id]||[])
+      .filter(m=>!m.read&&m.from!==socialMyName()).length;
+    const onlineCount=g.members.filter(n=>n!==socialMyName()&&SOCIAL.online[n]).length;
+    return '<button class="btn" data-social="chat-group-open" data-id="'+socialEsc(g.id)+
+      '">Abrir grupo '+socialEsc(g.name)+"<small>"+
+      socialEsc(g.members.join(", "))+" • "+onlineCount+" online agora"+
+      (unread?" • "+unread+(unread===1?" mensagem nova":" mensagens novas"):"")+
+      "</small></button>";
+  }).join("");
+}
+function renderChatThread(){
+  const title=document.getElementById("chatThreadTitle");
+  const el=document.getElementById("chatThread");
+  if(!title||!el)return;
+  let list=[];
+  if(SOCIAL.chatGlobal){
+    title.textContent="Chat global";
+    list=GLOBAL_CHAT.msgs;
+    el.innerHTML=list.length?list.map(chatMsgHtml).join(""):
+      "<p>Nenhuma mensagem na tela agora. Escreva aqui embaixo e toque em Enviar mensagem.</p>";
+    return;
+  }
+  if(SOCIAL.chatGroupId){
+    const g=chatGroupById(SOCIAL.chatGroupId);
+    if(!g){SOCIAL.chatGroupId="";title.textContent="Nenhuma conversa aberta";
+      el.innerHTML="<p>Escolha um amigo ou um grupo aqui em cima.</p>";return;}
+    title.textContent="Grupo "+g.name;
+    list=(profile.chatGroupMsgs||{})[g.id]||[];
+  }else if(SOCIAL.chatWith){
+    title.textContent="Conversa com "+SOCIAL.chatWith;
+    list=(profile.chat||{})[SOCIAL.chatWith]||[];
+  }else{
+    title.textContent="Nenhuma conversa aberta";
+    el.innerHTML="<p>Escolha um amigo ou um grupo aqui em cima.</p>";return;
+  }
+  chatMarkRead();
+  el.innerHTML=list.length?list.map(chatMsgHtml).join(""):
+    "<p>Nenhuma mensagem ainda. Escreva aqui embaixo e toque em Enviar mensagem.</p>";
+}
+async function chatCreateGroup(){
+  const picked=(SOCIAL.chatGroupPick||[]).slice();
+  if(picked.length<2){
+    chatStatus("Escolha dois ou mais amigos online para criar o grupo.",true);return;
+  }
+  const mine=socialMyName();
+  if(!mine){chatStatus("Você ainda não tem nome de personagem. Crie o personagem primeiro.",true);return;}
+  const nameInp=document.getElementById("chatGroupName");
+  const members=[mine].concat(picked);
+  const group={id:"group-"+mine+"-"+Date.now()+"-"+Math.floor(Math.random()*1e9),
+    name:((nameInp&&nameInp.value.trim())||members.join(", ")).slice(0,40),
+    members:members,createdBy:mine,at:Date.now()};
+  chatStoreGroup(group);
+  SOCIAL.chatGroupPick=[];SOCIAL.chatWith="";SOCIAL.chatGroupId=group.id;SOCIAL.chatGlobal=false;
+  if(nameInp)nameInp.value="";
+  renderChat();
+  chatStatus("Grupo "+group.name+" criado. Avisando os amigos...",true);
+  const results=await Promise.all(picked.map(async n=>{
+    const r=await socialSendPresence(n,{t:"chat-group-create",group:group},9000);
+    return {name:n,ok:r.status==="ack"&&(r.data.status==="received"||r.data.status==="duplicate")};
+  }));
+  const ok=results.filter(r=>r.ok).map(r=>r.name);
+  const missing=results.filter(r=>!r.ok).map(r=>r.name);
+  chatStatus(missing.length?
+    "Grupo "+group.name+" criado. "+missing.join(", ")+" não confirmou agora; ele entra no grupo quando receber a primeira mensagem online.":
+    "Grupo "+group.name+" criado com "+ok.join(", ")+".",true);
+  renderChat();
+}
+async function chatSendFlow(){
+  const inp=document.getElementById("chatInput");
+  const text=inp?inp.value.trim().slice(0,300):"";
+  if(!SOCIAL.chatWith&&!SOCIAL.chatGroupId&&!SOCIAL.chatGlobal){
+    chatStatus("Escolha o chat global, um amigo ou um grupo para conversar.",true);return;
+  }
+  if(!text){chatStatus("Escreva a mensagem antes de enviar.",true);
+    if(inp)inp.focus({preventScroll:true});return;}
+  const mine=socialMyName();
+  if(SOCIAL.chatGlobal){
+    const now=Date.now();
+    if(now-GLOBAL_CHAT.lastSendAt<800){
+      chatStatus("Espere um pouquinho para mandar outra mensagem no chat global.",true);return;
+    }
+    GLOBAL_CHAT.lastSendAt=now;
+    chatStatus("Enviando para o chat global...",true);
+    const okSend=await globalChatSend(text);
+    if(okSend){
+      if(inp)inp.value="";
+      SOCIAL.chatDraft=null;
+      chatStatus("Mensagem enviada para o chat global.",true);
+      renderChat();
+      if(inp&&talkBackOn())inp.focus({preventScroll:true});
+    }else{
+      chatStatus("O chat global ainda está ligando. A mensagem continua escrita aqui; tente enviar de novo.",true);
+    }
+    return;
+  }
+  if(SOCIAL.chatGroupId){
+    const group=chatGroupById(SOCIAL.chatGroupId);
+    if(!group){chatStatus("Esse grupo não existe mais aqui.",true);return;}
+    let draft=SOCIAL.chatDraft;
+    if(!draft||draft.groupId!==group.id||draft.text!==text)
+      draft=SOCIAL.chatDraft={id:"chat-"+mine+"-"+Date.now()+"-"+Math.floor(Math.random()*1e9),
+        groupId:group.id,text:text,delivered:[]};
+    const targets=group.members.filter(n=>n!==mine&&draft.delivered.indexOf(n)<0);
+    chatStatus("Enviando para o grupo "+group.name+"...",true);
+    const results=await Promise.all(targets.map(async n=>{
+      const r=await socialSendPresence(n,Object.assign({t:"chat-group",id:draft.id,text:text,group:group},chatMyAvatar()),9000);
+      return {name:n,ok:r.status==="ack"&&(r.data.status==="received"||r.data.status==="duplicate")};
+    }));
+    results.forEach(r=>{if(r.ok&&draft.delivered.indexOf(r.name)<0)draft.delivered.push(r.name);});
+    const missing=group.members.filter(n=>n!==mine&&draft.delivered.indexOf(n)<0);
+    if(!draft.delivered.length){
+      chatStatus("Ninguém do grupo está online agora. A mensagem não foi enviada; tente com eles com o jogo aberto.",true);
+      return;
+    }
+    chatStoreGroupMessage(group.id,Object.assign({id:draft.id,from:mine,text:text,at:Date.now(),read:true},chatMyAvatar()));
+    if(inp)inp.value="";
+    SOCIAL.chatDraft=missing.length?draft:null;
+    chatStatus(missing.length?
+      "Mensagem enviada para "+draft.delivered.join(", ")+". "+missing.join(", ")+" está offline e não recebeu esta mensagem.":
+      "Mensagem enviada para o grupo "+group.name+".",true);
+    renderChat();
+    if(inp&&talkBackOn())inp.focus({preventScroll:true});
+    return;
+  }
+  const to=SOCIAL.chatWith;
+  let draft=SOCIAL.chatDraft;
+  if(!draft||draft.to!==to||draft.text!==text)
+    draft=SOCIAL.chatDraft={id:"chat-"+mine+"-"+Date.now()+"-"+Math.floor(Math.random()*1e9),
+      to:to,text:text,delivered:[]};
+  chatStatus("Enviando para "+to+"...",true);
+  const r=await socialSendPresence(to,Object.assign({t:"chat",id:draft.id,text:text},chatMyAvatar()),9000);
+  if(r.status==="ack"&&(r.data.status==="received"||r.data.status==="duplicate")){
+    chatStoreMessage(to,Object.assign({id:draft.id,from:mine,text:text,at:Date.now(),read:true},chatMyAvatar()));
+    if(inp)inp.value="";
+    SOCIAL.chatDraft=null;
+    chatStatus("Mensagem enviada para "+to+".",true);
+    renderChat();
+    if(inp&&talkBackOn())inp.focus({preventScroll:true});
+  }else if(r.status==="offline"){
+    delete SOCIAL.online[to];renderChatFriends();renderChatGroupPick();
+    chatStatus(to+" não está online agora. A mensagem não foi enviada; tente com ele com o jogo aberto.",true);
+  }else if(r.status==="ack"&&r.data.status==="not-friend"){
+    chatStatus(to+" ainda não aceitou sua solicitação de amizade. A mensagem não foi enviada.",true);
+  }else{
+    chatStatus("Não consegui confirmar a mensagem para "+to+". Ela continua escrita aqui; tente enviar de novo.",true);
+  }
+}
+/* ---- Correio ---- */
+function openCorreio(){
+  G.mode="correio";showScreen("correio");
+  socialStartPresence();
+  renderCorreio();socialRefreshOnline();
+  if(talkBackOn()){
+    const b=document.querySelector("#correioList .btn, #correio .btn");
+    if(b)setTimeout(()=>b.focus({preventScroll:true}),60);
+  }
+}
+function correioStatus(msg,say){
+  ["correioStatus","lojaStatus"].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.textContent=msg;
+  });
+  if(say){speakAlways(msg,3);announceLive(msg);}
+}
+function renderCorreio(){
+  socialPruneMail();updateCorreioBtn();
+  const el=document.getElementById("correioList");
+  if(!el)return;
+  const mail=(profile.mail||[]).slice();
+  let html="";
+  if(!mail.length)html="<p>Nenhuma mensagem.</p>";
+  html+=mail.map(m=>{
+    let text="",accept="",refuse="";
+    if(m.type==="friend"){
+      text=m.from+" quer ser seu amigo.";
+      accept="Aceitar solicitação de "+m.from;
+      refuse="Recusar solicitação de "+m.from;
+    }else if(m.type==="invite"){
+      text=m.from+" está te chamando para uma partida do modo cooperativo online.";
+      accept="Aceitar convite de "+m.from;
+      refuse="Recusar convite de "+m.from;
+    }else if(m.type==="gift"){
+      text=m.from+" te mandou um presente: "+giftLabel(m.gift)+".";
+      accept="Aceitar presente de "+m.from;
+      refuse="Recusar presente de "+m.from+" e devolver";
+    }else return "";
+    return '<div class="mail-item"><p>'+socialEsc(text)+"</p>"+
+      '<button class="btn" data-social="mail-accept" data-id="'+
+        socialEsc(m.id)+'">'+socialEsc(accept)+"</button>"+
+      '<button class="btn" data-social="mail-refuse" data-id="'+
+        socialEsc(m.id)+'">'+socialEsc(refuse)+"</button></div>";
+  }).join("");
+  const out=(profile.giftOutbox||[]).slice();
+  if(out.length){
+    html+="<h3>Presentes esperando confirmação</h3>"+out.map(g=>
+      '<div class="mail-item"><p>Presente para '+socialEsc(g.to)+": "+
+      socialEsc(giftLabel(g))+
+      ". Ele já saiu da sua mochila e está esperando o Correio dele confirmar.</p>"+
+      '<button class="btn" data-social="gift-retry" data-id="'+
+      socialEsc(g.id)+'">Tentar enviar de novo para '+
+      socialEsc(g.to)+"</button></div>").join("");
+  }
+  el.innerHTML=html;
+  renderGiftFriends();renderGiftOptions();
+}
+function renderGiftFriends(){
+  const el=document.getElementById("correioGiftFriends");
+  if(!el)return;
+  const names=socialOnlineNames();
+  if(!(profile.friends||[]).length){
+    el.innerHTML="<p>Você ainda não tem amigos na lista. Adicione em Interação, pelo nome da pessoa.</p>";
+    return;
+  }
+  if(!names.length){
+    el.innerHTML="<p>Nenhum amigo online agora. O presente só chega com o jogo aberto no celular dele.</p>";
+    return;
+  }
+  el.innerHTML=names.map(n=>
+    '<button class="btn" data-social="gift-to" data-name="'+
+    socialEsc(n)+'">Enviar presente para '+socialEsc(n)+
+    "<small>online agora</small></button>").join("");
+}
+function renderGiftOptions(){
+  const el=document.getElementById("correioGiftOptions");
+  if(!el)return;
+  if(!SOCIAL.giftTo){el.innerHTML="";return;}
+  if(SOCIAL.giftChoice){
+    const g=SOCIAL.giftChoice;
+    el.innerHTML="<p>Enviar "+socialEsc(giftLabel(g))+" para "+
+      socialEsc(SOCIAL.giftTo)+"? O presente sai da sua mochila ou do seu ouro.</p>"+
+      '<button class="btn" data-social="gift-confirm">Confirmar envio para '+
+      socialEsc(SOCIAL.giftTo)+"</button>"+
+      '<button class="btn" data-social="gift-cancel">Cancelar</button>';
+    return;
+  }
+  const opts=giftOptions();
+  if(!opts.length){
+    el.innerHTML="<p>Você não tem ouro nem item da mochila para presentear agora.</p>";
+    return;
+  }
+  el.innerHTML="<p>Presente para "+socialEsc(SOCIAL.giftTo)+
+    ". Você tem "+profile.coins.toLocaleString("pt-BR")+" ouros.</p>"+
+    opts.map((g,i)=>{
+      const src=g.source==="partner"?" • do sobrevivente":"";
+      return '<button class="btn" data-social="gift-pick" data-idx="'+i+'">'+
+        socialEsc(giftLabel(g))+"<small>presente para "+
+        socialEsc(SOCIAL.giftTo)+src+"</small></button>";
+    }).join("");
+}
+async function socialDeliverGift(g){
+  const r=await socialSendPresence(g.to,{t:"gift",gift:g},12000);
+  if(r.status==="ack"&&(r.data.status==="received"||
+     r.data.status==="duplicate")){
+    profile.giftOutbox=(profile.giftOutbox||[])
+      .filter(x=>x.id!==g.id);
+    saveProfile();
+    correioStatus("Presente entregue no Correio de "+g.to+": "+
+      giftLabel(g)+".",true);
+    renderCorreio();return true;
+  }
+  if(r.status==="offline"||(r.status==="ack"&&
+     (r.data.status==="not-friend"||r.data.status==="invalid"))){
+    /* certeza que nao chegou: o presente volta pra quem enviou */
+    profile.giftOutbox=(profile.giftOutbox||[])
+      .filter(x=>x.id!==g.id);
+    giftRestoreToSender(g);
+    correioStatus(r.status==="offline"?
+      g.to+" não está online agora. O presente voltou para a sua mochila.":
+      "O presente não foi aceito pelo Correio de "+g.to+
+      " e voltou para a sua mochila.",true);
+    renderCorreio();return false;
+  }
+  correioStatus("Ainda não consegui confirmar o presente para "+g.to+
+    ". Ele ficou guardado aqui no Correio, sem duplicar. Tente enviar de novo com ele online.",true);
+  renderCorreio();return false;
+}
+async function socialSendGift(){
+  const choice=SOCIAL.giftChoice,to=SOCIAL.giftTo;
+  if(!choice||!to)return;
+  const g=Object.assign({},choice,{
+    id:"gift-"+socialMyName()+"-"+Date.now()+"-"+
+      Math.floor(Math.random()*1e9),
+    to:to,from:socialMyName(),at:Date.now()});
+  if(!giftTakeFromSender(g)){
+    correioStatus("Esse presente não está mais na sua mochila.",true);
+    SOCIAL.giftChoice=null;renderGiftOptions();return;
+  }
+  profile.giftOutbox=profile.giftOutbox||[];
+  profile.giftOutbox.push(g);
+  saveProfile();refreshWeaponStats();updateMenuRec();
+  SOCIAL.giftChoice=null;SOCIAL.giftTo="";
+  correioStatus("Enviando "+giftLabel(g)+" para "+to+"...",true);
+  renderCorreio();
+  await socialDeliverGift(g);
+}
+async function socialMailAccept(id){
+  socialPruneMail();
+  const m=(profile.mail||[]).find(x=>x.id===id);
+  if(!m){renderCorreio();return;}
+  if(m.type==="friend"){
+    socialAddFriend(m.from);socialRemoveMail(id);
+    correioStatus(m.from+" agora é seu amigo.",true);
+    renderCorreio();socialRefreshOnline();
+    socialSendPresence(m.from,{t:"friend-accepted"},7000);
+    return;
+  }
+  if(m.type==="invite"){
+    if(NET.active||NET.started){
+      correioStatus("Você já está em uma partida online. Saia dela para aceitar outro convite.",true);
+      return;
+    }
+    if(!coopPlayable()){
+      correioStatus("O cooperativo online só abre depois de zerar o jogo.",true);
+      return;
+    }
+    socialRemoveMail(id);
+    if(G.mode==="game"||G.mode==="pause"||G.mode==="train")toMenu();
+    openCoopTest();
+    netJoinRoom(m.from);
+    return;
+  }
+  if(m.type==="gift"){
+    const r=giftApplyToReceiver(m.gift);
+    if(!r.ok){correioStatus(r.msg,true);return;}
+    socialRemoveMail(id);
+    saveProfile();refreshWeaponStats();updateMenuRec();
+    try{AudioSys.shopBuy();}catch(e){}
+    correioStatus(r.msg,true);
+    renderCorreio();
+    return;
+  }
+}
+async function socialMailRefuse(id){
+  const m=(profile.mail||[]).find(x=>x.id===id);
+  if(!m){renderCorreio();return;}
+  if(m.type==="friend"){
+    socialRemoveMail(id);
+    correioStatus("Solicitação de "+m.from+" recusada.",true);
+    renderCorreio();
+    socialSendPresence(m.from,{t:"friend-refused"},7000);
+    return;
+  }
+  if(m.type==="invite"){
+    socialRemoveMail(id);
+    correioStatus("Convite de "+m.from+" recusado.",true);
+    renderCorreio();
+    socialSendPresence(m.from,{t:"invite-refused"},7000);
+    return;
+  }
+  if(m.type==="gift"){
+    correioStatus("Devolvendo o presente para "+m.from+"...",true);
+    const back=Object.assign({},m.gift,{
+      id:"return-"+m.id,to:m.from,from:socialMyName()});
+    const r=await socialSendPresence(m.from,
+      {t:"gift-return",gift:back},12000);
+    if(r.status==="ack"&&(r.data.status==="received"||
+       r.data.status==="duplicate")){
+      socialRemoveMail(id);
+      correioStatus("Presente devolvido para o Correio de "+m.from+".",true);
+      renderCorreio();
+    }else if(r.status==="offline"){
+      correioStatus(m.from+" não está online agora. O presente continua aqui no seu Correio para devolver depois.",true);
+    }else{
+      correioStatus("Não consegui confirmar a devolução. O presente continua aqui no seu Correio, sem duplicar.",true);
+    }
+    return;
+  }
+}
+function socialAction(act,el){
+  AudioSys.init();AudioSys.uiClick();
+  const name=el?el.dataset.name:"",id=el?el.dataset.id:"";
+  if(act==="call")socialCallFriend(name);
+  else if(act==="call-interacao")socialCallFriend(name,true);
+  else if(act==="chat-open"){
+    SOCIAL.chatWith=netUpperName(name);SOCIAL.chatGroupId="";SOCIAL.chatGlobal=false;SOCIAL.chatDraft=null;
+    renderChat();
+    chatStatus("Conversa com "+SOCIAL.chatWith+" aberta.",true);
+    const inp=document.getElementById("chatInput");
+    if(inp&&talkBackOn())setTimeout(()=>inp.focus({preventScroll:true}),60);
+  }
+  else if(act==="chat-group-pick"){
+    const n=netUpperName(name);
+    const i=SOCIAL.chatGroupPick.indexOf(n);
+    if(i>=0)SOCIAL.chatGroupPick.splice(i,1);else SOCIAL.chatGroupPick.push(n);
+    renderChatGroupPick();
+    chatStatus(n+(i>=0?" tirado do grupo.":" selecionado para o grupo."),true);
+  }
+  else if(act==="chat-group-open"){
+    SOCIAL.chatGroupId=id;SOCIAL.chatWith="";SOCIAL.chatGlobal=false;SOCIAL.chatDraft=null;
+    renderChat();
+    const g=chatGroupById(id);
+    chatStatus(g?"Grupo "+g.name+" aberto.":"Esse grupo não existe mais aqui.",true);
+    const inp=document.getElementById("chatInput");
+    if(inp&&talkBackOn())setTimeout(()=>inp.focus({preventScroll:true}),60);
+  }
+  else if(act==="mail-accept")socialMailAccept(id);
+  else if(act==="mail-refuse")socialMailRefuse(id);
+  else if(act==="gift-to"){
+    SOCIAL.giftTo=netUpperName(name);SOCIAL.giftChoice=null;
+    renderGiftOptions();
+    correioStatus("Escolha o presente para "+SOCIAL.giftTo+".",true);
+  }
+  else if(act==="gift-pick"){
+    const opts=giftOptions();
+    SOCIAL.giftChoice=opts[parseInt(el.dataset.idx,10)]||null;
+    renderGiftOptions();
+  }
+  else if(act==="gift-confirm")socialSendGift();
+  else if(act==="gift-cancel"){
+    SOCIAL.giftChoice=null;renderGiftOptions();}
+  else if(act==="shop-announce-open"){
+    SOCIAL.shopAnnouncing=true;SOCIAL.shopChoice=null;
+    renderShopAnnounce();}
+  else if(act==="shop-pick"){
+    const opts=giftOptions().filter(g=>g.kind!=="gold");
+    SOCIAL.shopChoice=opts[parseInt(el.dataset.idx,10)]||null;
+    renderShopAnnounce();
+    const inp=document.getElementById("shopPriceInput");
+    if(inp&&talkBackOn())setTimeout(()=>inp.focus({preventScroll:true}),60);
+  }
+  else if(act==="shop-announce-confirm")shopAnnounceConfirm();
+  else if(act==="shop-announce-cancel"){
+    SOCIAL.shopAnnouncing=false;SOCIAL.shopChoice=null;
+    renderShopAnnounce();}
+  else if(act==="shop-cancel")shopCancelListing(id);
+  else if(act==="shop-open")shopOpenFriend(name);
+  else if(act==="shop-buy")shopBuy(id);
+  else if(act==="shop-pay-retry"){
+    const pay=(profile.shopPayments||[]).find(x=>x.tx===id);
+    if(pay)shopPayAndReceive(pay);
+  }
+  else if(act==="gift-retry"){
+    const g=(profile.giftOutbox||[]).find(x=>x.id===id);
+    if(g)socialDeliverGift(g);
+  }
+}
+
+/* ---- loja entre amigos (1.86) ----
+   Anunciar: o item sai da mochila e fica guardado no anuncio, com
+   o preco escolhido e o upgrade que ele ja tem. Comprar: o
+   vendedor reserva o anuncio pra aquele comprador, o comprador
+   separa as moedas da carteira dele e paga; o vendedor recebe as
+   moedas na carteira, tira o anuncio e confirma, e ai o item
+   entra na mochila do comprador. Cada compra tem um numero de
+   transacao: pagar de novo com o mesmo numero nao cobra nem
+   entrega duas vezes. Sem servidor, a loja so abre com o amigo
+   online, com o jogo aberto. */
+function giftApplyBlock(g){
+  if(!giftValid(g))return "Este item não dá para receber.";
+  if(g.kind==="knife"&&profile.knives>=knifeCapacity())
+    return "Sua mochila já está cheia de facas.";
+  if(g.kind==="flashlight"&&maquinistaLanternOwned())
+    return "Você já tem a sua lanterna especial.";
+  if(g.kind==="bagUpgrade"&&profile.bagUpgrades>=BAG_MAX_UPGRADES)
+    return "Sua mochila já está no tamanho máximo.";
+  if(g.kind==="flashUpgrade"&&flashUpgradeLevel()>=5)
+    return "O aprimoramento da sua lanterna já está no máximo.";
+  if(g.kind==="knifeUpgrade"&&knifeUpgradeLevel()>=5)
+    return "O aprimoramento da sua faca já está no máximo.";
+  if(g.kind==="silencer"){
+    const cur=silencerOf(g.key);
+    const better=!cur||(g.silType==="premium"&&cur.type!=="premium")||
+      (g.silType==="comum"&&cur.type==="comum"&&(g.shots|0)>(cur.shots|0));
+    if(!better)return "Você já tem um silenciador igual ou melhor para a "+
+      WEAPONS[g.key].name+".";
+  }
+  return null;
+}
+function shopListingPublic(l){
+  return {id:l.id,price:l.price,item:l.item,label:giftLabel(l.item)};
+}
+function shopOnPresenceData(d,from){
+  const ack={t:"social-ack",status:"ok",from:socialMyName()};
+  if(!socialIsFriend(from)){ack.status="not-friend";return ack;}
+  profile.shopListings=profile.shopListings||[];
+  if(d.t==="shop-list"){
+    ack.status="shop";
+    ack.listings=profile.shopListings.map(shopListingPublic);
+    return ack;
+  }
+  if(d.t==="shop-buy"){
+    const l=profile.shopListings.find(x=>x.id===d.listingId);
+    if(!l){ack.status="gone";return ack;}
+    if(l.reservedTx&&l.reservedTx!==d.tx&&
+       l.reservedUntil&&l.reservedUntil>Date.now()){
+      ack.status="reserved";return ack;
+    }
+    l.reservedBy=from;l.reservedTx=String(d.tx||"");
+    l.reservedUntil=Date.now()+2*60*1000;
+    saveProfile();
+    ack.status="reserved-ok";ack.price=l.price;ack.item=l.item;
+    ack.label=giftLabel(l.item);
+    return ack;
+  }
+  if(d.t==="shop-cancel-reserve"){
+    const l=profile.shopListings.find(x=>x.id===d.listingId);
+    if(l&&l.reservedTx===d.tx){
+      l.reservedBy="";l.reservedTx="";l.reservedUntil=0;saveProfile();}
+    return ack;
+  }
+  if(d.t==="shop-pay"){
+    profile.shopPaidTx=profile.shopPaidTx||[];
+    if(profile.shopPaidTx.indexOf(String(d.tx))>=0){
+      ack.status="paid";ack.duplicate=true;
+      ack.item=d.item||null;return ack;
+    }
+    const l=profile.shopListings.find(x=>x.id===d.listingId);
+    if(!l||l.reservedTx!==d.tx||(d.amount|0)!==l.price){
+      ack.status="invalid";return ack;
+    }
+    profile.coins=(profile.coins|0)+l.price;
+    profile.shopListings=profile.shopListings.filter(x=>x.id!==l.id);
+    profile.shopPaidTx.push(String(d.tx));
+    profile.shopPaidTx=profile.shopPaidTx.slice(-100);
+    saveProfile();updateMenuRec();
+    ack.status="paid";ack.item=l.item;ack.price=l.price;
+    socialNotify(from+" comprou "+giftLabel(l.item)+" na sua loja por "+
+      l.price.toLocaleString("pt-BR")+
+      " moedas. As moedas caíram na sua carteira: agora você tem "+
+      profile.coins.toLocaleString("pt-BR")+" moedas.");
+    if(G.mode==="lojaAmigos"){renderMyShop();renderShopFriends();renderShopList();}
+    return ack;
+  }
+  ack.status="invalid";return ack;
+}
+function renderMyShop(){
+  const el=document.getElementById("correioMyShop");
+  if(!el)return;
+  const list=(profile.shopListings||[]).slice();
+  let html="";
+  if(!list.length)html="<p>Nenhum item anunciado na sua loja.</p>";
+  html+=list.map(l=>
+    '<div class="mail-item"><p>'+socialEsc(giftLabel(l.item))+
+    " — "+l.price.toLocaleString("pt-BR")+" moedas</p>"+
+    '<button class="btn" data-social="shop-cancel" data-id="'+
+    socialEsc(l.id)+'">Cancelar anúncio de '+
+    socialEsc(giftLabel(l.item))+"</button></div>").join("");
+  html+='<button class="btn" data-social="shop-announce-open">'+
+    "Anunciar item da mochila</button>";
+  el.innerHTML=html;
+  renderShopAnnounce();
+}
+function renderShopAnnounce(){
+  const el=document.getElementById("correioShopAnnounce");
+  if(!el)return;
+  if(!SOCIAL.shopAnnouncing){el.innerHTML="";return;}
+  if(SOCIAL.shopChoice){
+    el.innerHTML="<p>Anunciar "+socialEsc(giftLabel(SOCIAL.shopChoice))+
+      " na sua loja. Escolha o preço em moedas:</p>"+
+      '<label for="shopPriceInput">Preço em moedas</label>'+
+      '<input id="shopPriceInput" class="social-input" type="number" '+
+      'inputmode="numeric" min="1" max="1000000" value="1000">'+
+      '<button class="btn" data-social="shop-announce-confirm">'+
+      "Anunciar "+socialEsc(giftLabel(SOCIAL.shopChoice))+"</button>"+
+      '<button class="btn" data-social="shop-announce-cancel">Cancelar</button>';
+    return;
+  }
+  const opts=giftOptions().filter(g=>g.kind!=="gold");
+  if(!opts.length){
+    el.innerHTML="<p>Você não tem item da mochila para anunciar agora.</p>";
+    return;
+  }
+  el.innerHTML="<p>Escolha o item para anunciar:</p>"+opts.map((g,i)=>
+    '<button class="btn" data-social="shop-pick" data-idx="'+i+'">'+
+    socialEsc(giftLabel(g))+"<small>anunciar na minha loja"+
+    (g.source==="partner"?" • do sobrevivente":"")+"</small></button>"
+  ).join("");
+}
+function shopAnnounceConfirm(){
+  const choice=SOCIAL.shopChoice;
+  const inp=document.getElementById("shopPriceInput");
+  const price=Math.floor(Number(inp?inp.value:0));
+  if(!choice)return;
+  if(!(price>=1&&price<=1000000)){
+    correioStatus("Escolha um preço de 1 até 1.000.000 de moedas.",true);
+    return;
+  }
+  const item=Object.assign({},choice);
+  if(!giftTakeFromSender(item)){
+    correioStatus("Esse item não está mais na sua mochila.",true);
+    SOCIAL.shopChoice=null;renderShopAnnounce();return;
+  }
+  profile.shopListings=profile.shopListings||[];
+  profile.shopListings.push({
+    id:"listing-"+socialMyName()+"-"+Date.now()+"-"+
+      Math.floor(Math.random()*1e9),
+    price:price,item:item,at:Date.now(),
+    reservedBy:"",reservedTx:"",reservedUntil:0});
+  saveProfile();refreshWeaponStats();updateMenuRec();
+  SOCIAL.shopChoice=null;SOCIAL.shopAnnouncing=false;
+  correioStatus(giftLabel(item)+" anunciado na sua loja por "+
+    price.toLocaleString("pt-BR")+" moedas.",true);
+  renderMyShop();renderShopFriends();renderShopList();
+}
+function shopCancelListing(id){
+  const l=(profile.shopListings||[]).find(x=>x.id===id);
+  if(!l){renderMyShop();renderShopFriends();renderShopList();return;}
+  profile.shopListings=profile.shopListings.filter(x=>x.id!==id);
+  giftRestoreToSender(l.item);
+  correioStatus("Anúncio cancelado: "+giftLabel(l.item)+
+    " voltou para a sua mochila.",true);
+  renderMyShop();renderShopFriends();renderShopList();
+}
+function renderShopFriends(){
+  const el=document.getElementById("correioShopFriends");
+  if(!el)return;
+  const names=socialOnlineNames();
+  if(!(profile.friends||[]).length){
+    el.innerHTML="<p>Você ainda não tem amigos na lista. Adicione em Interação, pelo nome da pessoa.</p>";
+    return;
+  }
+  if(!names.length){
+    el.innerHTML="<p>Nenhum amigo online agora. A loja dele só abre com o jogo aberto no celular dele.</p>";
+    return;
+  }
+  el.innerHTML=names.map(n=>
+    '<button class="btn" data-social="shop-open" data-name="'+
+    socialEsc(n)+'">Ver loja de '+socialEsc(n)+
+    "<small>online agora</small></button>").join("");
+}
+function renderShopList(){
+  const el=document.getElementById("correioShopList");
+  if(!el)return;
+  if(!SOCIAL.shopSeller){el.innerHTML="";return;}
+  const list=SOCIAL.shopListings||[];
+  let html="<h3>Loja de "+socialEsc(SOCIAL.shopSeller)+"</h3>"+
+    "<p>Você tem "+profile.coins.toLocaleString("pt-BR")+" moedas.</p>";
+  if(!list.length)html+="<p>Nenhum item anunciado na loja dele agora.</p>";
+  html+=list.map(l=>
+    '<div class="mail-item"><p>'+socialEsc(l.label||giftLabel(l.item))+
+    " — "+l.price.toLocaleString("pt-BR")+" moedas</p>"+
+    '<button class="btn" data-social="shop-buy" data-id="'+
+    socialEsc(l.id)+'">Comprar '+socialEsc(l.label||giftLabel(l.item))+
+    " por "+l.price.toLocaleString("pt-BR")+" moedas</button></div>"
+  ).join("");
+  const pend=(profile.shopPayments||[]).slice();
+  if(pend.length){
+    html+="<h3>Compras esperando confirmação</h3>"+pend.map(pay=>
+      '<div class="mail-item"><p>Compra de '+
+      socialEsc(giftLabel(pay.item))+" na loja de "+
+      socialEsc(pay.seller)+" por "+
+      pay.amount.toLocaleString("pt-BR")+
+      " moedas. As moedas já saíram da sua carteira.</p>"+
+      '<button class="btn" data-social="shop-pay-retry" data-id="'+
+      socialEsc(pay.tx)+'">Confirmar compra com '+
+      socialEsc(pay.seller)+"</button></div>").join("");
+  }
+  el.innerHTML=html;
+}
+async function shopOpenFriend(name){
+  name=netUpperName(name);
+  correioStatus("Abrindo a loja de "+name+"...",true);
+  const r=await socialSendPresence(name,{t:"shop-list"},9000);
+  if(r.status==="ack"&&r.data.status==="shop"){
+    SOCIAL.shopSeller=name;
+    SOCIAL.shopListings=Array.isArray(r.data.listings)?
+      r.data.listings.filter(l=>l&&l.id&&giftValid(l.item)&&
+        (l.price|0)>=1):[];
+    correioStatus("Loja de "+name+": "+
+      (SOCIAL.shopListings.length?
+        SOCIAL.shopListings.length+
+          (SOCIAL.shopListings.length===1?" item anunciado.":
+           " itens anunciados."):
+        "nenhum item anunciado agora."),true);
+    renderShopList();
+  }else if(r.status==="offline"){
+    delete SOCIAL.online[name];renderShopFriends();renderGiftFriends();
+    correioStatus(name+" não está mais online. A loja dele não abriu.",true);
+  }else{
+    correioStatus("Não consegui abrir a loja de "+name+". Tente de novo.",true);
+  }
+}
+async function shopPayAndReceive(pay){
+  const r=await socialSendPresence(pay.seller,
+    {t:"shop-pay",listingId:pay.listingId,tx:pay.tx,
+     amount:pay.amount,item:pay.item},12000);
+  if(r.status==="ack"&&r.data.status==="paid"){
+    profile.shopPayments=(profile.shopPayments||[])
+      .filter(x=>x.tx!==pay.tx);
+    const item=r.data.item||pay.item;
+    const applied=giftApplyToReceiver(item);
+    if(applied.ok){
+      saveProfile();refreshWeaponStats();updateMenuRec();
+      try{AudioSys.shopBuy();}catch(e){}
+      correioStatus("Compra feita: "+applied.msg+
+        " Você pagou "+pay.amount.toLocaleString("pt-BR")+
+        " moedas para "+pay.seller+".",true);
+    }else{
+      socialStoreMail({id:"shop-"+pay.tx,type:"gift",
+        from:pay.seller,at:Date.now(),gift:item});
+      saveProfile();updateMenuRec();
+      correioStatus("Compra feita, mas "+applied.msg+
+        " O item ficou guardado aqui no Correio para você aceitar depois.",true);
+    }
+    renderMyShop();renderShopFriends();renderShopList();
+    if(SOCIAL.shopSeller)shopOpenFriend(SOCIAL.shopSeller);
+    return true;
+  }
+  correioStatus("Ainda não consegui confirmar a compra com "+pay.seller+
+    ". As moedas ficaram separadas aqui, sem cobrar duas vezes. "+
+    "Toque em Confirmar compra com ele online.",true);
+  renderMyShop();renderShopFriends();renderShopList();
+  return false;
+}
+async function shopBuy(listingId){
+  const seller=SOCIAL.shopSeller;
+  const l=(SOCIAL.shopListings||[]).find(x=>x.id===listingId);
+  if(!seller||!l)return;
+  const block=giftApplyBlock(l.item);
+  if(block){correioStatus(block,true);return;}
+  if(profile.coins<l.price){
+    correioStatus("Você tem "+profile.coins.toLocaleString("pt-BR")+
+      " moedas e o item custa "+l.price.toLocaleString("pt-BR")+
+      ". Faltam "+(l.price-profile.coins).toLocaleString("pt-BR")+
+      " moedas.",true);
+    return;
+  }
+  const tx="buy-"+socialMyName()+"-"+Date.now()+"-"+
+    Math.floor(Math.random()*1e9);
+  correioStatus("Comprando "+giftLabel(l.item)+" na loja de "+
+    seller+"...",true);
+  const r=await socialSendPresence(seller,
+    {t:"shop-buy",listingId:listingId,tx:tx},9000);
+  if(!(r.status==="ack"&&r.data.status==="reserved-ok")){
+    correioStatus(r.status==="ack"&&r.data.status==="gone"?
+      "Esse item já foi vendido.":
+      r.status==="ack"&&r.data.status==="reserved"?
+      "Esse item está reservado para outra compra agora. Tente daqui a pouco.":
+      r.status==="offline"?seller+" não está mais online.":
+      "Não consegui comprar agora. Tente de novo.",true);
+    if(r.status==="ack")shopOpenFriend(seller);
+    return;
+  }
+  if(profile.coins<r.data.price){
+    socialSendPresence(seller,
+      {t:"shop-cancel-reserve",listingId:listingId,tx:tx},7000);
+    correioStatus("Faltam moedas para essa compra.",true);
+    return;
+  }
+  profile.coins-=r.data.price;
+  const pay={tx:tx,seller:seller,listingId:listingId,
+    amount:r.data.price,item:r.data.item,at:Date.now()};
+  profile.shopPayments=profile.shopPayments||[];
+  profile.shopPayments.push(pay);
+  saveProfile();updateMenuRec();
+  await shopPayAndReceive(pay);
+}
+
 async function netCreateRoom(){
   if(NET.connecting||NET.active||!coopPlayable())return;
   const mine=netUpperName(profile.name);
@@ -20436,6 +22602,10 @@ async function netCreateRoom(){
   peer.on("open",()=>{
     NET.connecting=false;
     netStatus("Sala "+mine+" aberta. Peça pro seu amigo entrar no Cooperativo online e digitar "+mine+". Esperando ele entrar...",true);
+    if(SOCIAL.pendingInvite){
+      const who=SOCIAL.pendingInvite;SOCIAL.pendingInvite="";
+      socialSendInvite(who);
+    }
   });
   peer.on("connection",conn=>{
     if(NET.conn){try{conn.close();}catch(e){}return;}
@@ -20444,10 +22614,11 @@ async function netCreateRoom(){
   peer.on("error",err=>netPeerError(err,true));
   peer.on("disconnected",()=>{try{peer.reconnect();}catch(e){}});
 }
-async function netJoinRoom(){
+async function netJoinRoom(friendArg){
   if(NET.connecting||NET.active||!coopPlayable())return;
+  if(NET.peer&&!NET.started){netCleanupConnection();netResetState();}
   const inp=document.getElementById("coopTestFriend");
-  const friend=netUpperName(inp?inp.value:"");
+  const friend=netUpperName(friendArg||(inp?inp.value:""));
   if(inp)inp.value=friend;
   if(!friend){netStatus("Digite o nome do seu amigo, do jeitinho que está no jogo dele.",true);
     if(inp)inp.focus({preventScroll:true});return;}
@@ -28030,6 +30201,7 @@ function confirmCreate(){
   profile.outfit=profile.clothing;
   markOwned("clothing",profile.clothing);markOwned("outfit",profile.clothing);
   profile.name=name;
+  socialStopPresence();setTimeout(socialStartPresence,300);
   profile.charCreated=true;
   profile.pendingCreate=false;
   profile.createFull=true;
@@ -28167,6 +30339,7 @@ function setCamera(mode){
    não são apagadas. A sensibilidade do giro volta ao padrão Médio
    (1.19) e a velocidade da fala volta ao padrão 1,1x (1.23). */
 function resetAllProgress(){
+  socialStopPresence();
   const keepMusic=profile.menuMusic;
   speechRate=1.1;store.set("rate",speechRate); /* 1.23: reset volta ao padrao */
   profile=JSON.parse(JSON.stringify(PROFILE_DEFAULT));
@@ -28180,6 +30353,7 @@ function resetAllProgress(){
   resetLoot();refreshWeaponStats();
   $("resetConfirm").classList.remove("on");
   updateSettingsUI();updateMenuRec();renderCharacter();refreshModesUI();
+  updateCorreioBtn();
   const msg="Tudo resetado. Você recomeçou do início, com mil moedas. Crie seu personagem: escolha sexo e nome. Depois escolha a dificuldade de novo.";
   speakSetting(msg);toast(msg,5200);
   openCreate("novo");
@@ -28857,6 +31031,36 @@ function menuAction(act){
     G.mode="modes";refreshModesUI();showScreen("modes");}
   else if(act==="cooptest-create"){netCreateRoom();}
   else if(act==="cooptest-join"){netJoinRoom();}
+  else if(act==="cooptest-add-friend"){socialAddFriendFlow();}
+  else if(act==="cooptest-refresh-friends"){
+    netStatus("Procurando amigos online...",true);socialRefreshOnline();}
+  else if(act==="interacao"){openInteracao();}
+  else if(act==="back-interacao"){
+    G.mode="menu";showScreen("menu");updateMenuRec();updateCorreioBtn();}
+  else if(act==="interacao-add-friend"){socialAddFriendFlow(true);}
+  else if(act==="interacao-refresh-friends"){
+    interacaoStatus("Procurando amigos online...",true);socialRefreshOnline();}
+  else if(act==="correio"){openCorreio();}
+  else if(act==="back-correio"){openInteracao();}
+  else if(act==="chat"){openChat();}
+  else if(act==="back-chat"){openInteracao();}
+  else if(act==="chat-refresh"){
+    chatStatus("Procurando amigos online...",true);socialRefreshOnline();}
+  else if(act==="chat-global-open"){
+    SOCIAL.chatGlobal=true;SOCIAL.chatWith="";SOCIAL.chatGroupId="";
+    SOCIAL.chatDraft=null;GLOBAL_CHAT.unread=0;
+    globalChatStart();renderChat();updateCorreioBtn();
+    chatStatus("Chat global aberto. Só ficam as últimas mensagens na tela; as que sobem somem.",true);
+    const inp=document.getElementById("chatInput");
+    if(inp&&talkBackOn())setTimeout(()=>inp.focus({preventScroll:true}),60);
+  }
+  else if(act==="chat-send"){chatSendFlow();}
+  else if(act==="chat-group-create"){chatCreateGroup();}
+  else if(act==="loja-amigos"){openLojaAmigos();}
+  else if(act==="back-loja-amigos"){openInteracao();}
+  else if(act==="correio-refresh-gifts"){
+    correioStatus("Procurando amigos online...",true);
+    socialRefreshOnline();}
   else if(act==="back-cooptest"){
     netCleanupConnection();netResetState();
     G.mode="coopchoice";refreshModesUI();showScreen("coopchoice");}
@@ -28975,6 +31179,11 @@ function menuAction(act){
   }
   else if(act==="quit")toMenu();
 }
+document.addEventListener("click",e=>{
+  const b=e.target.closest?e.target.closest("[data-social]"):null;
+  if(!b)return;
+  unlockAudio();socialAction(b.dataset.social,b);
+});
 document.getElementById("stageGrid").addEventListener("click",e=>{
   const btn=e.target.closest("[data-act],[data-fase]");if(!btn)return;
   unlockAudio();
@@ -29009,6 +31218,12 @@ $("coopTestFriend").addEventListener("input",e=>{
   e.target.value=e.target.value.toUpperCase();});
 $("coopTestFriend").addEventListener("keydown",e=>{
   if(e.key==="Enter"){e.preventDefault();unlockAudio();netJoinRoom();}});
+$("interacaoFriend").addEventListener("input",e=>{
+  e.target.value=e.target.value.toUpperCase();});
+$("interacaoFriend").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){e.preventDefault();unlockAudio();socialAddFriendFlow(true);}});
+$("chatInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){e.preventDefault();unlockAudio();chatSendFlow();}});
 /* 1.76: botao redondo de recarregar acima do carrossel, igual ao
    da foto; o deslize pra cima continua recarregando do mesmo jeito */
 $("reloadBtn").addEventListener("click",()=>{
@@ -29159,7 +31374,7 @@ function animate(nowMs){
   /* câmera: mira travada na horizontal, sem olhar para cima/baixo */
   camera.rotation.order="YXZ";
   camera.rotation.x=0;camera.rotation.z=0;
-  if(G.mode==="menu"||G.mode==="modes"||G.mode==="cooptest"||G.mode==="waves"||G.mode==="artilharia"||G.mode==="howto"||G.mode==="shop"||G.mode==="inventory"||G.mode==="character"||G.mode==="create"||G.mode==="difficulty"||G.mode==="mapselect"||G.mode==="over"||G.mode==="stageclear"||
+  if(G.mode==="menu"||G.mode==="modes"||G.mode==="cooptest"||G.mode==="interacao"||G.mode==="correio"||G.mode==="chat"||G.mode==="lojaAmigos"||G.mode==="waves"||G.mode==="artilharia"||G.mode==="howto"||G.mode==="shop"||G.mode==="inventory"||G.mode==="character"||G.mode==="create"||G.mode==="difficulty"||G.mode==="mapselect"||G.mode==="over"||G.mode==="stageclear"||
      (G.mode==="settings"&&G.settingsReturn!=="pause")){
     camFade.restoreAll(); /* 1.65: fora da 3a pessoa, cenario normal */
     if(G.mode==="over"&&deathView){
@@ -29402,6 +31617,8 @@ else showScreen("menu");
    (unlockAudio). Desligada nas Configuracoes, nao toca. */
 try{unlockAudio();}catch(e){}
 [300,1000,2500].forEach(ms=>setTimeout(()=>{try{unlockAudio();}catch(e){}},ms));
+/* 1.86: presenca dos amigos/Correio ao abrir o jogo (com nome) */
+updateCorreioBtn();socialStartPresence();
 requestAnimationFrame(animate);
 
 /* hooks de teste (inofensivos) */
@@ -29424,6 +31641,7 @@ window.__DC={
   currentMapBounds,isCoopMata,mataGuardCap,spawnMataGuards,mapArt,
   isCoopMina,setupMinaMission,updateMinaMission,minaSpawnPoint,minaLockedText,
   setupSoloMission,updateSoloMission,nearestSoloItem,soloMissionDefs,survivorAimTarget,applyFriendlyShotLocal,applyFriendlyShotFromGuest,friendlyFireLimit,difficultyTier,guideSoundsOff,survivorDisplayName,setupPostoMission,updatePostoMission,postoDoneState,postoTargetState,postoLockedTextState,POSTO_FILL_PER_GALAO,POSTO_TIME,startTestRoom,exitTestRoom,testMark,TEST_COMMANDS,updateRescue,hurtSurvivor,setupRescue,setupAirportEscort,applySurvivorSkin,spawnDrop,clearDrops,collectDrop,openChest,nearChest,nearCoinSack,maybeDrop,updateMap,AIRPORT_COMPONENTS,AIRPORT_BOSSES,bossDefForType,spawnMapBossType,airportBossesDefeated,componentRemainingNames,updateMissionKeys,updateDrops,
+  socialStartPresence,socialOnPresenceData,socialSendPresence,socialProbeFriends,socialIsFriend,socialAddFriend,socialStoreMail,socialMailAccept,socialMailRefuse,giftOptions,giftLabel,giftValid,giftTakeFromSender,giftApplyToReceiver,giftRestoreToSender,socialDeliverGift,shopOnPresenceData,shopAnnounceConfirm,shopCancelListing,shopOpenFriend,shopBuy,shopPayAndReceive,giftApplyBlock,renderCorreio,openInteracao,openChat,openLojaAmigos,chatStoreMessage,chatStoreGroup,chatStoreGroupMessage,chatNormalizeGroup,chatUnreadCount,renderChat,chatSendFlow,chatCreateGroup,globalChatPush,globalChatSend,globalChatStart,chatMsgHtml,chatMyAvatar,GLOBAL_CHAT,GLOBAL_CHAT_MAX,SOCIAL,openCorreio,SOCIAL,GIFT_GOLD_AMOUNTS,
   arenaUnlocked,grantArenaUnlock,formatArenaTime,arenaSpawnInterval,arenaBossCount,arenaAliveCap,arenaGrandaoChance,arenaLightLevel,arenaLightLabel,arenaNextMilestone,arenaRecordBonus,claimArenaMilestones,finalizeArenaRun,arenaSummary,spawnArenaZombie,updateArena,updateArenaLight,ARENA_MILESTONES,ARENA_BOSS_TYPES,isArena,
   mapUnlock,refreshMapSelect,nearestMissionKey,attractByNoise,MAP_DEFS,MAP_ORDER,mapUnlocked,indoorGroups,silencerActive,setFlashlight,wearKnife,
   renderShop,shopAction,openShop,selectShop,previewShop,shopPreviewText,shopFire,openCreate,confirmCreate,needsCreation,DIFFICULTIES,difficulty,difficultyLabel,isAccessibleDifficulty,needsDifficulty,openDifficulty,chooseDifficulty,accessibleCanSpawn,accessibleAliveCounts,shopState(){return{tab:shopTab,sel:Object.assign({},shopSel),preview:shopPreviewKey};},nearestLandmark,relativeDirTo,playerPos,mapGroup,forestGroup,FOREST_TREES,mapDisplayName,
