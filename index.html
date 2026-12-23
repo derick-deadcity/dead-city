@@ -197,6 +197,11 @@
     color:#ffe9bb;font-size:2.6vh;font-weight:900;font-family:inherit;
     text-shadow:0 1px 4px #000;display:none}
   #flashBtn.on{background:rgba(120,90,20,.88);border-color:#ffd21f}
+  #callBtn{position:absolute;right:2vw;top:calc(env(safe-area-inset-top,0px) + 18vh);
+    min-width:13vh;height:7vh;padding:0 1.6vw;border-radius:14px;cursor:pointer;
+    background:rgba(90,20,16,.85);border:2px solid #ff8a7a;color:#ffe9e2;
+    font-size:2.6vh;font-weight:900;font-family:inherit;
+    text-shadow:0 1px 4px #000;display:none}
   /* 0.45: foto do rosto + barra de vida no cantinho (mapa e ondas) */
   #lifeTop{position:absolute;left:2vw;top:calc(env(safe-area-inset-top,0px) + 1.2vh);
     display:flex;align-items:center;gap:1.4vh;pointer-events:none}
@@ -1816,19 +1821,60 @@
       grid-template-columns:repeat(2,minmax(0,1fr))}
   }
 
-  /* 1.95 (Mabolinho): chat global em tela propria, so ele na tela,
-     mostrando as ultimas 6 mensagens; as que sobem somem. */
-  #chatGlobal .chat-msg{max-width:100%;padding:0 1.4vw}
-  #chatGlobal .chat-msg p{padding:0;margin:.4vh 0}
-  #chatGlobal .chat-avatar{border-color:rgba(255,210,31,.75)}
-  #chatGlobal label{display:block;font-size:3vh;font-weight:800;
-    text-transform:uppercase;text-shadow:0 2px 9px rgba(0,0,0,.8);
-    margin:1vh 0 .4vh auto;width:min(560px,92vw)}
-  #chatGlobalStatus{color:#ffd27a;font-size:min(2.9vh,5vw);line-height:1.45;
-    padding:0 1.4vw;margin:1.6vh 0 0}
-  @media (orientation:portrait){
-    #chatGlobal .card{margin:0 auto}
-  }
+  /* 1.95/1.97 (Mabolinho): chat global em tela propria, ultimas 6
+     mensagens em cima com espaco e fonte legivel; digitar e enviar
+     fixos embaixo, sem espremer. Titulo curto: Mensagem global. */
+  #chatGlobal{align-items:stretch;justify-content:flex-start;
+    background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.26) 58%,rgba(0,0,0,.46));
+    padding:calc(env(safe-area-inset-top,0px) + 76px) 4vw
+      calc(env(safe-area-inset-bottom,0px) + 2vh)}
+  #chatGlobal .card{display:flex;flex-direction:column;
+    width:min(860px,96vw);height:100%;margin:0 auto;padding:0;
+    background:transparent;border:none;border-radius:0;box-shadow:none}
+  #chatGlobal h2{flex:none;font-size:min(5.4vh,8.5vw);line-height:1.05;
+    font-weight:900;letter-spacing:.04em;color:#fff;text-align:center;
+    text-transform:uppercase;margin:0;
+    text-shadow:0 0 26px rgba(217,43,43,.6),0 4px 0 #000}
+  #chatGlobalInfo2{flex:none;text-align:center}
+  #chatGlobalInfo2 p{color:#ffd27a;font-size:clamp(14px,2.8vh,20px);
+    line-height:1.35;margin:.6vh 0 1vh;text-shadow:0 1px 7px #000}
+  #chatGlobalThreadBox{flex:1 1 auto;min-height:0;width:100%;margin:0;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding:1vh 1vw;background:rgba(0,0,0,.38);
+    border:2px solid rgba(255,210,31,.35);border-radius:12px}
+  #chatGlobalThread{display:flex;flex-direction:column;gap:1.2vh}
+  #chatGlobalThread>p{color:#fff;font-size:clamp(17px,3.4vh,24px);
+    line-height:1.45;text-align:center;margin:auto 0}
+  #chatGlobal .chat-msg{max-width:100%;padding:0;margin:0;gap:12px}
+  #chatGlobal .chat-msg p{padding:0;margin:0;color:#fff;
+    font-size:clamp(17px,3.4vh,24px);line-height:1.45;
+    text-shadow:0 1px 7px #000;overflow-wrap:anywhere}
+  #chatGlobal .chat-avatar{width:44px;height:44px;
+    border-color:rgba(255,210,31,.75)}
+  #chatGlobalStatus{flex:none;min-height:1.45em;color:#ffd27a;
+    font-size:clamp(14px,2.8vh,20px);line-height:1.45;
+    text-align:center;padding:0;margin:.8vh 0 0}
+  .chat-global-compose{flex:none;display:flex;gap:10px;
+    align-items:stretch;margin-top:1vh}
+  #chatGlobalInput{flex:1 1 auto;min-width:0;width:auto;margin:0;
+    min-height:52px;background:rgba(0,0,0,.55);
+    border-color:rgba(255,210,31,.6);font-size:clamp(17px,3.4vh,24px)}
+  #chatGlobalInput:focus{border-color:#ffd21f;
+    outline:2px solid rgba(255,210,31,.7);outline-offset:-5px}
+  .chat-global-compose .btn{flex:none;width:auto;margin:0;
+    min-height:52px;padding:1vh 22px;text-align:center;
+    font-size:clamp(17px,3.4vh,24px)}
+
+  /* 1.97 (Mabolinho): o Voltar NAO muda de lugar nem de tamanho
+     (topo-esquerda, como aprovado). O conteudo das telas de
+     navegacao comeca abaixo dele, centralizado, para nenhuma
+     legenda ficar embaixo do botao. */
+  #modes,#coopchoice,#cooptest,#interacao,#correio,#chat,
+  #lojaAmigos,#waves,#mapselect,#artilharia,#howto,#character,
+  #settings{padding-top:calc(env(safe-area-inset-top,0px) + 76px)!important}
+  #coopchoice .card,#waves .card,#howto .card,#settings .card,
+  #character .card{max-height:calc(100dvh - 96px)}
+  #artilharia .card{max-height:calc(100dvh - 96px);overflow-y:auto}
 </style>
 </head>
 <body>
@@ -1876,6 +1922,7 @@
   <div id="banner" aria-hidden="true"></div>
   <button id="pauseBtn" aria-label="Pausar"></button>
   <button id="flashBtn">Lanterna</button>
+  <button id="callBtn" aria-label="Chamar seu amigo">Chamar</button>
    <div id="accControls" role="group" aria-label="Controles acessíveis da partida" aria-hidden="true">
      <button class="accBtn" data-acc="frente" aria-pressed="false" disabled>Andar para frente</button>
      <button class="accBtn" data-acc="tras" aria-pressed="false" disabled>Andar para trás</button>
@@ -1948,15 +1995,15 @@
   <button class="btn back-top" data-act="back-cooptest">Voltar</button>
   <div class="card">
     <h2>Cooperativo online</h2>
-    <p>Dois jogadores, a rota completa do casarão até o aeroporto, com todas as missões. A sala é o nome do jogador, sempre em caixa alta. Adicione amigos pelo nome aqui ou em Interação: a solicitação chega no Correio da outra pessoa. Para chamar, só aparecem os amigos online, com o jogo aberto.</p>
+    <p>A sala é o nome do jogador. Só amigos online aparecem para chamar.</p>
     <p>Seu nome: <span id="coopTestMyName">SEM NOME</span></p>
-    <button class="btn primary" data-act="cooptest-create" id="coopTestCreateBtn">Criar sala com meu nome<small>Seu amigo digita seu nome e entra</small></button>
+    <button class="btn primary" data-act="cooptest-create" id="coopTestCreateBtn">Criar sala com meu nome</button>
     <div class="coop-test-join">
       <label for="coopTestFriend">Nome do amigo</label>
       <input id="coopTestFriend" type="text" maxlength="16" autocomplete="off" placeholder="NOME DO AMIGO">
     </div>
-    <button class="btn primary" data-act="cooptest-join" id="coopTestJoinBtn">Entrar na sala do amigo<small>Digite o nome dele aqui em cima</small></button>
-    <button class="btn" data-act="cooptest-add-friend" id="coopAddFriendBtn">Adicionar amigo<small>Digite o nome dele aqui em cima • a solicitação vai pro Correio dele</small></button>
+    <button class="btn primary" data-act="cooptest-join" id="coopTestJoinBtn">Entrar na sala do amigo</button>
+    <button class="btn" data-act="cooptest-add-friend" id="coopAddFriendBtn">Adicionar amigo<small>a solicitação vai pro Correio dele</small></button>
     <div class="social-list">
       <h3>Amigos online para chamar</h3>
       <div id="coopFriendsOnline"><p>Procurando amigos online...</p></div>
@@ -1969,8 +2016,7 @@
   <button class="btn back-top" data-act="back-interacao">Voltar</button>
   <div class="card">
     <h2>Interação</h2>
-    <p>Correio, chat, amigos, presentes e loja entre amigos abertos para todo mundo, mesmo antes de zerar o jogo. Para falar, presentear ou comprar, a outra pessoa precisa estar online, com o jogo aberto. Jogar juntos no cooperativo online só depois que os dois zerarem.</p>
-    <div class="interacao-options">
+        <div class="interacao-options">
       <button class="btn interacao-option" data-act="correio" id="interacaoCorreioBtn"><span class="interacao-emoji" aria-hidden="true">✉️</span>Correio<small>Solicitações • convites • presentes</small></button>
       <button class="btn interacao-option" data-act="chat" id="interacaoChatBtn"><span class="interacao-emoji" aria-hidden="true">👥</span>Chat<small>Global • um pra um • grupo</small></button>
       <button class="btn interacao-option" data-act="loja-amigos"><span class="interacao-emoji" aria-hidden="true">🛒</span>Loja entre amigos<small>Minha loja • loja dos amigos</small></button>
@@ -1980,7 +2026,7 @@
       <h3 id="interacaoAmigosTitle" tabindex="-1">Amigos</h3>
       <label for="interacaoFriend">Nome do amigo</label>
       <input id="interacaoFriend" class="social-input" type="text" maxlength="16" autocomplete="off" placeholder="NOME DO AMIGO">
-      <button class="btn" data-act="interacao-add-friend">Adicionar amigo<small>Digite o nome dele aqui em cima • a solicitação vai pro Correio dele</small></button>
+      <button class="btn" data-act="interacao-add-friend">Adicionar amigo<small>a solicitação vai pro Correio dele</small></button>
       <h3>Seus amigos</h3>
       <div id="interacaoFriendsOnline"><p>Procurando amigos online...</p></div>
     </div>
@@ -1992,11 +2038,11 @@
   <button class="btn back-top" data-act="back-correio">Voltar</button>
   <div class="card">
     <h2>Correio</h2>
-    <p>Solicitações de amizade, convites de partida e presentes dos seus amigos.</p>
+    <p>Solicitações, convites e presentes.</p>
     <div class="social-list" id="correioList"><p>Nenhuma mensagem.</p></div>
     <div class="social-list">
       <h3>Enviar presente</h3>
-      <p>Escolha um amigo online. O presente sai da sua mochila ou do seu ouro e chega no Correio dele.</p>
+      <p>Escolha um amigo online.</p>
       <div id="correioGiftFriends"><p>Procurando amigos online...</p></div>
       <div id="correioGiftOptions"></div>
       <button class="btn" data-act="correio-refresh-gifts"><span aria-hidden="true">🔄</span> Atualizar amigos online</button>
@@ -2038,32 +2084,31 @@
   <button class="btn back-top" data-act="back-chat">Voltar</button>
   <div class="card">
     <h2>Chat</h2>
-    <p>Escolha onde quer conversar. O chat global é aberto para todo mundo online, mesmo sem adicionar como amigo: é lá que o pessoal se conhece para se adicionar no jogo.</p>
-    <div class="chat-options">
-      <button class="btn chat-option" data-act="chat-global-open" id="chatGlobalBtn"><span class="chat-emoji" aria-hidden="true">🌍</span>Chat global<small>aberto para todo mundo online • sem histórico</small></button>
-      <button class="btn chat-option" data-act="chat-friend-panel" id="chatFriendBtn" aria-expanded="false" aria-controls="chatFriendPanel"><span class="chat-emoji" aria-hidden="true">👥</span>Um amigo<small>conversa de um pra um</small></button>
-      <button class="btn chat-option" data-act="chat-group-panel" id="chatGroupBtn" aria-expanded="false" aria-controls="chatGroupPanel"><span class="chat-emoji" aria-hidden="true">👥</span>Grupo<small>vários amigos juntos</small></button>
+        <div class="chat-options">
+      <button class="btn chat-option" data-act="chat-global-open" id="chatGlobalBtn"><span class="chat-emoji" aria-hidden="true">🌍</span>Chat global<small>todo mundo online</small></button>
+      <button class="btn chat-option" data-act="chat-friend-panel" id="chatFriendBtn" aria-expanded="false" aria-controls="chatFriendPanel"><span class="chat-emoji" aria-hidden="true">👥</span>Um amigo</button>
+      <button class="btn chat-option" data-act="chat-group-panel" id="chatGroupBtn" aria-expanded="false" aria-controls="chatGroupPanel"><span class="chat-emoji" aria-hidden="true">👥</span>Grupo</button>
     </div>
-    <div id="chatGlobalInfo"><p>Ligando ao chat global...</p></div>
+    <div id="chatGlobalInfo"><p>Ligando...</p></div>
     <div class="social-list" id="chatFriendPanel" hidden>
-      <h3 id="chatFriendTitle" tabindex="-1">Conversar com um amigo</h3>
+      <h3 id="chatFriendTitle" tabindex="-1">Um amigo</h3>
       <div id="chatFriends" class="chat-grid"><p>Procurando amigos online...</p></div>
     </div>
     <div class="social-list" id="chatGroupPanel" hidden>
-      <h3 id="chatGroupTitle" tabindex="-1">Conversa em grupo</h3>
-      <p>Escolha dois ou mais amigos online e crie o grupo. Todos do grupo veem as mensagens.</p>
+      <h3 id="chatGroupTitle" tabindex="-1">Grupo</h3>
+      <p>Escolha dois ou mais amigos online.</p>
       <div id="chatGroupPick" class="chat-grid"><p>Procurando amigos online...</p></div>
       <label for="chatGroupName">Nome do grupo</label>
-      <input id="chatGroupName" class="social-input" type="text" maxlength="40" autocomplete="off" placeholder="NOME DO GRUPO">
-      <button class="btn" data-act="chat-group-create">Criar conversa em grupo</button>
+      <input id="chatGroupName" class="social-input" type="text" maxlength="40" autocomplete="off" placeholder="">
+      <button class="btn" data-act="chat-group-create">Criar grupo</button>
       <div id="chatGroups"></div>
     </div>
     <div class="chat-thread" id="chatThreadBox" hidden>
       <h3 id="chatThreadTitle"></h3>
       <div id="chatThread"></div>
       <label for="chatInput">Mensagem</label>
-      <input id="chatInput" class="social-input" type="text" maxlength="300" autocomplete="off" placeholder="ESCREVA A MENSAGEM">
-      <button class="btn" data-act="chat-send">Enviar mensagem</button>
+      <input id="chatInput" class="social-input" type="text" maxlength="300" autocomplete="off" placeholder="">
+      <button class="btn" data-act="chat-send">Enviar</button>
     </div>
     <p id="chatStatus" aria-live="polite"></p>
   </div>
@@ -2072,15 +2117,16 @@
 <div id="chatGlobal" class="screen">
   <button class="btn back-top" data-act="back-chat-global">Voltar</button>
   <div class="card">
-    <h2><span aria-hidden="true">🌍</span> Chat global</h2>
-    <div id="chatGlobalInfo2"><p>Ligando ao chat global...</p></div>
+    <h2>Mensagem global</h2>
+    <div id="chatGlobalInfo2"><p>Ligando...</p></div>
     <div class="chat-thread" id="chatGlobalThreadBox">
       <div id="chatGlobalThread"></div>
-      <label for="chatGlobalInput">Mensagem</label>
-      <input id="chatGlobalInput" class="social-input" type="text" maxlength="300" autocomplete="off" placeholder="ESCREVA A MENSAGEM">
-      <button class="btn" data-act="chat-global-send">Enviar mensagem</button>
     </div>
     <p id="chatGlobalStatus" aria-live="polite"></p>
+    <div class="chat-global-compose">
+      <input id="chatGlobalInput" class="social-input" type="text" maxlength="300" autocomplete="off" placeholder="" aria-label="Mensagem global">
+      <button class="btn" data-act="chat-global-send">Enviar</button>
+    </div>
   </div>
 </div>
 
@@ -2088,20 +2134,19 @@
   <button class="btn back-top" data-act="back-loja-amigos">Voltar</button>
   <div class="card">
     <h2>Loja entre amigos</h2>
-    <p>Escolha uma entrada: vender na sua loja ou comprar na loja de um amigo online.</p>
-    <div class="shop-options">
+        <div class="shop-options">
       <button class="btn shop-option" data-act="loja-minha-panel" id="lojaMinhaBtn" aria-expanded="false" aria-controls="lojaMinhaPanel"><span class="shop-emoji" aria-hidden="true">🛒</span>Minha loja<small>anunciar e vender</small></button>
       <button class="btn shop-option" data-act="loja-amigos-panel" id="lojaAmigosBtn" aria-expanded="false" aria-controls="lojaAmigosPanel"><span class="shop-emoji" aria-hidden="true">🛒</span>Loja dos amigos<small>comprar de amigo online</small></button>
     </div>
     <div class="social-list" id="lojaMinhaPanel" hidden>
       <h3 id="lojaMinhaTitle" tabindex="-1">Minha loja</h3>
-      <p>Anuncie um item da sua mochila pelo preço que você escolher, com o upgrade que ele já tem. O item sai da sua mochila e fica na sua loja até vender ou você cancelar o anúncio.</p>
+      <p>Anuncie um item da mochila pelo seu preço.</p>
       <div id="correioMyShop"></div>
       <div id="correioShopAnnounce"></div>
     </div>
     <div class="social-list" id="lojaAmigosPanel" hidden>
       <h3 id="lojaAmigosTitle" tabindex="-1">Loja dos amigos</h3>
-      <p>Amigos vendendo agora, em grade. Toque no nome de um amigo para abrir o que ele está vendendo, como uma mochila. Toque num item para ver o nível de upgrade e os atributos antes de comprar. As moedas saem da sua carteira e caem na carteira dele.</p>
+      <p>Toque num amigo para ver os itens dele.</p>
       <div id="correioShopFriends" class="shop-grid"><p>Procurando amigos online...</p></div>
       <div id="correioShopList"></div>
     </div>
@@ -2212,7 +2257,7 @@
       <li><b>Característica por sexo:</b> <b>homem é resistência</b> — <b>+10 de vida máxima</b> e recebe <b>12% menos dano</b>. <b>Mulher é velocidade e agilidade</b> — anda e corre <b>12% mais rápido</b>, gira <b>18% mais rápido</b> e recarrega <b>6% mais rápido</b>. Nenhum é melhor que o outro: ele aguenta mais, ela se move e reage mais rápido. Soma com os bônus da roupa.</li>
       <li><b>Inimigos novos nos últimos mapas:</b> o <b>zumbi cego</b> (olhos brancos, cabeça inclinada) <b>não enxerga nada</b> — a lanterna não chama a atenção dele — mas <b>ouve muito bem</b>: tiro sem silenciador, recarga, corrida e chamado atraem ele de longe, e ele bate forte. Contra ele: <b>silenciador, andar devagar e faca furtiva</b>. Reconheça pelo som: respiração pesada e estalidos. O <b>gritador</b> (boca bem aberta) para e <b>grita alto</b> quando percebe você, <b>acordando os zumbis próximos</b> — mate ele rápido, antes do grito, ou chegue por trás com a faca. O <b>cachorro zumbi</b> é <b>baixo, rápido e morde em sequência</b>, mas aguenta pouco tiro: <b>ouça o latido</b> para saber de onde ele vem.</li>
       <li><b>Morreu, perdeu o saque:</b> as moedas pegas na partida ficam no <b>saque</b> e <b>só são seus de verdade</b> se você <b>sobreviver o tempo todo do mapa</b> ou <b>passar de fase</b>. Nas <b>ondas infinitas</b>, o saque é depositado <b>a cada onda vencida</b>. <b>Se morrer, perde tudo que pegou naquela partida</b> — o que você já tinha antes continua seu.</li>
-      <li><b>Drops no mapa:</b> zumbi morto pode deixar <b>munição por tipo</b> (bala de rifle <b>20%</b>, pistola <b>15%</b>, metralhadora <b>15%</b>, Magnum <b>6%</b>, flecha <b>1%</b> com 10 flechas), <b>vida</b>, <b>moedas</b> ou um <b>saquinho de moedas</b> raro, com uma <b>mochila</b> ao lado sorteando o mesmo tipo de munição, em quantidade maior, e remédio. Cada um tem som chamando no binaural e a voz <b>não avisa que apareceu</b>: passou por cima, ela diz <b>quanto pegou</b> — valor em <b>ouros</b>, quantidade de <b>munição</b> e quanto a <b>bateria recarregou</b>. Vida e moedas pega <b>passando por cima</b>. O <b>saquinho de moedas</b> e a <b>mochila</b> também pegam <b>passando por cima</b>. No mapa, os <b>zumbis ficam parados</b> espalhados pela rua e <b>só atacam se você esbarrar neles</b> — ouça o sonar e a voz para achar cada um.</li>
+      <li><b>Drops no mapa:</b> facada furtiva sempre deixa drop melhor. Zumbi morto pode deixar <b>munição por tipo</b> (bala de rifle <b>20%</b>, pistola <b>15%</b>, metralhadora <b>15%</b>, Magnum <b>6%</b>, flecha <b>1%</b> com 10 flechas), <b>vida</b>, <b>moedas</b> ou um <b>saquinho de moedas</b> raro, com uma <b>mochila</b> ao lado sorteando o mesmo tipo de munição, em quantidade maior, e remédio. Cada um tem som chamando no binaural e a voz <b>não avisa que apareceu</b>: passou por cima, ela diz <b>quanto pegou</b> — valor em <b>ouros</b>, quantidade de <b>munição</b> e quanto a <b>bateria recarregou</b>. Vida e moedas pega <b>passando por cima</b>. O <b>saquinho de moedas</b> e a <b>mochila</b> também pegam <b>passando por cima</b>. No mapa, os <b>zumbis ficam parados</b> espalhados pela rua e <b>só atacam se você esbarrar neles</b> — ouça o sonar e a voz para achar cada um.</li>
       <li><b>Aprimorar é só na loja, aba Aprimoramentos:</b> <b>arma aprimora um aprimoramento só, até 5 vezes, custando só moedas</b> (500, 1.000, 1.500, 2.000 e 2.500) — <b>sem pedaços de arma</b>, eles saíram do jogo e não dropam mais em modo nenhum. Cada vez melhora <b>tudo junto</b>: <b>dano</b> (comum <b>+3%</b>, média <b>+5%</b>, rara <b>+10%</b> por nível, sobre o dano base), <b>pente maior</b> (rifle +1, pistola +3, metralhadora +8, balestra +5 flechas por nível), <b>cadência mais rápida</b> (atira mais rápido) e <b>recarga mais rápida</b> (troca o pente mais rápido). A <b>Magnum</b> melhora só recarga e cadência: o dano já mata zumbi comum com um tiro (chefão em no máximo 10 tiros) e o tambor é sempre de 6. <b>Roupa</b> aprimora <b>só com moedas</b> também, <b>até 10 vezes</b>, cada nível <b>+5% nos atributos</b> — <b>pedaços e peças de roupa saíram do jogo</b>, não dropam mais em modo nenhum (saldo antigo de pedaços virou moedas, 100 por pedaço; peça comprada foi reembolsada pelo valor dela). E a <b>faca</b> sobe <b>+1% de dano</b> e <b>+6 golpes</b> de resistência por nível. Toque no cartão do item e confirme no pop-up Sim ou Não.</li>
       <li><b>Roupa vestida no personagem:</b> são <b>roupas de verdade</b>, vestidas no <b>personagem das fotos</b> — aparecem no <b>corpo do personagem</b> em terceira pessoa e na sala de treino. <b>Vista ou troque na Mochila</b>, aba Roupas. Cada roupa tem <b>atributos</b> (vida, defesa e velocidade ou recarga) que <b>somam com o colete</b> e com a característica do sexo. Na tela <b>Personagem</b>, os <b>atributos</b> ficam <b>ao lado do personagem, sempre visíveis</b>, tudo somado: vida total, defesa total, velocidade, recarga, dano da arma principal e o <b>Poder total</b>.</li>
       <li><b>Loja compra, Mochila monta:</b> dentro da <b>Artilharia</b>, na <b>Loja</b> você só <b>compra</b> armas, roupas e extras. Na <b>Mochila</b> ficam as <b>coisas que você tem</b>: lá você <b>monta o trio de armas</b> (um rifle, uma metralhadora e uma pistola), <b>veste a roupa</b>, <b>equipa o colete de defesa</b> e <b>equipa o silenciador</b> na arma. <b>Um toque no item mostra a prévia embaixo</b> (potência, balas do pente e nível); <b>tocando de novo no mesmo item</b> abrem as <b>opções</b>. <b>Aprimorar não é na Mochila</b>: é só na loja, aba Aprimoramentos. Jogador novo começa com <b>1.000 moedas</b>; em <b>Configurações</b> dá para <b>resetar tudo</b> e recomeçar do início.</li>
@@ -2225,7 +2270,7 @@
       <li><b>Modo de jogo:</b> no menu, o botão <b>Modo de jogo</b> junta tudo que é jogar: <b>Modo de ondas</b> (fases de 5 ondas e ondas sem fim), <b>Modo de mapa</b> (todos os mapas da missão das chaves, para desbloquear e jogar), <b>Sala de treino</b> e <b>Treino de sons</b>.</li>
       <li><b>Sala de treino:</b> em <b>Modo de jogo</b> (e também no botão <b>▶ Testar personagem</b> da tela <b>Personagem</b>), abre uma <b>sala vazia e segura</b> (sem zumbis, sem tempo, sem gastar munição, faca nem bateria) com um <b>alvo que faz som de zumbi rosnando</b>, vindo da direção dele e repetindo de tempos em tempos, para você <b>localizar o alvo pelo ouvido</b> e testar <b>avançar, voltar, girar, giro de 180°, chamar, gritar, atirar, facada, recarregar, trocar de arma, lanterna e pegar bateria</b>. Você já começa <b>com a lanterna ligada</b> e há <b>baterias espalhadas</b> na sala: passe por cima para aprender a recarregar. A voz confirma cada comando testado e a lista na tela ganha <b></b>. Depois é só apertar <b>Voltar ao menu</b>.</li>
       <li><b>Câmera nos mapas:</b> em <b>Configurações</b> dá para escolher <b>primeira pessoa</b> (pelos olhos do personagem, o padrão) ou <b>terceira pessoa</b> (câmera atrás, vendo o personagem inteiro com a roupa vestida). Vale nos <b>mapas de exploração</b>; nas fases continua em primeira pessoa e a sala de treino é sempre em terceira pessoa. Os comandos, a voz de ajuda e o sonar não mudam.</li>
-      <li><b>Criação de personagem (uma vez só):</b> no <b>primeiro acesso</b> ao jogo, antes do menu, você escolhe o <b>sexo</b> (homem ou mulher) e <b>escreve o nome</b> do personagem — o personagem é o <b>das fotos</b>: ela, <b>A Sobrevivente de Preto</b>, ou ele, <b>O Caçador de Zumbis</b>. Confirmou, <b>não troca mais</b>: essas opções somem do menu. No botão <b>Personagem</b> aparece o <b>nome</b>, o <b>personagem com o sexo</b> escolhido, a <b>roupa vestida</b> e a <b>câmera</b> (primeira ou terceira pessoa). A <b>roupa</b> não é definitiva: troca na <b>Mochila</b>. Depois de criar, você escolhe a <b>dificuldade uma vez só</b>: <b>fácil, médio, difícil</b> ou <b>acessível</b> (fácil, médio e difícil dentro dela, com menos zumbis e mais lentos, no máximo 5 vivos e 6 com um chefão). A <b>voz de ajuda</b> fica ativa na partida em <b>todos os modos</b>; quem não quiser desativa nas Configurações. Para trocar de personagem, de gênero ou de dificuldade, só <b>resetando o jogo</b> nas Configurações: começa do zero e cria um personagem novo, com sexo e nome. Em <b>Configurações</b>: <b>voz de ajuda</b> liga/desliga (a voz que avisa os lados dentro do jogo) e <b>velocidade da fala</b> (de 0,7x até <b>4x</b>, com botões rápidos de 1x a 4x). Os menus quem lê é o <b>leitor de tela do seu celular</b>, se estiver ligado.</li>
+      <li><b>Criação de personagem (uma vez só):</b> no <b>primeiro acesso</b> ao jogo, antes do menu, você escolhe o <b>sexo</b> (homem ou mulher) e <b>escreve o nome</b> do personagem — o personagem é o <b>das fotos</b>: ela, <b>A Sobrevivente de Preto</b>, ou ele, <b>O Caçador de Zumbis</b>. Confirmou, <b>não troca mais</b>: essas opções somem do menu. No botão <b>Personagem</b> aparece o <b>nome</b>, o <b>personagem com o sexo</b> escolhido, a <b>roupa vestida</b> e a <b>câmera</b> (primeira ou terceira pessoa). A <b>roupa</b> não é definitiva: troca na <b>Mochila</b>. Depois de criar, você escolhe a <b>dificuldade uma vez só</b>: <b>fácil, médio, difícil</b> ou <b>acessível</b> (fácil, médio e difícil dentro dela, com menos zumbis e mais lentos, no máximo 5 vivos e 6 com um chefão). No <b>Acessível</b>, a <b>voz de ajuda</b> vem ligada; no <b>fácil, médio e difícil</b>, vem desligada e você liga nas Configurações se quiser. Para trocar de personagem, de gênero ou de dificuldade, só <b>resetando o jogo</b> nas Configurações: começa do zero e cria um personagem novo, com sexo e nome. Em <b>Configurações</b>: <b>voz de ajuda</b> liga/desliga (a voz que avisa os lados dentro do jogo) e <b>velocidade da fala</b> (de 0,7x até <b>4x</b>, com botões rápidos de 1x a 4x). Os menus quem lê é o <b>leitor de tela do seu celular</b>, se estiver ligado.</li>
     </ul>
   </div>
 </div>
@@ -2313,7 +2358,7 @@
 <div id="difficulty" class="screen">
   <div class="card">
     <h2>Escolha a dificuldade</h2>
-    <p class="char-sub">Escolha <b>uma vez só</b>: depois, só muda <b>zerando o jogo do início</b>. A <b>voz de ajuda</b> fica ativa na partida em todos os modos (dá para desativar nas Configurações). No <b>Acessível</b>, vêm menos zumbis, mais lentos, o joystick é <b>livre, com trava nas quatro direções</b> (a direção mais forte do dedo vence: frente anda reto, lado gira no próprio eixo, nada de diagonal) e dá para jogar <b>com o TalkBack ligado</b>. Em todos os modos, os zumbis <b>não escutam faca, balestra nem arma com silenciador</b>.</p>
+    <p class="char-sub">Escolha <b>uma vez só</b>: depois, só muda <b>zerando o jogo do início</b>. No <b>Acessível</b>, a <b>voz de ajuda</b> vem ligada. No <b>fácil, médio e difícil</b>, ela vem desligada e você liga nas Configurações se quiser. No <b>Acessível</b>, vêm menos zumbis, mais lentos, o joystick é <b>livre, com trava nas quatro direções</b> (a direção mais forte do dedo vence: frente anda reto, lado gira no próprio eixo, nada de diagonal) e dá para jogar <b>com o TalkBack ligado</b>. Em todos os modos, os zumbis <b>não escutam faca, balestra nem arma com silenciador</b>.</p>
     <div class="diff-list" role="group">
       <button class="btn diff-opt" data-act="difficulty-facil" id="diffFacilBtn">Fácil<small>zumbis mais lentos, escutam e enxergam menos</small></button>
       <button class="btn diff-opt" data-act="difficulty-medio" id="diffMedioBtn">Médio<small>enxergam e escutam um pouco mais, mais rápidos e inteligentes</small></button>
@@ -2337,7 +2382,7 @@
     <h2>Configurações</h2>
     <div class="setrow">
       <div class="info"><div class="name">Voz de ajuda</div>
-        <div class="desc">A voz que avisa de que lado o zumbi, a munição e a vida apareceram. Ela fica ativa durante a partida em <b>todos os modos</b> (fácil, médio, difícil e acessível). Desligue aqui se não quiser ouvir. Os menus continuam sendo lidos pelo leitor de tela do seu celular, se estiver ligado.</div></div>
+        <div class="desc">Avisa de que lado vem o zumbi. No <b>Acessível</b> vem ligada; no <b>fácil, médio e difícil</b>, desligada. Ligue aqui se quiser. O leitor de tela do celular é separado.</div></div>
       <button class="btn toggle" data-act="voice" id="voiceBtn" aria-pressed="true">Voz de ajuda: <span class="state" id="voiceState">ligada</span></button>
     </div>
     <div class="setrow">
@@ -2488,7 +2533,13 @@ const store={
   get(k,d){try{const v=localStorage.getItem("deadcity_"+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
   set(k,v){try{localStorage.setItem("deadcity_"+k,JSON.stringify(v));}catch(e){}}
 };
-let voiceOn=store.get("voice",true);
+/* 1.97 (Mabolinho): a chave "voice" so e gravada quando a pessoa
+   mexe no botao das Configuracoes. Sem chave = nunca escolheu, e
+   ai vale o padrao da dificuldade (refreshVoiceDefault, depois
+   que o perfil carrega). true/false gravado = escolha da pessoa,
+   respeitada em qualquer modo. */
+let voicePref=store.get("voice",null);
+let voiceOn=voicePref===true;
 vibrationOn=store.get("vibration",true)!==false;
 let speechRate=clamp(parseFloat(store.get("rate",1.1))||1.1,0.7,4); /* 1.23: ate 4x (era 2x, Mabolinho achou pouco) */
 /* A casca Android ja instalada corta o TTS nativo em 2,5x
@@ -2520,6 +2571,12 @@ profile.loadout=Object.assign({},PROFILE_DEFAULT.loadout,profile.loadout||{});
    do longo, ela passa pro lugar do medio sem sair do trio */
 if(profile.loadout.rifle==="shotgun"){
   profile.loadout.mg="shotgun";profile.loadout.rifle="rifle";}
+/* 1.97: mini Uzis viraram medio alcance — quem tinha elas no
+   lugar do curto, elas passam pro lugar do medio sem sair do
+   trio, e o lugar do curto volta pra pistola; a arma que
+   estava no medio continua comprada, na reserva da mochila */
+if(profile.loadout.pistol==="miniUzi"){
+  profile.loadout.mg="miniUzi";profile.loadout.pistol="pistol";}
 profile.facaoOwned=!!profile.facaoOwned;
 profile.facaoLevel=profile.facaoLevel|0;
 profile.gorilaReward=!!profile.gorilaReward;
@@ -2821,6 +2878,20 @@ profile.difficultyRechoose99=!!profile.difficultyRechoose99;
 function difficulty(){return DIFFICULTIES[profile.difficulty]||DIFFICULTIES.medio;}
 function difficultyLabel(){return profile.difficulty?difficulty().label:"ainda não escolhida";}
 function isAccessibleDifficulty(){return !!difficulty().accessible;}
+/* 1.97 (Mabolinho): sem escolha gravada nas Configuracoes, a voz
+   de ajuda segue a dificuldade — ligada no Acessivel, desligada
+   no facil/medio/dificil (a pessoa liga nas Configuracoes se
+   quiser). Antes da primeira escolha de dificuldade ela fica
+   ligada so para a pessoa conseguir escolher; ao escolher um
+   modo normal, desliga na hora. Escolha gravada nunca e mexida
+   aqui: trocar de dificuldade nao liga nem desliga por cima. */
+function refreshVoiceDefault(clearSpeech){
+  if(voicePref===true||voicePref===false){voiceOn=voicePref;return;}
+  const d=DIFFICULTIES[profile.difficulty];
+  voiceOn=!d||!!d.accessible;
+  if(!voiceOn&&clearSpeech)SpeechQ.clear();
+}
+refreshVoiceDefault(false);
 /* 1.83 (Mabolinho): faixa da dificuldade sem a acessibilidade —
    acessivel-medio conta como medio e acessivel-dificil como
    dificil para o tiro no sobrevivente. O som guia e o contrario:
@@ -3096,7 +3167,9 @@ function spawnArenaZombie(type){
   const pos=randomMapPos("arena",1.1,11,0);
   const z=spawnZombie(type,null,null,{x:pos.x,z:pos.z,floor:0,y:0});
   z.aware=false;
-  z.brideHunt=true; /* persegue desde que aparece, sem desistir */
+  /* 1.97: Acougueiro e o unico boss que da pra despistar */
+  z.brideHunt=type!=="acougueiro";
+  if(type==="acougueiro")butcherWander(z);
   z.arena=true;z.bossPhase=bossMaxPhase(type);
   return z;
 }
@@ -3358,12 +3431,12 @@ function announceLive(text){
    ter duas vozes brigando; desligada, nenhum aviso falado. */
 function speakAlways(text,prio,tag){
   if(!voiceOn)return;
-  /* 1.00 (Mabolinho mudou de ideia): voz de ajuda/apoio DE VOLTA
-     em TODOS os modos, como era antigamente — facil, medio,
-     dificil e acessivel. Quem nao quiser desativa nas
-     Configuracoes (voiceOn, checado acima). Revoga a regra da
-     0.97 de voz so no Acessivel. O Acessivel continua com menos
-     zumbis, mais lentos e teto de 5 vivos (6 com um chefao). */
+  /* 1.97 (Mabolinho): padrao ligado so no Acessivel; no facil,
+     medio e dificil vem desligada e a pessoa liga nas
+     Configuracoes se quiser (voiceOn, checado acima). Desligada,
+     nada daqui e lido — nem partida, nem interacao, nem chat.
+     O leitor de tela da pessoa (TalkBack) e outra coisa: os
+     avisos aria-live continuam como sempre. */
   if(talkBackOn()){announceLive(text);return;}
   SpeechQ.push(text,prio==null?2:prio,tag);
 }
@@ -3738,8 +3811,17 @@ const AudioSys={
       "facada3","brideHurt","choronaHurt","operadorHurt","alpinistaHurt",
       "balestraReload","playerHurt1","playerHurt2","playerHurtM1",
       "playerHurtM2"].filter(n=>this.sampleData[n]);
+    /* 1.97 (Mabolinho): fogo/fonte/alarme de carro/caldeira e
+       ambientes decodificam logo depois dos criticos — antes
+       eram os ultimos da fila e o fogo do Shopping ficava mudo */
+    const priority=["fireLoop","fountainLoop","carAlarms",
+      "caldeiraFogo","waterAmbience","forestAmbience",
+      "trainAmbience","blizzardAmbience"];
     const rest=Object.keys(this.sampleData)
-      .filter(n=>critical.indexOf(n)<0);
+      .filter(n=>critical.indexOf(n)<0)
+      .sort((a,b)=>{
+        const pa=priority.indexOf(a),pb=priority.indexOf(b);
+        return (pa<0?99:pa)-(pb<0?99:pb);});
     let pendingCritical=critical.length,restIdx=0;
     const loadRest=()=>{
       const batch=rest.slice(restIdx,restIdx+3);restIdx+=batch.length;
@@ -4530,22 +4612,47 @@ const AudioSys={
   _envLoops:{},
   lastEnvLoops:{},
   envLoop(key,sample,x,y,z,dist,base){
+    if(!this.ctx)return false;
     const buf=this.samples[sample];
-    if(!this.ctx||!buf)return false;
     const now=this.ctx.currentTime;
-    const vol=(base||0.42)*clamp(1.15-(dist||20)*0.02,0.35,1.15);
+    /* 1.97 (Mabolinho): fogo/agua do cenario audivel de verdade
+       em todos os modos — ganho maior e queda com a distancia
+       mais suave (o panner HRTF ja atenua); perto nao ensurdece */
+    const vol=(base||0.55)*clamp(1.2-(dist||20)*0.016,0.45,1.2);
     let v=this._envLoops[key];
-    if(v&&v.sample!==sample){this.stopEnvLoop(key);v=null;}
+    /* sample chegou: troca o loop sintetizado pelo aprovado */
+    if(v&&(v.sample!==sample||(v.synth&&buf))){
+      this.stopEnvLoop(key);v=null;}
     if(!v){
       try{
         const pan=this.makePanner();pan.setPos(x,y,z);
-        const src=this.ctx.createBufferSource(),g=this.ctx.createGain();
-        src.buffer=buf;src.loop=true;
-        src.loopStart=0.12;src.loopEnd=Math.max(1,buf.duration-0.12);
+        const g=this.ctx.createGain();
         g.gain.setValueAtTime(0.0001,now);
         g.gain.setTargetAtTime(vol,now,0.35);
-        src.connect(g);g.connect(pan.panner);src.start(now,0.12);
-        v={src:src,gain:g,pan:pan,sample:sample,x:x,y:y,z:z};
+        g.connect(pan.panner);
+        let src,extra=null;
+        if(buf){
+          src=this.ctx.createBufferSource();
+          src.buffer=buf;src.loop=true;
+          src.loopStart=0.12;src.loopEnd=Math.max(1,buf.duration-0.12);
+          src.connect(g);src.start(now,0.12);
+        }else{
+          /* 1.97: sem sample decodificado ainda, loop sintetizado
+             baixinho no mesmo ponto (fogo crepitando / agua
+             correndo) — nunca fica mudo onde tem fogo ou agua */
+          src=this.noiseSrc(true);
+          const f=this.ctx.createBiquadFilter();
+          if(sample==="fireLoop"){f.type="lowpass";f.frequency.value=640;}
+          else if(sample==="coopBuraco"){f.type="bandpass";f.frequency.value=420;f.Q.value=0.6;}
+          else{f.type="bandpass";f.frequency.value=1500;f.Q.value=0.5;}
+          const lfo=this.ctx.createOscillator(),lg=this.ctx.createGain();
+          lfo.frequency.value=sample==="fireLoop"?7.3:0.9;
+          lg.gain.value=vol*0.35;lfo.connect(lg);lg.connect(g.gain);
+          src.connect(f);f.connect(g);src.start(now);lfo.start(now);
+          extra=lfo;
+        }
+        v={src:src,gain:g,pan:pan,sample:sample,synth:!buf,
+          extra:extra,x:x,y:y,z:z};
         this._envLoops[key]=v;
       }catch(e){return false;}
     }else{
@@ -4565,6 +4672,7 @@ const AudioSys={
       v.gain.gain.cancelScheduledValues(now);
       v.gain.gain.setTargetAtTime(0.0001,now,0.15);
       v.src.stop(now+0.6);
+      if(v.extra)v.extra.stop(now+0.6);
       setTimeout(()=>{try{v.pan.dispose();}catch(e){}},800);
     }catch(e){}
   },
@@ -6348,6 +6456,29 @@ const AudioSys={
     setTimeout(()=>{try{pan.dispose();}catch(e){}},1400);
     return true;
   },
+  /* 1.97 (Mabolinho): buzina de carro de vez em quando, onde
+     tiver carro — dois toques curtos, baixo, espacializado no
+     carro (sintetizada; ele julga pelo ouvido) */
+  lastCarHorn:null,
+  carHorn(x,z){
+    this.lastCarHorn={x:x,z:z,at:performance.now()};
+    if(!this.ctx)return false;
+    const ctx=this.ctx,t=ctx.currentTime;
+    const pan=this.makePanner();pan.setPos(x,1.1,z);
+    [0,0.42].forEach(off=>{
+      [370,440].forEach(fr=>{
+        const o=ctx.createOscillator(),g=ctx.createGain(),
+          f=ctx.createBiquadFilter();
+        o.type="sawtooth";o.frequency.value=fr;
+        f.type="lowpass";f.frequency.value=1600;
+        this.env(g,t+off,0.02,0.055,0.3);
+        o.connect(f);f.connect(g);g.connect(pan.panner);
+        o.start(t+off);o.stop(t+off+0.34);
+      });
+    });
+    setTimeout(()=>{try{pan.dispose();}catch(e){}},1600);
+    return true;
+  },
   /* pontos de som do mapa: alarme do carro, gerador da loja, vento do beco */
   /* 1.81 (Mabolinho): sino do relogio da Estacao — sample aprovado
      inteiro, espacializado/binaural (HRTF) no relogio, para guiar
@@ -7047,9 +7178,147 @@ const facadeMats=[["#b3a58e",0.05],["#9c8468",0.04],["#a89a90",0.06],["#8f7a66",
   .map(cfg=>{const tex=facadeTex(cfg[0],cfg[1]);
     return new THREE.MeshStandardMaterial({map:tex,emissive:0xffffff,
       emissiveMap:tex,emissiveIntensity:0.16,roughness:0.95});});
-const roofMat=new THREE.MeshStandardMaterial({color:0x5a5148,roughness:1});
-const darkMetal=new THREE.MeshStandardMaterial({color:0x2a2e35,roughness:0.55,metalness:0.65});
+const roofMat=dcMat(0x5a5148,1,0,"concrete");
+const darkMetal=dcMat(0x2a2e35,0.55,0.65,"rust");
 const concreteMat=new THREE.MeshStandardMaterial({map:sidewalkTex,roughness:0.95});
+/* 1.97 (Mabolinho): capricho visual em todos os mapas e nas
+   armas, no nivel do primeiro mapa (ferrugem/vidro quebrado) e
+   da Floresta (madeira/arvore quebrada). Texturas procedurais
+   pequenas (256px), reaproveitadas por cache de material — sem
+   baixar imagem, sem luz nova, sem mudar layout/colisao. */
+function dcNoise(g,w,h,n,alpha){
+  for(let i=0;i<n;i++){const v=120+Math.random()*110|0;
+    g.fillStyle="rgba("+v+","+v+","+v+","+alpha+")";
+    g.fillRect(Math.random()*w,Math.random()*h,2,2);}
+}
+function dcStains(g,w,h,n,dark){
+  for(let i=0;i<n;i++){const x=Math.random()*w,y=Math.random()*h,r=rand(14,58);
+    const gr=g.createRadialGradient(x,y,2,x,y,r);
+    gr.addColorStop(0,dark?"rgba(38,30,22,.42)":"rgba(255,250,235,.16)");
+    gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;
+    g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+}
+function dcCracks(g,w,h,n){
+  g.strokeStyle="rgba(25,22,18,.55)";g.lineWidth=1.4;
+  for(let i=0;i<n;i++){let x=Math.random()*w,y=Math.random()*h;
+    g.beginPath();g.moveTo(x,y);
+    for(let j=0;j<5;j++){x+=rand(-34,34);y+=rand(-10,42);g.lineTo(x,y);}
+    g.stroke();}
+}
+const DC_TEX={
+  grime:canvasTex(256,256,(g,w,h)=>{g.fillStyle="#cfc8ba";g.fillRect(0,0,w,h);
+    dcNoise(g,w,h,1800,.22);dcStains(g,w,h,22,true);dcCracks(g,w,h,7);},2,2),
+  concrete:canvasTex(256,256,(g,w,h)=>{g.fillStyle="#b9bcc0";g.fillRect(0,0,w,h);
+    dcNoise(g,w,h,2600,.28);dcStains(g,w,h,18,true);dcCracks(g,w,h,12);
+    g.strokeStyle="rgba(40,42,46,.5)";g.lineWidth=3;g.strokeRect(1,1,w-2,h-2);},2,2),
+  tile:canvasTex(256,256,(g,w,h)=>{g.fillStyle="#d8d5c8";g.fillRect(0,0,w,h);
+    dcNoise(g,w,h,900,.16);dcStains(g,w,h,12,true);
+    g.strokeStyle="rgba(70,72,68,.65)";g.lineWidth=3;
+    for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*64,0);g.lineTo(i*64,h);g.stroke();
+      g.beginPath();g.moveTo(0,i*64);g.lineTo(w,i*64);g.stroke();}
+    dcCracks(g,w,h,5);},3,3),
+  wood:canvasTex(256,256,(g,w,h)=>{g.fillStyle="#c8a878";g.fillRect(0,0,w,h);
+    for(let y=0;y<h;y+=42){g.fillStyle="rgba(70,45,24,.55)";g.fillRect(0,y,w,3);
+      for(let i=0;i<26;i++){g.strokeStyle="rgba(96,62,32,"+rand(.18,.42)+")";
+        g.lineWidth=rand(1,2.4);g.beginPath();
+        const yy=y+rand(5,38);g.moveTo(0,yy);
+        g.bezierCurveTo(w*.3,yy+rand(-4,4),w*.7,yy+rand(-4,4),w,yy);g.stroke();}}
+    dcStains(g,w,h,10,true);dcCracks(g,w,h,8);
+    for(let i=0;i<7;i++){const x=Math.random()*w,y=Math.random()*h;
+      g.strokeStyle="rgba(60,38,20,.7)";g.beginPath();g.arc(x,y,rand(3,7),0,7);g.stroke();}},1,1),
+  cardboard:canvasTex(256,256,(g,w,h)=>{g.fillStyle="#d2b184";g.fillRect(0,0,w,h);
+    dcNoise(g,w,h,1200,.18);dcStains(g,w,h,16,true);
+    g.strokeStyle="rgba(92,64,34,.65)";g.lineWidth=4;g.strokeRect(8,8,w-16,h-16);
+    g.beginPath();g.moveTo(w/2,0);g.lineTo(w/2,h);g.stroke();
+    g.fillStyle="rgba(230,222,200,.5)";g.fillRect(w/2-13,0,26,h);
+    g.fillStyle="rgba(70,48,26,.55)";
+    for(let i=0;i<5;i++)g.fillRect(28,42+i*34,rand(52,110),10);
+    dcCracks(g,w,h,6);},1,1),
+  rust:canvasTex(256,256,(g,w,h)=>{g.fillStyle="#a8adb2";g.fillRect(0,0,w,h);
+    dcNoise(g,w,h,1600,.24);
+    for(let i=0;i<42;i++){const x=Math.random()*w,y=Math.random()*h,r=rand(8,44);
+      const gr=g.createRadialGradient(x,y,1,x,y,r);
+      gr.addColorStop(0,"rgba(146,76,38,.62)");gr.addColorStop(1,"rgba(146,76,38,0)");
+      g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+    for(let i=0;i<26;i++){g.strokeStyle="rgba(52,54,58,.5)";g.lineWidth=rand(1,2);
+      const x=Math.random()*w,y=Math.random()*h;g.beginPath();g.moveTo(x,y);
+      g.lineTo(x+rand(-70,70),y+rand(-18,18));g.stroke();}
+    dcStains(g,w,h,10,true);},2,2),
+  gunMetal:canvasTex(256,256,(g,w,h)=>{g.fillStyle="#c9ccd0";g.fillRect(0,0,w,h);
+    dcNoise(g,w,h,1100,.2);
+    for(let i=0;i<70;i++){g.strokeStyle="rgba(58,60,64,"+rand(.25,.6)+")";
+      g.lineWidth=rand(.7,1.8);const x=Math.random()*w,y=Math.random()*h;
+      g.beginPath();g.moveTo(x,y);g.lineTo(x+rand(-64,64),y+rand(-9,9));g.stroke();}
+    for(let i=0;i<16;i++){const x=Math.random()*w,y=Math.random()*h,r=rand(5,22);
+      const gr=g.createRadialGradient(x,y,1,x,y,r);
+      gr.addColorStop(0,"rgba(132,72,38,.5)");gr.addColorStop(1,"rgba(132,72,38,0)");
+      g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();}},1,1),
+  grip:canvasTex(128,128,(g,w,h)=>{g.fillStyle="#b8b8b8";g.fillRect(0,0,w,h);
+    g.strokeStyle="rgba(38,38,40,.75)";g.lineWidth=3;
+    for(let i=-h;i<w;i+=16){g.beginPath();g.moveTo(i,0);g.lineTo(i+h,h);g.stroke();
+      g.beginPath();g.moveTo(i+h,0);g.lineTo(i,h);g.stroke();}
+    dcNoise(g,w,h,500,.18);},2,2),
+  fabric:canvasTex(256,256,(g,w,h)=>{g.fillStyle="#c6c0b2";g.fillRect(0,0,w,h);
+    for(let i=0;i<w;i+=4){g.fillStyle=i%8?"rgba(70,66,58,.16)":"rgba(255,252,240,.14)";
+      g.fillRect(i,0,2,h);g.fillRect(0,i,w,2);}
+    dcStains(g,w,h,14,true);dcNoise(g,w,h,700,.14);},2,2),
+  bark:canvasTex(256,256,(g,w,h)=>{g.fillStyle="#a88968";g.fillRect(0,0,w,h);
+    for(let i=0;i<54;i++){const x=Math.random()*w;
+      g.strokeStyle="rgba(52,36,22,"+rand(.35,.75)+")";g.lineWidth=rand(2,6);
+      g.beginPath();g.moveTo(x,0);
+      g.bezierCurveTo(x+rand(-14,14),h*.33,x+rand(-14,14),h*.66,x+rand(-10,10),h);
+      g.stroke();}
+    dcStains(g,w,h,10,true);},1,2),
+  rock:canvasTex(256,256,(g,w,h)=>{g.fillStyle="#b4b6b2";g.fillRect(0,0,w,h);
+    dcNoise(g,w,h,2400,.3);dcStains(g,w,h,18,true);dcCracks(g,w,h,16);},2,2),
+  products:canvasTex(512,128,(g,w,h)=>{
+    g.fillStyle="#24262a";g.fillRect(0,0,w,h);
+    const cols=["#c94f4f","#e0a33e","#4f9e57","#4f7ec9","#b07aff","#e8e0cc","#d96c33","#3aa6a0"];
+    let x=4;
+    while(x<w-18){const bw=rand(24,48),bh=rand(72,108),c=cols[Math.random()*cols.length|0];
+      if(Math.random()<0.28){
+        g.fillStyle=c;g.fillRect(x,h-bh,bw*0.72,bh);
+        g.fillStyle="rgba(235,238,240,.85)";g.fillRect(x,h-bh,bw*0.72,9);
+        g.fillRect(x,h-18,bw*0.72,8);
+        g.fillStyle="rgba(255,255,255,.78)";g.fillRect(x+4,h-bh+22,bw*0.72-8,24);
+      }else{
+        g.fillStyle=c;g.fillRect(x,h-bh,bw,bh);
+        g.fillStyle="rgba(255,252,240,.88)";g.fillRect(x+4,h-bh+12,bw-8,30);
+        g.fillStyle="rgba(30,30,34,.75)";
+        g.fillRect(x+7,h-bh+18,bw-14,5);g.fillRect(x+7,h-bh+28,bw-20,4);
+        g.fillStyle="rgba(255,255,255,.5)";g.fillRect(x+4,h-24,bw-8,9);
+      }
+      g.fillStyle="rgba(0,0,0,.28)";g.fillRect(x+bw-3,h-bh,3,bh);
+      x+=bw+rand(2,9);
+      if(Math.random()<0.12)x+=rand(18,46);
+    }
+    dcStains(g,w,h,8,true);},1,1)
+};
+const DC_MAT_CACHE={};
+function dcTexKind(c,metal){
+  if(metal>=0.35)return "rust";
+  const r=(c>>16)&255,g=(c>>8)&255,b=c&255;
+  if(r>92&&r>g+18&&g>b+8)return (r>150&&g>105)?"cardboard":"wood";
+  if(Math.abs(r-g)<18&&Math.abs(g-b)<22)return "concrete";
+  if(g>r+18&&g>b+10)return "fabric";
+  return "grime";
+}
+function dcMat(c,rough,metal,kind){
+  rough=rough==null?0.92:rough;metal=metal||0;
+  kind=kind||dcTexKind(c,metal);
+  const key=kind+"|"+c+"|"+rough+"|"+metal;
+  if(!DC_MAT_CACHE[key])DC_MAT_CACHE[key]=new THREE.MeshStandardMaterial({
+    color:c,map:DC_TEX[kind]||DC_TEX.grime,roughness:rough,metalness:metal});
+  return DC_MAT_CACHE[key];
+}
+function dcTexturizeGroup(grp){
+  if(!grp)return;
+  grp.traverse(o=>{
+    if(!o.isMesh||!o.material||o.material.map||o.material.isMeshBasicMaterial)return;
+    const m=o.material;
+    if(m.color)o.material=dcMat(m.color.getHex(),m.roughness,m.metalness);
+  });
+}
 
 /* chão / ruas */
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(190,190),
@@ -8464,11 +8733,11 @@ function buildZombieMesh(type,lookKey){
 }
 
 /* ================= ARMAS NA MÃO (viewmodels) ================= */
-const gunMetal=new THREE.MeshStandardMaterial({color:0x23272d,roughness:0.42,metalness:0.55});
-const gunMetal2=new THREE.MeshStandardMaterial({color:0x3c434d,roughness:0.45,metalness:0.5});
-const gunTan=new THREE.MeshStandardMaterial({color:0x6e5c40,roughness:0.8,metalness:0.1});
-const gripMat=new THREE.MeshStandardMaterial({color:0x191b1e,roughness:0.85});
-const gloveMat=new THREE.MeshStandardMaterial({color:0x3d4433,roughness:0.95});
+const gunMetal=dcMat(0x23272d,0.42,0.55,"gunMetal");
+const gunMetal2=dcMat(0x3c434d,0.45,0.5,"gunMetal");
+const gunTan=dcMat(0x6e5c40,0.8,0.1,"fabric");
+const gripMat=dcMat(0x191b1e,0.85,0,"grip");
+const gloveMat=dcMat(0x3d4433,0.95,0,"fabric").clone(); /* cor muda com a roupa */
 const skinHandMat=new THREE.MeshStandardMaterial({color:0x9c7a5c,roughness:0.85});
 const sleeveStripeMat=new THREE.MeshStandardMaterial({color:0x3d4433,roughness:0.8}); /* filete da manga (ciano na parka) */
 /* manga/luva e pele das mãos na câmera seguem a skin e a figura:
@@ -8609,8 +8878,7 @@ function buildRifle(){
 }
 function buildKnife(){
   const g=new THREE.Group();
-  const blade=box(0.012,0.055,0.34,new THREE.MeshStandardMaterial({color:0xb9c4d4,
-    roughness:0.22,metalness:0.92}),0,0.02,-0.24);
+  const blade=box(0.012,0.055,0.34,dcMat(0xb9c4d4,0.22,0.92,"gunMetal"),0,0.02,-0.24);
   blade.rotation.x=0.06;g.add(blade);
   g.add(box(0.045,0.045,0.16,gripMat,0,0,0.02));
   g.add(handAt(0,-0.03,0.03,0));
@@ -8644,8 +8912,8 @@ function buildHeavyMG(){
 }
 function buildMagnum(){
   /* revólver GRANDE e PRATEADO (0.46, pedido do Gael) */
-  const silver=new THREE.MeshStandardMaterial({color:0xc9d2de,roughness:0.28,metalness:0.9});
-  const silverDark=new THREE.MeshStandardMaterial({color:0x8d99ab,roughness:0.35,metalness:0.85});
+  const silver=dcMat(0xc9d2de,0.28,0.9,"gunMetal");
+  const silverDark=dcMat(0x8d99ab,0.35,0.85,"gunMetal");
   const g=new THREE.Group();g.scale.setScalar(1.16);
   g.add(cyl(0.03,0.5,silver,0,0.05,-0.34,14)); /* cano longo prateado */
   g.add(box(0.05,0.04,0.48,silverDark,0,0.09,-0.32)); /* trilho superior */
@@ -8654,7 +8922,7 @@ function buildMagnum(){
   for(let i=0;i<6;i++){const a=i/6*TAU;
     g.add(cyl(0.012,0.105,gripMat,Math.cos(a)*0.037,0.01+Math.sin(a)*0.037,-0.02,8));}
   g.add(box(0.055,0.075,0.15,silverDark,0,0.02,0.08));
-  g.add(box(0.052,0.19,0.09,new THREE.MeshStandardMaterial({color:0x6e4a2a,roughness:0.8}),
+  g.add(box(0.052,0.19,0.09,dcMat(0x6e4a2a,0.8,0,"wood"),
     0,-0.13,0.1,0.38)); /* cabo de madeira */
   g.add(box(0.012,0.04,0.012,silverDark,0,0.13,-0.55));
   const dot=new THREE.Mesh(new THREE.SphereGeometry(0.007,8,8),
@@ -8671,8 +8939,8 @@ function buildBalestra(){
   /* BALESTRA (0.56, pedido do Gael): besta silenciosa — corpo de
      madeira, braços (arco) abertos dos lados, corda esticada e
      flecha deitada no trilho, pronta para sair em silêncio */
-  const wood=new THREE.MeshStandardMaterial({color:0x5e4023,roughness:0.85});
-  const woodDark=new THREE.MeshStandardMaterial({color:0x3d2a16,roughness:0.9});
+  const wood=dcMat(0x5e4023,0.85,0,"wood");
+  const woodDark=dcMat(0x3d2a16,0.9,0,"wood");
   const g=new THREE.Group();
   g.add(box(0.07,0.09,0.78,wood,0,0.01,-0.18)); /* corpo/coronha */
   g.add(box(0.045,0.03,0.72,woodDark,0,0.07,-0.2)); /* trilho da flecha */
@@ -8719,7 +8987,7 @@ function buildBalestra(){
 }
 function buildShotgun(){
   /* SHOTGUN (0.93, presente da noiva): cano grosso, bomba de madeira */
-  const wood=new THREE.MeshStandardMaterial({color:0x6e4a2a,roughness:0.85});
+  const wood=dcMat(0x6e4a2a,0.85,0,"wood");
   const g=new THREE.Group();
   g.add(cyl(0.042,0.85,gunMetal,0,0.06,-0.42,14));
   g.add(cyl(0.03,0.7,gunMetal2,0,-0.015,-0.36,12));
@@ -8980,8 +9248,8 @@ function buildPlayerModel(){
   const armL=arm(-1),armR=arm(1),legL=leg(-1),legR=leg(1);
   /* arma simples na mão direita (troca de tamanho conforme a arma) */
   const gun=new THREE.Group();
-  const gunBody=B(0.07,0.11,0.5,mat(0x23272d),0,0,-0.18,gun);
-  B(0.06,0.16,0.09,mat(0x191b1e),0,-0.1,0.02,gun);
+  const gunBody=B(0.07,0.11,0.5,dcMat(0x23272d,0.42,0.55,"gunMetal").clone(),0,0,-0.18,gun); /* cor muda com a arma */
+  B(0.06,0.16,0.09,dcMat(0x191b1e,0.85,0,"grip"),0,-0.1,0.02,gun);
   gun.position.set(0,-0.34,-0.05);
   armR.userData.elbow.add(gun);
   const shadow=new THREE.Mesh(new THREE.CircleGeometry(0.48,18),
@@ -9027,7 +9295,8 @@ function updatePlayerModel(dt){
   const aiming=!!aimTargetNow()||!!survivorAimTarget()||!!(testCue&&testCue.exact);
   const wcat=(WEAPONS[G.weapon]||{}).cat;
   const poseKind=!aiming?"idle":
-    wcat==="pistol"?"pistol":wcat==="faca"?"knife":"heavy";
+    (wcat==="pistol"||G.weapon==="miniUzi")?"pistol":
+    wcat==="faca"?"knife":"heavy"; /* 1.97: mini Uzis, uma em cada mao */
   const pose=armPoseTargets(poseKind,sw);
   pose[6]+=(G.recoil||0)*0.22; /* recuo levanta a ponta da arma */
   dampArmPose(P.armL,P.armR,P.elL,P.elR,P.gun,pose,dt);
@@ -9257,13 +9526,19 @@ const WEAPONS={
      mapas e entra no carrossel no lugar de uma arma abandonada, só
      naquela partida. Pelas costas, sem ser visto: hit kill na cabeça.
      De frente ou zumbi ciente: dano menor que tiro, vários golpes. */
-  /* 1.96: duas mini Uzis, uma em cada mao, curto alcance (lugar
-     da pistola no trio: uma arma por alcance, faca isenta). */
-  miniUzi:{name:"MINI UZIS",short:"Mini Uzis",cat:"pistol",rangeLabel:"CURTO",
-    say:"Duas mini Uzis, uma em cada mão, curto alcance",price:6000,
-    baseMag:40,reserveStart:80,baseDamage:16,baseRate:0.16,baseReload:2.2,
-    rangeMin:0,rangeMax:16,mesh:miniUziMesh,kick:0.03,sound:"miniUzi",auto:true,burst:2,
-    desc:"Uma em cada mão: rajada dupla de perto, gasta munição rápido"},
+  /* 1.96: duas mini Uzis, uma em cada mao. 1.97 (Mabolinho):
+     MEDIO alcance (lugar do medio no trio: uma arma por
+     alcance, faca isenta) e mais fortes que a metralhadora
+     pesada, sem apelacao: dano por segundo maior na rajada
+     (22x2 a cada 0,16s = 275 contra 60 a cada 0,26s = 231 da
+     pesada), compensado no pente menor (36), na recarga e no
+     gasto de municao (12,5 balas/s contra 3,8 da pesada) e
+     no preco maior. */
+  miniUzi:{name:"MINI UZIS",short:"Mini Uzis",cat:"mg",rangeLabel:"MÉDIO",
+    say:"Mini Uzis, médio alcance",price:7000,
+    baseMag:36,reserveStart:72,baseDamage:22,baseRate:0.16,baseReload:2.6,
+    rangeMin:5,rangeMax:32,mesh:miniUziMesh,kick:0.03,sound:"miniUzi",auto:true,burst:2,
+    desc:"Rajada dupla forte. Gasta munição rápido"},
   faca:{name:"FACA",short:"Faca",cat:"faca",rangeLabel:"FURTIVO",
     say:"Faca, ataque furtivo e silencioso",price:0,
     baseMag:1,reserveStart:0,baseDamage:24,baseRate:0.42,baseReload:1,
@@ -9332,6 +9607,18 @@ function knifeDamage(){return knifeDamageAt(knifeUpgradeLevel());}
 function knifeDamageText(lv){return knifeDamageAt(lv).toFixed(2).replace(".",",").replace(",00","");}
 function knifeBrideDamage(){return facaoOwned()?
   500*(1+0.05*facaoLevel()):300*(1+0.01*knifeUpgradeLevel());}
+/* 1.97 (Mabolinho): facada nas costas do Acougueiro tira um
+   pedaco bom dos 6.000 — 1.800 de faca comum, 2.000 de facao
+   (com o aprimoramento de cada um). Nao e hit kill: umas tres
+   facadas nas costas mais a luta derrubam ele. Colete nao
+   segura faca: dano cheio, igual ja era. */
+function butcherBackDamage(facaoLv,knifeLv){
+  return facaoLv!=null&&facaoLv>=0?
+    2000*(1+0.05*facaoLv):
+    1800*(1+0.01*(knifeLv!=null?knifeLv:knifeUpgradeLevel()));}
+function knifeBackDamage(target){
+  return target&&target.type==="acougueiro"?
+    butcherBackDamage(facaoOwned()?facaoLevel():-1):knifeBrideDamage();}
 /* 1.96: Facao do Acougueiro — recompensa secreta, faca maior que
    nunca quebra, mais dano que a comum, aprimoravel ate 5. Nao
    aparece em lugar nenhum antes de ganhar. */
@@ -9723,7 +10010,7 @@ function refreshWeaponStats(){
     w.damage=weaponDamageAt(k,upgradeLevel(k,"damage"));
     if(k==="faca")w.damage=knifeDamage(); /* 0.75: +1% por nível, exato */
     w.mag=w.baseMag+upgradeLevel(k,"mag")*weaponMagGain(k)+
-      Math.floor(dl/2)*(w.cat==="mg"?4:1);
+      Math.floor(dl/2)*((w.cat==="mg"&&k!=="miniUzi")?4:1); /* 1.97: ganho de pente do drop das mini Uzis continua o de antes */
     if(k==="magnum"){w.mag=6;} /* tambor de 6 fixo */
     if(k==="balestra")w.mag=20+5*upgradeLevel(k,"mag"); /* 20 + 5 por nível, teto 45 */
     w.rate=w.baseRate*Math.pow(k==="magnum"?0.98:0.96,upgradeLevel(k,"rate"))*Math.pow(0.96,dl); /* 0.86: intervalo entre tiros -4% por nível; Magnum só -2% (ganho bem reduzido) */
@@ -10162,7 +10449,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.96`;
+    `Versão 1.97`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -10414,7 +10701,7 @@ function updateHUD(){
   if(crossEl){
     crossEl.classList.toggle("cross-pistol",w.cat==="pistol"&&G.weapon!=="miniUzi");
     crossEl.classList.toggle("cross-uzi",G.weapon==="miniUzi");
-    crossEl.classList.toggle("cross-mg",w.cat==="mg");
+    crossEl.classList.toggle("cross-mg",w.cat==="mg"&&G.weapon!=="miniUzi");
     crossEl.classList.toggle("cross-shotgun",G.weapon==="shotgun");
     crossEl.classList.toggle("cross-knife",G.weapon==="faca");
   }
@@ -10579,8 +10866,10 @@ function attractByNoise(radius,announce){
     /* o cego ouve muito bem: barulho atrai ele de bem mais longe
        (tiro sem silenciador, recarga, corrida) */
     const reach=(z.type==="cego"?radius*1.9+6:radius)*difficulty().hear;
-    if(zombieDist(z)<=reach&&zombiePerceive(z,"barulho"))novos++;
-    else if(z.aware)z.loseT=0;
+    if(zombieDist(z)<=reach){
+      if(z.aware)z.loseT=0;
+      else if(zombiePerceive(z,"barulho"))novos++;
+    }else if(z.aware&&z.type!=="acougueiro")z.loseT=0;
   });
   const m=G.map;
   if(announce&&novos>0&&m&&G.time-(m.noiseWarnAt||-9)>7){
@@ -10634,6 +10923,35 @@ function callZombie(alto){
   }
   return true;
 }
+/* 1.97 (Mabolinho): Acougueiro despistavel — diferente dos
+   outros chefões, que perseguem sem desistir. Ele persegue
+   quando ve/ouve (percepcao normal); se todo mundo ficar a
+   mais de 18m dele por 2,5s (correu e abriu distancia boa,
+   fora do alcance da vista), ele perde o jogador, volta a
+   vagar/procurar devagar pelo lugar (afiando o facao e
+   respirando na mascara, pra localizar pelo ouvido) e volta
+   a perseguir quando perceber de novo. Vale Restaurante e
+   Arena, sobrevivente e convidado online (anfitriao manda). */
+const BUTCHER_LOSE_DIST=18,BUTCHER_LOSE_TIME=2.5;
+function butcherWander(z){
+  const m=G.map;if(!m||!z||z.state==="dead")return;
+  const B=currentMapBounds(m.kind),p=z.mesh.position,pp=playerPos();
+  let best=null,bestScore=-1;
+  for(let i=0;i<40;i++){
+    const x=rand(-B.x+1.2,B.x-1.2),zz=rand(-B.z+1.2,B.z-1.2);
+    const dz=Math.hypot(x-p.x,zz-p.z),dp=Math.hypot(x-pp.x,zz-pp.z);
+    if(dz<6)continue;
+    if(typeof mapPosFree==="function"&&!mapPosFree(m.kind,x,zz,1.1,0))continue;
+    const score=Math.min(dz,14)+Math.min(dp,12);
+    if(score>bestScore){bestScore=score;best={x:x,z:zz};}
+    if(dp>=7&&dz>=7)break;
+  }
+  if(!best)best={x:clamp(-p.x*0.6,-B.x+2,B.x-2),
+    z:clamp(-p.z*0.6,-B.z+2,B.z-2)};
+  z.investigate={x:best.x,z:best.z,search:0,
+    searchDir:Math.random()<0.5?-1:1,arrived:false};
+  z.seeT=0;
+}
 function updateZombiePerception(step){
   const pp=playerPos(),m=G.map;
   aliveZombies().forEach(z=>{
@@ -10641,12 +10959,26 @@ function updateZombiePerception(step){
     const netR=(typeof isNetHost==="function"&&isNetHost())?NET.remote:null;
     const netDist=netR?Math.hypot(p.x-netR.x,p.z-netR.z):1e9;
     if(z.aware){
-      if(z.idleHunt||z.brideHunt||dist<=15*difficulty().sight||netDist<=15*difficulty().sight)z.loseT=0; /* 0.82/0.90: não desiste */
+      if(z.type==="acougueiro"&&!z.brideHunt){
+        let nearest=Math.min(dist,netDist);
+        const r=m&&m.rescue;
+        if(r&&(r.state==="seguindo"||r.state==="reparando"||
+           r.state==="esperando"))
+          nearest=Math.min(nearest,Math.hypot(p.x-r.x,p.z-r.z));
+        if(nearest<=BUTCHER_LOSE_DIST)z.loseT=0;
+        else{z.loseT+=step;
+          if(z.loseT>=BUTCHER_LOSE_TIME){
+            z.aware=false;z.seeT=0;z.loseT=0;z.huntSurvivor=false;
+            butcherWander(z); /* perdeu: volta a vagar/procurar */
+          }}
+      }
+      else if(z.idleHunt||z.brideHunt||dist<=15*difficulty().sight||netDist<=15*difficulty().sight)z.loseT=0; /* 0.82/0.90: não desiste */
       else{z.loseT+=step;
         if(z.loseT>difficulty().lose){z.aware=false;z.seeT=0;
           z.faceA=Math.atan2(pp.x-p.x,pp.z-p.z);}}
       return;
     }
+    if(z.type==="acougueiro"&&!z.investigate)butcherWander(z);
     let vendo=false;
     const sameFloor=Math.abs((z.y||0)-playerY())<1.7;
     const toPlayer=Math.atan2(pp.x-p.x,pp.z-p.z);
@@ -10810,7 +11142,10 @@ function updateZombies(dt){
     }
     if(inv&&inv.arrived){
       inv.search-=dt;z.faceA+=dt*0.55*inv.searchDir;
-      if(inv.search<=0)z.investigate=null;
+      if(inv.search<=0){
+        if(z.type==="acougueiro"&&!z.aware)butcherWander(z);
+        else z.investigate=null;
+      }
     }
     const investigating=!!inv&&!inv.arrived;
     const zStartX=p.x,zStartZ=p.z; /* 1.81: direcao real do passo */
@@ -10846,8 +11181,9 @@ function updateZombies(dt){
       const cap=z.type==="cachorro"?2.9:z.type==="corredor"?2.45:
         z.type==="cego"?1.9:z.type==="grandao"?0.85:
         z.type==="perseguidor"?1.55:isMapBossType(z.type)?1.35:1.5;
-      const spd=G.gameMode==="mapa"?Math.min(z.speed*(investigating?1.15:1.35),
+      let spd=G.gameMode==="mapa"?Math.min(z.speed*(investigating?1.15:1.35),
         (investigating?cap*0.85:cap)*difficulty().speed):z.speed;
+      if(z.type==="acougueiro"&&investigating)spd=Math.min(spd,0.75); /* vagar devagar */
       const zox=p.x,zoz=p.z;
       p.x-=Math.sin(dir)*spd*dt;p.z-=Math.cos(dir)*spd*dt;
       if(G.gameMode==="mapa"){
@@ -11225,7 +11561,7 @@ function killZombie(z){
         const novoFacao=grantFacao();
         coopSpawnKeyDrop(G.map.coop,z.mesh.position.x,z.mesh.position.z);
         if(novoFacao)setTimeout(()=>{speakAlways(
-          "Você ganhou o Facão do Açougueiro. Ele nunca quebra. Pegue a chave para sair.",3);
+          "Facão do Açougueiro. Pegue a chave.",3);
           banner("FACÃO DO AÇOUGUEIRO!","Nunca quebra • pegue a chave",4200);},900);
       }
       vibrate([80,50,80,50,200]);
@@ -11585,7 +11921,8 @@ function updateStationBell(dt){
 function updateWaves(dt){
   if(G.mode!=="game"||G.gameMode==="mapa")return;
   updateStationBell(dt);
-  if(G.gameMode==="fases")updateEnvSoundLoops(stageKind(G.stage),playerPos());
+  if(G.gameMode==="fases"){updateEnvSoundLoops(stageKind(G.stage),playerPos());
+    updateCarAlarms(stageKind(G.stage),dt);} /* 1.97: carro nas fases */
   else AudioSys.stopEnvLoops();
   if(G.gameMode==="fases"&&AudioSys.ctx){
     /* sons de referencia do mapa da fase (lareira/relogio no
@@ -12774,6 +13111,17 @@ function speakWaveZombieDead(){
 function maybeWaveKillDrop(z){
   if(G.mode!=="game"||
      (G.gameMode!=="fases"&&G.gameMode!=="infinito"))return null;
+  /* 1.97: furtivo nas ondas tambem garante drop (sem respiro) */
+  if(z&&z.stealthKill&&!isMapBossType(z.type)){
+    if(G.pickups.filter(pk=>pk.type!=="battery").length>=3)
+      return null;
+    const type=G.hp<maxPlayerHp()*0.9&&Math.random()<0.5?
+      "life":"ammo";
+    const pk=spawnPickup("backpack",z.alley||null,
+      type==="ammo"?{ammo:true}:{life:50});
+    if(pk)lastWaveKillDropAt=performance.now();
+    return pk;
+  }
   /* 1.33: bateria tambem cai aleatoriamente ao matar, para a
      lanterna comprada se manter nas ondas (uma por vez,
      chamando com o som aprovado espacializado) */
@@ -13224,11 +13572,14 @@ function pauseGame(){
 function resumeGame(){
   if(G.mode!=="pause")return;
   G.mode="game";showScreen("game");
-  if(G.gameMode==="mapa"&&G.map&&G.map.kind==="floresta")AudioSys.forestAmbience(true);
-  if(G.gameMode==="mapa"&&G.map&&(G.map.kind==="porto"||G.map.kind==="navio"))AudioSys.waterAmbience(true);
-  if(G.gameMode==="mapa"&&G.map&&G.map.kind==="trem")AudioSys.trainAmbience(true);
-  if(G.gameMode==="mapa"&&G.map&&G.map.kind==="montanha")AudioSys.blizzardAmbience(true);
-  if(G.gameMode==="mapa"&&G.map&&G.map.kind==="cidade")AudioSys.cityWindAmbience(true);
+  /* 1.97: ambiente volta tambem nas fases (nao so no mapa) */
+  const ambKind=G.gameMode==="mapa"&&G.map?G.map.kind:
+    G.gameMode==="fases"?stageKind(G.stage):null;
+  if(ambKind==="floresta")AudioSys.forestAmbience(true);
+  if(ambKind==="porto"||ambKind==="navio")AudioSys.waterAmbience(true);
+  if(ambKind==="trem"||ambKind==="estacao")AudioSys.trainAmbience(true);
+  if(ambKind==="montanha")AudioSys.blizzardAmbience(true);
+  if(ambKind==="cidade")AudioSys.cityWindAmbience(true);
   if(G.gameMode==="mapa"&&G.map&&G.map.kind==="rua"&&!G.map.coop){
     AudioSys.ruaRainAmbience(true);setRainBoost(true);}
   if(G.zombies.some(z=>z.state!=="dead"&&isMapBossType(z.type)))
@@ -13683,32 +14034,65 @@ function envSoundSources(kind){
   const def=kind&&MAP_DEFS[kind];
   const lms=(def&&def.landmarks)||[];
   const out=[];
+  /* 1.97: na Mata grande as fontes acompanham a escala do
+     cenario, igual aos pontos de referencia */
+  const fs=(kind==="floresta"&&typeof forestScale==="function")?
+    forestScale():{x:1,z:1};
   lms.forEach(lm=>{
     const type=AUDIBLE_ENV_IDS[lm.id];
-    if(type)out.push({type:type,name:lm.name,x:lm.x,
-      y:type==="fire"?1.1:0.9,z:lm.z});
+    if(type)out.push({type:type,name:lm.name,x:lm.x*fs.x,
+      y:type==="fire"?1.1:0.9,z:lm.z*fs.z});
   });
-  /* Shopping: as duas lojas pegando fogo (mesmas posicoes das
-     chamas do cenario) tambem crepitam em loop */
-  if(kind==="shopping"){
-    out.push({type:"fire",name:"loja pegando fogo",x:-9.1,y:1.4,z:13});
-    out.push({type:"fire",name:"loja pegando fogo",x:9.1,y:1.4,z:-11});
-  }
+  /* 1.97 (Mabolinho): tudo que se ve no cenario tem som
+     binaural, em todos os modos — fogo onde tem fogo, agua
+     onde tem agua, nas posicoes exatas do visual */
+  const extra={
+    /* Shopping: as duas lojas pegando fogo */
+    shopping:[
+      {type:"fire",name:"loja pegando fogo",x:-9.1,y:1.4,z:13,base:0.66},
+      {type:"fire",name:"loja pegando fogo",x:9.1,y:1.4,z:-11,base:0.66}],
+    /* Casarao: lustre de velas no salao (a lareira ja vem do
+       ponto de referencia) */
+    casarao:[
+      {type:"fire",name:"lustre de velas",x:0,y:4.4,z:0,base:0.16}],
+    /* Igreja: velas acesas no altar */
+    igreja:[
+      {type:"fire",name:"velas do altar",x:0,y:1.5,z:-24.2,base:0.2}],
+    /* Navio: caldeiras acesas da sala de maquinas + agua no
+       chao do porao (o mar ja tem ambiente + casco) */
+    navio:[
+      {type:"fire",name:"caldeira",x:3.4,y:1,z:-9.5,base:0.4},
+      {type:"fire",name:"caldeira",x:3.4,y:1,z:-5.5,base:0.4},
+      {type:"water",name:"agua no porao",x:0,y:0.4,z:-21,base:0.3}],
+    /* Porto: agua do cais no fundo (navios atracados) */
+    porto:[
+      {type:"water",name:"agua do cais",x:0,y:0.5,z:-30,base:0.45}],
+    /* Cidade Grande: vento no buraco enorme do predio */
+    cidade:[
+      {type:"wind",name:"vento no buraco",x:10,y:2.2,z:11.5,base:0.34}]
+  };
+  (extra[kind]||[]).forEach(src=>out.push(src));
   return out;
 }
 function updateEnvSoundLoops(kind,pp){
   if(!kind||G.mode!=="game"){AudioSys.stopEnvLoops();return [];}
   const pos=pp||playerPos();
-  const sources=envSoundSources(kind);
-  const keys=sources.map(src=>kind+":"+src.type+":"+src.x+":"+src.z);
-  sources.forEach((src,i)=>{
-    const dist=Math.hypot(src.x-pos.x,src.z-pos.z);
+  /* teto de 6 emissores, os mais perto primeiro */
+  const sources=envSoundSources(kind)
+    .map(src=>({src:src,
+      dist:Math.hypot(src.x-pos.x,src.z-pos.z)}))
+    .sort((a,b)=>a.dist-b.dist).slice(0,6);
+  const keys=sources.map(e=>kind+":"+e.src.type+":"+
+    e.src.x+":"+e.src.z);
+  sources.forEach((e,i)=>{
+    const src=e.src;
     try{AudioSys.envLoop(keys[i],
-      src.type==="fire"?"fireLoop":"fountainLoop",
-      src.x,src.y,src.z,dist,src.type==="fire"?0.42:0.38);}catch(e){}
+      src.type==="fire"?"fireLoop":src.type==="wind"?"coopBuraco":"fountainLoop",
+      src.x,src.y,src.z,e.dist,
+      src.base!=null?src.base:(src.type==="fire"?0.62:0.55));}catch(err){}
   });
   AudioSys.stopEnvLoops(keys);
-  return sources;
+  return sources.map(e=>e.src);
 }
 /* 1.38 (Mabolinho): onde tiver carro, alarme de vez em quando,
    baixo e sem exagerar, revesando entre os carros do mapa.
@@ -13717,16 +14101,29 @@ function updateEnvSoundLoops(kind,pp){
    pessoa localiza (nearestSpokenLandmark pula o alarme). */
 const CAR_ALARM_SOURCES={
   rua:[[0,0]], /* carro virado no meio */
-  estacionamento:[[0,-4],[-11,-9.5],[11,-5],[-4.9,9],[4.9,4],
-    [11,15],[-11,15]],
-  cidade:[[-7,18],[7,10],[-7,-8],[8,-12],[-11,2],[11,22]],
-  posto:[[6.5,-8],[-7,14]],
+  estacionamento:[[0,-4],[-11,-19],[-11,-9.5],[-11,5],[-11,15],
+    [11,-15],[11,-5],[11,18],[11,8],[-4.9,-16],[4.9,-20],
+    [-4.9,9],[4.9,4],[-4.9,20]],
+  cidade:[[-3,18],[3,10],[-3,-8],[3,-13],[-17,2],[17,22]], /* 1.97: carros nas ruas novas */
+  posto:[[6.5,-8],[-7,14],[9.5,16],[-9.5,4]],
   delegacia:[[-5,-24.5],[5,-24.5]] /* viaturas no patio */
 };
 function carAlarmSources(kind){return CAR_ALARM_SOURCES[kind]||[];}
 function updateCarAlarms(kind,dt){
   const sources=carAlarmSources(kind);
   if(!sources.length||G.mode!=="game")return null;
+  /* 1.97 (Mabolinho): buzina tambem, mais rara que o alarme,
+     revezando entre os carros — em todos os modos */
+  if(G.carHornT==null)G.carHornT=rand(20,40);
+  G.carHornT-=dt;
+  if(G.carHornT<=0){
+    G.carHornT=rand(35,70);
+    let hi=Math.floor(Math.random()*sources.length);
+    if(sources.length>1&&hi===G.carHornLast)
+      hi=(hi+1)%sources.length;
+    G.carHornLast=hi;
+    try{AudioSys.carHorn(sources[hi][0],sources[hi][1]);}catch(e){}
+  }
   if(G.carAlarmT==null)G.carAlarmT=rand(6,12);
   G.carAlarmT-=dt;
   if(G.carAlarmT>0)return null;
@@ -13827,6 +14224,7 @@ const mapGroup=new THREE.Group();mapGroup.visible=false;scene.add(mapGroup);
     new THREE.MeshBasicMaterial({color:0x11151d}));
   alleyDark.rotation.y=-Math.PI/2;alleyDark.position.set(7.85,3.2,9);mapGroup.add(alleyDark);
 })();
+dcTexturizeGroup(mapGroup); /* 1.97: ferrugem/madeira/concreto na Rua */
 
 /* ---------- mapa "Floresta": árvores, pedras, arbustos, neblina ---------- */
 const forestGroup=new THREE.Group();forestGroup.visible=false;scene.add(forestGroup);
@@ -13870,15 +14268,15 @@ function setForestAmbience(on){setMapAmbience(on?"floresta":null);}
   /* materiais e geometrias reaproveitados (leve pra WebView) */
   /* 1.26 (Mabolinho): árvores menos bobinhas, mais assustadoras —
      troncos tortos/retorcidos, galhos secos, cores mortas */
-  const trunkMat=new THREE.MeshStandardMaterial({color:0x36281c,roughness:1});
-  const deadMat=new THREE.MeshStandardMaterial({color:0x241a12,roughness:1});
+  const trunkMat=dcMat(0x36281c,1,0,"bark");
+  const deadMat=dcMat(0x241a12,1,0,"bark");
   const trunkGeo=new THREE.CylinderGeometry(0.2,0.42,3.6,7);
   const branchGeo=new THREE.CylinderGeometry(0.025,0.085,2.0,5);
   const pineGeo=new THREE.ConeGeometry(1.5,4.6,8);
   const leafGeo=new THREE.IcosahedronGeometry(1.7,0);
   const leafMats=[0x1c2b1a,0x24331f,0x2a2f1c,0x18241a].map(c=>
-    new THREE.MeshStandardMaterial({color:c,roughness:1,flatShading:true}));
-  const rockMat=new THREE.MeshStandardMaterial({color:0x4e514c,roughness:1,flatShading:true});
+    new THREE.MeshStandardMaterial({color:c,map:DC_TEX.fabric,roughness:1,flatShading:true}));
+  const rockMat=new THREE.MeshStandardMaterial({color:0x4e514c,map:DC_TEX.rock,roughness:1,flatShading:true});
   const rockGeo=new THREE.DodecahedronGeometry(0.7,0);
   const bushGeo=new THREE.IcosahedronGeometry(0.62,0);
   function addTree(x,z,collide){
@@ -14116,7 +14514,7 @@ const MAP_DEFS={
     floor:0x4a3826,wall:0x5c5148,accent:0xc9a86a,sign:"CASARÃO",
     desc:"Casa grande abandonada para explorar: salão com lareira acesa, relógio de pêndulo, piano, quadros tortos, escada, porta do porão e sótão.",
     landmarks:indoorLandmarks(
-      {id:"fogueira",name:"lareira",say:"da lareira acesa, no salão",x:-11,z:-8,every:5.2},
+      {id:"fogueira",name:"lareira",say:"da lareira acesa, no salão",x:-14.4,z:-8.8,every:5.2},
       {id:"relogio",name:"relógio de pêndulo",say:"do relógio de pêndulo fazendo tique-taque",x:11.5,z:-9,every:5.6},
       {id:"porta",name:"escada",say:"da escada, com a porta rangendo",x:-10.5,z:10,every:7.2})},
   rua:{name:"Rua Fechada",emoji:"",keys:2,time:180,
@@ -14309,10 +14707,10 @@ const MAP_DEFS={
     floor:0x2a2d33,wall:0x1a1e26,accent:0x6fd3ff,sign:"CIDADE GRANDE",
     desc:"Uma cidade bem maior que a Rua Fechada: avenidas largas, prédios altos com janelas acesas, praças com fonte e bancos, carros abandonados e semáforos piscando. Muito espaço aberto e escuro: leve a lanterna e ouça de onde eles vêm. Escondido em algum lugar espera o Perseguidor, o chefão do mapa, de capa escura com capuz e olhos vermelhos — cada vez num lugar sorteado.",
     landmarks:indoorLandmarks(
-      {id:"transito",name:"avenida",say:"de um carro passando longe na avenida",x:-14,z:12,every:6.2},
-      {id:"sireneLonge",name:"sirene",say:"de uma sirene bem longe",x:14,z:-14,every:8.4},
+      {id:"transito",name:"avenida",say:"de um carro passando longe na avenida",x:-17,z:12,every:6.2},
+      {id:"sireneLonge",name:"sirene",say:"de uma sirene bem longe",x:17,z:-14,every:8.4},
       {id:"fonte",name:"praça",say:"da água da fonte da praça",x:0,z:-20,every:5.4},
-      {id:"semaforo",name:"semáforo",say:"do tique-taque do semáforo de pedestres",x:10,z:18,every:4.6})},
+      {id:"semaforo",name:"semáforo",say:"do tique-taque do semáforo de pedestres",x:5.5,z:18,every:4.6})},
   delegacia:{name:"Delegacia",emoji:"",keys:1,time:300, /* 1.28: missao redesenhada — varias chaves candidatas, so 1 certa sorteada; keys=1 e a chave certa */
     zombies:{comum:0,corredor:28,grandao:34,cego:15,gritador:10,cachorro:13,max:5,spawn:1.25,label:"grandões, corredores, cegos, gritadores e cachorros",warn:"Grandões, corredores, zumbis cegos, gritadores e cachorros zumbis na delegacia. E tem um sobrevivente preso numa cela chamando por ajuda sozinho: cada chamado dele atrai mais zumbis para a cela. As chaves aparecem uma de cada vez e só uma abre a cela: pegou, corre para testar. Cuidado com o tempo! E depois de abrir a cela ele fica com você: proteja o sobrevivente até o fim, se ele morrer você perde! Se passar perto de uma faca no chão, ele pega para se defender, mas a faca quebra com uso."},
     bounds:{x:14,z:26},next:"aeroporto",indoor:true,wallH:5,
@@ -14615,6 +15013,10 @@ function buildBackdrop(kind,grp,B){
       const a=i/n*Math.PI*2+rr(-0.07,0.07);
       building(Math.sin(a)*rx*rr(0.92,1.14),
         Math.cos(a)*rz*rr(0.92,1.14),rr(9,16),rr(9,14),rr(h0,h1),a);}};
+  /* 1.97 (Mabolinho): camada PERTO e ALTA de silhuetas nos
+     mapas onde a parede escondia o fundo — profundidade de
+     verdade por cima do muro, mesmo padrao leve de sempre */
+  const nearSkyline=(h0,h1)=>skyline(14,B.x+17,B.z+19,h0,h1);
   const treeFar=(x,z,s,c)=>{
     cone(x,3.4*s,z,1.8*s,6.8*s,c||0x1d3020);
     cone(x,6.2*s,z,1.2*s,4.6*s,c||0x24382a);};
@@ -14700,7 +15102,7 @@ function buildBackdrop(kind,grp,B){
       sph(pt[0],2.4,pt[1],0.4,0xffc98a)); /* luzinha longe */
     break;
   case "supermercado":
-    ground(0x161a20);skyline(16,RX,RZ,12,26);skyline(10,RX+30,RZ+30,20,36);
+    ground(0x161a20);nearSkyline(19,32);skyline(16,RX,RZ,12,26);skyline(10,RX+30,RZ+30,20,36);
     for(let i=0;i<8;i++){const a=i/8*Math.PI*2+0.4;
       lightPole(Math.sin(a)*(B.x+13),Math.cos(a)*(B.z+13),8);}
     cyl(0,7,-(RZ+6),0.35,14,0x39424e,8); /* letreiro do mercado */
@@ -14710,14 +15112,18 @@ function buildBackdrop(kind,grp,B){
     cyl(RX+8,4,20,0.4,8,0x39424e,8);
     break;
   case "hospital":
-    ground(0x151a20);skyline(16,RX,RZ,12,26);skyline(10,RX+30,RZ+30,20,36);
+    ground(0x151a20);nearSkyline(20,34);skyline(16,RX,RZ,12,26);skyline(10,RX+30,RZ+30,20,36);
     building(20,-(RZ+8),15,13,34,0); /* torre do hospital ao longe */
     box(20,27,-(RZ+8)+6.8,1.6,6.4,0.5,0xd92b2b);
     box(20,27,-(RZ+8)+6.8,4.8,1.6,0.5,0xd92b2b);
     break;
   case "fabrica":
-    ground(0x181a1c);
+    ground(0x181a1c);nearSkyline(16,26);
     skyline(12,RX,RZ,9,17);
+    [[-30,-38],[30,-42],[-38,24],[38,30]].forEach(pt=>{
+      box(pt[0],6,pt[1],20,12,12,0x2c3138);
+      cyl(pt[0]+6,17,pt[1],1.7,22,0x5e4238,10);
+      sph(pt[0]+8,29,pt[1],3,0x3a414c,0.6);});
     [[-34,-52],[26,-60],[52,18],[-54,30]].forEach(pt=>{
       cyl(pt[0],13,pt[1],2.2,26,0x5e4238,12); /* chamine */
       cyl(pt[0],26.6,pt[1],2.5,1.6,0x8a5a44,12);
@@ -14728,14 +15134,14 @@ function buildBackdrop(kind,grp,B){
     cone(0,17,-(RZ+16),20,6,0x39424e,4).rotation.y=Math.PI/4;
     break;
   case "escola":
-    ground(0x161c18);
+    ground(0x161c18);nearSkyline(17,29);
     skyline(14,RX,RZ,8,16);treeRing(18,B.x+18,B.z+18,1.2,1.8,0x1d3020);
     tower(-30,-(RZ+4),20,0x4a4238,0x5e3a3a); /* torre da igreja */
     cyl(28,9,-(RZ+2),0.14,18,0x9aa2ac,6); /* mastro da bandeira */
     box(30.2,16.8,-(RZ+2),4.4,2.4,0.18,0x2e6db0);
     break;
   case "shopping":
-    ground(0x151820);skyline(16,RX,RZ,14,30);skyline(10,RX+32,RZ+32,22,40);
+    ground(0x151820);nearSkyline(20,34);skyline(16,RX,RZ,14,30);skyline(10,RX+32,RZ+32,22,40);
     [[-40,-54],[42,44]].forEach(pt=>{ /* outdoor vazio */
       cyl(pt[0]-5,6,pt[1],0.3,12,0x39424e,8);
       cyl(pt[0]+5,6,pt[1],0.3,12,0x39424e,8);
@@ -14772,7 +15178,7 @@ function buildBackdrop(kind,grp,B){
     }
     break;
   case "praca":
-    ground(0x161c1c);skyline(16,RX,RZ,13,27);skyline(10,RX+30,RZ+30,20,36);
+    ground(0x161c1c);nearSkyline(19,32);skyline(16,RX,RZ,13,27);skyline(10,RX+30,RZ+30,20,36);
     treeRing(18,B.x+15,B.z+15,1.3,1.9,0x1d3020);
     tower(34,-(RZ+6),24,0x4a4238,0x3a3a4e);
     break;
@@ -14824,14 +15230,14 @@ function buildBackdrop(kind,grp,B){
       sph(pt[0],2.6,pt[1],0.45,0xffc98a)); /* cabana longe */
     break;
   case "igreja":
-    ground(0x16161e);skyline(15,RX,RZ,11,24);skyline(9,RX+30,RZ+30,18,34);
+    ground(0x16161e);nearSkyline(22,36);skyline(15,RX,RZ,11,24);skyline(9,RX+30,RZ+30,18,34);
     tower(36,-(RZ+8),30,0x4a4238,0x2c2c3c); /* torre sineira */
     box(36,36.5,-(RZ+8),0.5,4.6,0.5,0xd8a83c);
     box(36,37.3,-(RZ+8),2.6,0.5,0.5,0xd8a83c);
     treeRing(14,B.x+16,B.z+16,1.2,1.8,0x1a2a1e);
     break;
   case "estacionamento":
-    ground(0x14181e);skyline(16,RX,RZ,14,30);skyline(10,RX+32,RZ+32,22,40);
+    ground(0x14181e);nearSkyline(20,34);skyline(16,RX,RZ,14,30);skyline(10,RX+32,RZ+32,22,40);
     [-1,1].forEach(sd=>{ /* predio-garagem dos lados */
       for(let lv=0;lv<4;lv++)
         box(sd*(B.x+22),3+lv*3.4,0,16,0.7,B.z*1.5,0x39424e);
@@ -14973,20 +15379,20 @@ function buildBackdrop(kind,grp,B){
     }
     break;}
   case "cidade":
-    ground(0x12161e);
+    ground(0x12161e);nearSkyline(30,48);
     skyline(18,RX,RZ,18,36);skyline(12,RX+36,RZ+36,28,52);
     box(0,9,RZ+18,120,1.4,7,0x2c3440); /* viaduto ao fundo */
     for(let x=-52;x<=52;x+=13)box(x,4.2,RZ+18,1.4,8.4,1.4,0x232b36);
     break;
   case "delegacia":
-    ground(0x14181c);skyline(16,RX,RZ,12,26);skyline(10,RX+30,RZ+30,20,36);
+    ground(0x14181c);nearSkyline(19,32);skyline(16,RX,RZ,12,26);skyline(10,RX+30,RZ+30,20,36);
     tower(-34,-(RZ+6),24,0x424a54,0x2c3a4e);
     treeRing(14,B.x+15,B.z+15,1.2,1.8,0x1a2a1e);
     for(let i=0;i<6;i++){const a=i/6*Math.PI*2+0.5;
       lightPole(Math.sin(a)*(B.x+12),Math.cos(a)*(B.z+12),8);}
     break;
   case "aeroporto":
-    ground(0x121a24,360);
+    ground(0x121a24,360);nearSkyline(18,30);
     skyline(12,RX+26,RZ+44,14,28);
     hillRing(8,110,140,30,50,12,24,0x1a2c3c,false);
     box(0,0.01,-(B.z+44),17,0.04,84,0x1c242e); /* pista continuando */
@@ -15007,7 +15413,7 @@ function buildBackdrop(kind,grp,B){
       cone(pt[0],12.5,pt[1],17,5.5,0x394654,4).rotation.y=Math.PI/4;});
     break;
   case "arena":
-    ground(0x2a343e);
+    ground(0x2a343e);nearSkyline(20,34);
     skyline(14,RX+22,RZ+22,15,30);
     { const roof=mesh(new THREE.TorusGeometry(31,1.3,8,44),
         0x5e6a78,0,19,0);
@@ -15022,6 +15428,10 @@ function buildBackdrop(kind,grp,B){
       box(x+1.7,11,z,3.4,1.9,0.16,
         [0xb03a2e,0x2e6db0,0xd9a41c,0x2e8b57][i%4],a);}
     break;
+  case "teste":
+    ground(0x9fb2c0,300);skyline(14,B.x+22,B.z+24,14,26);
+    treeRing(16,B.x+16,B.z+18,1.2,1.8,0x5e7a68);
+    break;
   default:
     ground(0x151a20);skyline(16,RX,RZ,12,28);
   }
@@ -15033,11 +15443,20 @@ function buildIndoorMap(kind){
   scene.add(grp);indoorGroups[kind]=grp;
   const obs=[];MAP_OBSTACLES[kind]=obs;
   const B=def.bounds;
-  const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.92});
-  const floor=new THREE.Mesh(new THREE.PlaneGeometry(B.x*2+8,B.z*2+8),mat(def.floor));
+  /* 1.97: textura procedural em tudo (madeira/papelao/concreto/
+     tecido/ferrugem pelo tipo do material), cache reaproveitado */
+  const mat=c=>dcMat(c,0.92,0);
+  const floorKind=["supermercado","hospital","shopping","escola","delegacia"].includes(kind)?"tile":
+    ["mina","montanha","cemiterio"].includes(kind)?"rock":
+    ["navio","fabrica","estacionamento","aeroporto"].includes(kind)?"rust":
+    kind==="igreja"?"tile":"concrete";
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(B.x*2+8,B.z*2+8),
+    dcMat(def.floor,0.92,0,floorKind));
   floor.rotation.x=-Math.PI/2;floor.position.y=0.05;grp.add(floor);
   /* paredes em volta */
-  const wallMat=mat(def.wall),accMat=mat(def.accent);
+  const wallMat=dcMat(def.wall,0.95,0,
+    ["supermercado","hospital","shopping"].includes(kind)?"tile":"grime"),
+    accMat=mat(def.accent);
   const WH=def.wallH||4.6;
   const mkWall=(x,z,w,d,h,m)=>{
     const wall=new THREE.Mesh(new THREE.BoxGeometry(w,h||WH,d),m||wallMat);
@@ -15084,16 +15503,63 @@ function buildIndoorMap(kind){
     cone(x,5.6,z,0.8,1.7,0xe8f2fa,10);
     obs.push({x:x,z:z,hw:0.55,hd:0.55,label:"pinheiro"});};
   if(kind==="supermercado"){
-    [-8.6,-4.3,4.3,8.6].forEach(x=>[-16,-4,10].forEach(z=>{
-      box(x,z,1.5,7,2.1,0x8a8f96,"prateleira");
-      for(let i=0;i<6;i++){ /* produtos coloridos nas prateleiras */
-        const pr=new THREE.Mesh(new THREE.BoxGeometry(1.7,0.34,0.8),
-          mat(shelfColors[(i+((x+z)|0)+12)%6]));
-        pr.position.set(x,0.55+i*0.3,z-2.6+(i%3)*2.4);grp.add(pr);}
+    /* 1.97 (Mabolinho): prateleira de verdade — estrutura de
+       metal enferrujado, niveis, produtos com rotulo dos dois
+       lados, buracos, produto caido e etiqueta de preco. Mesmo
+       lugar/colisao de antes, so visual caprichado. */
+    const prodMat=new THREE.MeshStandardMaterial({map:DC_TEX.products,roughness:0.85});
+    [-8.6,-4.3,4.3,8.6].forEach((x,xi)=>[-16,-4,10].forEach((z,zi)=>{
+      box(x,z,1.5,7,2.1,0x6e747c,"prateleira");
+      const seed=xi*7+zi*13;
+      [-3.35,3.35].forEach(dz=>{ /* montantes das pontas */
+        const up=new THREE.Mesh(new THREE.BoxGeometry(1.62,2.28,0.14),
+          dcMat(0x59616a,0.6,0.45,"rust"));
+        up.position.set(x,1.14,z+dz);grp.add(up);});
+      const top=new THREE.Mesh(new THREE.BoxGeometry(1.66,0.34,7.05),
+        mat(shelfColors[(seed+2)%6]));
+      top.position.set(x,2.28,z);grp.add(top); /* faixa da secao */
+      for(let lv=0;lv<4;lv++){
+        const y=0.42+lv*0.46;
+        [-1,1].forEach(sd=>{
+          const board=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.06,6.7),
+            dcMat(0x7d848d,0.55,0.4,"rust"));
+          board.position.set(x+sd*0.82,y-0.2,z);grp.add(board);
+          if((seed+lv+(sd>0?1:0))%7!==3){ /* nivel com produtos */
+            const strip=new THREE.Mesh(new THREE.PlaneGeometry(6.55,0.4),prodMat);
+            strip.position.set(x+sd*0.79,y,z);
+            strip.rotation.y=sd>0?Math.PI/2:-Math.PI/2;
+            if((seed+lv)%5===4)strip.rotation.z=0.035; /* torto */
+            grp.add(strip);}
+          const tag=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.09,6.5),
+            mat(0xf2e6b8));
+          tag.position.set(x+sd*0.99,y-0.24,z);grp.add(tag); /* preco */
+        });}
+      /* produto caido no chao ao lado, sem bloquear */
+      for(let k=0;k<3;k++)
+        box(x+(k%2?1.55:-1.55),z-2.4+k*2.2,0.42,0.42,0.3,
+          shelfColors[(seed+k)%6],"produto caído",true).rotation.y=k*0.7;
     }));
-    [-2.6,0,2.6].forEach(x=>box(x,-2,2,1.4,1.15,0x3d4a55,"caixa registradora"));
+    [-2.6,0,2.6].forEach((x,i)=>{
+      box(x,-2,2,1.4,1.15,0x3d4a55,"caixa registradora");
+      const scr=new THREE.Mesh(new THREE.BoxGeometry(0.72,0.52,0.08),
+        new THREE.MeshStandardMaterial({color:0x14202c,roughness:0.3,
+          emissive:i%2?0x1d4e6b:0x0e2c1c,emissiveIntensity:0.7}));
+      scr.position.set(x,1.48,-2.42);scr.rotation.x=-0.18;grp.add(scr);
+      box(x,-1.15,1.7,0.34,0.1,0x22262c,"esteira do caixa",true)
+        .position.y=1.2;});
     box(-10,-11,2.2,8,2.4,0xdfe8ee,"geladeira");
+    for(let i=0;i<4;i++){ /* portas de vidro da geladeira */
+      const door=new THREE.Mesh(new THREE.BoxGeometry(0.1,1.9,1.72),
+        new THREE.MeshStandardMaterial({color:0x9fd4e8,roughness:0.18,
+          metalness:0.25,emissive:0x2c5e74,emissiveIntensity:0.35,
+          transparent:true,opacity:0.82}));
+      door.position.set(-8.84,1.25,-14+i*2);grp.add(door);}
     box(10,9,2.6,5,1.4,0xa8763e,"balcão da padaria");
+    const vit=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.72,4.6),
+      new THREE.MeshStandardMaterial({color:0xbfe0ea,roughness:0.2,
+        transparent:true,opacity:0.55,emissive:0x3a5e6b,emissiveIntensity:0.25}));
+    vit.position.set(8.64,1.62,9);grp.add(vit);
+    for(let i=0;i<6;i++)sph(9.35,1.52,7.1+i*0.72,0.24,0xd9a45c); /* paes */
   }else if(kind==="hospital"){
     [-8.6,-4.3,4.3,8.6].forEach(x=>[-16,-4,10].forEach(z=>{
       box(x,z,1.5,3.4,0.95,0xe8ecef,"maca");
@@ -15210,6 +15676,67 @@ function buildIndoorMap(kind){
             baseY:3.6+sm*0.8});}
       }
     }));
+    /* 1.97 (Mabolinho): profundidade atras/entre as lojas —
+       corredor de servico escuro que nao da pra passar, tabuas
+       quebradas pregadas na boca, prateleira/manequim caido la
+       dentro, fio pendurado, mezanino quebrado por cima e
+       parede de fundo com vitrine escura. Tudo visual, atras da
+       frente das lojas: onde anda e a missao das 8 chaves nao
+       mudam, nenhuma colisao nova no caminho. */
+    [-1,1].forEach(sd=>{
+      const frontX=sd*9.62,backX=sd*12.15;
+      [-19,-11,-3,5,13,21].forEach((z,i)=>{
+        /* fundo da loja recuado e escuro, acima da frente */
+        box(sd*12.45,z,1.1,6.3,5.9,0x232830,"fundo da loja",true)
+          .position.y=2.95;
+        const win=new THREE.Mesh(new THREE.BoxGeometry(0.12,1.15,4.9),
+          new THREE.MeshStandardMaterial({color:0x2c4252,roughness:0.25,
+            metalness:0.3,emissive:0x162c3c,emissiveIntensity:0.5}));
+        win.position.set(sd*11.86,4.55,z);grp.add(win); /* vitrine do mezanino */
+        /* mezanino quebrado por cima da loja */
+        const mez=box(sd*11.15,z,2.5,6.1,0.28,0x3a414c,"mezanino quebrado",true);
+        mez.position.y=3.72;mez.rotation.z=sd*(i%2?0.035:-0.025);
+        for(let k=0;k<5;k++){ /* guarda-corpo torto/faltando */
+          if((i+k)%4===3)continue;
+          const post=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.95,6),
+            dcMat(0x6e7884,0.5,0.55,"rust"));
+          post.position.set(sd*9.98,4.28,z-2.5+k*1.25);
+          post.rotation.z=(k%2?0.16:-0.1);grp.add(post);}
+        const rail=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,5.6,6),
+          dcMat(0x7d8794,0.45,0.6,"rust"));
+        rail.rotation.x=Math.PI/2;rail.position.set(sd*9.98,4.72,z);
+        rail.rotation.z=0.03;grp.add(rail);
+        /* toldo rasgado sobre a vitrine */
+        const awn=box(sd*9.25,z,1.25,5.4,0.09,shelfColors[(i+3)%6],
+          "toldo rasgado",true);
+        awn.position.y=3.28;awn.rotation.z=sd*0.34;
+      });
+      /* corredores entre as lojas, fechados com tabuas */
+      [-23,-15,-7,1,9,17,25].forEach((z,i)=>{
+        box(backX,z,2.3,1.62,3.5,0x11151c,"corredor fechado",true)
+          .position.y=1.75; /* boca escura recuada */
+        box(sd*11.2,z,0.5,1.5,2.7,0x1a2029,"corredor fechado",true)
+          .position.y=1.35;
+        /* prateleira e caixa caidas la dentro */
+        const shelf=box(sd*10.85,z-0.25,0.7,1.15,1.5,0x4a4238,
+          "prateleira caída",true);
+        shelf.position.y=0.78;shelf.rotation.z=sd*0.42;
+        box(sd*10.55,z+0.48,0.62,0.62,0.62,0x8a6a42,"caixa destruída",true)
+          .rotation.y=0.5;
+        /* tabuas quebradas pregadas na boca do corredor */
+        for(let k=0;k<3;k++){
+          const bd=box(frontX,z,0.13,1.95,0.34,k%2?0x7a5a34:0x8a683e,
+            "tábua quebrada",true);
+          bd.position.y=0.72+k*0.82;
+          bd.rotation.x=(k-1)*0.48+(i%2?0.12:-0.08);}
+        /* fio pendurado com lampada morta */
+        const wire=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.025,1.5,5),
+          dcMat(0x14161a,0.8,0,"grip"));
+        wire.position.set(sd*10.35,3.65,z+0.45);wire.rotation.z=sd*0.28;
+        grp.add(wire);
+        sph(sd*10.14,2.86,z+0.45,0.14,0x3a3f46);
+      });
+    });
     /* escombros e manequins/prateleiras caídas dos lados */
     [[-6.5,-15],[6.5,-7],[-6.5,9],[6.5,17],[-5.5,22],[5.5,-22]].forEach((pt,i)=>{
       box(pt[0],pt[1],2.1,1.5,0.75,0x6e6258,"escombros");
@@ -15922,37 +16449,104 @@ function buildIndoorMap(kind){
     [[-2.6,38],[2.6,16],[-2.6,-6],[2.6,-28],[-2.6,-42]].forEach((pt,i)=>
       box(pt[0],pt[1],1.05,1.3,0.8,shelfColors[i%6],"mala caída"));
   }else if(kind==="cidade"){
-    /* CIDADE GRANDE (0.50): avenidas largas, predios altos dos
-       lados com janelas acesas, praca com fonte, carros, semaforos.
-       Centro e avenidas livres para navegar. */
+    /* 1.97 (Mabolinho): cidade organizada por RUAS claras.
+       Avenida central, duas ruas laterais e ruas transversais
+       entre os quarteiroes; predio sem buraco e SOLIDO (colisao
+       do tamanho do visual, nao atravessa nem clipa). Um unico
+       predio tem BURACO ENORME atravessando, ligando a avenida
+       a rua lateral, com vento binaural no buraco (envSound).
+       Escombros bonitos ficam nas bordas das ruas, sem fechar
+       o caminho. Chave/item/zumbi so nascem nas ruas/praca ou
+       no buraco (mapPosFree), nunca atras de predio. */
     const bCols=[0x2b3648,0x33302e,0x26313d,0x3a3244,0x2e3a34];
     const building=(x,z,w,d,h,ci)=>{
       const b=box(x,z,w,d,h,bCols[ci%5],"prédio");
       b.position.y=h/2;
-      const o=obs[obs.length-1];o.hw=w/2*0.9;o.hd=d/2*0.9;
-      for(let fy=2.2;fy<h-1;fy+=2.1)for(let fx=-w/2+1;fx<w/2-0.6;fx+=1.7){
-        if(Math.random()<0.45)continue;
-        const win=new THREE.Mesh(new THREE.PlaneGeometry(0.85,1.15),
-          new THREE.MeshBasicMaterial({color:Math.random()<0.7?0xffd98a:0x9fd4ff}));
-        win.position.set(x+fx,fy,z+(z<0?d/2+0.06:-d/2-0.06));
-        if(z>=0)win.rotation.y=Math.PI;
-        grp.add(win);}
+      const o=obs[obs.length-1];o.hw=w/2;o.hd=d/2; /* solido */
+      /* fachada com janela quebrada/acesa dos dois lados da rua */
+      for(let fy=2.4;fy<h-1.2;fy+=2.2)
+        for(let fz=-d/2+1.1;fz<d/2-0.7;fz+=1.8){
+          if(Math.random()<0.42)continue;
+          const broken=Math.random()<0.34;
+          [-1,1].forEach(sd=>{
+            const win=new THREE.Mesh(new THREE.PlaneGeometry(0.9,1.2),
+              new THREE.MeshBasicMaterial({color:broken?0x11161e:
+                (Math.random()<0.68?0xffd98a:0x9fd4ff)}));
+            win.position.set(x+sd*(w/2+0.06),fy,z+fz);
+            win.rotation.y=sd>0?Math.PI/2:-Math.PI/2;grp.add(win);});}
       const ant=cyl(x,h+1.4,z,0.07,2.8,0x39424e,6);
       const beacon=new THREE.Mesh(new THREE.SphereGeometry(0.2,10,8),
         new THREE.MeshBasicMaterial({color:0xff2a2a}));
-      beacon.position.set(x,h+2.9,z);grp.add(beacon);};
-    building(-17,-20,9,10,17,0);building(17,-19,9,11,20,1);
-    building(-18,-4,8,9,14,2);building(18,-2,8,10,16,3);
-    building(-17,13,9,10,19,4);building(17,14,9,9,13,0);
-    building(-9,-26,10,7,15,1);building(9,-26,10,7,18,2);
-    /* avenidas: faixas no chao */
-    for(let z=-28;z<=28;z+=4){
-      const dash=new THREE.Mesh(new THREE.PlaneGeometry(0.28,2),
-        new THREE.MeshBasicMaterial({color:0xd8c98a,transparent:true,opacity:0.55}));
-      dash.rotation.x=-Math.PI/2;dash.position.set(0,0.09,z);grp.add(dash);
-      const dash2=dash.clone();dash2.rotation.z=Math.PI/2;
-      dash2.position.set(z*0.72,0.09,4);grp.add(dash2);}
-    /* praca com fonte no fundo */
+      beacon.position.set(x,h+2.9,z);grp.add(beacon);
+      return b;};
+    /* quarteiroes: colunas x=+-10 (6..14), ruas laterais 14..22,
+       avenida central -6..6, transversais nos vaos entre linhas */
+    const rows=[[24.7,9.4,19],[11.5,9,16],[-1.5,9,14],[-14.5,9,17],[-26.2,6.4,15]];
+    rows.forEach((row,ri)=>{
+      building(-10,row[0],8,row[1],row[2],ri);
+      if(ri!==1)building(10,row[0],8,row[1],row[2]+2,ri+2);
+    });
+    /* predio do BURACO ENORME (direita, z=11.5): abertura de
+       4,6m de largura x 5m de altura atravessando da avenida
+       pra rua lateral; laterais solidas + verga por cima */
+    building(10,8.1,8,2.2,18,3);   /* lado sul do buraco */
+    building(10,14.9,8,2.2,18,3);  /* lado norte do buraco */
+    const lintel=box(10,11.5,8,4.6,13,bCols[3],"prédio",true);
+    lintel.position.y=11.5; /* verga: buraco livre ate 5m */
+    for(let fy=7;fy<16.5;fy+=2.2)for(let fz=-1.6;fz<=1.6;fz+=1.6){
+      if(Math.random()<0.4)continue;
+      [-1,1].forEach(sd=>{
+        const win=new THREE.Mesh(new THREE.PlaneGeometry(0.9,1.2),
+          new THREE.MeshBasicMaterial({color:Math.random()<0.3?0x11161e:0xffd98a}));
+        win.position.set(10+sd*4.06,fy,11.5+fz);
+        win.rotation.y=sd>0?Math.PI/2:-Math.PI/2;grp.add(win);});}
+    /* borda quebrada do buraco: tijolo/escombro em volta da boca */
+    [-1,1].forEach(sd=>{
+      for(let k=0;k<7;k++){
+        const chunk=box(10+sd*4.05,9.15+k*0.72,0.55,0.62,0.55,
+          k%2?0x6e5a48:0x7d6a54,"escombro do buraco",true);
+        chunk.position.y=0.35+((k*37)%5)*0.85;chunk.rotation.y=k*0.6;
+        const chunk2=box(10+sd*4.05,13.85-k*0.72,0.55,0.62,0.55,
+          k%2?0x7d6a54:0x6e5a48,"escombro do buraco",true);
+        chunk2.position.y=0.35+((k*53)%5)*0.85;chunk2.rotation.y=-k*0.5;}
+      const topChunk=box(10+sd*4.05,11.5,0.6,4.9,0.7,0x6e5a48,
+        "escombro do buraco",true);
+      topChunk.position.y=5.25;topChunk.rotation.z=sd*0.04;
+      /* tabua quebrada pendurada na boca, sem fechar a passagem */
+      const bd=box(10+sd*4.1,10.1,0.14,0.42,2.5,0x7a5a34,
+        "tábua quebrada",true);
+      bd.position.y=3.9;bd.rotation.z=sd*0.22;});
+    /* ruas: faixas, calcadas e faixas de pedestre */
+    const dashMat=new THREE.MeshBasicMaterial({color:0xd8c98a,transparent:true,opacity:0.55});
+    const walkMat=dcMat(0x565d66,0.95,0,"concrete");
+    [-18,0,18].forEach(x=>{
+      for(let z=-28;z<=28;z+=4){
+        const dash=new THREE.Mesh(new THREE.PlaneGeometry(0.28,2),dashMat);
+        dash.rotation.x=-Math.PI/2;dash.position.set(x,0.09,z);grp.add(dash);}});
+    [18,5,-8,-21].forEach(z=>{
+      for(let x=-20;x<=20;x+=4){
+        const dash=new THREE.Mesh(new THREE.PlaneGeometry(2,0.28),dashMat);
+        dash.rotation.x=-Math.PI/2;dash.position.set(x,0.09,z);grp.add(dash);}
+      for(let i=-2;i<=2;i++){ /* zebra na avenida */
+        const st=new THREE.Mesh(new THREE.PlaneGeometry(0.75,2.6),
+          new THREE.MeshBasicMaterial({color:0xdfe6f0,transparent:true,opacity:0.32}));
+        st.rotation.x=-Math.PI/2;st.position.set(i*1.7,0.095,z);grp.add(st);}});
+    [-14.6,-5.6,5.6,14.6].forEach(x=>{
+      const sw=new THREE.Mesh(new THREE.BoxGeometry(1.1,0.16,59),walkMat);
+      sw.position.set(x,0.08,0);grp.add(sw);});
+    /* escombros nas bordas das ruas (bonitos, sem fechar caminho) */
+    const rubbleSpots=[[-5.2,21],[5.2,15.2],[-14.8,4],[14.8,-5],[-5.2,-11],
+      [5.2,-17],[-18,17],[18,6],[-18,-8],[18,-20],[-5.2,8],[14.8,14.2]];
+    rubbleSpots.forEach((pt,i)=>{
+      for(let k=0;k<4;k++){
+        const c=box(pt[0]+((k*37+i*13)%3-1)*0.55,pt[1]+((k*53+i*7)%3-1)*0.55,
+          0.55+k*0.16,0.55+k*0.12,0.34+k*0.1,k%2?0x7d7264:0x5d554a,
+          "escombros",true);
+        c.position.y=0.2+k*0.12;c.rotation.y=k*0.8+i;}
+      const plank=box(pt[0],pt[1]+0.9,1.9,0.34,0.1,0x7a5a34,
+        "tábua quebrada",true);
+      plank.position.y=0.32;plank.rotation.y=i*0.7;plank.rotation.z=0.14;});
+    /* praca com fonte no fundo da avenida */
     const basin=cyl(0,0.45,-20,3.4,0.9,0x4a5560,20);
     obs.push({x:0,z:-20,hw:3.1,hd:3.1,label:"fonte da praça"});
     const water=new THREE.Mesh(new THREE.CircleGeometry(3,20),
@@ -15966,8 +16560,8 @@ function buildIndoorMap(kind){
       cyl(pt[0]+2.2,1.1,pt[1],0.22,2.2,0x4a3420,8);
       sph(pt[0]+2.2,3.1,pt[1],1.35,0x24402c);
       obs.push({x:pt[0]+2.2,z:pt[1],hw:0.45,hd:0.45,label:"árvore da praça"});});
-    /* carros abandonados nas avenidas (laterais, centro livre) */
-    [[-7,18,0.1],[7,10,-0.15],[-7,-8,0.05],[8,-12,0.2],[-11,2,1.5],[11,22,1.4]]
+    /* carros nas ruas (posicoes novas = alarme/buzina nelas) */
+    [[-3,18,0.08],[3,10,-0.12],[-3,-8,0.05],[3,-13,0.16],[-17,2,0.1],[17,22,-0.08]]
       .forEach((pt,i)=>{
         const cols=[0x6e3a32,0x46586a,0x5c5a52,0x715c34,0x4c5a48,0x3a4a6b];
         const car=box(pt[0],pt[1],2,4.4,0.85,cols[i%6],"carro abandonado");
@@ -15980,8 +16574,8 @@ function buildIndoorMap(kind){
         const hl=new THREE.Mesh(new THREE.PlaneGeometry(1.5,0.3),
           new THREE.MeshBasicMaterial({color:0xffe9b0}));
         hl.position.set(pt[0],0.7,pt[1]-2.22);hl.rotation.y=Math.PI;grp.add(hl);});
-    /* semaforos piscando + postes */
-    [[-5.5,6],[5.5,6],[-5.5,-14],[5.5,24]].forEach((pt,i)=>{
+    /* semaforos nos cruzamentos */
+    [[5.5,18],[-5.5,5],[5.5,-8],[-5.5,24]].forEach((pt,i)=>{
       cyl(pt[0],2.3,pt[1],0.12,4.6,0x2c333c,8);
       obs.push({x:pt[0],z:pt[1],hw:0.3,hd:0.3,label:"semáforo"});
       box(pt[0],4.9,pt[1],0.55,1.35,0.4,0x16181d,"semáforo",true);
@@ -16573,7 +17167,7 @@ function buildIndoorMap(kind){
 const testGroup=new THREE.Group();testGroup.visible=false;scene.add(testGroup);
 let testTargetGroup=null; /* 1.74: alvo movel da sala de treino */
 (function buildTestRoom(){
-  const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.9});
+  const mat=c=>dcMat(c,0.9,0);
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(24,32),mat(0xb8c4cc));
   floor.rotation.x=-Math.PI/2;floor.position.y=0.05;testGroup.add(floor);
   const grid=new THREE.GridHelper(20,20,0x5a7a8a,0x8aa2b2);
@@ -16617,6 +17211,7 @@ let testTargetGroup=null; /* 1.74: alvo movel da sala de treino */
       mat(0xe8641c));
     cone.position.set(pt[0],0.43,pt[1]);testGroup.add(cone);});
 })();
+buildBackdrop("teste",testGroup,{x:12,z:16}); /* 1.97: fundo claro ao longe */
 
 /* ===== CASARAO (fase 1, 0.50): salao de casa grande abandonada.
    O jogador fica no centro; os zumbis entram pelas PORTAS dos
@@ -16627,7 +17222,7 @@ let testTargetGroup=null; /* 1.74: alvo movel da sala de treino */
 const houseGroup=new THREE.Group();houseGroup.visible=false;
 scene.add(houseGroup);
 (function buildHouse(){
-  const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.95});
+  const mat=c=>dcMat(c,0.95,0);
   const box=(x,y,z,w,h,d,c,ry)=>{
     const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));
     m.position.set(x,y,z);if(ry)m.rotation.y=ry;houseGroup.add(m);return m;};
@@ -16907,6 +17502,13 @@ function mapPosFree(kind,x,z,margin,floor){
     else if(inShipStair(x,z))return false; /* escada não é lugar de nascer */
   }
   if(Math.hypot(x,z)<3.6&&!floor)return false; /* centro: carro/fogueira/landmark */
+  if(kind==="cidade"){
+    /* 1.97: so rua/praca/buraco enorme — chave nunca atras de predio */
+    const onStreet=Math.abs(x)<=5.4||Math.abs(x)>=14.6||
+      (z>=16.4&&z<=19.6)||(z>=3.4&&z<=6.6)||(z>=-9.6&&z<=-6.4)||
+      (z>=-22.6&&z<=-19.4)||(x>=5.6&&x<=14.4&&z>=9.6&&z<=13.4);
+    if(!onStreet)return false;
+  }
   if(kind==="floresta"){
     if(FOREST_TREES.some(t0=>{const t=forestTreeWorld(t0);
       return Math.hypot(t.x-x,t.z-z)<t.r+margin;}))return false;
@@ -17106,9 +17708,40 @@ function spawnDrop(type,x,z,quiet,floor,ammoType,contents){
   }
   return dr;
 }
+/* 1.97 (Mabolinho): zumbi morto furtivo com facada/facao
+   SEMPRE deixa drop, e melhor que o comum — sem "nada":
+   25% saquinho de moedas maior (210-320, com a mochila ao
+   lado), 40% mochila de municao em quantidade de bau,
+   20% remedio maior (+50; vida cheia vira moedas),
+   15% moedas soltas maiores (45-80). */
+function stealthDrop(z){
+  const x=z.mesh.position.x,zz=z.mesh.position.z,floor=z.floor||0;
+  const r=Math.random();
+  if(r<0.25){
+    spawnDrop("coinSack",x,zz,false,floor,null,
+      {coins:Math.round(rand(150,260))+60});
+    return "coinSack";
+  }
+  if(r<0.65){
+    const at=rollAmmoType();
+    if(at){
+      spawnDrop("backpack",x,zz,false,floor,at.key,
+        {ammoType:at.key,ammoQty:at.chestQty});
+      return "backpack";
+    }
+  }
+  if(r<0.85&&G.hp<maxPlayerHp()*0.95){
+    spawnDrop("backpack",x,zz,false,floor,null,{life:50});
+    return "backpack";
+  }
+  spawnDrop("coins",x,zz,false,floor,null,
+    {coins:Math.round(rand(45,80))});
+  return "coins";
+}
 function maybeDrop(z){
   if(typeof isNetGuest==="function"&&isNetGuest())return null; /* drop vem do anfitriao */
   if(isArena())return null; /* Arena: sem drop comum farmavel */
+  if(z.stealthKill&&!isMapBossType(z.type))return stealthDrop(z);
   /* sorteio unico por zumbi morto no mapa (chances na 1.74,
      ver abaixo). Excecao: boss na morte definitiva deixa o
      saquinho garantido (com a mochila ao lado). */
@@ -17171,7 +17804,8 @@ function collectDrop(dr){
     toast("Saquinho: +"+n+" moedas no saque — saque "+G.loot.coins,3200);
     banner("SAQUINHO DE MOEDAS!","+"+n+" moedas no saque",2600);
   }else if(type==="coins"){
-    const n=Math.round(rand(18,38));lootAddCoins(n);
+    const n=(dr.contents&&dr.contents.coins!=null)?
+      dr.contents.coins:Math.round(rand(18,38));lootAddCoins(n);
     AudioSys.dropPickup("coins");vibrate(35);
     speakAlways(goldSay(n),2);
     toast("+"+n+" moedas no saque — saque "+G.loot.coins,2600);
@@ -18586,7 +19220,7 @@ function buildKnifePickupMesh(){
       emissive:0xffb02a,emissiveIntensity:0.5}));
   guard.position.set(-0.2,0.68,0);guard.rotation.z=0.5;grp.add(guard);
   const handle=new THREE.Mesh(new THREE.BoxGeometry(0.11,0.42,0.11),
-    new THREE.MeshStandardMaterial({color:0x4a2c17,roughness:0.85}));
+    dcMat(0x4a2c17,0.85,0,"wood"));
   handle.position.set(-0.32,0.45,0);handle.rotation.z=0.5;grp.add(handle);
   const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:lampGlowTex,
     color:0x9fd0ff,transparent:true,opacity:0.8,depthWrite:false,
@@ -18614,14 +19248,14 @@ function buildKnifePickupMesh(){
 function buildGroundWeaponMesh(key){
   if(key==="faca")return buildKnifePickupMesh();
   const grp=new THREE.Group();
-  const dark=new THREE.MeshStandardMaterial({color:0x232830,metalness:0.7,
+  const dark=new THREE.MeshStandardMaterial({color:0x232830,map:DC_TEX.gunMetal,metalness:0.7,
     roughness:0.35,emissive:0xffb02a,emissiveIntensity:0.25});
   const body=new THREE.Mesh(new THREE.BoxGeometry(1.15,0.22,0.14),dark);
   body.position.y=0.95;body.rotation.z=0.35;grp.add(body);
   const barrel=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.7,10),dark);
   barrel.position.set(0.72,1.16,0);barrel.rotation.z=Math.PI/2-0.35;grp.add(barrel);
   const grip=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.5,0.13),
-    new THREE.MeshStandardMaterial({color:0x4a2c17,roughness:0.85}));
+    dcMat(0x4a2c17,0.85,0,"wood"));
   grip.position.set(-0.32,0.68,0);grip.rotation.z=0.35;grp.add(grip);
   const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:lampGlowTex,
     color:0xffb02a,transparent:true,opacity:0.8,depthWrite:false,
@@ -18881,7 +19515,7 @@ function knifeAttack(){
   if(G.gameMode==="fases"&&G.stageStats)G.stageStats.shots++;
   AudioSys.knifeHit();vibrate(30); /* facada do Gael, alternando; sem atrair ninguém */
   if(typeof isNetGuest==="function"&&isNetGuest()){
-    netSend({t:"knife",x:G.map.x,z:G.map.z,y:G.map.y||0,facao:facaoOwned()?facaoLevel():-1});
+    netSend({t:"knife",x:G.map.x,z:G.map.z,y:G.map.y||0,facao:facaoOwned()?facaoLevel():-1,knifeLv:knifeUpgradeLevel()});
     const near=aliveZombies().some(z=>
       Math.abs((z.y||0)-playerY())<1.7&&zombieDist(z)<=2.6);
     if(near){AudioSys.hitFlesh();vibrate(20);
@@ -18917,9 +19551,12 @@ function knifeAttack(){
      EXCEÇÃO (0.50): a noiva é chefona — a facada nas costas tira
      300 de vida (muito!; 0.75: +1% por nível da faca, até 315),
      mas não mata de uma vez; ela percebe. */
-  const brideStealth=stealth&&isMapBossType(target.type);
-  if(brideStealth)target.hp-=knifeBrideDamage();
-  else if(stealth)target.hp=0;
+  const tp=target.mesh.position,tpp=playerPos();
+  const behindButcher=target.type==="acougueiro"&&
+    Math.abs(angDiff(Math.atan2(tpp.x-tp.x,tpp.z-tp.z),target.faceA))>2.0;
+  const brideStealth=(stealth&&isMapBossType(target.type))||behindButcher;
+  if(brideStealth)target.hp-=knifeBackDamage(target);
+  else if(stealth){target.hp=0;target.stealthKill=true;} /* 1.97: drop garantido */
   else target.hp-=facaoOwned()?facaoDamage():w.damage;
   spawnBlood(target.mesh.position.x,(target.y||0)+1.1,target.mesh.position.z,false);
   target.flashT=0.14;
@@ -20202,7 +20839,7 @@ function coopGoToCity(){
   const m=G.map;if(!m||!m.coop||m.coop.stage!=="casarao")return;
   const keep=coopKeepFromCurrent();
   if(typeof isNetHost==="function"&&isNetHost()){
-    netSend({t:"stage",stage:"cidade"});
+    netSend({t:"stage",stage:"cidade",survSpot:netChooseSurvSpot()});
     coopTransition(()=>netEnterStageOnline("cidade",keep),"door");return;
   }
   coopTransition(()=>coopEnterCity(keep,null),"door");
@@ -20223,7 +20860,9 @@ function coopEnterCity(keep,partner){
   const survSpots=[[-4.8,-22],[4.8,-22],[-5,-14],[5,-14],
     [-4.8,-6],[4.8,-6],[-5,2],[5,2],[-4.6,-18],[4.6,-18],
     [-4.6,-10],[4.6,-10]];
-  const survSpot=survSpots[Math.floor(Math.random()*survSpots.length)];
+  const survSpot=(typeof isNetTest==="function"&&isNetTest()&&
+    NET.pendingSurvSpot)?NET.pendingSurvSpot:
+    survSpots[Math.floor(Math.random()*survSpots.length)];
   n.coop={stage:"cidade",keyGot:true,partnerFound:found,done:false,
     weaponGot:armed,bagsGot:0,bags:[],
     exit:{x:0,z:-26.4},exitMesh:null,exitAudio:null,exitCallT:1,
@@ -20450,7 +21089,7 @@ const COOP_ROUTE=[
    exitLabel:"NAVIO",pass:"other",mission:"boss",
    locked:"Passagem trancada. O chefão ainda está de pé."},
   {id:"navio",kind:"navio",banner:"NAVIO",say:"Navio.",
-   objective:"Leve o sobrevivente até o manche e alimente as caldeiras.",
+   objective:"Leve ele ao manche. Alimente as caldeiras.",
    exitLabel:null,pass:"none",mission:"navio",seconds:600,
    locked:"Ainda não chegou."},
   {id:"montanha",kind:"montanha",banner:"MONTANHAS NEVADAS",
@@ -21225,42 +21864,75 @@ function updateNavioMission(dt){
   const m=G.map,c=m.coop,nv=c.navio,r=m.rescue;
   if(!nv||c.done)return;
   const guest=typeof isNetGuest==="function"&&isNetGuest();
-  if(!nv.piloting&&r){
-    const d=Math.hypot(r.x-nv.helm.x,r.z-nv.helm.z);
-    if(d<=3.2){
-      nv.piloting=true;
-      speakAlways("Ele está pilotando. Alimente as caldeiras e proteja ele.",3);
-      banner("PILOTANDO!","Alimente as caldeiras",3600);
+  const online=typeof isNetTest==="function"&&isNetTest();
+  if(online){
+    /* 1.97 online: papeis trocaveis — quem esta no manche
+       pilota e defende, quem esta nas caldeiras abastece.
+       Anfitriao confirma carvao, caldeira e relogio; convidado
+       espelha pelo retrato. Sem ninguem no manche ou com as
+       tres caldeiras apagadas, o navio e o relogio param. */
+    if(guest){
+      let litG=0;
+      nv.boilers.forEach(b=>{
+        const on=b.fuel>0;if(on)litG++;
+        if(b.fire)b.fire.visible=on;
+        b.callT-=dt;
+        if(on&&b.callT<=0){b.callT=4;
+          if(b.audio)AudioSys.playSampleTo("caldeiraFogo",0.85,1,
+            b.audio.panner,{dur:4.4,fadeIn:0.4,fadeOut:0.6});}
+      });
+      nv.coal.forEach(co=>{
+        const d=Math.hypot(m.x-co.x,m.z-co.z);
+        co.callT-=dt;
+        if(co.callT<=0){co.callT=clamp(2.6+d*0.06,2.6,4.2);
+          AudioSys.backpackCall(co.audio?co.audio.panner:null,d,0);}
+      });
+      return;
     }
-  }
-  if(nv.piloting&&r){
-    r.x=nv.helm.x;r.z=nv.helm.z;
-    if(c.survMesh)c.survMesh.position.set(r.x,0,r.z);
-    aliveZombies().forEach(z=>{
-      if(z.huntSurvivor==null)z.huntSurvivor=Math.random()<0.5;});
-  }
-  let lit=0;
-  nv.boilers.forEach(b=>{
-    if(nv.piloting&&!guest)b.fuel=Math.max(0,b.fuel-dt*0.55);
-    const on=b.fuel>0;
-    if(on)lit++;
-    if(b.fire)b.fire.visible=on;
-    b.callT-=dt;
-    if(on&&b.callT<=0){
-      b.callT=4;
-      if(b.audio)AudioSys.playSampleTo("caldeiraFogo",0.85,1,
-        b.audio.panner,{dur:4.4,fadeIn:0.4,fadeOut:0.6});
+    const remote=NET.remote;
+    const hostAtHelm=Math.hypot(m.x-nv.helm.x,m.z-nv.helm.z)<=3.2;
+    const guestAtHelm=!!remote&&
+      Math.hypot(remote.x-nv.helm.x,remote.z-nv.helm.z)<=3.2;
+    const pilot=guestAtHelm?"guest":hostAtHelm?"host":null;
+    if(pilot&&!nv.piloting){
+      speakAlways(pilot==="guest"?"Seu amigo está pilotando. Alimente as caldeiras.":
+        "Você está pilotando.",3);
+      banner("PILOTANDO!","",3000);
     }
-    const d=Math.hypot(m.x-b.x,m.z-b.z);
-    if(!guest&&nv.carrying>0&&d<=2.3&&b.fuel<85){
-      nv.carrying--;b.fuel=Math.min(100,b.fuel+55);
-      AudioSys.success();vibrate([50,40,90]);
-      speakAlways("Caldeira alimentada.",2);
-      banner("CALDEIRA ALIMENTADA","Carvão com você: "+nv.carrying,2600);
-      updateHUD();
+    if(!pilot&&nv.piloting){
+      speakAlways("O navio parou. Alguém no manche.",3);
+      banner("NAVIO PARADO","Alguém no manche",3200);
     }
-  });
-  if(!guest){
+    nv.piloting=!!pilot;nv.pilot=pilot;
+    /* zumbis vao em quem esta no manche */
+    aliveZombies().forEach((z,i)=>{
+      z.huntSurvivor=pilot==="guest"?(i%2===0):false;
+      if(z.huntSurvivor)z.aware=true;
+    });
+    let lit=0;
+    nv.boilers.forEach(b=>{
+      if(nv.piloting)b.fuel=Math.max(0,b.fuel-dt*0.55);
+      const on=b.fuel>0;if(on)lit++;
+      if(b.fire)b.fire.visible=on;
+      b.callT-=dt;
+      if(on&&b.callT<=0){b.callT=4;
+        if(b.audio)AudioSys.playSampleTo("caldeiraFogo",0.85,1,
+          b.audio.panner,{dur:4.4,fadeIn:0.4,fadeOut:0.6});}
+      const dHost=Math.hypot(m.x-b.x,m.z-b.z);
+      const dGuest=remote?Math.hypot(remote.x-b.x,remote.z-b.z):99;
+      if(nv.carrying>0&&dHost<=2.3&&b.fuel<85){
+        nv.carrying--;b.fuel=Math.min(100,b.fuel+55);
+        AudioSys.success();vibrate([50,40,90]);
+        speakAlways("Caldeira alimentada.",2);
+        banner("CALDEIRA ALIMENTADA","Carvão com você: "+nv.carrying,2600);
+        updateHUD();
+      }else if(NET.remoteCoal>0&&dGuest<=2.3&&b.fuel<85){
+        NET.remoteCoal--;b.fuel=Math.min(100,b.fuel+55);
+        netSend({t:"coal",n:NET.remoteCoal,fed:true});
+        banner("CALDEIRA ALIMENTADA","Seu amigo alimentou uma caldeira",2600);
+        updateHUD();
+      }
+    });
     nv.coalT-=dt;
     if(nv.coalT<=0&&nv.coal.length<3){
       nv.coalT=rand(14,26);
@@ -21276,13 +21948,103 @@ function updateNavioMission(dt){
       if(AudioSys.ctx){audio=AudioSys.makePanner();audio.setPos(x,1,z);}
       nv.coal.push({x:x,z:z,mesh:mesh,audio:audio,callT:1});
     }
+    nv.coal.slice().forEach(co=>{
+      const dHost=Math.hypot(m.x-co.x,m.z-co.z);
+      const dGuest=remote?Math.hypot(remote.x-co.x,remote.z-co.z):99;
+      co.callT-=dt;
+      if(co.callT<=0){co.callT=clamp(2.6+dHost*0.06,2.6,4.2);
+        AudioSys.backpackCall(co.audio?co.audio.panner:null,dHost,0);}
+      if(dHost<=1.7||dGuest<=1.7){
+        const byGuest=dGuest<dHost;
+        scene.remove(co.mesh);if(co.audio)co.audio.dispose();
+        nv.coal.splice(nv.coal.indexOf(co),1);
+        if(byGuest){
+          NET.remoteCoal++;
+          netSend({t:"coal",n:NET.remoteCoal,got:true});
+        }else{
+          nv.carrying++;
+          AudioSys.backpackPickup();vibrate([50,40,90]);
+          speakAlways("Você pegou carvão.",2);
+          banner("CARVÃO!","Leve para uma caldeira",2600);
+        }
+        updateHUD();
+      }
+    });
+    if(nv.piloting&&lit>0){
+      c.left-=dt;
+      [480,300,180,60].forEach(sec=>{
+        if(c.left<=sec&&!nv["warn"+sec]){nv["warn"+sec]=true;
+          speakAlways("Faltam "+(sec/60)+" minutos de viagem.",3);}
+      });
+      if(c.left<=0&&!c.done){
+        c.done=true;
+        speakAlways("Chegaram.",3);
+        coopGoToStage(coopNextStageId(c.stage));
+      }
+    }else if(nv.piloting&&lit<=0){
+      nv.warnT-=dt;
+      if(nv.warnT<=0){nv.warnT=12;
+        speakAlways("O navio parou. Acenda uma caldeira.",3);
+        banner("NAVIO PARADO","Acenda uma caldeira",3200);}
+    }
+    return;
+  }
+  if(!nv.piloting&&r){
+    const d=Math.hypot(r.x-nv.helm.x,r.z-nv.helm.z);
+    if(d<=3.2){
+      nv.piloting=true;
+      speakAlways("Ele está pilotando. Alimente as caldeiras.",3);
+      banner("PILOTANDO!","Alimente as caldeiras",3600);
+    }
+  }
+  if(nv.piloting&&r){
+    r.x=nv.helm.x;r.z=nv.helm.z;
+    if(c.survMesh)c.survMesh.position.set(r.x,0,r.z);
+    aliveZombies().forEach(z=>{
+      if(z.huntSurvivor==null)z.huntSurvivor=Math.random()<0.5;});
+  }
+  let lit=0;
+  nv.boilers.forEach(b=>{
+    if(nv.piloting)b.fuel=Math.max(0,b.fuel-dt*0.55);
+    const on=b.fuel>0;
+    if(on)lit++;
+    if(b.fire)b.fire.visible=on;
+    b.callT-=dt;
+    if(on&&b.callT<=0){
+      b.callT=4;
+      if(b.audio)AudioSys.playSampleTo("caldeiraFogo",0.85,1,
+        b.audio.panner,{dur:4.4,fadeIn:0.4,fadeOut:0.6});
+    }
+    const d=Math.hypot(m.x-b.x,m.z-b.z);
+    if(nv.carrying>0&&d<=2.3&&b.fuel<85){
+      nv.carrying--;b.fuel=Math.min(100,b.fuel+55);
+      AudioSys.success();vibrate([50,40,90]);
+      speakAlways("Caldeira alimentada.",2);
+      banner("CALDEIRA ALIMENTADA","Carvão com você: "+nv.carrying,2600);
+      updateHUD();
+    }
+  });
+  nv.coalT-=dt;
+  if(nv.coalT<=0&&nv.coal.length<3){
+    nv.coalT=rand(14,26);
+    const bounds=currentMapBounds(m.kind);
+    let x=0,z=0;
+    for(let t=0;t<40;t++){
+      x=rand(-(bounds.x-2),bounds.x-2);
+      z=rand(-(bounds.z-6),bounds.z*0.5);
+      if(!mapPointBlocked(m.kind,x,z,0))break;
+    }
+    const mesh=navioCoalMesh();mesh.position.set(x,0,z);scene.add(mesh);
+    let audio=null;
+    if(AudioSys.ctx){audio=AudioSys.makePanner();audio.setPos(x,1,z);}
+    nv.coal.push({x:x,z:z,mesh:mesh,audio:audio,callT:1});
   }
   nv.coal.slice().forEach(co=>{
     const d=Math.hypot(m.x-co.x,m.z-co.z);
     co.callT-=dt;
     if(co.callT<=0){co.callT=clamp(2.6+d*0.06,2.6,4.2);
       AudioSys.backpackCall(co.audio?co.audio.panner:null,d,0);}
-    if(!guest&&d<=1.7){
+    if(d<=1.7){
       nv.carrying++;
       scene.remove(co.mesh);if(co.audio)co.audio.dispose();
       nv.coal.splice(nv.coal.indexOf(co),1);
@@ -21593,6 +22355,40 @@ const NET={active:false,role:null,peer:null,conn:null,roomName:"",
 function isNetTest(){return !!NET.active;}
 function isNetHost(){return NET.active&&NET.role==="host";}
 function isNetGuest(){return NET.active&&NET.role==="guest";}
+NET.pendingSurvSpot=null;NET.found=false;NET.remoteCoal=0;
+NET.callBtnCd=0;NET.heliWaitWarned=false;
+/* 1.97 (Mabolinho): papeis divididos no online. Cidade: o
+   convidado e o sobrevivente, separado, sobrevivendo com as
+   armas dele (longo+curto+faca do perfil, igual ao online de
+   sempre; consumivel volta ao sair, sem duplicar) e chamando
+   pelo botao; o anfitriao procura pelo som. Encontro libera o
+   supermercado. Navio: quem esta no manche pilota/defende,
+   quem esta nas caldeiras abastece, trocam quando quiser.
+   Aeroporto: livre, os dois no helicoptero no fim. */
+function netChooseSurvSpot(){
+  const spots=[[-4.8,-22],[4.8,-22],[-5,-14],[5,-14],
+    [-4.8,-6],[4.8,-6],[-5,2],[5,2],[-4.6,-18],[4.6,-18],
+    [-4.6,-10],[4.6,-10]];
+  NET.pendingSurvSpot=spots[Math.floor(Math.random()*spots.length)];
+  return NET.pendingSurvSpot;
+}
+function netSurvivorCall(){
+  const m=G.map;
+  if(!isNetGuest()||NET.stage!=="cidade"||NET.found||!m)return false;
+  if(G.time<NET.callBtnCd)return false;
+  NET.callBtnCd=G.time+3;
+  netSend({t:"survCall",x:m.x,z:m.z});
+  if(AudioSys.ctx)AudioSys.survivorCallSound(Math.random()<0.5,
+    profile.gender,null);
+  vibrate(35);
+  return true;
+}
+function netSyncCallBtn(){
+  const b=document.getElementById("callBtn");if(!b)return;
+  const show=isNetGuest()&&NET.stage==="cidade"&&!NET.found&&
+    G.mode==="game";
+  b.style.display=show?"block":"none";
+}
 function netUpperName(v){
   return String(v||"").toUpperCase().replace(/\s+/g," ").trim().slice(0,16);
 }
@@ -21787,17 +22583,17 @@ function updateCorreioBtn(){
   const b=document.getElementById("interacaoBtn");
   if(b){
     b.innerHTML="Interação<small>"+(n?
-      n+(n===1?" mensagem nova":" mensagens novas")+" • toque para abrir":
+      n+(n===1?" mensagem nova":" mensagens novas"):
       "Correio • chat • amigos • loja")+"</small>";
     b.removeAttribute("aria-label");
   }
   const cb=document.getElementById("interacaoCorreioBtn");
   if(cb)cb.innerHTML="<span class='interacao-emoji' aria-hidden='true'>✉️</span>Correio<small>"+(mail?
-    mail+(mail===1?" mensagem nova":" mensagens novas")+" • toque para abrir":
+    mail+(mail===1?" mensagem nova":" mensagens novas"):
     "Solicitações • convites • presentes")+"</small>";
   const hb=document.getElementById("interacaoChatBtn");
   if(hb)hb.innerHTML="<span class='interacao-emoji' aria-hidden='true'>👥</span>Chat<small>"+(chat?
-    chat+(chat===1?" mensagem nova":" mensagens novas")+" • toque para abrir":
+    chat+(chat===1?" mensagem nova":" mensagens novas"):
     "Global • um pra um • grupo")+"</small>";
 }
 function socialMenuScreen(){
@@ -22915,19 +23711,19 @@ function renderCoopFriendsOnline(){
   if(!el)return;
   const names=socialOnlineNames();
   if(!(profile.friends||[]).length){
-    el.innerHTML="<p>Você ainda não tem amigos na lista. Digite o nome da pessoa aqui em cima e toque em Adicionar amigo.</p>";
+    el.innerHTML="<p>Nenhum amigo ainda.</p>";
     return;
   }
   if(!names.length){
-    el.innerHTML="<p>Nenhum amigo online agora. Só aparece aqui quem está com o jogo aberto.</p>";
+    el.innerHTML="<p>Nenhum amigo online agora.</p>";
     return;
   }
   el.innerHTML=names.map(n=>{
     const info=SOCIAL.online[n]||{};
     const canCall=coopPlayable()&&info.canPlay&&!info.busy;
-    const sub=info.busy?"online • em partida agora":
-      info.canPlay?"online • toque para chamar pra sua sala":
-      "online • vocês já podem conversar • jogar juntos só quando ele zerar o jogo";
+    const sub=info.busy?"online • em partida":
+      info.canPlay?"online • chamar":
+      "online";
     return '<button class="btn social-btn" data-social="call" data-name="'+
       socialEsc(n)+'">'+(canCall?"Chamar "+socialEsc(n):socialEsc(n)+" está online")+
       "<small>"+sub+"</small></button>";
@@ -22938,7 +23734,7 @@ function renderInteracaoFriends(){
   if(!el)return;
   const friends=(profile.friends||[]).slice();
   if(!friends.length){
-    el.innerHTML="<p>Você ainda não tem amigos na lista. Digite o nome da pessoa aqui em cima e toque em Adicionar amigo.</p>";
+    el.innerHTML="<p>Nenhum amigo ainda.</p>";
     return;
   }
   /* grade com todos os amigos: online primeiro, offline depois */
@@ -22954,14 +23750,14 @@ function renderInteracaoFriends(){
         (checking?" checking":"")+'" data-social="friend-open" data-name="'+
         socialEsc(n)+'"><span class="friend-status-dot" aria-hidden="true"></span>'+
         socialEsc(n)+"<small>"+
-        (checking?"procurando online...":"offline agora")+
+        (checking?"procurando...":"offline")+
         "</small></button>";
     }
     const canCall=coopPlayable()&&info.canPlay&&!info.busy;
-    const sub=info.busy?"online • em partida agora":
-      !coopPlayable()?"online • vocês já podem conversar • jogar juntos só depois que os dois zerarem":
-      info.canPlay?"online • toque para chamar pra sua sala":
-      "online • vocês já podem conversar • jogar juntos só quando ele zerar o jogo";
+    const sub=info.busy?"online • em partida":
+      !coopPlayable()?"online":
+      info.canPlay?"online • chamar":
+      "online";
     return '<button class="btn friend-grid-card" data-social="friend-open" data-name="'+
       socialEsc(n)+'"><span class="friend-status-dot" aria-hidden="true"></span>'+
       socialEsc(n)+" está online"+
@@ -22978,16 +23774,16 @@ async function socialAddFriendFlow(fromInteracao){
   const status=fromInteracao?interacaoStatus:netStatus;
   const name=netUpperName(inp?inp.value:"");
   if(inp)inp.value=name;
-  if(!name){status("Digite o nome da pessoa para adicionar como amigo.",true);
+  if(!name){status("Digite o nome do amigo.",true);
     if(inp)inp.focus({preventScroll:true});return;}
   if(name===socialMyName()){
     status("Esse é o seu próprio nome.",true);return;}
   if(socialIsFriend(name)){
-    status(name+" já está na sua lista de amigos.",true);return;}
+    status(name+" já é seu amigo.",true);return;}
   if(!socialPresenceId(name)){
-    status("Esse nome não dá para procurar. Confira o nome do personagem dele, do jeitinho que está no jogo dele.",true);return;}
+    status("Confira o nome.",true);return;}
   if(SOCIAL.addingFriend===name){
-    status("Já estou mandando a solicitação para "+name+". Espera um pouquinho.",true);return;}
+    status("Mandando para "+name+"...",true);return;}
   SOCIAL.addingFriend=name;
   status("Mandando a solicitação para "+name+"...",true);
   let r;
@@ -22995,30 +23791,30 @@ async function socialAddFriendFlow(fromInteracao){
   finally{SOCIAL.addingFriend="";}
   if(r.status==="ack"&&r.data.status==="already"){
     socialAddFriend(name);
-    status(name+" já tinha você como amigo. Agora está na sua lista também.",true);
+    status(name+" já é seu amigo.",true);
     socialRefreshOnline();return;
   }
   if(r.status==="ack")
-    status("Solicitação enviada para "+name+". Ela aparece no Correio dele para aceitar ou recusar.",true);
+    status("Solicitação enviada para "+name+".",true);
   else if(r.status==="offline"&&!MQTT.connected&&!SOCIAL.presenceOpen)
-    status("Você ainda não conectou. Confira a internet do seu celular, espera um pouquinho no menu e tente de novo.",true);
+    status("Sem conexão. Tente de novo.",true);
   else if(r.status==="offline")
-    status(name+" não está online agora. A solicitação só chega com o jogo aberto no celular dele. Tente quando ele estiver jogando.",true);
+    status(name+" não está online agora.",true);
   else
-    status("Não consegui confirmar a solicitação para "+name+". Ela pode ter chegado no Correio dele mesmo assim. Peça pra ele olhar o Correio e, se não estiver lá, tente de novo com os dois no menu.",true);
+    status("Não consegui confirmar. Confira o Correio dele.",true);
 }
 async function socialSendInvite(name){
   name=netUpperName(name);
   netStatus("Chamando "+name+"...",true);
   const r=await socialSendPresence(name,{t:"invite"});
   if(r.status==="ack"&&r.data.status==="received")
-    netStatus("Convite enviado para "+name+". Ele aceita ou recusa no Correio dele. Esperando ele entrar na sala "+socialMyName()+"...",true);
+    netStatus("Convite enviado para "+name+". Esperando...",true);
   else if(r.status==="ack"&&r.data.status==="busy")
-    netStatus(name+" está em uma partida agora. Chame quando ele voltar pro menu.",true);
+    netStatus(name+" está em partida.",true);
   else if(r.status==="ack"&&r.data.status==="cannot")
-    netStatus(name+" ainda não zerou o jogo. Vocês já podem ser amigos e conversar; jogar juntos só quando ele zerar.",true);
+    netStatus(name+" ainda não zerou o jogo.",true);
   else if(r.status==="ack"&&r.data.status==="not-friend")
-    netStatus(name+" ainda não aceitou sua solicitação de amizade.",true);
+    netStatus(name+" ainda não aceitou.",true);
   else if(r.status==="offline"){
     delete SOCIAL.online[name];renderCoopFriendsOnline();
     netStatus(name+" não está mais online. O convite não chegou.",true);
@@ -23029,16 +23825,16 @@ function socialCallFriend(name,fromInteracao){
   name=netUpperName(name);
   const status=fromInteracao?interacaoStatus:netStatus;
   if(!coopPlayable()){
-    status("Vocês já podem ser amigos e conversar. Jogar juntos no cooperativo online só depois que você zerar o jogo.",true);
+    status("Zere o jogo para jogar junto online.",true);
     return;
   }
   const info=SOCIAL.online[name];
   if(info&&info.busy){
-    status(name+" está em uma partida agora. Chame quando ele voltar pro menu.",true);
+    status(name+" está em partida.",true);
     return;
   }
   if(info&&!info.canPlay){
-    status(name+" ainda não zerou o jogo. Vocês já podem ser amigos e conversar; jogar juntos só quando ele zerar.",true);
+    status(name+" ainda não zerou o jogo.",true);
     return;
   }
   if(fromInteracao)openCoopTest();
@@ -23046,7 +23842,7 @@ function socialCallFriend(name,fromInteracao){
     socialSendInvite(name);return;
   }
   if(NET.connecting||NET.active){
-    netStatus("Você já está ligando ou em partida. Volte e crie a sala para chamar.",true);
+    netStatus("Você já está em partida.",true);
     return;
   }
   SOCIAL.pendingInvite=name;
@@ -23063,12 +23859,12 @@ function socialCallFriend(name,fromInteracao){
 function globalChatInfoText(){
   if(MQTT.connected){
     const n=mqttOnlineCount();
-    return n+(n===1?" pessoa online agora":" pessoas online agora");
+    return n+" online";
   }
   if(GLOBAL_CHAT.role==="hub"||GLOBAL_CHAT.role==="client")
     return (GLOBAL_CHAT.online||1)+
-      ((GLOBAL_CHAT.online||1)===1?" pessoa online agora":" pessoas online agora");
-  return "Ligando ao chat global...";
+      " online";
+  return "Ligando...";
 }
 function renderChatGlobalInfo(){
   const el=document.getElementById("chatGlobalInfo");
@@ -23076,7 +23872,7 @@ function renderChatGlobalInfo(){
   const el2=document.getElementById("chatGlobalInfo2");
   if(el2)el2.innerHTML="<p>"+socialEsc(globalChatInfoText())+"</p>";
   const b=document.getElementById("chatGlobalBtn");
-  if(b)b.innerHTML="<span class='chat-emoji' aria-hidden='true'>🌍</span>Chat global<small>aberto para todo mundo online • sem histórico"+
+  if(b)b.innerHTML="<span class='chat-emoji' aria-hidden='true'>🌍</span>Chat global<small>todo mundo online"+
     (GLOBAL_CHAT.unread?" • "+GLOBAL_CHAT.unread+
       (GLOBAL_CHAT.unread===1?" mensagem nova":" mensagens novas"):"")+"</small>";
 }
@@ -23502,14 +24298,14 @@ function renderChatFriends(){
   if(!el)return;
   const friends=(profile.friends||[]).slice();
   if(!friends.length){
-    el.innerHTML="<p>Você ainda não tem amigos na lista. Adicione em Interação, pelo nome da pessoa.</p>";
+    el.innerHTML="<p>Nenhum amigo ainda.</p>";
     return;
   }
   const online=socialOnlineNames();
   const withHistory=friends.filter(n=>online.indexOf(n)<0&&
     ((profile.chat||{})[n]||[]).length);
   if(!online.length&&!withHistory.length){
-    el.innerHTML="<p>Nenhum amigo online agora. Só dá para conversar com quem está com o jogo aberto.</p>";
+    el.innerHTML="<p>Nenhum amigo online agora.</p>";
     return;
   }
   el.innerHTML=online.map(n=>{
@@ -23532,11 +24328,11 @@ function renderChatGroupPick(){
   SOCIAL.chatGroupPick=(SOCIAL.chatGroupPick||[]).filter(n=>SOCIAL.online[n]);
   const names=socialOnlineNames();
   if(!(profile.friends||[]).length){
-    el.innerHTML="<p>Você ainda não tem amigos na lista. Adicione em Interação, pelo nome da pessoa.</p>";
+    el.innerHTML="<p>Nenhum amigo ainda.</p>";
     return;
   }
   if(!names.length){
-    el.innerHTML="<p>Nenhum amigo online agora. O grupo só se cria com os amigos com o jogo aberto.</p>";
+    el.innerHTML="<p>Nenhum amigo online agora.</p>";
     return;
   }
   el.innerHTML=names.map(n=>{
@@ -23544,7 +24340,7 @@ function renderChatGroupPick(){
     return '<button class="btn chat-card" data-social="chat-group-pick" data-name="'+socialEsc(n)+
       '" aria-pressed="'+(picked?"true":"false")+'">'+
       (picked?"Tirar "+socialEsc(n)+" do grupo":"Selecionar "+socialEsc(n)+" para o grupo")+
-      "<small>"+(picked?"selecionado • online agora":"online agora")+"</small></button>";
+      "<small>"+(picked?"selecionado":"online")+"</small></button>";
   }).join("");
 }
 function renderChatGroups(){
@@ -23558,7 +24354,7 @@ function renderChatGroups(){
     const onlineCount=g.members.filter(n=>n!==socialMyName()&&SOCIAL.online[n]).length;
     return '<button class="btn chat-card" data-social="chat-group-open" data-id="'+socialEsc(g.id)+
       '">Abrir grupo '+socialEsc(g.name)+"<small>"+
-      socialEsc(g.members.join(", "))+" • "+onlineCount+" online agora"+
+      socialEsc(g.members.join(", "))+" • "+onlineCount+" online"+
       (unread?" • "+unread+(unread===1?" mensagem nova":" mensagens novas"):"")+
       "</small></button>";
   }).join("")+"</div>";
@@ -23575,7 +24371,9 @@ function renderChatThread(){
     if(gel){
       list=GLOBAL_CHAT.msgs.slice(-6);
       gel.innerHTML=list.length?list.map(chatMsgHtml).join(""):
-        "<p>Nenhuma mensagem na tela agora. Escreva aqui embaixo e toque em Enviar mensagem.</p>";
+        "<p>Nenhuma mensagem.</p>";
+      const gbox=document.getElementById("chatGlobalThreadBox");
+      if(gbox)gbox.scrollTop=gbox.scrollHeight;
     }
     if(!(SOCIAL.chatGroupId||SOCIAL.chatWith)){title.textContent="";el.innerHTML="";}
     return;
@@ -23594,15 +24392,15 @@ function renderChatThread(){
   }
   chatMarkRead();
   el.innerHTML=list.length?list.map(chatMsgHtml).join(""):
-    "<p>Nenhuma mensagem ainda. Escreva aqui embaixo e toque em Enviar mensagem.</p>";
+    "<p>Nenhuma mensagem.</p>";
 }
 async function chatCreateGroup(){
   const picked=(SOCIAL.chatGroupPick||[]).slice();
   if(picked.length<2){
-    chatStatus("Escolha dois ou mais amigos online para criar o grupo.",true);return;
+    chatStatus("Escolha dois ou mais amigos online.",true);return;
   }
   const mine=socialMyName();
-  if(!mine){chatStatus("Você ainda não tem nome de personagem. Crie o personagem primeiro.",true);return;}
+  if(!mine){chatStatus("Crie o personagem primeiro.",true);return;}
   const nameInp=document.getElementById("chatGroupName");
   const members=[mine].concat(picked);
   const group={id:"group-"+mine+"-"+Date.now()+"-"+Math.floor(Math.random()*1e9),
@@ -23612,7 +24410,7 @@ async function chatCreateGroup(){
   SOCIAL.chatGroupPick=[];SOCIAL.chatWith="";SOCIAL.chatGroupId=group.id;SOCIAL.chatGlobal=false;
   if(nameInp)nameInp.value="";
   setChatPanel("",false);renderChat();
-  chatStatus("Grupo "+group.name+" criado. Avisando os amigos...",true);
+  chatStatus("Grupo "+group.name+" criado.",true);
   const results=await Promise.all(picked.map(async n=>{
     const r=await socialSendPresence(n,{t:"chat-group-create",group:group},9000);
     return {name:n,ok:r.status==="ack"&&(r.data.status==="received"||r.data.status==="duplicate")};
@@ -23620,7 +24418,7 @@ async function chatCreateGroup(){
   const ok=results.filter(r=>r.ok).map(r=>r.name);
   const missing=results.filter(r=>!r.ok).map(r=>r.name);
   chatStatus(missing.length?
-    "Grupo "+group.name+" criado. "+missing.join(", ")+" não confirmou agora; ele entra no grupo quando receber a primeira mensagem online.":
+    "Grupo "+group.name+" criado. "+missing.join(", ")+" não confirmou agora.":
     "Grupo "+group.name+" criado com "+ok.join(", ")+".",true);
   renderChat();
 }
@@ -23628,33 +24426,33 @@ async function chatSendFlow(){
   const inp=document.getElementById(SOCIAL.chatGlobal?"chatGlobalInput":"chatInput");
   const text=inp?inp.value.trim().slice(0,300):"";
   if(!SOCIAL.chatWith&&!SOCIAL.chatGroupId&&!SOCIAL.chatGlobal){
-    chatStatus("Escolha o chat global, um amigo ou um grupo para conversar.",true);return;
+    chatStatus("Escolha onde conversar.",true);return;
   }
-  if(!text){chatStatus("Escreva a mensagem antes de enviar.",true);
+  if(!text){chatStatus("Escreva a mensagem.",true);
     if(inp)inp.focus({preventScroll:true});return;}
   const mine=socialMyName();
   if(SOCIAL.chatGlobal){
     const now=Date.now();
     if(now-GLOBAL_CHAT.lastSendAt<800){
-      chatStatus("Espere um pouquinho para mandar outra mensagem no chat global.",true);return;
+      chatStatus("Espere um pouco.",true);return;
     }
     GLOBAL_CHAT.lastSendAt=now;
-    chatStatus("Enviando para o chat global...",true);
+    chatStatus("Enviando...",true);
     const okSend=await globalChatSend(text);
     if(okSend){
       if(inp)inp.value="";
       SOCIAL.chatDraft=null;
-      chatStatus("Mensagem enviada para o chat global.",true);
+      chatStatus("Mensagem enviada.",true);
       renderChat();
       if(inp&&talkBackOn())inp.focus({preventScroll:true});
     }else{
-      chatStatus("O chat global ainda está ligando. A mensagem continua escrita aqui; tente enviar de novo.",true);
+      chatStatus("Ainda ligando. Tente de novo.",true);
     }
     return;
   }
   if(SOCIAL.chatGroupId){
     const group=chatGroupById(SOCIAL.chatGroupId);
-    if(!group){chatStatus("Esse grupo não existe mais aqui.",true);return;}
+    if(!group){chatStatus("Grupo não existe mais.",true);return;}
     let draft=SOCIAL.chatDraft;
     if(!draft||draft.groupId!==group.id||draft.text!==text)
       draft=SOCIAL.chatDraft={id:"chat-"+mine+"-"+Date.now()+"-"+Math.floor(Math.random()*1e9),
@@ -23668,7 +24466,7 @@ async function chatSendFlow(){
     results.forEach(r=>{if(r.ok&&draft.delivered.indexOf(r.name)<0)draft.delivered.push(r.name);});
     const missing=group.members.filter(n=>n!==mine&&draft.delivered.indexOf(n)<0);
     if(!draft.delivered.length){
-      chatStatus("Ninguém do grupo está online agora. A mensagem não foi enviada; tente com eles com o jogo aberto.",true);
+      chatStatus("Ninguém do grupo online. Não enviado.",true);
       return;
     }
     chatStoreGroupMessage(group.id,Object.assign({id:draft.id,from:mine,text:text,at:Date.now(),read:true},chatMyAvatar()));
@@ -23697,11 +24495,11 @@ async function chatSendFlow(){
     if(inp&&talkBackOn())inp.focus({preventScroll:true});
   }else if(r.status==="offline"){
     delete SOCIAL.online[to];renderChatFriends();renderChatGroupPick();
-    chatStatus(to+" não está online agora. A mensagem não foi enviada; tente com ele com o jogo aberto.",true);
+    chatStatus(to+" não está online. Não enviado.",true);
   }else if(r.status==="ack"&&r.data.status==="not-friend"){
-    chatStatus(to+" ainda não aceitou sua solicitação de amizade. A mensagem não foi enviada.",true);
+    chatStatus(to+" ainda não aceitou. Não enviado.",true);
   }else{
-    chatStatus("Não consegui confirmar a mensagem para "+to+". Ela continua escrita aqui; tente enviar de novo.",true);
+    chatStatus("Não consegui confirmar. Tente de novo.",true);
   }
 }
 /* ---- Correio ---- */
@@ -23883,14 +24681,14 @@ function openFriendPopup(name,opener){
   status.textContent=info?
     (info.busy?"Online, em partida agora.":
      canCall?"Online agora.":
-     "Online agora. Vocês já podem conversar; jogar juntos só quando os dois zerarem."):
+     "Online agora."):
     (SOCIAL.probing?"Procurando "+name+" online...":
-     "Offline agora. A mensagem privada abre a conversa de vocês.");
-  chat.textContent="Mensagem privada para "+name;
+     "Offline agora.");
+  chat.textContent="Mensagem para "+name;
   chat.style.display="";
-  call.textContent="Chamar "+name+" pra partida";
+  call.textContent="Chamar "+name;
   call.style.display=canCall?"":"none";
-  remove.textContent="Excluir "+name+" dos amigos";
+  remove.textContent="Excluir "+name;
   close.textContent="Fechar";
   popup.classList.add("on");
   popup.removeAttribute("aria-hidden");
@@ -24034,16 +24832,16 @@ function renderCorreio(){
     return '<div class="mail-item">'+
       '<button class="btn mail-open" data-social="mail-open" data-id="'+
         socialEsc(m.id)+'">'+socialEsc(info.text)+
-        "<small>Toque para abrir</small></button></div>";
+        "</button></div>";
   }).join("");
   const out=(profile.giftOutbox||[]).slice();
   if(out.length){
-    html+="<h3>Presentes esperando confirmação</h3>"+out.map(g=>
+    html+="<h3>Presentes esperando</h3>"+out.map(g=>
       '<div class="mail-item"><p>Presente para '+socialEsc(g.to)+": "+
       socialEsc(giftLabel(g))+
-      ". Ele já saiu da sua mochila e está esperando o Correio dele confirmar.</p>"+
+      ". Esperando confirmar.</p>"+
       '<button class="btn" data-social="gift-retry" data-id="'+
-      socialEsc(g.id)+'">Tentar enviar de novo para '+
+      socialEsc(g.id)+'">Enviar de novo para '+
       socialEsc(g.to)+"</button></div>").join("");
   }
   el.innerHTML=html;
@@ -24060,11 +24858,11 @@ function renderGiftFriends(){
   if(!el)return;
   const names=socialOnlineNames();
   if(!(profile.friends||[]).length){
-    el.innerHTML="<p>Você ainda não tem amigos na lista. Adicione em Interação, pelo nome da pessoa.</p>";
+    el.innerHTML="<p>Nenhum amigo ainda.</p>";
     return;
   }
   if(!names.length){
-    el.innerHTML="<p>Nenhum amigo online agora. O presente só chega com o jogo aberto no celular dele.</p>";
+    el.innerHTML="<p>Nenhum amigo online agora.</p>";
     return;
   }
   el.innerHTML=names.map(n=>
@@ -24128,11 +24926,8 @@ function openGiftPopup(){
   askChoiceConfirm({
     title:label,
     price:"Presente para "+to,
-    detail:"Você quer realmente enviar "+label+" para "+to+
-      "? Informações: "+shopGiftAttrsText(g,false)+
-      " O presente sai da sua mochila ou do seu ouro e chega "+
-      "no Correio dele. O que você quer fazer?",
-    cancelToast:"Presente cancelado. Nada foi enviado.",
+    detail:"Enviar "+label+" para "+to+"? "+shopGiftAttrsText(g,false),
+    cancelToast:"Presente cancelado.",
     focusDetail:true,
     onCancel:()=>{SOCIAL.giftChoice=null;},
     options:[{label:"Enviar presente para "+to,
@@ -24157,13 +24952,13 @@ async function socialDeliverGift(g){
       .filter(x=>x.id!==g.id);
     giftRestoreToSender(g);
     correioStatus(r.status==="offline"?
-      g.to+" não está online agora. O presente voltou para a sua mochila.":
-      "O presente não foi aceito pelo Correio de "+g.to+
-      " e voltou para a sua mochila.",true);
+      g.to+" não está online. Presente voltou.":
+      "Presente recusado."+""+
+      " Voltou pra mochila.",true);
     renderCorreio();return false;
   }
-  correioStatus("Ainda não consegui confirmar o presente para "+g.to+
-    ". Ele ficou guardado aqui no Correio, sem duplicar. Tente enviar de novo com ele online.",true);
+  correioStatus("Não consegui confirmar."+""+
+    " Presente no Correio.",true);
   renderCorreio();return false;
 }
 async function socialSendGift(){
@@ -24198,11 +24993,11 @@ async function socialMailAccept(id){
   }
   if(m.type==="invite"){
     if(NET.active||NET.started){
-      correioStatus("Você já está em uma partida online. Saia dela para aceitar outro convite.",true);
+      correioStatus("Você já está em partida online.",true);
       return;
     }
     if(!coopPlayable()){
-      correioStatus("Vocês já podem ser amigos e conversar. Jogar juntos no cooperativo online só depois que você zerar o jogo.",true);
+      correioStatus("Zere o jogo para jogar junto online.",true);
       return;
     }
     socialRemoveMail(id);
@@ -24222,7 +25017,7 @@ async function socialMailAccept(id){
     profile.mail=(profile.mail||[]).filter(x=>x.id!==id);
     saveProfile();updateCorreioBtn();refreshWeaponStats();updateMenuRec();
     try{AudioSys.shopBuy();}catch(e){}
-    correioStatus("Saco presente aceito: 3.000 moedas entraram para você. Agora você tem "+
+    correioStatus("3.000 moedas. Agora você tem "+
       profile.coins.toLocaleString("pt-BR")+" moedas.",true);
     renderCorreio();return;
   }
@@ -24255,7 +25050,7 @@ async function socialMailRefuse(id){
     return;
   }
   if(m.type==="updateGift"){
-    correioStatus("Este saco presente fica no seu Correio até você aceitar.",true);
+    correioStatus("Aceite o presente no Correio.",true);
     renderCorreio();return;
   }
   if(m.type==="gift"){
@@ -24270,9 +25065,9 @@ async function socialMailRefuse(id){
       correioStatus("Presente devolvido para o Correio de "+m.from+".",true);
       renderCorreio();
     }else if(r.status==="offline"){
-      correioStatus(m.from+" não está online agora. O presente continua aqui no seu Correio para devolver depois.",true);
+      correioStatus(m.from+" não está online. O presente ficou no Correio.",true);
     }else{
-      correioStatus("Não consegui confirmar a devolução. O presente continua aqui no seu Correio, sem duplicar.",true);
+      correioStatus("Não consegui confirmar. O presente ficou no Correio.",true);
     }
     return;
   }
@@ -24290,13 +25085,13 @@ function socialAction(act,el){
     if(Date.now()-friendPopupOpenedAt>=700)closeFriendPopup(true);
   }
   else if(act==="friend-offline")
-    interacaoStatus(name+" está offline agora. Só dá para chamar, conversar ou presentear com o jogo aberto no celular dele.",true);
+    interacaoStatus(name+" está offline.",true);
   else if(act==="friend-checking")
-    interacaoStatus("Ainda estou procurando "+name+" online. Espera um pouquinho.",true);
+    interacaoStatus("Procurando "+name+"...",true);
   else if(act==="chat-open"){
     SOCIAL.chatWith=netUpperName(name);SOCIAL.chatGroupId="";SOCIAL.chatGlobal=false;SOCIAL.chatDraft=null;
     setChatPanel("",false);renderChat();
-    chatStatus("Conversa com "+SOCIAL.chatWith+" aberta.",true);
+    chatStatus("Conversa com "+SOCIAL.chatWith+".",true);
     const inp=document.getElementById("chatInput");
     if(inp&&talkBackOn())setTimeout(()=>inp.focus({preventScroll:true}),60);
   }
@@ -24432,7 +25227,7 @@ function shopOnPresenceData(d,from){
     ack.status="paid";ack.item=l.item;ack.price=l.price;
     socialNotify(from+" comprou "+giftLabel(l.item)+" na sua loja por "+
       l.price.toLocaleString("pt-BR")+
-      " moedas. As moedas caíram na sua carteira: agora você tem "+
+      " moedas. Agora você tem "+
       profile.coins.toLocaleString("pt-BR")+" moedas.");
     if(G.mode==="lojaAmigos"){renderMyShop();renderShopFriends();renderShopList();}
     return ack;
@@ -24477,8 +25272,7 @@ function shopGiftForInv(owner,kind,key){
 function openShopBackpack(){
   SOCIAL.shopAnnouncing=true;SOCIAL.shopChoice=null;
   openInventory("armas",null,null,true);
-  shopSay("Sua mochila. Um toque seleciona o item, toque de novo "+
-    "no mesmo item para adicionar à loja ou cancelar.");
+  shopSay("Sua mochila. Toque de novo no item para anunciar.");
   if(talkBackOn()){
     const card=document.querySelector("#inventory .card-item");
     if(card)setTimeout(()=>card.focus({preventScroll:true}),60);
@@ -24493,9 +25287,8 @@ function openShopPickPopup(owner,kind,key){
   try{vibrate(25);}catch(e){}
   askChoiceConfirm({title:title,
     price:gift?"Adicionar à sua loja":"Não dá para adicionar à loja",
-    detail:gift?"O que você quer fazer com este item?":
-      "Este item não pode ser adicionado à loja.",
-    cancelToast:"Cancelado. O item continua na mochila.",
+    detail:gift?"Adicionar à loja?":"Não dá para anunciar.",
+    cancelToast:"Cancelado.",
     options:gift?[{label:"Adicionar à loja",
       aria:"Adicionar à loja",
       run:()=>{
@@ -24504,7 +25297,7 @@ function openShopPickPopup(owner,kind,key){
         openLojaAmigos();setLojaPanel("mine",false);
         renderMyShop();renderShopFriends();renderShopList();
         correioStatus(giftLabel(gift)+
-          " escolhido na mochila. Agora escolha o preço para anunciar.",true);
+          " escolhido. Escolha o preço.",true);
         const inp=document.getElementById("shopPriceInput");
         if(inp&&talkBackOn())setTimeout(()=>inp.focus({preventScroll:true}),60);
       }}]:[]});
@@ -24522,8 +25315,7 @@ function renderMyShop(){
     socialEsc(l.id)+'">Cancelar anúncio de '+
     socialEsc(giftLabel(l.item))+"</button></div>").join("")+"</div>";
   html+='<button class="btn" data-social="shop-announce-open">'+
-    "Anunciar item da mochila<small>abre a mochila de verdade • "+
-    "dois toques no item</small></button>";
+    "Anunciar item da mochila</button>";
   el.innerHTML=html;
   renderShopAnnounce();
 }
@@ -24532,8 +25324,7 @@ function renderShopAnnounce(){
   if(!el)return;
   if(!SOCIAL.shopAnnouncing){el.innerHTML="";return;}
   if(SOCIAL.shopChoice){
-    el.innerHTML="<p>Anunciar "+socialEsc(giftLabel(SOCIAL.shopChoice))+
-      " na sua loja. Escolha o preço em moedas:</p>"+
+    el.innerHTML="<p>"+socialEsc(giftLabel(SOCIAL.shopChoice))+"</p>"+
       '<label for="shopPriceInput">Preço em moedas</label>'+
       '<input id="shopPriceInput" class="social-input" type="number" '+
       'inputmode="numeric" min="1" max="1000000" value="1000">'+
@@ -24542,9 +25333,7 @@ function renderShopAnnounce(){
       '<button class="btn" data-social="shop-announce-cancel">Cancelar</button>';
     return;
   }
-  el.innerHTML="<p>Escolha o item na sua mochila de verdade: "+
-    "um toque seleciona, toque de novo no mesmo item e escolha "+
-    "Adicionar à loja.</p>"+
+  el.innerHTML="<p>Escolha o item na mochila.</p>"+
     '<button class="btn" data-social="shop-announce-open">'+
     "Abrir minha mochila</button>";
 }
@@ -24554,7 +25343,7 @@ function shopAnnounceConfirm(){
   const price=Math.floor(Number(inp?inp.value:0));
   if(!choice)return;
   if(!(price>=1&&price<=1000000)){
-    correioStatus("Escolha um preço de 1 até 1.000.000 de moedas.",true);
+    correioStatus("Preço de 1 a 1.000.000.",true);
     return;
   }
   const item=Object.assign({},choice);
@@ -24622,7 +25411,7 @@ function shopGiftAttrsText(g,short){
     const damage=Math.round(w.baseDamage*
       (1+damageUpgradePct(g.key)*level+0.10*drop));
     let mag=w.baseMag+level*weaponMagGain(g.key)+
-      Math.floor(drop/2)*(w.cat==="mg"?4:1);
+      Math.floor(drop/2)*((w.cat==="mg"&&g.key!=="miniUzi")?4:1);
     if(g.key==="magnum")mag=6;
     if(g.key==="balestra")mag=20+5*level;
     const rate=w.baseRate*Math.pow(g.key==="magnum"?0.98:0.96,level)*
@@ -24760,7 +25549,7 @@ function openShopBuyPopup(listingId){
   const seller=SOCIAL.shopSeller;
   const l=(SOCIAL.shopListings||[]).find(x=>x.id===listingId);
   if(!seller||!l){
-    correioStatus("Esse item não está mais na loja. Abra a loja do amigo de novo.",true);
+    correioStatus("Esse item não está mais na loja.",true);
     return;
   }
   const label=l.label||giftLabel(l.item);
@@ -24781,11 +25570,11 @@ function renderShopFriends(){
   if(!el)return;
   const names=socialOnlineNames();
   if(!(profile.friends||[]).length){
-    el.innerHTML="<p>Você ainda não tem amigos na lista. Adicione em Interação, pelo nome da pessoa.</p>";
+    el.innerHTML="<p>Nenhum amigo ainda.</p>";
     return;
   }
   if(!names.length){
-    el.innerHTML="<p>Nenhum amigo online agora. Só aparece aqui quem está vendendo com o jogo aberto no celular dele.</p>";
+    el.innerHTML="<p>Nenhum amigo online agora.</p>";
     return;
   }
   /* procura quem esta vendendo; quem ja respondeu sem anuncio sai
@@ -24801,7 +25590,7 @@ function renderShopFriends(){
       '<span class="shop-seller-name">'+socialEsc(n)+"</span>"+
       "<small>vendendo agora • "+count+
       (count===1?" item":" itens")+
-      " • toque para abrir a loja dele</small></button>";
+      "</small></button>";
   }).join("");
   html+=unknown.map(n=>
     '<button class="btn shop-card shop-seller-card" '+
@@ -24809,9 +25598,9 @@ function renderShopFriends(){
     '<span class="shop-seller-name">'+socialEsc(n)+"</span>"+
     "<small>online agora • "+
     (SOCIAL.shopSellerChecking?"procurando o que ele está vendendo...":
-      "toque para conferir a loja dele")+"</small></button>").join("");
+      "conferir a loja")+"</small></button>").join("");
   if(!sellers.length&&!unknown.length)
-    html="<p>Nenhum amigo online está vendendo agora.</p>";
+    html="<p>Ninguém vendendo agora.</p>";
   else if(SOCIAL.shopSellerChecking&&unknown.length)
     html+="<p>Procurando amigos vendendo...</p>";
   el.innerHTML=html;
@@ -24823,10 +25612,8 @@ function renderShopList(){
   const list=SOCIAL.shopListings||[];
   let html='<h3 id="correioShopListTitle" tabindex="-1">Loja de '+
     socialEsc(SOCIAL.shopSeller)+"</h3>"+
-    "<p>Você tem "+profile.coins.toLocaleString("pt-BR")+
-    " moedas. Toque num item para ver o nível de upgrade e os "+
-    "atributos, e escolher Comprar ou Cancelar.</p>";
-  if(!list.length)html+="<p>Nenhum item anunciado na loja dele agora.</p>";
+    "<p>Você tem "+profile.coins.toLocaleString("pt-BR")+" moedas.</p>";
+  if(!list.length)html+="<p>Nenhum item agora.</p>";
   if(list.length)html+='<div class="shop-grid">'+list.map(l=>{
     const label=l.label||giftLabel(l.item);
     return '<button class="btn shop-card shop-listing-card" '+
@@ -24837,16 +25624,16 @@ function renderShopList(){
       socialEsc(shopGiftAttrsText(l.item,true))+"</small>"+
       '<small class="shop-item-price">'+
       l.price.toLocaleString("pt-BR")+
-      " moedas • toque para ver e comprar</small></button>";
+      " moedas</small></button>";
   }).join("")+"</div>";
   const pend=(profile.shopPayments||[]).slice();
   if(pend.length){
-    html+="<h3>Compras esperando confirmação</h3><div class=\"shop-grid\">"+pend.map(pay=>
+    html+="<h3>Compras esperando</h3><div class=\"shop-grid\">"+pend.map(pay=>
       '<div class="shop-card shop-item-card"><p>Compra de '+
       socialEsc(giftLabel(pay.item))+" na loja de "+
       socialEsc(pay.seller)+" por "+
       pay.amount.toLocaleString("pt-BR")+
-      " moedas. As moedas já saíram da sua carteira.</p>"+
+      " moedas.</p>"+
       '<button class="btn" data-social="shop-pay-retry" data-id="'+
       socialEsc(pay.tx)+'">Confirmar compra com '+
       socialEsc(pay.seller)+"</button></div>").join("")+"</div>";
@@ -24876,7 +25663,7 @@ async function shopOpenFriend(name){
     }
   }else if(r.status==="offline"){
     delete SOCIAL.online[name];renderShopFriends();renderGiftFriends();
-    correioStatus(name+" não está mais online. A loja dele não abriu.",true);
+    correioStatus(name+" não está online.",true);
   }else{
     correioStatus("Não consegui abrir a loja de "+name+". Tente de novo.",true);
   }
@@ -24900,16 +25687,16 @@ async function shopPayAndReceive(pay){
       socialStoreMail({id:"shop-"+pay.tx,type:"gift",
         from:pay.seller,at:Date.now(),gift:item});
       saveProfile();updateMenuRec();
-      correioStatus("Compra feita, mas "+applied.msg+
-        " O item ficou guardado aqui no Correio para você aceitar depois.",true);
+      correioStatus("Compra feita."+""+
+        " Item no Correio.",true);
     }
     renderMyShop();renderShopFriends();renderShopList();
     if(SOCIAL.shopSeller)shopOpenFriend(SOCIAL.shopSeller);
     return true;
   }
-  correioStatus("Ainda não consegui confirmar a compra com "+pay.seller+
-    ". As moedas ficaram separadas aqui, sem cobrar duas vezes. "+
-    "Toque em Confirmar compra com ele online.",true);
+  correioStatus("Não consegui confirmar com "+pay.seller+
+    ". "+
+    "Toque em Confirmar compra.",true);
   renderMyShop();renderShopFriends();renderShopList();
   return false;
 }
@@ -24936,7 +25723,7 @@ async function shopBuy(listingId){
     correioStatus(r.status==="ack"&&r.data.status==="gone"?
       "Esse item já foi vendido.":
       r.status==="ack"&&r.data.status==="reserved"?
-      "Esse item está reservado para outra compra agora. Tente daqui a pouco.":
+      "Item reservado. Tente daqui a pouco.":
       r.status==="offline"?seller+" não está mais online.":
       "Não consegui comprar agora. Tente de novo.",true);
     if(r.status==="ack")shopOpenFriend(seller);
@@ -24960,18 +25747,18 @@ async function shopBuy(listingId){
 async function netCreateRoom(){
   if(NET.connecting||NET.active||!coopPlayable())return;
   const mine=netUpperName(profile.name);
-  if(!mine){netStatus("Você ainda não tem nome de personagem. Crie o personagem primeiro.",true);return;}
+  if(!mine){netStatus("Crie o personagem primeiro.",true);return;}
   NET.connecting=true;NET.role="host";NET.roomName=mine;
   netStatus("Criando a sala "+mine+"...",true);
   const ok=await netLoadPeerJs();
-  if(!ok){netFailLobby("Não consegui baixar a ligação do cooperativo. Confira a internet e tente de novo.");return;}
+  if(!ok){netFailLobby("Sem conexão. Tente de novo.");return;}
   let peer;
   try{peer=new window.Peer(netRoomId(mine),{debug:0});}
-  catch(e){netFailLobby("Não consegui criar a sala. Confira a internet e tente de novo.");return;}
+  catch(e){netFailLobby("Não consegui criar a sala. Tente de novo.");return;}
   NET.peer=peer;
   peer.on("open",()=>{
     NET.connecting=false;
-    netStatus("Sala "+mine+" aberta. Peça pro seu amigo entrar no Cooperativo online e digitar "+mine+". Esperando ele entrar...",true);
+    netStatus("Sala "+mine+" aberta. Esperando...",true);
     if(SOCIAL.pendingInvite){
       const who=SOCIAL.pendingInvite;SOCIAL.pendingInvite="";
       socialSendInvite(who);
@@ -24990,19 +25777,19 @@ async function netJoinRoom(friendArg){
   const inp=document.getElementById("coopTestFriend");
   const friend=netUpperName(friendArg||(inp?inp.value:""));
   if(inp)inp.value=friend;
-  if(!friend){netStatus("Digite o nome do seu amigo, do jeitinho que está no jogo dele.",true);
+  if(!friend){netStatus("Digite o nome do amigo.",true);
     if(inp)inp.focus({preventScroll:true});return;}
   NET.connecting=true;NET.role="guest";NET.roomName=friend;
   netStatus("Entrando na sala de "+friend+"...",true);
   const ok=await netLoadPeerJs();
-  if(!ok){netFailLobby("Não consegui baixar a ligação do cooperativo. Confira a internet e tente de novo.");return;}
+  if(!ok){netFailLobby("Sem conexão. Tente de novo.");return;}
   let peer;
   try{peer=new window.Peer(undefined,{debug:0});}
-  catch(e){netFailLobby("Não consegui ligar. Confira a internet e tente de novo.");return;}
+  catch(e){netFailLobby("Não consegui ligar. Tente de novo.");return;}
   NET.peer=peer;
   const timeout=setTimeout(()=>{
     if(!NET.started&&NET.role==="guest")
-      netFailLobby("Não achei a sala de "+friend+". Confira se ele já criou a sala e se o nome está igualzinho, em caixa alta.");
+      netFailLobby("Não achei a sala de "+friend+". Confira o nome.");
   },22000);
   NET._joinTimeout=timeout;
   peer.on("open",()=>{
@@ -25019,13 +25806,13 @@ function netPeerError(err,isHost){
     return;
   }
   if(type==="unavailable-id"){
-    netFailLobby("Já existe uma sala aberta com o seu nome. Feche o jogo, abra de novo e crie a sala outra vez.");
+    netFailLobby("Já existe uma sala com seu nome.");
   }else if(type==="peer-unavailable"){
-    netFailLobby("Não achei a sala de "+NET.roomName+". Confira se ele já criou a sala e se o nome está igualzinho, em caixa alta.");
+    netFailLobby("Não achei a sala de "+NET.roomName+". Confira o nome.");
   }else if(type==="network"||type==="server-error"||type==="socket-error"||type==="socket-closed"){
-    netFailLobby("A ligação caiu. Confira a internet dos dois celulares e tente de novo.");
+    netFailLobby("A ligação caiu. Tente de novo.");
   }else{
-    netFailLobby("Não consegui ligar os dois celulares. Confira a internet e tente de novo.");
+    netFailLobby("Não consegui ligar. Tente de novo.");
   }
 }
 function netHelloMsg(){
@@ -25067,10 +25854,10 @@ function netOnData(d){
     if(!coopPlayable()||d.canPlay!==true){
       const who=NET.friendName||"Seu amigo";
       const msg=!coopPlayable()?
-        "Jogar juntos no cooperativo online só depois que você zerar o jogo. Vocês já podem ser amigos e conversar em Interação.":
-        who+" ainda não zerou o jogo. Vocês já podem ser amigos e conversar em Interação; jogar juntos só quando ele zerar.";
+        "Zere o jogo para jogar junto online.":
+        who+" ainda não zerou o jogo.";
       if(NET.role==="host"&&!NET.started){
-        netSend({t:"cannot-play",msg:"Jogar juntos no cooperativo online só depois que você zerar o jogo. Vocês já podem ser amigos e conversar em Interação."});
+        netSend({t:"cannot-play",msg:"Zere o jogo para jogar junto online."});
         const conn=NET.conn;NET.conn=null;
         setTimeout(()=>{try{if(conn)conn.close();}catch(e){}},250);
         netStatus(msg+" Sua sala continua aberta.",true);
@@ -25080,21 +25867,23 @@ function netOnData(d){
     if(NET.role==="host"&&!NET.started){
       netSend(netHelloMsg());
       const stage=netCheckpointStage();
+      const survSpot=stage==="cidade"?netChooseSurvSpot():null;
       netStartMatch(stage);
-      netSend({t:"start",stage:stage});
+      netSend({t:"start",stage:stage,survSpot:survSpot});
     }
     return;
   }
   if(d.t==="cannot-play"&&!NET.started){
-    netFailLobby(d.msg||"Jogar juntos no cooperativo online só depois que os dois zerarem o jogo.");
+    netFailLobby(d.msg||"Zerem o jogo para jogar junto online.");
     return;
   }
   if(d.t==="start"&&NET.role==="guest"&&!NET.started){
     if(!coopPlayable()){
-      netFailLobby("Jogar juntos no cooperativo online só depois que você zerar o jogo. Vocês já podem ser amigos e conversar em Interação.");
+      netFailLobby("Zere o jogo para jogar junto online.");
       return;
     }
     if(NET._joinTimeout)clearTimeout(NET._joinTimeout);
+    if(d.survSpot)NET.pendingSurvSpot=d.survSpot;
     netStartMatch(d.stage||"casarao");return;
   }
   if(d.t==="ping"){netSend({t:"pong"});return;}
@@ -25129,6 +25918,41 @@ function netOnData(d){
   }
   if(d.t==="knife"&&NET.role==="host"){netHostKnife(d);return;}
   if(d.t==="noise"&&NET.role==="host"){netHostNoise(d);return;}
+  if(d.t==="survCall"&&NET.role==="host"){
+    const r=NET.remote;
+    if(r&&AudioSys.ctx){
+      if(!NET.avatarAudio)NET.avatarAudio=AudioSys.makePanner();
+      if(NET.avatarAudio){
+        NET.avatarAudio.setPos(r.x,(r.y||0)+1.6,r.z);
+        AudioSys.survivorCallSound(Math.random()<0.5,
+          NET.friendGender,NET.avatarAudio.panner);}
+    }
+    /* chamar atrai zumbi pra cima de quem chamou */
+    if(r)netAttractFrom(r.x,r.z,14);
+    return;
+  }
+  if(d.t==="found"&&NET.role==="guest"){
+    NET.found=true;
+    if(G.map&&G.map.coop)G.map.coop.partnerFound=true;
+    AudioSys.success();vibrate([60,40,60,40,140]);
+    speakAlways("Vocês estão juntos.",3);
+    banner("VOCÊS ESTÃO JUNTOS!","",4200);
+    netSyncCallBtn();updateHUD();return;
+  }
+  if(d.t==="coal"&&NET.role==="guest"){
+    const m=G.map;
+    if(m&&m.coop&&m.coop.navio){
+      m.coop.navio.carrying=d.n|0;
+      if(d.got){AudioSys.backpackPickup();vibrate([50,40,90]);
+        speakAlways("Você pegou carvão.",2);
+        banner("CARVÃO!","Leve para uma caldeira",2600);}
+      if(d.fed){AudioSys.success();vibrate([50,40,90]);
+        speakAlways("Caldeira alimentada.",2);
+        banner("CALDEIRA ALIMENTADA","Carvão com você: "+(d.n|0),2600);}
+      updateHUD();
+    }
+    return;
+  }
   if(d.t==="bell"&&NET.role==="guest"){
     const bp=stationClockPos();
     AudioSys.stationBell(bp.x,bp.z);
@@ -25136,6 +25960,7 @@ function netOnData(d){
     return;}
   if(d.t==="snap"&&NET.role==="guest"){netApplySnapshot(d);return;}
   if(d.t==="stage"&&NET.role==="guest"){
+    if(d.survSpot)NET.pendingSurvSpot=d.survSpot;
     const keep=G.map?coopKeepFromCurrent():null;
     const def=coopStageDef(d.stage);
     const kind=d.stage==="cidade"?"door":
@@ -25145,6 +25970,7 @@ function netOnData(d){
     return;
   }
   if(d.t==="restart"&&NET.role==="guest"){
+    if(d.survSpot)NET.pendingSurvSpot=d.survSpot;
     NET.restarting=true;
     if(d.msg){speakAlways(d.msg,3);banner("VOLTANDO AO COMEÇO DA FASE","",3200);}
     const keep=NET.entryKeep?
@@ -25212,23 +26038,39 @@ function netEnterStageOnline(stage,keep){
   if(stage==="casarao")coopEnterCasarao(keep);
   else if(stage==="cidade"){
     if(!keep&&G.map)keep=coopKeepFromCurrent();
-    coopEnterCity(keep,{found:true,armed:true,hp:NET.remoteHp||100});
+    NET.found=false;
+    coopEnterCity(keep,{found:false,armed:true,hp:NET.remoteHp||100});
     const m=G.map;
     if(m&&m.coop){
       if(m.coop.weaponMesh){scene.remove(m.coop.weaponMesh);
         m.coop.weaponMesh=null;}
-      m.coop.weapon=null;
+      m.coop.weapon=null;m.coop.partnerFound=false;
     }
     SpeechQ.clear();
-    coopAnnouncePlace("CIDADE",
-      "Cidade. Entrem juntos no supermercado.",
-      "Entrem juntos no supermercado.");
+    if(NET.role==="guest")
+      coopAnnouncePlace("CIDADE","Cidade. Sobreviva. Chame seu amigo.",
+        "Sobreviva. Chame seu amigo.");
+    else
+      coopAnnouncePlace("CIDADE","Cidade. Encontre seu amigo.",
+        "Encontre seu amigo.");
   }
   else if(stage==="supermercado")
     coopEnterSupermarket(keep,{found:true,armed:true,
       hp:NET.remoteHp||100,knife:false,knifeWear:0,pistolAmmo:0});
   else coopEnterStage(stage,keep,{found:true,armed:true,
     hp:NET.remoteHp||100,knife:false,knifeWear:0,pistolAmmo:0});
+  if(stage==="navio"){
+    SpeechQ.clear();
+    coopAnnouncePlace("NAVIO",
+      NET.role==="guest"?"Navio. Você está no manche.":"Navio. Alimente as caldeiras.",
+      NET.role==="guest"?"Você está no manche.":"Alimente as caldeiras.");
+  }
+  if(stage==="aeroporto"){
+    SpeechQ.clear();
+    coopAnnouncePlace("AEROPORTO",
+      "Aeroporto. Componentes e chefões. Os dois no helicóptero no fim.",
+      "Os dois no helicóptero no fim.");
+  }
   netSetupStage(stage);
 }
 function netSetupStage(stage){
@@ -25236,7 +26078,10 @@ function netSetupStage(stage){
   NET.friendlyHitsHost=0;NET.friendlyHitsGuest=0;
   const m=G.map;if(!m||!m.coop)return;
   const c=m.coop;
-  c.netOnline=true;c.partnerFound=true;c.weaponGot=true;
+  c.netOnline=true;
+  c.partnerFound=stage!=="cidade";c.weaponGot=true;
+  if(stage!=="cidade")NET.found=true;
+  NET.remoteCoal=0;NET.heliWaitWarned=false;
   /* chefao da fase nasce dentro do startMap, antes do m.coop
      existir: no online ele tem 4.000, como manda o cooperativo */
   G.zombies.forEach(z=>{if(isMapBossType(z.type)&&z.state!=="dead"){
@@ -25250,10 +26095,21 @@ function netSetupStage(stage){
   if(stage==="casarao"){
     hostPos.x=8;hostPos.z=9.8;hostPos.y=COOP_Y;hostPos.floor=1;
   }
-  const guestPos={x:hostPos.x-1.6,z:hostPos.z,
+  let guestPos={x:hostPos.x-1.6,z:hostPos.z,
     y:hostPos.y,floor:hostPos.floor};
   if(stage!=="casarao"&&mapPointBlocked(m.kind,guestPos.x,guestPos.z,0))
     guestPos.x=hostPos.x+1.6;
+  if(stage==="cidade"){
+    /* convidado-sobrevivente separado, no ponto sorteado */
+    const sp=NET.pendingSurvSpot||
+      (m.rescue?[m.rescue.x,m.rescue.z]:[0,-18]);
+    hostPos.x=0;hostPos.z=24;hostPos.y=0;hostPos.floor=0;
+    guestPos={x:sp[0],z:sp[1],y:0,floor:0};
+  }
+  if(stage==="navio"){
+    /* convidado comeca no manche, anfitriao nas caldeiras */
+    guestPos={x:0,z:-25,y:0,floor:0};
+  }
   if(NET.role==="guest"){
     m.x=guestPos.x;m.z=guestPos.z;m.y=guestPos.y;m.floor=guestPos.floor;
   }else{
@@ -25293,6 +26149,7 @@ function netSetupStage(stage){
   NET.entryKeep.hp=null;
   NET.guestZombies={};NET.guestDrops={};
   NET.callT=3;NET.animT=0;
+  netSyncCallBtn();
   updateHUD();
 }
 function netMakeAvatar(){
@@ -25314,6 +26171,7 @@ function netRestartStage(msgHost,msgGuest){
   NET.remoteHp=NET.remoteMax||100;
   NET._warn50=false;NET._warn25=false;
   netSend({t:"restart",stage:NET.stage,
+    survSpot:NET.stage==="cidade"?netChooseSurvSpot():null,
     msg:msgGuest||msgHost});
   if(msgHost){speakAlways(msgHost,3);
     banner("VOLTANDO AO COMEÇO DA FASE","",3200);}
@@ -25345,6 +26203,7 @@ function netUpdate(dt){
   if(G.mode!=="game"||!G.map||G.coopTransitioning)return;
   NET.sendT-=dt;
   if(NET.sendT<=0){NET.sendT=0.08;const p=netLocalPosMsg();if(p)netSend(p);}
+  netSyncCallBtn();
   if(NET.role==="host"){
     NET.snapT-=dt;
     if(NET.snapT<=0){NET.snapT=0.12;netSendSnapshot();}
@@ -25385,7 +26244,8 @@ function netUpdateAvatar(dt){
   const sameFloor=Math.abs((r.y||0)-pp.y)<1.7;
   if(NET.callT<=0){
     NET.callT=rand(4.5,6.5);
-    if(d>7&&sameFloor&&AudioSys.ctx){
+    if(d>7&&sameFloor&&AudioSys.ctx&&
+       !(NET.stage==="cidade"&&!NET.found)){
       if(!NET.avatarAudio)NET.avatarAudio=AudioSys.makePanner();
       if(NET.avatarAudio){
         NET.avatarAudio.setPos(r.x,(r.y||0)+1.6,r.z);
@@ -25400,8 +26260,9 @@ function netUpdateAvatar(dt){
    o anfitriao diz que estao; quem cumpre e o anfitriao */
 function netGuestCalls(dt){
   const m=G.map,c=m.coop,def=coopStageDef(c.stage);
+  if(c.stage==="navio"&&c.navio)updateNavioMission(dt);
   const dExit=c.exit?Math.hypot(c.exit.x-m.x,c.exit.z-m.z):99;
-  const done=NET.missionDone||c.stage==="cidade"||
+  const done=NET.missionDone||(c.stage==="cidade"&&NET.found)||
     (c.stage==="casarao"&&c.keyGot)||
     (c.stage==="supermercado"&&c.bagsGot>=3);
   if(c.exit&&done){
@@ -25600,6 +26461,16 @@ function netHostMission(dt){
       vibrate([90,50,90,50,220]);
       updateHUD();
     }
+    if(NET.ready&&m.heli&&!NET.heliWaitWarned){
+      const hostIn=Math.hypot(m.heli.x-m.x,m.heli.z-m.z)<=3.6;
+      const guestIn=Math.hypot(m.heli.x-r.x,m.heli.z-r.z)<=3.6;
+      if(hostIn!==guestIn){
+        NET.heliWaitWarned=true;
+        speakAlways(hostIn?"Esperando seu amigo no helicóptero.":
+          "Seu amigo está no helicóptero. Vá para lá.",3);
+        banner("HELICÓPTERO",hostIn?"Esperando seu amigo":"Seu amigo já está lá",3200);
+      }
+    }
     if(NET.ready&&m.heli&&
        Math.hypot(m.heli.x-m.x,m.heli.z-m.z)<=3.6&&
        Math.hypot(m.heli.x-r.x,m.heli.z-r.z)<=3.6){
@@ -25630,7 +26501,13 @@ function netHostMission(dt){
 function netMissionState(){
   const m=G.map,c=m.coop;
   return {
-    keyGot:!!c.keyGot,bagsGot:c.bagsGot||0,
+    keyGot:!!c.keyGot,partnerFound:!!c.partnerFound,
+    navio:c.navio?{piloting:!!c.navio.piloting,
+      pilot:c.navio.pilot||null,
+      boilers:c.navio.boilers.map(b=>Math.round(b.fuel)),
+      coal:c.navio.coal.map(co=>[co.x,co.z]),
+      guestCoal:NET.remoteCoal||0}:null,
+    bagsGot:c.bagsGot||0,
     bags:(c.bags||[]).map(b=>[b.x,b.z,b.got?1:0]),
     itemsGot:c.itemsGot||0,
     items:(c.items||[]).map(it=>[it.def.id,it.x,it.z,it.got?1:0]),
@@ -25696,6 +26573,40 @@ function netApplyMission(d){
   if(ms.exit&&c.exit){c.exit.x=ms.exit[0];c.exit.z=ms.exit[1];
     if(c.exitMesh)c.exitMesh.position.set(ms.exit[0],0,ms.exit[1]);}
   if(ms.keyGot&&!c.keyGot)c.keyGot=true;
+  if(ms.partnerFound&&!c.partnerFound){
+    c.partnerFound=true;NET.found=true;netSyncCallBtn();}
+  if(ms.navio&&c.navio){
+    const nv=c.navio,sn=ms.navio;
+    nv.piloting=!!sn.piloting;nv.pilot=sn.pilot;
+    (sn.boilers||[]).forEach((f,i)=>{
+      if(nv.boilers[i])nv.boilers[i].fuel=f;});
+    nv.carrying=sn.guestCoal||0;
+    const seenCoal={};
+    (sn.coal||[]).forEach((pt,i)=>{
+      seenCoal[i]=true;
+      let co=nv.coal[i];
+      if(!co){
+        const mesh=navioCoalMesh();mesh.position.set(pt[0],0,pt[1]);
+        scene.add(mesh);
+        let audio=null;
+        if(AudioSys.ctx){audio=AudioSys.makePanner();
+          audio.setPos(pt[0],1,pt[1]);}
+        co={x:pt[0],z:pt[1],mesh:mesh,audio:audio,callT:1};
+        nv.coal[i]=co;
+      }
+      co.x=pt[0];co.z=pt[1];
+      if(co.mesh)co.mesh.position.set(pt[0],0,pt[1]);
+      if(co.audio)co.audio.setPos(pt[0],1,pt[1]);
+    });
+    for(let i=nv.coal.length-1;i>=0;i--){
+      if(!seenCoal[i]){
+        const co=nv.coal[i];
+        if(co.mesh)scene.remove(co.mesh);
+        if(co.audio)co.audio.dispose();
+        nv.coal.splice(i,1);
+      }
+    }
+  }
   /* mochilas do supermercado */
   (ms.bags||[]).forEach((sb,i)=>{
     const b=(c.bags||[])[i];if(!b)return;
@@ -26157,7 +27068,10 @@ function netHostKnife(d){
   const atras=Math.abs(angDiff(
     Math.atan2(r.x-target.mesh.position.x,r.z-target.mesh.position.z),
     target.faceA))>2.0;
-  if(atras&&!target.aware&&!isMapBossType(target.type))target.hp=0;
+  if(atras&&!target.aware&&!isMapBossType(target.type)){
+    target.hp=0;target.stealthKill=true;} /* 1.97: drop garantido */
+  else if(atras&&target.type==="acougueiro")
+    target.hp-=butcherBackDamage(d.facao>=0?d.facao:-1,d.knifeLv);
   else if(atras&&!target.aware&&isMapBossType(target.type))
     target.hp-=(d.facao>=0?500*(1+0.05*d.facao):300);
   else target.hp-=(d.facao>=0?Math.round(55*(1+0.05*d.facao)):WEAPONS.faca.damage);
@@ -26171,8 +27085,9 @@ function netAttractFrom(x,z,radius){
   aliveZombies().forEach(zz=>{
     const p=zz.mesh.position;
     const reach=(zz.type==="cego"?radius*1.9+6:radius)*difficulty().hear;
-    if(Math.hypot(p.x-x,p.z-z)<=reach)zombiePerceive(zz,"barulho");
-    else if(zz.aware)zz.loseT=0;
+    if(Math.hypot(p.x-x,p.z-z)<=reach){
+      if(zz.aware)zz.loseT=0;else zombiePerceive(zz,"barulho");
+    }else if(zz.aware&&zz.type!=="acougueiro")zz.loseT=0;
   });
 }
 function netHostNoise(d){
@@ -26255,6 +27170,32 @@ function updateCoop(dt){
   }
   if(c.stage==="cidade"&&m.rescue){
     const r=m.rescue;
+    if(typeof isNetHost==="function"&&isNetHost()&&!c.partnerFound){
+      c.huntT=(c.huntT||0)-dt;
+      if(c.huntT<=0){
+        c.huntT=2;
+        const hunters=aliveZombies().filter(z=>z.huntSurvivor).length;
+        if(hunters<2&&NET.remote)aliveZombies()
+          .filter(z=>!z.huntSurvivor&&!isMapBossType(z.type))
+          .sort((a,b)=>Math.hypot(a.mesh.position.x-NET.remote.x,
+            a.mesh.position.z-NET.remote.z)-
+            Math.hypot(b.mesh.position.x-NET.remote.x,
+            b.mesh.position.z-NET.remote.z))
+          .slice(0,2-hunters).forEach(z=>{
+            if(Math.hypot(z.mesh.position.x-NET.remote.x,
+              z.mesh.position.z-NET.remote.z)<=20){
+              z.huntSurvivor=true;z.aware=true;z.loseT=0;}});
+      }
+      if(NET.remote&&Math.hypot(NET.remote.x-m.x,NET.remote.z-m.z)<=2.4){
+        c.partnerFound=true;NET.found=true;
+        aliveZombies().forEach(z=>{z.huntSurvivor=false;});
+        AudioSys.success();vibrate([60,40,60,40,140]);
+        speakAlways("Vocês estão juntos.",3);
+        banner("VOCÊS ESTÃO JUNTOS!","",4200);
+        netSend({t:"found"});
+        updateHUD();
+      }
+    }
     if(r.state==="esperando"){
       /* 1.55 (Mabolinho): ele chama APANHANDO — o chamado atrai
          ate 2 zumbis proximos pra cima dele; tem que encontrar
@@ -26323,10 +27264,10 @@ function updateCoop(dt){
         updateHUD();
       }
     }
-    /* entrada do supermercado: so depois da arma */
+    /* entrada do supermercado: so depois da arma e do encontro */
     if(c.exit){
       const ed=Math.hypot(c.exit.x-m.x,c.exit.z-m.z);
-      if(c.weaponGot){
+      if(c.weaponGot&&c.partnerFound){
         c.exitCallT-=dt;
         if(c.exitCallT<=0){
           if(!c.exitAudio&&AudioSys.ctx){c.exitAudio=AudioSys.makePanner();
@@ -26339,9 +27280,13 @@ function updateCoop(dt){
         c.lockedSayAt=G.time;
         speakAlways(c.partnerFound?
           "Supermercado trancado. Ache a arma do sobrevivente primeiro.":
-          "Supermercado trancado. Encontre o sobrevivente primeiro.",2);
+          (typeof isNetTest==="function"&&isNetTest()?
+            "Supermercado trancado. Encontre seu amigo primeiro.":
+            "Supermercado trancado. Encontre o sobrevivente primeiro."),2);
         banner("SUPERMERCADO TRANCADO",
-          c.partnerFound?"Ache a arma dele primeiro":"Encontre o sobrevivente primeiro",2400);
+          c.partnerFound?"Ache a arma dele primeiro":
+          (typeof isNetTest==="function"&&isNetTest()?
+            "Encontre seu amigo primeiro":"Encontre o sobrevivente primeiro"),2400);
       }
     }
   }
@@ -27353,14 +28298,15 @@ function updateRescue(dt){
           sPose[3]=1.9-(0.28-r.knifeAnimT)*5.5; /* golpe pra frente */
           sPose[5]=0.15;
         }else if(sAiming&&(m.kind==="aeroporto"||m.coop)){
-          sPose=armPoseTargets(sCat==="pistol"?"pistol":"heavy",0);
+          sPose=armPoseTargets((sCat==="pistol"||gunKey==="miniUzi")?
+            "pistol":"heavy",0); /* 1.97: mini Uzis, uma em cada mao */
           sPose[6]+=(r.pistolAnimT>0?0.18:0); /* recuo do tiro dele */
         }else sPose=armPoseTargets("idle",sw);
         /* a arma visual dele e a pistola: alonga com arma pesada */
         const sGun=parts.pistol&&parts.pistol.visible?parts.pistol:
           parts.knife&&parts.knife.visible?parts.knife:null;
         if(parts.pistol)parts.pistol.scale.z=
-          sCat==="pistol"?1:1.9;
+          (sCat==="pistol"||gunKey==="miniUzi")?1:1.9;
         dampArmPose(parts.armL,parts.armR,sElL,sElR,sGun,sPose,dt);
         if(parts.legL)parts.legL.rotation.x=sw;
         if(parts.legR)parts.legR.rotation.x=-sw;
@@ -27507,7 +28453,8 @@ function spawnMapBossType(type,phase){
   bride.bossPhase=phase;
   bride.hp=bossHpFor(type,!!m.coop);bride.maxHp=bride.hp;
   bride.aware=false;
-  bride.brideHunt=true;
+  bride.brideHunt=type!=="acougueiro"; /* 1.97: despistavel */
+  if(type==="acougueiro")butcherWander(bride);
   if(phase>1){
     banner(bd.emoji+" "+bd.art+" "+bd.name.toUpperCase()+" VOLTOU!",
       phase>=bossMaxPhase(type)?"Pela última vez!":"Está em algum lugar...",4200);
@@ -28806,12 +29753,11 @@ function shopItemInfo(kind,key){
       priceLabel:key==="facao"?"Você já tem":null,
       art:extraArt(kind,key),equipped:true,
       badge:cost?("Nv "+lv+"/5"):"MÁXIMO",
-      say:"Facão do Açougueiro, nível "+lv+" de 5. Faca maior, "+
-        "nunca quebra, dano "+facaoDamage()+" por golpe. "+
-        (key==="facao"?"Aprimorar é na loja, aba Aprimoramentos, até 5 vezes.":
-        cost?"Comprando o nível "+(lv+1)+" por "+cost+" moedas, o dano sobe para "+
+      say:"Facão do Açougueiro, nível "+lv+" de 5. Nunca quebra. Dano "+
+        facaoDamage()+". "+
+        (key==="facao"?"":cost?"Nível "+(lv+1)+": "+cost+" moedas, dano "+
           Math.round(55*(1+0.05*(lv+1)))+". Você tem "+profile.coins+" moedas.":
-          "Já está no nível máximo.")};
+          "Nível máximo.")};
   }
   if(kind==="extra"&&key==="lanternaLoja"){
     return {name:"Lanterna",type:"Extra • "+(profile.flashlight?
@@ -32836,6 +33782,7 @@ function chooseDifficulty(key){
   if(!DIFFICULTIES[key])return;
   if(profile.difficulty&&profile.difficultyRechoose99)return; /* 0.99: ja reescolheu, trava de novo */
   profile.difficulty=key;profile.difficultyRechoose99=true;saveProfile();
+  refreshVoiceDefault(true); /* 1.97: padrao da voz segue o modo */
   const d=DIFFICULTIES[key];
   const msg="Dificuldade escolhida: "+d.label+". "+
     (d.accessible?
@@ -32952,7 +33899,7 @@ function resetAllProgress(){
   profile.updateGift187=keepUpdateGift187; /* presente da 1.87 nao volta depois de aceito, nem resetando */
   profile.stageUnlocked=1;profile.stageCleared=0;profile.stageStars={};profile.stageMig51=true;profile.stageMig53=true;
   profile.houseCleared=false;profile.houseSeen=false;profile.houseMapSeen=false;
-  saveProfile();
+  saveProfile();refreshVoiceDefault(true);
   mapUnlock={rua:false,floresta:false,supermercado:false,hospital:false,fabrica:false,escola:false,shopping:false,parque:false,praca:false,cemiterio:false,mina:false,montanha:false,igreja:false,estacionamento:false,posto:false,estacao:false,trem:false,porto:false,navio:false,cidade:false,delegacia:false,aeroporto:false,proximo:false,mapMig55:true};
   saveMapUnlock();
   best={wave:0,score:0};store.set("best",best);
@@ -33740,7 +34687,7 @@ function menuAction(act){
     }
   }
   else if(act==="voice"){
-    voiceOn=!voiceOn;store.set("voice",voiceOn);updateSettingsUI();
+    voiceOn=!voiceOn;voicePref=voiceOn;store.set("voice",voiceOn);updateSettingsUI();
     if(voiceOn){speakSetting("Voz de ajuda ligada.");toast("Voz de ajuda ligada");}
     else{SpeechQ.clear();toast("Voz de ajuda desligada");}
   }
@@ -33966,6 +34913,10 @@ $("chatInput").addEventListener("keydown",e=>{
 $("reloadBtn").addEventListener("click",()=>{
   unlockAudio();
   if(G.mode==="game")startReload(true);
+});
+$("callBtn").addEventListener("click",()=>{
+  unlockAudio();
+  if(typeof netSurvivorCall==="function")netSurvivorCall();
 });
 $("flashBtn").addEventListener("click",()=>{
   unlockAudio();

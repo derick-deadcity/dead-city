@@ -1,7 +1,7 @@
 {
- "version": 190,
- "versionName": "1.96",
+ "version": 191,
+ "versionName": "1.97",
  "url": "index.html",
- "sha256": "794e92aa6e630487023efc4e6febb8f357e0ef04d6e6fac09cd966d3a691a849",
- "notes": "Versao grande: duas mini Uzis, shotgun de medio alcance, sangue nos zumbis, quatro chefões novos (gorila, Acougueiro Maluco, prisioneiro e o de quatro da Praca), missoes do Navio, Shopping e Delegacia, e a tela propria do chat global com as ultimas seis mensagens."
+ "sha256": "a8769ae190d02fa119c2106d196fd73db5895dd1f44d733cdf6eb592355ff47a",
+ "notes": "Mini Uzis de medio alcance e equilibradas. Voz de ajuda desligada fora do Acessivel. Chat global arrumado e textos curtos. Cenario com som binaural em todos os modos. Facada furtiva sempre deixa drop melhor. Acougueiro da pra despistar correndo pra longe, e facada nas costas dele tira um pedaco bom de vida. Profundidade completada nos mapas fracos, Shopping com corredores e tabuas atras das lojas, Cidade Grande com ruas claras, predios solidos e um predio com buraco enorme com vento. Textura caprichada nos mapas e nas armas, mercado com prateleiras de verdade. Online com papeis divididos: na Cidade o convidado e o sobrevivente chamando, no Navio da pra trocar manche e caldeiras, no Aeroporto os dois no helicoptero no fim."
 }
