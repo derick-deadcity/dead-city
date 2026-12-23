@@ -1,7 +1,7 @@
 {
-  "version": 188,
-  "versionName": "1.94-gesto",
-  "url": "index.html",
-  "sha256": "677962bf9098a8e14da2ea08d817f6acc9f02b52b29ed627bb353c334b640f1b",
-  "notes": "No modo acessivel, arrastar bem rapido pra cima nos menus e nas listas volta pra tela anterior, igual ao botao Voltar. Arrastar de medio a lento rola a lista normal, pra navegar na loja, mochila, Correio e amigos. Fora do acessivel nada muda."
+ "version": 190,
+ "versionName": "1.96",
+ "url": "index.html",
+ "sha256": "794e92aa6e630487023efc4e6febb8f357e0ef04d6e6fac09cd966d3a691a849",
+ "notes": "Versao grande: duas mini Uzis, shotgun de medio alcance, sangue nos zumbis, quatro chefões novos (gorila, Acougueiro Maluco, prisioneiro e o de quatro da Praca), missoes do Navio, Shopping e Delegacia, e a tela propria do chat global com as ultimas seis mensagens."
 }
