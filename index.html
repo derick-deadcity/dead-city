@@ -7178,8 +7178,6 @@ const facadeMats=[["#b3a58e",0.05],["#9c8468",0.04],["#a89a90",0.06],["#8f7a66",
   .map(cfg=>{const tex=facadeTex(cfg[0],cfg[1]);
     return new THREE.MeshStandardMaterial({map:tex,emissive:0xffffff,
       emissiveMap:tex,emissiveIntensity:0.16,roughness:0.95});});
-const roofMat=dcMat(0x5a5148,1,0,"concrete");
-const darkMetal=dcMat(0x2a2e35,0.55,0.65,"rust");
 const concreteMat=new THREE.MeshStandardMaterial({map:sidewalkTex,roughness:0.95});
 /* 1.97 (Mabolinho): capricho visual em todos os mapas e nas
    armas, no nivel do primeiro mapa (ferrugem/vidro quebrado) e
@@ -7319,6 +7317,10 @@ function dcTexturizeGroup(grp){
     if(m.color)o.material=dcMat(m.color.getHex(),m.roughness,m.metalness);
   });
 }
+/* 1.98: roofMat/darkMetal so podem nascer depois de DC_TEX —
+   na 1.97 eles chamavam dcMat antes e o jogo abria em tela preta */
+const roofMat=dcMat(0x5a5148,1,0,"concrete");
+const darkMetal=dcMat(0x2a2e35,0.55,0.65,"rust");
 
 /* chão / ruas */
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(190,190),
@@ -10449,7 +10451,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 1.97`;
+    `Versão 1.98`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
