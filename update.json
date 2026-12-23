@@ -1,7 +1,7 @@
 {
- "version": 193,
- "versionName": "1.99",
+ "version": 194,
+ "versionName": "2.00",
  "url": "index.html",
- "sha256": "b2e3763d3501cfec37a69658baf4cc0c7d77302676e166c32e21a58befb55b2a",
- "notes": "Setinha vermelha de ameaca estilo Far Cry: quando um zumbi te ve ou te acerta, uma setinha vermelha pisca na borda da tela do lado de onde ele esta - frente em cima, tras embaixo, esquerda e direita nos lados. Vale em todos os modos, inclusive no cooperativo online."
+ "sha256": "e132bfd86992a02cb38246d9191fb594bf2ab5504aab55103330a0ef6036dd0a",
+ "notes": "Tiro das mini Uzis novo, com as casquinhas caindo no chao. Na sala de teste, quando a mira pega no alvo o celular vibra igual quando a mira pega no zumbi jogando normal."
 }
