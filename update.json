@@ -1,7 +1,7 @@
 {
- "version": 192,
- "versionName": "1.98",
+ "version": 193,
+ "versionName": "1.99",
  "url": "index.html",
- "sha256": "ffaa0313f644be777ed7b96818e71ebfa7340e7fe84ba9976fba47c7797b31bd",
- "notes": "Correcao urgente: conserta a tela preta ao abrir o jogo na 1.97. Tudo da 1.97 continua igual: mini Uzis de medio alcance, voz de ajuda, chat global, cenario binaural, texturas e papeis no online."
+ "sha256": "b2e3763d3501cfec37a69658baf4cc0c7d77302676e166c32e21a58befb55b2a",
+ "notes": "Setinha vermelha de ameaca estilo Far Cry: quando um zumbi te ve ou te acerta, uma setinha vermelha pisca na borda da tela do lado de onde ele esta - frente em cima, tras embaixo, esquerda e direita nos lados. Vale em todos os modos, inclusive no cooperativo online."
 }
