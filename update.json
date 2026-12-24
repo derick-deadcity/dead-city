@@ -1,7 +1,7 @@
 {
- "version": 195,
- "versionName": "2.01",
+ "version": 196,
+ "versionName": "2.02",
  "url": "index.html",
- "sha256": "f574380d56979bbdca0c07b687d25494b6cc793d2af25d2dce76c45353398e2b",
- "notes": "Menus igual TalkBack: arraste o dedo para ouvir, deslize para passar de item, toque duas vezes para abrir. Na partida nada muda. Primeira vez: primeiro a dificuldade, depois o personagem."
+ "sha256": "96836929cfe40514b15bfa1a0fdc141377cee73f36c587b352f81ec4e8fc517f",
+ "notes": "Deslize bem curtinho ja troca de arma ou recarrega, sem dar tiro. Varrer os menus com o dedo ficou firme, sem ficar trocando de item. O dinheiro e o personagem agora da pra alcancar e ouvir nos menus, na Loja e na Mochila."
 }

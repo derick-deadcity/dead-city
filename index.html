@@ -10495,7 +10495,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 2.01`;
+    `Versão 2.02`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -34454,7 +34454,7 @@ function joyRelease(){
    O leitor de tela é só dos menus e nunca segura o toque de atirar. */
 const FIRE_GRACE_MS=85; /* 1.58: era 190ms — tiro quase na hora do dedo */
 const FIRE_CANCEL_PX=14; /* mexeu mais que isso na janelinha = deslize */
-const SWIPE_X_PX=36,SWIPE_Y_PX=40; /* 1.90: deslizou, trocou o mais rapido possivel */
+const SWIPE_X_PX=14,SWIPE_Y_PX=14; /* 2.02 (Mabolinho): deslize minimo ja troca de arma/recarrega sem atirar; era 36/40 (28/30 no acessivel) */
 /* 1.90 (Mabolinho): num mesmo deslize, a troca continua sempre
    na mesma direcao e no mesmo eixo ate levantar o dedo. Era o
    dedo voltando um pouco no fim do deslize que trocava de volta
@@ -34462,8 +34462,8 @@ const SWIPE_X_PX=36,SWIPE_Y_PX=40; /* 1.90: deslizou, trocou o mais rapido possi
    tentar a pistola e voltar pra faca). Movimento contrario no
    mesmo toque e absorvido, nao troca. */
 function weaponSwipeStep(p,dx,dy,accessible){
-  const thX=accessible?28:SWIPE_X_PX;
-  const thY=accessible?30:SWIPE_Y_PX;
+  const thX=SWIPE_X_PX;
+  const thY=SWIPE_Y_PX;
   if(Math.abs(dx)>thX&&Math.abs(dx)>Math.abs(dy)*1.1){
     const dir=dx>0?1:-1;
     if(p.swipeAxis&&p.swipeAxis!=="x")return null;
@@ -34978,7 +34978,7 @@ function menuReaderOn(){
   try{return isAccessibleDifficulty();}catch(e){return false;}
 }
 const READER_EXCLUDE_SCREENS=["hud","train","knifeswap"];
-const READER_ITEM_SEL='button,input,select,textarea,a[href],[data-shop],[data-inv],[data-social],[data-fase],[role="button"],h2,h3,p,li,.attr-row,.card-item';
+const READER_ITEM_SEL='button,input,select,textarea,a[href],[data-shop],[data-inv],[data-social],[data-fase],[role="button"],h2,h3,p,li,.attr-row,.card-item,#menuRec,.shop-coins,.pname,.pskin'; /* 2.02 (Mabolinho): dinheiro e personagem do cabecalho entram no leitor — menu, Loja, Mochila e Atributos */
 let readerFocusedEl=null,readerSpeakT=null,readerSuppressClickUntil=0,
     readerActivating=false,readerLastTapAt=0,readerGesture=null;
 function readerRoot(){
@@ -35005,6 +35005,10 @@ function readerVisible(el){
 }
 function readerLabel(el){
   if(!el)return "";
+  if(el.classList&&el.classList.contains("shop-coins")){
+    const v=(el.textContent||"").replace(/\s+/g," ").trim();
+    return v?v+" moedas":"";
+  }
   let t=(el.getAttribute&&el.getAttribute("aria-label"))||"";
   if(!t&&el.tagName==="INPUT"){
     const lab=el.id?document.querySelector('label[for="'+el.id+'"]'):null;
@@ -35057,12 +35061,37 @@ function readerClearFocus(){
 function readerItemAt(x,y){
   const root=readerRoot();if(!root)return null;
   let el=document.elementFromPoint?document.elementFromPoint(x,y):null;
+  let found=null;
   while(el&&el!==root){
+    /* 2.02 (Mabolinho): vale o item de fora, o mesmo da lista
+       do deslize — antes o dedo na borda alternava entre o
+       texto de dentro e o cartao de fora, trocando sem parar */
     if(el.matches&&el.matches(READER_ITEM_SEL)&&readerVisible(el)&&
-       readerLabel(el))return el;
+       readerLabel(el))found=el;
     el=el.parentElement;
   }
-  return null;
+  return found;
+}
+/* 2.02 (Mabolinho): varrer com o dedo sem o foco ficar trocando
+   entre vizinhos. Perto da borda do item focado (6px pra fora
+   ainda conta como ele) o foco nao muda; pra passar pro vizinho
+   o dedo precisa entrar de verdade nele (passar da borda dele),
+   nao so encostar na linha entre os dois. Parado ou tremendo na
+   borda, fica no item; entrou claro no outro, troca uma vez. */
+function readerDragFocus(x,y){
+  const cur=readerFocusedEl;
+  if(cur&&readerVisible(cur)){
+    const r=cur.getBoundingClientRect();
+    if(x>=r.left-6&&x<=r.right+6&&y>=r.top-6&&y<=r.bottom+6)return;
+  }
+  const el=readerItemAt(x,y);
+  if(!el||el===cur)return;
+  if(cur){
+    const r=el.getBoundingClientRect();
+    const ix=Math.min(10,r.width*0.25),iy=Math.min(10,r.height*0.25);
+    if(x<r.left+ix||x>r.right-ix||y<r.top+iy||y>r.bottom-iy)return;
+  }
+  readerFocus(el);
 }
 function readerMove(dir){
   const items=readerItems();if(!items.length)return;
@@ -35159,8 +35188,7 @@ document.addEventListener("touchmove",e=>{
   }
   readerGesture.moved=Math.max(readerGesture.moved,
     Math.hypot(t.clientX-readerGesture.x,t.clientY-readerGesture.y));
-  const el=readerItemAt(t.clientX,t.clientY);
-  if(el&&el!==readerFocusedEl)readerFocus(el);
+  readerDragFocus(t.clientX,t.clientY);
   e.preventDefault();
 },{capture:true,passive:false});
 document.addEventListener("touchend",e=>{
