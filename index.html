@@ -1885,6 +1885,8 @@
   #coopchoice .card,#waves .card,#howto .card,#settings .card,
   #character .card{max-height:calc(100dvh - 96px)}
   #artilharia .card{max-height:calc(100dvh - 96px);overflow-y:auto}
+  /* 2.01: item selecionado pelo leitor dos menus */
+  .dc-reader-focus{outline:3px solid #ffd21f!important;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -2282,7 +2284,7 @@
       <li><b>Modo de jogo:</b> no menu, o botão <b>Modo de jogo</b> junta tudo que é jogar: <b>Modo de ondas</b> (fases de 5 ondas e ondas sem fim), <b>Modo de mapa</b> (todos os mapas da missão das chaves, para desbloquear e jogar), <b>Sala de treino</b> e <b>Treino de sons</b>.</li>
       <li><b>Sala de treino:</b> em <b>Modo de jogo</b> (e também no botão <b>▶ Testar personagem</b> da tela <b>Personagem</b>), abre uma <b>sala vazia e segura</b> (sem zumbis, sem tempo, sem gastar munição, faca nem bateria) com um <b>alvo que faz som de zumbi rosnando</b>, vindo da direção dele e repetindo de tempos em tempos, para você <b>localizar o alvo pelo ouvido</b> e testar <b>avançar, voltar, girar, giro de 180°, chamar, gritar, atirar, facada, recarregar, trocar de arma, lanterna e pegar bateria</b>. Você já começa <b>com a lanterna ligada</b> e há <b>baterias espalhadas</b> na sala: passe por cima para aprender a recarregar. A voz confirma cada comando testado e a lista na tela ganha <b></b>. Depois é só apertar <b>Voltar ao menu</b>.</li>
       <li><b>Câmera nos mapas:</b> em <b>Configurações</b> dá para escolher <b>primeira pessoa</b> (pelos olhos do personagem, o padrão) ou <b>terceira pessoa</b> (câmera atrás, vendo o personagem inteiro com a roupa vestida). Vale nos <b>mapas de exploração</b>; nas fases continua em primeira pessoa e a sala de treino é sempre em terceira pessoa. Os comandos, a voz de ajuda e o sonar não mudam.</li>
-      <li><b>Criação de personagem (uma vez só):</b> no <b>primeiro acesso</b> ao jogo, antes do menu, você escolhe o <b>sexo</b> (homem ou mulher) e <b>escreve o nome</b> do personagem — o personagem é o <b>das fotos</b>: ela, <b>A Sobrevivente de Preto</b>, ou ele, <b>O Caçador de Zumbis</b>. Confirmou, <b>não troca mais</b>: essas opções somem do menu. No botão <b>Personagem</b> aparece o <b>nome</b>, o <b>personagem com o sexo</b> escolhido, a <b>roupa vestida</b> e a <b>câmera</b> (primeira ou terceira pessoa). A <b>roupa</b> não é definitiva: troca na <b>Mochila</b>. Depois de criar, você escolhe a <b>dificuldade uma vez só</b>: <b>fácil, médio, difícil</b> ou <b>acessível</b> (fácil, médio e difícil dentro dela, com menos zumbis e mais lentos, no máximo 5 vivos e 6 com um chefão). No <b>Acessível</b>, a <b>voz de ajuda</b> vem ligada; no <b>fácil, médio e difícil</b>, vem desligada e você liga nas Configurações se quiser. Para trocar de personagem, de gênero ou de dificuldade, só <b>resetando o jogo</b> nas Configurações: começa do zero e cria um personagem novo, com sexo e nome. Em <b>Configurações</b>: <b>voz de ajuda</b> liga/desliga (a voz que avisa os lados dentro do jogo) e <b>velocidade da fala</b> (de 0,7x até <b>4x</b>, com botões rápidos de 1x a 4x). Os menus quem lê é o <b>leitor de tela do seu celular</b>, se estiver ligado.</li>
+      <li><b>Primeiro acesso (uma vez só):</b> primeiro você escolhe a <b>dificuldade</b> — no <b>Acessível</b>, escolhe também o nível dentro dele e os <b>menus leem igual ao TalkBack</b>: arraste o dedo para ouvir o que está debaixo dele, deslize para passar de item, <b>toque duas vezes</b> para abrir (na partida, os comandos são os do jogo). Depois você cria o personagem: escolhe o <b>sexo</b> (homem ou mulher) e <b>escreve o nome</b> dele — o personagem é o <b>das fotos</b>: ela, <b>A Sobrevivente de Preto</b>, ou ele, <b>O Caçador de Zumbis</b>. Confirmou, <b>não troca mais</b>: essas opções somem do menu. No botão <b>Personagem</b> aparece o <b>nome</b>, o <b>personagem com o sexo</b> escolhido, a <b>roupa vestida</b> e a <b>câmera</b> (primeira ou terceira pessoa). A <b>roupa</b> não é definitiva: troca na <b>Mochila</b>. A <b>dificuldade é uma vez só</b>: <b>fácil, médio, difícil</b> ou <b>acessível</b> (fácil, médio e difícil dentro dela, com menos zumbis e mais lentos, no máximo 5 vivos e 6 com um chefão). No <b>Acessível</b>, a <b>voz de ajuda</b> vem ligada; no <b>fácil, médio e difícil</b>, vem desligada e você liga nas Configurações se quiser. Para trocar de personagem, de gênero ou de dificuldade, só <b>resetando o jogo</b> nas Configurações: começa do zero e cria um personagem novo, com sexo e nome. Em <b>Configurações</b>: <b>voz de ajuda</b> liga/desliga (a voz que avisa os lados dentro do jogo) e <b>velocidade da fala</b> (de 0,7x até <b>4x</b>, com botões rápidos de 1x a 4x). Os menus quem lê é o <b>leitor de tela do seu celular</b>, se estiver ligado.</li>
     </ul>
   </div>
 </div>
@@ -2370,7 +2372,7 @@
 <div id="difficulty" class="screen">
   <div class="card">
     <h2>Escolha a dificuldade</h2>
-    <p class="char-sub">Escolha <b>uma vez só</b>: depois, só muda <b>zerando o jogo do início</b>. No <b>Acessível</b>, a <b>voz de ajuda</b> vem ligada. No <b>fácil, médio e difícil</b>, ela vem desligada e você liga nas Configurações se quiser. No <b>Acessível</b>, vêm menos zumbis, mais lentos, o joystick é <b>livre, com trava nas quatro direções</b> (a direção mais forte do dedo vence: frente anda reto, lado gira no próprio eixo, nada de diagonal) e dá para jogar <b>com o TalkBack ligado</b>. Em todos os modos, os zumbis <b>não escutam faca, balestra nem arma com silenciador</b>.</p>
+    <p class="char-sub">Escolha <b>uma vez só</b>: depois, só muda <b>zerando o jogo do início</b>. No <b>Acessível</b>, a <b>voz de ajuda</b> vem ligada e os <b>menus leem igual ao TalkBack</b> (arraste para ouvir, toque duas vezes para abrir). No <b>fácil, médio e difícil</b>, ela vem desligada e você liga nas Configurações se quiser. No <b>Acessível</b>, vêm menos zumbis, mais lentos, o joystick é <b>livre, com trava nas quatro direções</b> (a direção mais forte do dedo vence: frente anda reto, lado gira no próprio eixo, nada de diagonal) e dá para jogar <b>com o TalkBack ligado</b>. Em todos os modos, os zumbis <b>não escutam faca, balestra nem arma com silenciador</b>.</p>
     <div class="diff-list" role="group">
       <button class="btn diff-opt" data-act="difficulty-facil" id="diffFacilBtn">Fácil<small>zumbis mais lentos, escutam e enxergam menos</small></button>
       <button class="btn diff-opt" data-act="difficulty-medio" id="diffMedioBtn">Médio<small>enxergam e escutam um pouco mais, mais rápidos e inteligentes</small></button>
@@ -2396,6 +2398,11 @@
       <div class="info"><div class="name">Voz de ajuda</div>
         <div class="desc">Avisa de que lado vem o zumbi. No <b>Acessível</b> vem ligada; no <b>fácil, médio e difícil</b>, desligada. Ligue aqui se quiser. O leitor de tela do celular é separado.</div></div>
       <button class="btn toggle" data-act="voice" id="voiceBtn" aria-pressed="true">Voz de ajuda: <span class="state" id="voiceState">ligada</span></button>
+    </div>
+    <div class="setrow">
+      <div class="info"><div class="name">Leitor dos menus</div>
+        <div class="desc">Nos <b>menus</b>, funciona igual ao <b>TalkBack</b>: arraste o dedo para ouvir o que está debaixo dele, deslize para passar de item e <b>toque duas vezes</b> para abrir. Na partida, nada muda. No <b>Acessível</b> vem ligado.</div></div>
+      <button class="btn toggle" data-act="menu-reader" id="menuReaderBtn" aria-pressed="true">Leitor dos menus: <span class="state" id="menuReaderState">ligado</span></button>
     </div>
     <div class="setrow">
       <div class="info"><div class="name">Música do menu</div>
@@ -2551,6 +2558,11 @@ const store={
    que o perfil carrega). true/false gravado = escolha da pessoa,
    respeitada em qualquer modo. */
 let voicePref=store.get("voice",null);
+/* 2.01 (Mabolinho): leitor dos menus igual TalkBack. Sem chave
+   gravada = nunca escolheu: ligado no Acessivel, desligado no
+   facil/medio/dificil. true/false = escolha da pessoa nas
+   Configuracoes, respeitada em qualquer modo. */
+let menuReaderPref=store.get("menuReader",null);
 let voiceOn=voicePref===true;
 vibrationOn=store.get("vibration",true)!==false;
 let speechRate=clamp(parseFloat(store.get("rate",1.1))||1.1,0.7,4); /* 1.23: ate 4x (era 2x, Mabolinho achou pouco) */
@@ -2921,7 +2933,8 @@ function guideSoundsOff(){
   return profile.difficulty==="dificil"&&
     !(typeof isTestRoom==="function"&&isTestRoom());
 }
-function needsDifficulty(){return profile.createFull&&(!profile.difficulty||!profile.difficultyRechoose99);}
+/* 2.01 (Mabolinho): primeiro a dificuldade, depois o personagem */
+function needsDifficulty(){return !profile.difficulty||!profile.difficultyRechoose99;}
 /* BOSS DE MAPA (0.98, pedidos do Mabolinho): iguais a noiva —
    aparecem tres vezes (comeco, meio e fim), 2.000 de vida por
    aparicao, lugar sorteado, voz sem denunciar onde estao, perseguem
@@ -10482,12 +10495,18 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 2.00`;
+    `Versão 2.01`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
   $("voiceState").textContent=voiceOn?"ligada":"desligada";
   $("voiceBtn").setAttribute("aria-pressed",voiceOn?"true":"false");
+  /* 2.01: leitor dos menus (padrao segue a dificuldade) */
+  if($("menuReaderState")){
+    const mrOn=typeof menuReaderOn==="function"&&menuReaderOn();
+    $("menuReaderState").textContent=mrOn?"ligado":"desligado";
+    $("menuReaderBtn").setAttribute("aria-pressed",mrOn?"true":"false");
+  }
   /* 1.59: TalkBack le o texto visivel do botao */
   $("menuMusicState").textContent=profile.menuMusic?"ligada":"desligada";
   $("menuMusicBtn").setAttribute("aria-pressed",profile.menuMusic?"true":"false");
@@ -33924,9 +33943,12 @@ function chooseDifficulty(key){
     (d.accessible?
       "Menos zumbis e mais lentos: no máximo cinco vivos, seis com um chefão. ":
       "")+
-    "Para mudar, só zerando o jogo do início. Boa sorte na Dead City!";
+    "Para mudar, só zerando o jogo do início."+
+    (needsCreation()?" Agora crie seu personagem.":" Boa sorte na Dead City!");
   toast(msg,6200);
   if(talkBackOn())announceLive(msg);else speakAlways(msg,3);
+  /* 2.01: escolheu a dificuldade, agora cria o personagem */
+  if(needsCreation()){openCreate("novo");return;}
   G.mode="menu";showScreen("menu");updateMenuRec();
 }
 /* ---------- tela Personagem: só mostra o personagem criado (0.44) ----------
@@ -34043,9 +34065,9 @@ function resetAllProgress(){
   $("resetConfirm").classList.remove("on");
   updateSettingsUI();updateMenuRec();renderCharacter();refreshModesUI();
   ensureUpdateGift187();updateCorreioBtn();
-  const msg="Tudo resetado. Você recomeçou do início, com mil moedas. Crie seu personagem: escolha sexo e nome. Depois escolha a dificuldade de novo.";
+  const msg="Tudo resetado. Você recomeçou do início, com mil moedas. Escolha a dificuldade de novo. Depois crie seu personagem: sexo e nome.";
   speakSetting(msg);toast(msg,5200);
-  openCreate("novo");
+  openDifficulty();
 }
 function openShop(){
   G.mode="shop";shopTab="armas";shopSel={kind:"weapon",key:"pistol"};
@@ -34827,6 +34849,15 @@ function menuAction(act){
     if(voiceOn){speakSetting("Voz de ajuda ligada.");toast("Voz de ajuda ligada");}
     else{SpeechQ.clear();toast("Voz de ajuda desligada");}
   }
+  else if(act==="menu-reader"){
+    const turningOn=!(typeof menuReaderOn==="function"&&menuReaderOn());
+    menuReaderPref=turningOn;store.set("menuReader",turningOn);
+    updateSettingsUI();
+    const msg="Leitor dos menus "+(turningOn?"ligado":"desligado")+".";
+    toast(msg);
+    if(turningOn){try{SpeechQ.push(msg,3,"menu-reader");}catch(e){}}
+    else speakSetting(msg);
+  }
   else if(act==="menu-music"){
     profile.menuMusic=!profile.menuMusic;saveProfile();updateSettingsUI();
     refreshMenuMusic("settings");
@@ -34922,6 +34953,285 @@ document.querySelectorAll(".btn[data-act]").forEach(btn=>{
   btn.addEventListener("pointerdown",unlockAudio);
   btn.addEventListener("click",()=>menuAction(btn.dataset.act));
 });
+
+/* ===== 2.01 (Mabolinho): LEITOR DOS MENUS IGUAL TALKBACK =====
+   So nos menus: menu principal, Configuracoes, Loja, Mochila,
+   Personagem/atributos, Interacao/Correio/chat/amigos, escolha
+   de modo/mapa, pop-ups, dificuldade, criacao de personagem,
+   pausa e tela de resultado (morreu/venceu). Na partida (chaves,
+   ondas, Arena, cooperativo, sala de treino, treino de sons e
+   troca de faca no meio do jogo) NADA muda: os comandos sao os
+   do jogo, com o TalkBack da pessoa ligado a partida toda.
+   Gestos igual TalkBack: arrastar o dedo seleciona e le o que
+   esta debaixo dele (com efeitinho ao passar de item), deslizar
+   passa de item em item, toque duplo abre/executa, dois dedos
+   rolam a lista e toque com dois dedos para a fala. O arrasto
+   rapido pra cima da 1.94 continua voltando (Voltar no mesmo
+   lugar e tamanho). Le exatamente o texto escrito no controle.
+   Ligado por padrao no Acessivel; no facil/medio/dificil vem
+   desligado e a pessoa liga nas Configuracoes (Leitor dos
+   menus), onde tambem desliga. Com o TalkBack da pessoa ligado,
+   quem le e ele: o leitor do jogo nao briga com ele. */
+function menuReaderOn(){
+  if(menuReaderPref===true)return true;
+  if(menuReaderPref===false)return false;
+  try{return isAccessibleDifficulty();}catch(e){return false;}
+}
+const READER_EXCLUDE_SCREENS=["hud","train","knifeswap"];
+const READER_ITEM_SEL='button,input,select,textarea,a[href],[data-shop],[data-inv],[data-social],[data-fase],[role="button"],h2,h3,p,li,.attr-row,.card-item';
+let readerFocusedEl=null,readerSpeakT=null,readerSuppressClickUntil=0,
+    readerActivating=false,readerLastTapAt=0,readerGesture=null;
+function readerRoot(){
+  const pops=["buyConfirm","mailPopup","friendPopup"];
+  for(const id of pops){const el=$(id);
+    if(el&&el.classList.contains("on"))return el;}
+  const pv=$("mapPreview");
+  if(pv&&!pv.hidden)return pv;
+  const scr=document.querySelector(".screen.on");
+  if(!scr||READER_EXCLUDE_SCREENS.indexOf(scr.id)>=0)return null;
+  return scr;
+}
+function menuReaderActive(){
+  return menuReaderOn()&&!talkBackOn()&&!!readerRoot();
+}
+function readerVisible(el){
+  if(!el||el.disabled)return false;
+  if(el.closest&&el.closest('[aria-hidden="true"]'))return false;
+  const r=el.getClientRects?el.getClientRects():[];
+  if(!r.length)return false;
+  const st=window.getComputedStyle?getComputedStyle(el):null;
+  if(st&&(st.display==="none"||st.visibility==="hidden"))return false;
+  return true;
+}
+function readerLabel(el){
+  if(!el)return "";
+  let t=(el.getAttribute&&el.getAttribute("aria-label"))||"";
+  if(!t&&el.tagName==="INPUT"){
+    const lab=el.id?document.querySelector('label[for="'+el.id+'"]'):null;
+    t=(lab?lab.textContent:"")||el.placeholder||"";
+    t=t.replace(/\s+/g," ").trim();
+    if(el.type==="range"){
+      const v=$("speedVal");
+      return (t?t+" ":"")+(v?v.textContent:el.value);
+    }
+    return t+(el.value?": "+el.value:"");
+  }
+  if(!t)t=el.innerText||el.textContent||"";
+  return t.replace(/\s+/g," ").trim();
+}
+function readerItems(root){
+  root=root||readerRoot();if(!root)return [];
+  const out=[];
+  root.querySelectorAll(READER_ITEM_SEL).forEach(el=>{
+    if(!readerVisible(el))return;
+    if(out.some(a=>a.contains(el)))return; /* so o de fora */
+    if(!readerLabel(el))return;
+    out.push(el);
+  });
+  return out;
+}
+function readerSpeak(text){
+  clearTimeout(readerSpeakT);
+  readerSpeakT=setTimeout(()=>{
+    try{SpeechQ.push(text,3,"menu-reader");}catch(e){}
+  },90);
+}
+function readerFocus(el,speak){
+  if(!el)return;
+  const changed=readerFocusedEl!==el;
+  if(readerFocusedEl&&readerFocusedEl.classList)
+    readerFocusedEl.classList.remove("dc-reader-focus");
+  readerFocusedEl=el;
+  el.classList.add("dc-reader-focus");
+  if(changed){
+    try{AudioSys.init();AudioSys.click(1900,0.22,0.03,0);}catch(e){}
+    try{vibrate(8);}catch(e){}
+  }
+  if(speak!==false)readerSpeak(readerLabel(el));
+}
+function readerClearFocus(){
+  if(readerFocusedEl&&readerFocusedEl.classList)
+    readerFocusedEl.classList.remove("dc-reader-focus");
+  readerFocusedEl=null;
+}
+function readerItemAt(x,y){
+  const root=readerRoot();if(!root)return null;
+  let el=document.elementFromPoint?document.elementFromPoint(x,y):null;
+  while(el&&el!==root){
+    if(el.matches&&el.matches(READER_ITEM_SEL)&&readerVisible(el)&&
+       readerLabel(el))return el;
+    el=el.parentElement;
+  }
+  return null;
+}
+function readerMove(dir){
+  const items=readerItems();if(!items.length)return;
+  let i=items.indexOf(readerFocusedEl);
+  if(i<0)i=dir>0?-1:items.length;
+  const n=i+dir;
+  if(n<0||n>=items.length){
+    try{AudioSys.init();AudioSys.click(900,0.22,0.04,0);}catch(e){}
+    try{vibrate(18);}catch(e){}
+    return;
+  }
+  readerFocus(items[n]);
+  try{items[n].scrollIntoView({block:"nearest"});}catch(e){}
+}
+function readerAdjustRange(el,dir){
+  const step=parseFloat(el.step)||0.1;
+  const v=clamp(Math.round((parseFloat(el.value)+dir*step)*10)/10,
+    parseFloat(el.min)||0,parseFloat(el.max)||100);
+  el.value=v;
+  el.dispatchEvent(new Event("input",{bubbles:true}));
+  el.dispatchEvent(new Event("change",{bubbles:true}));
+  readerSpeak(readerLabel(el));
+}
+function readerActivate(){
+  const el=readerFocusedEl;
+  if(!el||!readerVisible(el))return;
+  unlockAudio();
+  const rootBefore=readerRoot();
+  if(el.tagName==="INPUT"&&el.type!=="range"||
+     el.tagName==="TEXTAREA"||el.tagName==="SELECT"){
+    try{el.focus({preventScroll:true});}catch(e){el.focus();}
+    readerSpeak(readerLabel(el));
+    return;
+  }
+  if(el.tagName==="INPUT"&&el.type==="range"){
+    readerSpeak(readerLabel(el));return;
+  }
+  readerActivating=true;
+  try{el.click();}catch(e){}
+  readerActivating=false;
+  readerSuppressClickUntil=performance.now()+600;
+  setTimeout(()=>{
+    if(!menuReaderOn()||talkBackOn()){readerClearFocus();return;}
+    const rootNow=readerRoot();
+    if(!rootNow){readerClearFocus();return;} /* partida comecou */
+    if(rootNow!==rootBefore){
+      const items=readerItems(rootNow);
+      const first=items.find(x=>/^H[23]$/.test(x.tagName))||items[0];
+      if(first)readerFocus(first);
+    }else if(readerFocusedEl&&readerVisible(readerFocusedEl)){
+      readerSpeak(readerLabel(readerFocusedEl));
+    }
+  },320);
+}
+function readerScrollTarget(){
+  let el=readerFocusedEl;
+  while(el&&el!==document.body){
+    if(el.scrollHeight>el.clientHeight+4)return el;
+    el=el.parentElement;
+  }
+  const root=readerRoot();
+  return root;
+}
+document.addEventListener("touchstart",e=>{
+  if(!menuReaderActive()){readerClearFocus();return;}
+  const t=e.touches[0];
+  if(e.touches.length>=2){
+    readerGesture={two:true,x:t.clientX,y:t.clientY,
+      t:performance.now(),moved:0,lastY:t.clientY};
+    e.preventDefault();
+    return;
+  }
+  if(e.target&&e.target.closest&&
+     e.target.closest("input,textarea,select")&&
+     document.activeElement===e.target.closest("input,textarea,select"))
+    return; /* digitando: teclado manda */
+  readerGesture={two:false,x:t.clientX,y:t.clientY,
+    t:performance.now(),moved:0,startEl:readerFocusedEl};
+  const el=readerItemAt(t.clientX,t.clientY);
+  if(el)readerFocus(el);
+  e.preventDefault();
+},{capture:true,passive:false});
+document.addEventListener("touchmove",e=>{
+  if(!readerGesture||!menuReaderActive())return;
+  const t=e.touches[0];if(!t)return;
+  if(readerGesture.two){
+    const dy=readerGesture.lastY-t.clientY;
+    readerGesture.lastY=t.clientY;
+    readerGesture.moved+=Math.abs(dy);
+    const sc=readerScrollTarget();
+    if(sc)sc.scrollTop+=dy;
+    e.preventDefault();
+    return;
+  }
+  readerGesture.moved=Math.max(readerGesture.moved,
+    Math.hypot(t.clientX-readerGesture.x,t.clientY-readerGesture.y));
+  const el=readerItemAt(t.clientX,t.clientY);
+  if(el&&el!==readerFocusedEl)readerFocus(el);
+  e.preventDefault();
+},{capture:true,passive:false});
+document.addEventListener("touchend",e=>{
+  if(!readerGesture)return;
+  const g=readerGesture;readerGesture=null;
+  if(!menuReaderActive())return;
+  const t=e.changedTouches[0];if(!t)return;
+  const now=performance.now(),dt=now-g.t;
+  const dx=t.clientX-g.x,dy=t.clientY-g.y;
+  readerSuppressClickUntil=now+600;
+  e.preventDefault();
+  if(g.two){
+    if(dt<350&&g.moved<30){ /* dois dedos: para a fala */
+      clearTimeout(readerSpeakT);
+      try{SpeechQ.clear();}catch(err){}
+    }
+    return;
+  }
+  /* 1.94 intacto: arrasto bem rapido pra cima volta. Com o
+     leitor ligado, o mesmo gesto volta direto pelo botao Voltar
+     da tela (mesmo lugar e tamanho), sem virar deslize de item. */
+  if(-dy>=64&&Math.abs(dx)<=-dy*0.6&&dt>0&&-dy/dt>=0.55&&
+     typeof BACK_GESTURE_SCREENS!=="undefined"){
+    const scr=readerRoot();
+    if(scr&&BACK_GESTURE_SCREENS.indexOf(scr.id)>=0&&
+       !backGesturePopupOpen()){
+      clearTimeout(readerSpeakT);
+      const btn=scr.querySelector(".back-top,.shop-back");
+      if(btn){readerActivating=true;try{btn.click();}catch(e){}
+        readerActivating=false;}
+      return;
+    }
+  }
+  const dist=Math.hypot(dx,dy);
+  if(dt<600&&dist>56){ /* deslize: passa de item */
+    clearTimeout(readerSpeakT);
+    const horiz=Math.abs(dx)>=Math.abs(dy);
+    const dir=horiz?(dx>0?1:-1):(dy>0?1:-1);
+    const el=readerFocusedEl;
+    if(el&&el.tagName==="INPUT"&&el.type==="range"&&!horiz){
+      readerAdjustRange(el,dy<0?1:-1);return;
+    }
+    /* volta pro item de onde o deslize saiu e anda um */
+    if(g.startEl&&readerVisible(g.startEl)&&
+       readerItems().indexOf(g.startEl)>=0)
+      readerFocus(g.startEl,false);
+    readerMove(dir);
+    return;
+  }
+  if(dt<700&&dist<28){ /* toque: seleciona; duplo abre */
+    const el=readerItemAt(t.clientX,t.clientY);
+    if(el&&el!==readerFocusedEl)readerFocus(el);
+    if(now-readerLastTapAt<650){
+      readerLastTapAt=0;
+      readerActivate();
+    }else{
+      readerLastTapAt=now;
+      if(readerFocusedEl)readerSpeak(readerLabel(readerFocusedEl));
+    }
+  }
+},{capture:true,passive:false});
+document.addEventListener("touchcancel",()=>{readerGesture=null;},
+  {capture:true,passive:true});
+document.addEventListener("click",e=>{
+  if(readerActivating)return;
+  if(performance.now()<readerSuppressClickUntil&&menuReaderOn()&&
+     !talkBackOn()){
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  }
+},true);
+
 /* 1.94 (Mabolinho): no modo acessivel, arrastar BEM RAPIDO pra
    cima volta pra tela anterior, igual ao botao Voltar da tela.
    Arrastar de medio a lento nao volta: a lista rola normal
@@ -35447,9 +35757,11 @@ updateMenuRec();
 refreshStageSelect();
 refreshMapSelect();refreshModesUI();
 updateSettingsUI();
-/* primeiro acesso: criação de personagem antes do menu (0.44) */
-if(needsCreation())openCreate("novo");
-else if(needsDifficulty())openDifficulty();
+/* primeiro acesso (2.01, Mabolinho): dificuldade primeiro — a
+   pessoa escolhe com o TalkBack dela; no Acessivel, o leitor dos
+   menus do jogo assume dali em diante. Depois o personagem. */
+if(needsDifficulty())openDifficulty();
+else if(needsCreation())openCreate("novo");
 else showScreen("menu");
 /* 1.16 (Mabolinho): ja entra com a musica do menu — tenta tocar
    na abertura e de novo nos primeiros segundos, sem esperar
@@ -35494,6 +35806,7 @@ window.__DC={
   renderShop,shopAction,openShop,selectShop,previewShop,shopPreviewText,shopFire,openCreate,confirmCreate,needsCreation,DIFFICULTIES,difficulty,difficultyLabel,isAccessibleDifficulty,needsDifficulty,openDifficulty,chooseDifficulty,accessibleCanSpawn,accessibleAliveCounts,shopState(){return{tab:shopTab,sel:Object.assign({},shopSel),preview:shopPreviewKey};},nearestLandmark,relativeDirTo,playerPos,mapGroup,forestGroup,FOREST_TREES,mapDisplayName,
   spawnIntervalForWave,maxAliveForWave,zombieSpeedMul,waveComposition,houseComposition,setMapAmbience,renderCharacter,toggleCharAttrs,maxPlayerHp,isOwned,updateZombies,
   SONAR_BANDS,sonarBandForDist,zombieHpForWave,zombieHpMul,updateSonar,
+  menuReader:{on:menuReaderOn,active:menuReaderActive,items:readerItems,focus:readerFocus,activate:readerActivate,move:readerMove,label:readerLabel,focused:()=>readerFocusedEl,root:readerRoot},
   settings(){return{voiceOn,speechRate,menuMusic:profile.menuMusic,vibrationOn,turnSens:profile.turnSens,turnSensMul:turnSensMul()};},
   state(){return{mode:G.mode,gameMode:G.gameMode,wave:G.wave,hp:G.hp,score:G.score,
     weapon:G.weapon,ammo:Object.assign({},G.ammo),

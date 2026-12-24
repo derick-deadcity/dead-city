@@ -1,7 +1,7 @@
 {
- "version": 194,
- "versionName": "2.00",
+ "version": 195,
+ "versionName": "2.01",
  "url": "index.html",
- "sha256": "e132bfd86992a02cb38246d9191fb594bf2ab5504aab55103330a0ef6036dd0a",
- "notes": "Tiro das mini Uzis novo, com as casquinhas caindo no chao. Na sala de teste, quando a mira pega no alvo o celular vibra igual quando a mira pega no zumbi jogando normal."
+ "sha256": "f574380d56979bbdca0c07b687d25494b6cc793d2af25d2dce76c45353398e2b",
+ "notes": "Menus igual TalkBack: arraste o dedo para ouvir, deslize para passar de item, toque duas vezes para abrir. Na partida nada muda. Primeira vez: primeiro a dificuldade, depois o personagem."
 }
