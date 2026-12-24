@@ -2908,6 +2908,33 @@ profile.difficultyRechoose99=!!profile.difficultyRechoose99;
 function difficulty(){return DIFFICULTIES[profile.difficulty]||DIFFICULTIES.medio;}
 function difficultyLabel(){return profile.difficulty?difficulty().label:"ainda não escolhida";}
 function isAccessibleDifficulty(){return !!difficulty().accessible;}
+/* 2.08 (Sombria): no Acessivel, item do chao pega passando PERTO,
+   nao so bem por cima — chave, mochila, saquinho de moedas, item
+   de missao, bateria, lanterna, faca e arma no chao. Quem ouve
+   chega perto e gira procurando o ponto exato; o alcance maior
+   devolve esse tempo. Modo comum: alcance de sempre. */
+function pickupReach(base){return isAccessibleDifficulty()?base+1.1:base;}
+/* 2.08 (Sombria): pacote do tempo no Acessivel — cada chave/item
+   de missao devolve segundos ao relogio (30/20/15 por nivel),
+   pegar da um respiro de 5s sem zumbi novo nascendo, e ao
+   completar tudo a espera final cai pra no maximo 30s. Quem
+   navega pelo ouvido nao e punido pelo relogio; modo comum
+   intacto. Retorna os segundos devolvidos (0 fora do pacote). */
+function accessibleKeyTimeBonus(){
+  if(!isAccessibleDifficulty())return 0;
+  return profile.difficulty==="acessivel-facil"?30:
+    profile.difficulty==="acessivel-dificil"?15:20;
+}
+function onMissionItemCollectedAccessible(final){
+  const m=G.map;
+  if(!m||m.coop||m.kind==="arena"||isTestRoom())return 0;
+  const bonus=accessibleKeyTimeBonus();
+  if(!bonus)return 0;
+  if(final){if(m.timeLeft>30)m.timeLeft=30;return 0;}
+  m.timeLeft+=bonus;
+  if(m.spawnT!=null&&m.spawnT<5)m.spawnT=5; /* respiro pra se orientar */
+  return bonus;
+}
 /* 1.97 (Mabolinho): sem escolha gravada nas Configuracoes, a voz
    de ajuda segue a dificuldade — ligada no Acessivel, desligada
    no facil/medio/dificil (a pessoa liga nas Configuracoes se
@@ -10501,7 +10528,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 2.07`;
+    `Versão 2.08`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -12922,6 +12949,96 @@ function distanceWord(d){
   if(d<12)return "perto";
   if(d<20)return "meia distância";
   return "longe";
+}
+/* 2.08 (Sombria): arrastar pra baixo no Acessivel = "o que tem
+   perto de mim?". Prioridade: zumbi na mira ou perto na frente
+   (nome, direcao e se esta de frente, de lado ou de costas pra
+   voce, pra contornar sem ser visto); senao o item mais perto
+   (chave, saquinho, mochila, item de missao, bateria, lanterna,
+   faca, arma no chao) com a direcao: frente, atras, esquerda,
+   direita. Arrastou, virou, arrastou de novo: a direcao atualiza.
+   Na sala de teste vale pro alvo e pros itens da sala. */
+function zombieFacingWord(z){
+  const pp=playerPos(),p=z.mesh.position;
+  const toPlayer=Math.atan2(pp.x-p.x,pp.z-p.z);
+  const ad=Math.abs(angDiff(z.faceA||0,toPlayer))*180/Math.PI;
+  if(ad<50)return "de frente pra você";
+  if(ad>130)return "de costas pra você";
+  return "de lado pra você";
+}
+function sayNearbyScan(){
+  if(G.mode!=="game")return;
+  const pp=playerPos();
+  const distTo=(x,z)=>Math.hypot(x-pp.x,z-pp.z);
+  if(isTestRoom()){
+    const tp=testTargetPos();
+    const items=[];
+    if(G.map.flashPickup)items.push({name:"Lanterna",
+      x:G.map.flashPickup.mesh.position.x,
+      z:G.map.flashPickup.mesh.position.z});
+    (G.map.batteries||[]).forEach(b=>items.push({name:"Bateria",
+      x:b.mesh.position.x,z:b.mesh.position.z}));
+    items.sort((a,b)=>distTo(a.x,a.z)-distTo(b.x,b.z));
+    const it=items[0];
+    if(it&&distTo(it.x,it.z)<distTo(tp.x,tp.z)){
+      const rel=relativeDirTo(it.x,it.z);
+      speakAlways(it.name+" "+rel.say+", "+distanceWord(distTo(it.x,it.z))+".",3);
+      showDirection(rel.arrow+" "+it.name.toUpperCase()+" "+rel.banner,false,3200);
+    }else{
+      const rel=relativeDirTo(tp.x,tp.z);
+      speakAlways("Alvo "+rel.say+", "+distanceWord(distTo(tp.x,tp.z))+".",3);
+      showDirection(rel.arrow+" ALVO "+rel.banner,false,3200);
+    }
+    return;
+  }
+  if(G.gameMode!=="mapa"){repeatPosition();return;}
+  const aimZ=aimTargetNow();
+  let nearZ=null,nearZD=1e9;
+  aliveZombies().forEach(z=>{
+    const p=z.mesh.position,d=distTo(p.x,p.z);
+    if(d<nearZD){nearZD=d;nearZ=z;}
+  });
+  const z=aimZ||(nearZ&&nearZD<=10&&
+    (relativeDirTo(nearZ.mesh.position.x,nearZ.mesh.position.z).id==="frente"||
+     nearZD<=6)?nearZ:null);
+  if(z){
+    const p=z.mesh.position,rel=relativeDirTo(p.x,p.z);
+    const nome=ZSHORT[z.type]||ZNAMES[z.type];
+    speakAlways(nome+" "+rel.say+", "+distanceWord(distTo(p.x,p.z))+
+      ", "+zombieFacingWord(z)+(z.aware?", ele te viu.":", ele não te viu."),3);
+    showDirection(rel.arrow+" "+nome.toUpperCase()+" "+rel.banner,false,3200);
+    return;
+  }
+  const items=[];
+  const ky=nearestMissionKey();
+  if(ky)items.push({name:ky.comp?ky.comp.name:"Chave",
+    x:ky.mesh.position.x,z:ky.mesh.position.z,always:true});
+  const si=typeof nearestSoloItem==="function"?nearestSoloItem():null;
+  if(si)items.push({name:si.def.name,x:si.x,z:si.z,always:true});
+  (G.drops||[]).forEach(dr=>items.push({name:dropName(dr.type),
+    x:dr.mesh.position.x,z:dr.mesh.position.z}));
+  const kd=typeof nearestKnifeDrop==="function"?nearestKnifeDrop():null;
+  if(kd)items.push({name:"Faca escondida",
+    x:kd.mesh.position.x,z:kd.mesh.position.z});
+  if(G.map.flashPickup)items.push({name:"Lanterna",
+    x:G.map.flashPickup.mesh.position.x,
+    z:G.map.flashPickup.mesh.position.z});
+  (G.map.batteries||[]).forEach(b=>items.push({name:"Bateria",
+    x:b.mesh.position.x,z:b.mesh.position.z}));
+  if(G.map.groundWeapon)items.push({name:"Arma no chão",
+    x:G.map.groundWeapon.mesh.position.x,
+    z:G.map.groundWeapon.mesh.position.z});
+  const near=items.filter(it=>it.always||distTo(it.x,it.z)<=18)
+    .sort((a,b)=>distTo(a.x,a.z)-distTo(b.x,b.z))[0];
+  if(near){
+    const rel=relativeDirTo(near.x,near.z);
+    speakAlways(near.name+" "+rel.say+", "+
+      distanceWord(distTo(near.x,near.z))+".",3);
+    showDirection(rel.arrow+" "+near.name.toUpperCase()+" "+rel.banner,false,3200);
+    return;
+  }
+  speakAlways("Nada perto agora.",3);
+  showDirection("NADA PERTO AGORA",false,3200);
 }
 function repeatPosition(){
   if(G.mode!=="game")return;
@@ -18091,7 +18208,7 @@ function updateDrops(dt){
     }
     if(dr.age>50){removeDrop(dr);continue;}
     if(dr.type==="coinSack"){
-      if(d<=1.7&&sameFloorY(dr.baseY)&&
+      if(d<=pickupReach(1.7)&&sameFloorY(dr.baseY)&&
          !(typeof isNetGuest==="function"&&isNetGuest())){collectDrop(dr);continue;} /* so passar por cima */
       if(d<=4&&!dr.prompted){
         dr.prompted=true;
@@ -18099,7 +18216,7 @@ function updateDrops(dt){
         showDirection("SAQUINHO DE MOEDAS PERTO — PASSE POR CIMA PRA PEGAR",false,4200);
         vibrate([35,30,35]);
       }else if(d>5)dr.prompted=false;
-    }else if(d<=1.55&&sameFloorY(dr.baseY)&&
+    }else if(d<=pickupReach(1.55)&&sameFloorY(dr.baseY)&&
         !(typeof isNetGuest==="function"&&isNetGuest())){
       collectDrop(dr);
     }else if(G.map&&G.map.kind==="aeroporto"&&G.map.rescue&&
@@ -19089,8 +19206,9 @@ function updateSoloMission(dt){
     it.callT-=dt;
     if(it.callT<=0){coopItemCall(it,d);
       it.callT=clamp(2.6+d*0.06,2.6,4.2);}
-    if(d<=1.7){
+    if(d<=pickupReach(1.7)){
       it.got=true;sm.got++;m.keysFound++;
+      onMissionItemCollectedAccessible(m.keysFound>=m.keysNeeded);
       scene.remove(it.mesh);if(it.audio)it.audio.dispose();
       AudioSys.success();vibrate([60,40,60,40,140]);
       const falta=m.keysNeeded-m.keysFound;
@@ -19238,6 +19356,7 @@ function updateMissionKeys(dt){
        !(typeof isNetGuest==="function"&&isNetGuest())){
       const comp=m.carryingComp;m.carryingComp=null;
       m.keysFound++;
+      onMissionItemCollectedAccessible(m.keysFound>=m.keysNeeded);
       AudioSys.success();vibrate([60,40,60,40,140]);
       const faltaC=m.keysNeeded-m.keysFound;
       if(faltaC>0){
@@ -19322,12 +19441,18 @@ function updateMissionKeys(dt){
          som das chaves mais baixo, so audivel chegando perto */
         AudioSys.keyCall(ky.audio?ky.audio.panner:null,kd+16,ky.baseY);
         ky.callT=clamp(3.4+kd*0.08,3.4,5.2);
+      }else if(isAccessibleDifficulty()&&m.timeLeft<60&&
+          m.keysFound<m.keysNeeded){
+        /* 2.08: tempo apertado no Acessivel — a chave chama mais
+           seguido e mais alto, coracao acelerando */
+        AudioSys.componentCall(ky.comp,ky.audio?ky.audio.panner:null,kd*0.65,ky.baseY);
+        ky.callT=clamp(1.2+kd*0.03,1.2,2.2);
       }else{
         AudioSys.componentCall(ky.comp,ky.audio?ky.audio.panner:null,kd,ky.baseY);
         ky.callT=clamp(2.6+kd*0.06,2.6,4.2);
       }
     }
-    if(Math.hypot(p.x-pp.x,p.z-pp.z)<=1.6&&sameFloorY(ky.baseY)&&
+    if(Math.hypot(p.x-pp.x,p.z-pp.z)<=pickupReach(1.6)&&sameFloorY(ky.baseY)&&
        !(typeof isNetGuest==="function"&&isNetGuest())){
       scene.remove(ky.mesh);if(ky.audio)ky.audio.dispose();
       m.keys.splice(i,1);
@@ -19365,11 +19490,13 @@ function updateMissionKeys(dt){
       m.keysFound++;
       AudioSys.success();vibrate([50,40,90]);
       const falta=m.keysNeeded-m.keysFound;
+      const bonusTempo=onMissionItemCollectedAccessible(falta<=0);
       if(falta>0){
         m.keySpawnT=2.5; /* 0.82: outra chave já já, em outro lugar */
         /* 1.20: a voz so diz quantas faltam, sem anunciar a proxima */
-        speakAlways(falta===1?"Falta 1 chave.":
-          "Faltam "+falta+" chaves.",3);
+        speakAlways((falta===1?"Falta 1 chave.":
+          "Faltam "+falta+" chaves.")+
+          (bonusTempo?" Mais "+bonusTempo+" segundos.":""),3);
         banner("CHAVE "+m.keysFound+" DE "+m.keysNeeded,
           falta===1?"Falta 1 chave":"Faltam "+falta+" chaves",2600);
         toast("Chave "+m.keysFound+" de "+m.keysNeeded,3000);
@@ -19542,7 +19669,7 @@ function updateGroundWeapon(dt){
   }
   const d=Math.hypot(p.x-pp.x,p.z-pp.z);
   if(gw.needLeave&&d>2.8)gw.needLeave=false;
-  if(d<=1.6&&sameFloorY(gw.baseY)&&!gw.needLeave&&G.mode==="game")pickupGroundWeapon();
+  if(d<=pickupReach(1.6)&&sameFloorY(gw.baseY)&&!gw.needLeave&&G.mode==="game")pickupGroundWeapon();
 }
 function nearestKnifeDrop(){
   const drops=(G.map&&G.map.knifeDrops)||[];if(!drops.length)return null;
@@ -19834,7 +19961,7 @@ function updateKnife(dt){
     }
     const d=Math.hypot(p.x-pp.x,p.z-pp.z);
     if(ky.needLeave&&d>2.8)ky.needLeave=false;
-    if(d<=1.6&&sameFloorY(ky.baseY)&&!ky.needLeave&&G.mode==="game"){openKnifeSwap(ky);break;}
+    if(d<=pickupReach(1.6)&&sameFloorY(ky.baseY)&&!ky.needLeave&&G.mode==="game"){openKnifeSwap(ky);break;}
   }
   if(m.hasKnife&&G.mode==="game"){
     const st=stealthTarget();
@@ -20081,7 +20208,7 @@ function updateFlashlight(dt){
       AudioSys.dropCall(it.audio?it.audio.panner:null,"lanterna",it.baseY);
       it.callT=3.8;
     }
-    if(Math.hypot(p.x-pp.x,p.z-pp.z)<=1.6&&sameFloorY(it.baseY)&&G.mode==="game"){
+    if(Math.hypot(p.x-pp.x,p.z-pp.z)<=pickupReach(1.6)&&sameFloorY(it.baseY)&&G.mode==="game"){
       const had=profile.flashlight;
       profile.flashlight=true;profile.flashBattery=100;saveProfile();
       scene.remove(it.mesh);if(it.audio)it.audio.dispose();m.flashPickup=null;
@@ -20103,7 +20230,7 @@ function updateFlashlight(dt){
       AudioSys.dropCall(b.audio?b.audio.panner:null,"bateria");
       b.callT=4.4;
     }
-    if(Math.hypot(p.x-pp.x,p.z-pp.z)<=1.6&&sameFloorY(b.baseY)&&G.mode==="game"){
+    if(Math.hypot(p.x-pp.x,p.z-pp.z)<=pickupReach(1.6)&&sameFloorY(b.baseY)&&G.mode==="game"){
       scene.remove(b.mesh);if(b.audio)b.audio.dispose();
       m.batteries.splice(i,1);
       const battBefore=profile.flashBattery;
@@ -28837,6 +28964,18 @@ function updateMap(dt){
         spawnBride((m.bridePhase||1)+1); /* o boss do mapa retorna */
     }
   }
+  /* 2.08 (Sombria): no Acessivel, a voz avisa o relogio faltando
+     1 minuto e 30 segundos (so com chave faltando); se o bonus
+     de tempo empurrar o relogio pra cima, avisa de novo depois */
+  if(isAccessibleDifficulty()&&!m.coop&&m.kind!=="arena"&&
+     !isTestRoom()&&m.keysFound<m.keysNeeded){
+    if(m.timeLeft>65){m._clockWarn60=false;m._clockWarn30=false;}
+    else if(m.timeLeft<=60&&m.timeLeft>30&&!m._clockWarn60){
+      m._clockWarn60=true;speakAlways("Um minuto.",3);
+    }else if(m.timeLeft<=30&&m.timeLeft>10&&!m._clockWarn30){
+      m._clockWarn30=true;speakAlways("Trinta segundos.",3);
+    }
+  }
   /* 1.83 (Mabolinho): no modo chaves, faltando dez segundos,
      um toque do som aprovado a cada segundo ate acabar. */
   if(!m.coop&&m.kind!=="arena"&&!isTestRoom()&&
@@ -34631,6 +34770,7 @@ document.addEventListener("pointermove",e=>{
       /* 1.20 (Mabolinho): puxar para baixo repetindo a posicao do
          zumbi e SO no modo de ondas; no mapa, fala a reserva da
          arma selecionada (sala de teste mantem o resumo do alvo) */
+      else if(isAccessibleDifficulty())sayNearbyScan();
       else if(G.gameMode==="mapa"&&!isTestRoom())sayReserve();
       else repeatPosition();
     }else if(G.mode==="train"&&dy>0&&G.train.zombie){

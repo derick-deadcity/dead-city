@@ -1,7 +1,7 @@
 {
- "version": 201,
- "versionName": "2.07",
+ "version": 202,
+ "versionName": "2.08",
  "url": "index.html",
- "sha256": "2f1e2a913e5cf926e4c773829330a0a842a2f5e4f28146e57808b4b8797f1721",
- "notes": "No modo Acessivel a mira agora funciona como uma lanterna: pega uma area maior na frente do personagem, e o zumbi dentro dessa area esta na mira, sem precisar estar bem no centro. Mira vermelha, tique, vibracao e tiro acompanham. Nos outros modos a mira continua igual. Arrastar o dedo pro lado troca de arma e pra cima recarrega sem disparar sem querer; so o toque parado atira."
+ "sha256": "707f46c53decd3f34b773d4a755acdbcbd145d79fd75bfd3060428019feb3e0c",
+ "notes": "Pacote do modo Acessivel, sem mexer no modo comum. Item do chao agora pega passando perto: chave, mochila, saquinho de moedas, item de missao, bateria, lanterna, faca e arma. Arrastar o dedo pra baixo no Acessivel diz o que tem perto de voce: se tiver zumbi na mira ou perto na frente, a voz diz o nome dele, a direcao e se ele esta de frente, de lado ou de costas pra voce; senao diz o item mais perto e a direcao dele. Vale tambem na sala de teste, pro alvo e pros itens da sala. Nos mapas de chaves, cada chave ou item de missao devolve tempo ao relogio e da um respiro sem zumbi novo nascendo; completou tudo, a espera final cai pra no maximo 30 segundos. Com o tempo apertado, a chave chama mais seguido e mais alto, e a voz avisa faltando 1 minuto e 30 segundos."
 }
