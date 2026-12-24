@@ -1,7 +1,7 @@
 {
- "version": 199,
- "versionName": "2.05",
+ "version": 200,
+ "versionName": "2.06",
  "url": "index.html",
- "sha256": "627df3f91bdcfef3370c5c1ae7a70cab79f940a5f179c7d64f57524f99e91197",
- "notes": "Leitor dos menus: toque duplo em qualquer lugar da tela abre o icone onde o cursor esta, nao o icone onde o dedo caiu. Toque simples continua selecionando o icone debaixo do dedo."
+ "sha256": "14f202e18985441a681976db7067818a0e7bb567995bc2b395fe5aac50140c75",
+ "notes": "Leitor dos menus completo: tela nova anuncia e pousa o cursor no primeiro item, item bloqueado aparece e avisa que esta bloqueado, ele diz o que cada coisa e (botao, titulo, ligado ou desligado), em lista longa fala item tal de tantos, dois dedos pro lado pula pro comeco ou pro fim da lista, e o fim da lista e falado."
 }

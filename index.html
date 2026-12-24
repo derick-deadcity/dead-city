@@ -10495,7 +10495,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 2.05`;
+    `Versão 2.06`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -34981,7 +34981,8 @@ const READER_EXCLUDE_SCREENS=["hud","train","knifeswap"];
 const READER_ITEM_SEL='button,input,select,textarea,a[href],[data-shop],[data-inv],[data-social],[data-fase],[role="button"],h2,h3,p,li,.attr-row,.card-item,#menuRec,.shop-coins,.pname,.pskin'; /* 2.02 (Mabolinho): dinheiro e personagem do cabecalho entram no leitor — menu, Loja, Mochila e Atributos */
 let readerFocusedEl=null,readerSpeakT=null,readerSuppressClickUntil=0,
     readerActivating=false,readerLastTapAt=0,readerGesture=null,
-    readerPendingTapT=null;
+    readerPendingTapT=null,readerLastRoot=null,readerReturnEl=null,
+    readerRootCheckT=null,readerBoundaryAt=0;
 function readerRoot(){
   const pops=["buyConfirm","mailPopup","friendPopup"];
   for(const id of pops){const el=$(id);
@@ -34996,7 +34997,9 @@ function menuReaderActive(){
   return menuReaderOn()&&!talkBackOn()&&!!readerRoot();
 }
 function readerVisible(el){
-  if(!el||el.disabled)return false;
+  /* 2.06 (Sombria): item bloqueado entra na leitura e avisa
+     que esta bloqueado, em vez de sumir da varredura */
+  if(!el)return false;
   if(el.closest&&el.closest('[aria-hidden="true"]'))return false;
   const r=el.getClientRects?el.getClientRects():[];
   if(!r.length)return false;
@@ -35017,12 +35020,33 @@ function readerLabel(el){
     t=t.replace(/\s+/g," ").trim();
     if(el.type==="range"){
       const v=$("speedVal");
-      return (t?t+" ":"")+(v?v.textContent:el.value);
+      return (t?t+" ":"")+(v?v.textContent:el.value)+
+        ", controle deslizante";
     }
-    return t+(el.value?": "+el.value:"");
+    if(el.type==="checkbox")
+      return t+(el.checked?", marcado":", desmarcado")+
+        ", caixa de seleção";
+    return t+(el.value?": "+el.value:"")+", campo de texto";
   }
   if(!t)t=el.innerText||el.textContent||"";
-  return t.replace(/\s+/g," ").trim();
+  t=t.replace(/\s+/g," ").trim();
+  if(!t)return "";
+  /* 2.06 (Sombria): diz o que a coisa e e o estado dela,
+     igual ao TalkBack: "Loja, botao", "Som, ligado, botao" */
+  const pressed=el.getAttribute&&el.getAttribute("aria-pressed");
+  if(pressed==="true"&&!/ligad/i.test(t))t+=", ligado";
+  else if(pressed==="false"&&!/desligad/i.test(t))t+=", desligado";
+  const selected=el.getAttribute&&el.getAttribute("aria-selected");
+  if(selected==="true")t+=", selecionado";
+  if(el.disabled)t+=", bloqueado";
+  if(el.tagName==="BUTTON"||el.getAttribute&&
+     (el.getAttribute("role")==="button"||el.hasAttribute("data-shop")||
+      el.hasAttribute("data-inv")||el.hasAttribute("data-social")||
+      el.hasAttribute("data-fase")))
+    t+=", botão";
+  else if(/^H[23]$/.test(el.tagName))t+=", título";
+  else if(el.tagName==="A")t+=", link";
+  return t;
 }
 function readerItems(root){
   root=root||readerRoot();if(!root)return [];
@@ -35052,7 +35076,16 @@ function readerFocus(el,speak){
     try{AudioSys.init();AudioSys.click(1900,0.22,0.03,0);}catch(e){}
     try{vibrate(8);}catch(e){}
   }
-  if(speak!==false)readerSpeak(readerLabel(el));
+  if(speak!==false){
+    let text=readerLabel(el);
+    /* 2.06 (Sombria): em lista longa diz onde esta */
+    const items=readerItems();
+    if(items.length>8){
+      const i=items.indexOf(el);
+      if(i>=0)text+=", item "+(i+1)+" de "+items.length;
+    }
+    readerSpeak(text);
+  }
 }
 function readerClearFocus(){
   if(readerFocusedEl&&readerFocusedEl.classList)
@@ -35117,6 +35150,13 @@ function readerMove(dir){
   if(n<0||n>=items.length){
     try{AudioSys.init();AudioSys.click(900,0.22,0.04,0);}catch(e){}
     try{vibrate(18);}catch(e){}
+    /* 2.06 (Sombria): fim/comeco da lista falado, sem repetir
+       a cada varredura seguida */
+    const now=performance.now();
+    if(now-readerBoundaryAt>1500){
+      readerBoundaryAt=now;
+      readerSpeak(dir>0?"Fim da lista":"Começo da lista");
+    }
     return false;
   }
   readerFocus(items[n]);
@@ -35135,6 +35175,7 @@ function readerAdjustRange(el,dir){
 function readerActivate(){
   const el=readerFocusedEl;
   if(!el||!readerVisible(el))return;
+  if(el.disabled){readerSpeak(readerLabel(el));return;}
   unlockAudio();
   const rootBefore=readerRoot();
   if(el.tagName==="INPUT"&&el.type!=="range"||
@@ -35155,9 +35196,13 @@ function readerActivate(){
     const rootNow=readerRoot();
     if(!rootNow){readerClearFocus();return;} /* partida comecou */
     if(rootNow!==rootBefore){
-      const items=readerItems(rootNow);
-      const first=items.find(x=>/^H[23]$/.test(x.tagName))||items[0];
-      if(first)readerFocus(first);
+      /* o vigia de troca de tela ja pousa o cursor e anuncia;
+         so pousa aqui se ele ainda nao tiver feito */
+      if(!readerFocusedEl||!rootNow.contains(readerFocusedEl)){
+        const items=readerItems(rootNow);
+        const first=items.find(x=>/^H[23]$/.test(x.tagName))||items[0];
+        if(first)readerFocus(first);
+      }
     }else if(readerFocusedEl&&readerVisible(readerFocusedEl)){
       readerSpeak(readerLabel(readerFocusedEl));
     }
@@ -35172,12 +35217,47 @@ function readerScrollTarget(){
   const root=readerRoot();
   return root;
 }
+/* 2.06 (Sombria): vigia de troca de tela. Tela nova (fim de
+   fase, game over, pausa, pop-up abrindo ou fechando, voltar
+   pelo arrasto) pousa o cursor no primeiro item e anuncia,
+   sem o jogador varrer no escuro. Fechando pop-up, o cursor
+   volta pro item que abriu ele. */
+function readerCheckRoot(){
+  const root=readerRoot();
+  if(root===readerLastRoot)return;
+  const before=readerLastRoot;
+  readerLastRoot=root;
+  if(!menuReaderOn()||talkBackOn())return;
+  if(!root){readerClearFocus();return;}
+  const pops=["buyConfirm","mailPopup","friendPopup","mapPreview"];
+  if(pops.indexOf(root.id)>=0&&readerFocusedEl&&
+     before&&before.contains(readerFocusedEl))
+    readerReturnEl=readerFocusedEl;
+  if(readerReturnEl&&root.contains(readerReturnEl)&&
+     readerVisible(readerReturnEl)){
+    const back=readerReturnEl;readerReturnEl=null;
+    readerFocus(back);
+    return;
+  }
+  const items=readerItems(root);
+  const first=items.find(x=>/^H[23]$/.test(x.tagName))||items[0];
+  if(first)readerFocus(first);
+}
+try{
+  readerLastRoot=readerRoot();
+  new MutationObserver(()=>{
+    clearTimeout(readerRootCheckT);
+    readerRootCheckT=setTimeout(readerCheckRoot,120);
+  }).observe(document.body,{subtree:true,attributes:true,
+    attributeFilter:["class","hidden"]});
+}catch(e){}
 document.addEventListener("touchstart",e=>{
   if(!menuReaderActive()){readerClearFocus();return;}
   const t=e.touches[0];
   if(e.touches.length>=2){
     readerGesture={two:true,x:t.clientX,y:t.clientY,
-      t:performance.now(),moved:0,lastY:t.clientY};
+      t:performance.now(),moved:0,lastY:t.clientY,lastX:t.clientX,
+      movedX:0};
     e.preventDefault();
     return;
   }
@@ -35198,6 +35278,8 @@ document.addEventListener("touchmove",e=>{
   if(readerGesture.two){
     const dy=readerGesture.lastY-t.clientY;
     readerGesture.lastY=t.clientY;
+    readerGesture.movedX+=t.clientX-readerGesture.lastX;
+    readerGesture.lastX=t.clientX;
     readerGesture.moved+=Math.abs(dy);
     const sc=readerScrollTarget();
     if(sc)sc.scrollTop+=dy;
@@ -35231,9 +35313,19 @@ document.addEventListener("touchend",e=>{
   readerSuppressClickUntil=now+600;
   e.preventDefault();
   if(g.two){
-    if(dt<350&&g.moved<30){ /* dois dedos: para a fala */
+    if(dt<350&&g.moved<30&&Math.abs(g.movedX||0)<30){
+      /* dois dedos parados: para a fala */
       clearTimeout(readerSpeakT);
       try{SpeechQ.clear();}catch(err){}
+    }else if(dt<700&&Math.abs(g.movedX||0)>56){
+      /* 2.06 (Sombria): dois dedos pro lado pula pro fim ou
+         pro comeco da lista, mesmo com mais de vinte itens */
+      const items=readerItems();
+      if(items.length){
+        const target=g.movedX>0?items[items.length-1]:items[0];
+        readerFocus(target);
+        try{target.scrollIntoView({block:"nearest"});}catch(err){}
+      }
     }
     return;
   }
