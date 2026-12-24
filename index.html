@@ -10528,7 +10528,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 2.09`;
+    `Versão 2.10`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -33140,10 +33140,10 @@ function partnerInvPopupOptions(kind,key){
         "pagar de novo.","p-equip:"+key+":-1");
     }
     add("Ir para a loja aprimorar para ele",
-      "Ir para a loja, aba Aprimoramentos, para aprimorar "+
-      WEAPONS[key].say+" do sobrevivente. Nível atual "+
+      "Ir para a loja, aba Aprimoramentos, já na "+
+      WEAPONS[key].say+", para aprimorar para o sobrevivente. Nível atual "+
       partnerWeaponLevel(key)+" de 5.",
-      "goto-shop:aprimoramentos");
+      "goto-shop:aprimoramentos:upgradeWeapon:"+key);
     {const sl2=sellOptionLabel("p-sell:pweapon:"+key);
      if(sl2)add(sl2,sl2+".","p-sell:pweapon:"+key);}
     return {title:WEAPONS[key].name+" do sobrevivente • nível "+
@@ -33162,9 +33162,9 @@ function partnerInvPopupOptions(kind,key){
         "Vestir a "+clothingName(key,partnerGender())+
         " no sobrevivente.","p-wear:"+key);
     add("Ir para a loja aprimorar para ele",
-      "Ir para a loja, aba Aprimoramentos, para aprimorar a roupa "+
-      "do sobrevivente. Nível atual "+partnerClothingLevel(key)+
-      " de 10.","goto-shop:aprimoramentos");
+      "Ir para a loja, aba Aprimoramentos, já nesta roupa, para aprimorar para "+
+      "o sobrevivente. Nível atual "+partnerClothingLevel(key)+
+      " de 10.","goto-shop:aprimoramentos:upgradeClothing:"+key);
     {const sl2=sellOptionLabel("p-sell:pclothing:"+key);
      if(sl2)add(sl2,sl2+".","p-sell:pclothing:"+key);}
     return {title:clothingName(key,partnerGender())+" do sobrevivente",
@@ -33190,7 +33190,7 @@ function partnerInvPopupOptions(kind,key){
         partnerKnifeLevel()+" de 5.":
         "Ir para a loja, categoria Armas, para comprar a faca "+
         "definitiva do sobrevivente por 100 moedas.",
-      partnerKnifeOwned()?"goto-shop:aprimoramentos":"goto-shop:armas");
+      partnerKnifeOwned()?"goto-shop:aprimoramentos:extra:aprimorarFaca":"goto-shop:armas:extra:facaLoja");
     {const sl2=sellOptionLabel("p-sell:pknife:faca");
      if(sl2)add(sl2,sl2+".","p-sell:pknife:faca");}
     return {title:partnerInvName(kind,key)+
@@ -33211,7 +33211,7 @@ function partnerInvPopupOptions(kind,key){
         Math.round(partnerFlashBatteryDisplay())+" por cento.":
         "Ir para a loja, categoria Armas, para comprar a "+
         "lanterna do sobrevivente por 200 moedas.",
-      partnerFlashOwned()?"goto-shop:aprimoramentos":"goto-shop:armas");
+      partnerFlashOwned()?"goto-shop:aprimoramentos:extra:aprimorarLanterna":"goto-shop:armas:extra:lanternaLoja");
     {const sl2=sellOptionLabel("p-sell:pflash:lanterna");
      if(sl2)add(sl2,sl2+".","p-sell:pflash:lanterna");}
     return {title:"Lanterna do sobrevivente"+
@@ -33752,7 +33752,14 @@ function invAction(act,confirmed){
     if(inp2&&talkBackOn())inp2.focus({preventScroll:true});
     shopSay("Nome do sobrevivente: "+survivorDisplayName()+".");
   }else if(parts[0]==="goto-shop"){
-    G.mode="shop";shopTab=parts[1]||"armas";renderShop();showScreen("shop");
+    /* 2.10 (Sombria): vindo da Mochila, a loja abre ja no item
+       que a pessoa estava olhando (goto-shop:aba:kind:key) —
+       antes abria na aba com a selecao padrao e ela tinha que
+       procurar a arma de novo pra aprimorar */
+    G.mode="shop";shopTab=parts[1]||"armas";
+    if(parts[2]&&parts[3])shopSel={kind:parts[2],key:parts[3]};
+    renderShop();showScreen("shop");
+    if(parts[2]&&parts[3]&&typeof refocusShopCard==="function")refocusShopCard();
     if(!shopClock)shopClock=setInterval(tickShopClock,1000);
     tickShopClock();
   }else if(parts[0]==="goto-character"){
@@ -33786,17 +33793,17 @@ function invPopupOptions(kind,key){
     const w=WEAPONS[key];
     const inTrio=trioWeapons().indexOf(key)>=0;
     add("Ir direto para a loja fazer a atualização",
-      "Ir para a loja, aba Aprimoramentos, para upar a "+w.say+
-      ". Nível atual "+weaponUpgradeLevel(key)+" de 5. Na Mochila não aprimora.",
-      "goto-shop:aprimoramentos");
+      "Ir para a loja, aba Aprimoramentos, já na "+w.say+
+      ", para upar. Nível atual "+weaponUpgradeLevel(key)+" de 5. Na Mochila não aprimora.",
+      "goto-shop:aprimoramentos:upgradeWeapon:"+key);
     if(key!=="magnum"&&key!=="balestra"){
       const sl=silencerOf(key);
       if(sl&&sl.type==="comum"&&sl.shots<=0&&key!=="shotgun")
         add("Reparar o silenciador na loja • 700",
           "Silenciador comum da "+w.say+" está quebrado, na sua mochila. "+
-          "Ir para a loja, aba Aprimoramentos, reparar por 700 moedas. "+
+          "Ir para a loja, aba Aprimoramentos, já no silenciador dela, reparar por 700 moedas. "+
           "Depois volte aqui e clique na arma para equipar de novo.",
-          "goto-shop:aprimoramentos");
+          "goto-shop:aprimoramentos:silencer:"+key);
       else if(sl)
         add(sl.equipped?"Tirar o silenciador":
             "Colocar o silenciador"+(sl.type==="comum"?" • "+sl.shots+"/60 tiros":" • PREMIUM"),
@@ -33808,9 +33815,9 @@ function invPopupOptions(kind,key){
       else if(key!=="shotgun") /* 1.13: nao vende na loja */
         add("Comprar silenciador na loja",
           "Você ainda não tem silenciador para a "+w.say+
-          ". Ir para a loja, categoria Armas, para comprar. "+
+          ". Ir para a loja, categoria Armas, já no silenciador dela, para comprar. "+
           "Comprou, ele aparece na Mochila e você coloca clicando na arma.",
-          "goto-shop:armas");
+          "goto-shop:armas:silencer:"+key);
     }
     if(!inTrio)
       add("Equipar no trio (substituir)",
@@ -33826,9 +33833,9 @@ function invPopupOptions(kind,key){
     const wearing=profile.clothing===key;
     if(!wearing)add("Vestir esta roupa",
       "Vestir a "+clothingName(key)+" no seu personagem.","wear:"+key);
-    add("Ir para a loja",
-      "Ir para a loja, categoria Roupa. Aprimorar a roupa é na aba Aprimoramentos.",
-      "goto-shop:roupa");
+    add("Ir para a loja aprimorar",
+      "Ir para a loja, aba Aprimoramentos, já nesta roupa, para aprimorar.",
+      "goto-shop:aprimoramentos:upgradeClothing:"+key);
     {const sl2=sellOptionLabel("sell:clothing:"+key);
      if(sl2)add(sl2,sl2+".","sell:clothing:"+key);}
     return {title:clothingName(key),
@@ -33842,9 +33849,9 @@ function invPopupOptions(kind,key){
          "Equipar o colete de defesa. Você passa a tomar "+vestDefense()+
          " por cento menos dano.","vest-toggle");
     add("Ir para a loja para upar ele",
-      "Ir para a loja, aba Aprimoramentos, para upar o colete de defesa. "+
+      "Ir para a loja, aba Aprimoramentos, já no colete, para upar o colete de defesa. "+
       "Nível atual "+vestLevel()+" de 5, defesa "+vestDefense()+
-      " por cento. Na Mochila não aprimora.","goto-shop:aprimoramentos");
+      " por cento. Na Mochila não aprimora.","goto-shop:aprimoramentos:extra:aprimorarColete");
     {const sl2=sellOptionLabel("sell:extra:coleteDefesa");
      if(sl2)add(sl2,sl2+".","sell:extra:coleteDefesa");}
     return {title:"Colete de defesa • nível "+vestLevel()+"/"+VEST_MAX_UPGRADES,
@@ -33856,8 +33863,8 @@ function invPopupOptions(kind,key){
     if(sl&&sl.type==="comum"&&sl.shots<=0)
       add("Reparar na loja • 700",
         "Silenciador comum da "+w.say+" está quebrado, na sua mochila. "+
-        "Ir para a loja, aba Aprimoramentos, reparar por 700 moedas.",
-        "goto-shop:aprimoramentos");
+        "Ir para a loja, aba Aprimoramentos, já nele, reparar por 700 moedas.",
+        "goto-shop:aprimoramentos:silencer:"+key);
     else if(sl)
       add(sl.equipped?"Tirar o silenciador da arma":
           "Colocar o silenciador na arma"+(sl.type==="comum"?" • "+sl.shots+"/60 tiros":" • PREMIUM"),
@@ -33880,7 +33887,7 @@ function invPopupOptions(kind,key){
     facaLoja:["Comprar faca na loja","armas"],
     lanternaLoja:["Recarregar na loja","armas"]};
   const g=gotoMap[key]||["Ir para a loja","armas"];
-  add(g[0],g[0]+".","goto-shop:"+g[1]);
+  add(g[0],g[0]+", já neste item.","goto-shop:"+g[1]+":extra:"+key);
   {const sl2=sellOptionLabel("sell:extra:"+key);
    if(sl2)add(sl2,sl2+".","sell:extra:"+key);}
   const it=shopItemInfo(kind,key);

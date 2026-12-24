@@ -1,7 +1,7 @@
 {
- "version": 203,
- "versionName": "2.09",
+ "version": 204,
+ "versionName": "2.10",
  "url": "index.html",
- "sha256": "4c838f33ce4568caf76b859158a5783567cea2e6e1219443d2e3193b6d3e5cbb",
- "notes": "Correcao da 2.08: tira o aviso de relogio duplicado no modo Acessivel (a voz ja avisava faltando dois minutos, um minuto, trinta e dez segundos). O resto do pacote do Acessivel continua igual: pegar item passando perto, arrastar pra baixo diz o que tem perto, tempo devolvido por chave, respiro ao pegar, espera final curta e chave chamando mais forte no aperto."
+ "sha256": "e49ea982175638820fbd9fda8d919bacc87556aee82d0f4c46e5a98645d87110",
+ "notes": "Na Mochila, tocar em aprimorar na loja agora abre a loja ja no item que voce estava olhando: arma, roupa, colete, silenciador, lanterna, faca e packs de municao, sem precisar procurar de novo na lista. Vale tambem para a mochila do sobrevivente. Aprimorar continua sendo so na loja, aba Aprimoramentos, como sempre."
 }
