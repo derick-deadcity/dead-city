@@ -87,6 +87,12 @@
   #cross.cross-knife{width:14px;height:14px;border-color:transparent;box-shadow:none}
   #cross.cross-knife:before,#cross.cross-knife:after{display:none}
   #cross.cross-knife .dot{width:6px;height:6px}
+  /* 2.07 (Mabolinho): no Acessivel a mira e tipo lanterna — o
+     desenho abre junto com a area que ela pega (cone largo),
+     no amarelo da identidade do jogo. So desenho: a conta e a
+     mesma do tique/vibracao/acerto. */
+  #cross.cross-lantern{transform:translate(-50%,-50%) scale(1.9);
+    border-color:rgba(255,210,31,.55)}
   /* 1.83 (Mabolinho): sobrevivente/amigo na mira = mira verdinha,
      em qualquer desenho de arma; zumbi continua vermelho. */
   #cross.friend{border-color:#37d67a}
@@ -10495,7 +10501,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 2.06`;
+    `Versão 2.07`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -10756,6 +10762,8 @@ function updateHUD(){
     crossEl.classList.toggle("cross-mg",w.cat==="mg"&&G.weapon!=="miniUzi");
     crossEl.classList.toggle("cross-shotgun",G.weapon==="shotgun");
     crossEl.classList.toggle("cross-knife",G.weapon==="faca");
+    crossEl.classList.toggle("cross-lantern",
+      isAccessibleDifficulty()&&G.weapon!=="faca"); /* 2.07: mira lanterna */
   }
   const hpMax=maxPlayerHp(),hpPct=clamp(G.hp/hpMax*100,0,100);
   $("hpNum").textContent=Math.max(0,Math.ceil(G.hp))+"/"+hpMax;
@@ -12254,10 +12262,23 @@ function zombieAimHalfWidth(z){
   if(z.type==="cachorro")return 0.42; /* corpo comprido */
   return 0.34*(t.scale||1)*(0.82+0.18*(t.bulk||1));
 }
-function aimToleranceForHalfWidth(halfWidth,dist,key){
+/* 2.07 (Mabolinho): no Acessivel a mira funciona como uma
+   lanterna — cone largo de 0,44 rad para cada lado (~25 graus,
+   ~50 no total) na frente do personagem. Zumbi dentro dessa
+   area esta na mira (vermelha, tique, vibracao e acerto na
+   mesma conta), sem precisar estar no centro fininho. Fora do
+   Acessivel, a tolerancia continua exatamente a de antes
+   (meia largura do corpo + ajuda, ~6,2 graus a 5m, ~3,1 a 10m,
+   piso de ~1,7 grau longe). O parametro accessible permite ao
+   anfitriao confirmar o tiro do convidado pela dificuldade DELE
+   (quem atirou), nao pela do anfitriao. */
+const ACCESSIBLE_AIM_CONE=0.44; /* ~25 graus para cada lado */
+function aimToleranceForHalfWidth(halfWidth,dist,key,accessible){
   const lateral=halfWidth+0.20;
-  return clamp(Math.atan2(lateral,Math.max(dist||0,0.8)),
+  const base=clamp(Math.atan2(lateral,Math.max(dist||0,0.8)),
     0.030,0.42);
+  const acc=accessible==null?isAccessibleDifficulty():!!accessible;
+  return acc?Math.max(base,ACCESSIBLE_AIM_CONE):base;
 }
 function aimToleranceFor(z,key){
   return aimToleranceForHalfWidth(zombieAimHalfWidth(z),
@@ -12271,15 +12292,26 @@ function isAimOnZombie(z,key){
 function alleyZombies(){
   /* so quem esta de verdade sob a mira, do mais perto ao mais
      longe: o da frente bloqueia os de tras (a shotgun pega ate
-     5 alinhados sob a mira, como ja era o limite dela) */
-  return aliveZombies().filter(z=>isAimOnZombie(z))
-    .sort((a,b)=>zombieDist(a)-zombieDist(b));
+     5 alinhados sob a mira, como ja era o limite dela).
+     2.07: no Acessivel, com o cone largo da lanterna, quem esta
+     mais no meio do feixe e o alvo primeiro (empate: o mais
+     perto) — e o zumbi que o ouvido centralizou. Fora do
+     Acessivel, a ordem continua a de sempre: o mais perto. */
+  const list=aliveZombies().filter(z=>isAimOnZombie(z));
+  if(isAccessibleDifficulty())
+    return list.sort((a,b)=>(angleToZombie(a)-angleToZombie(b))||
+      (zombieDist(a)-zombieDist(b)));
+  return list.sort((a,b)=>zombieDist(a)-zombieDist(b));
 }
 /* zumbis no cone largo da frente (0,24 rad, como era a mira
    antiga): nao sao alvo nem ligam mira vermelha/tique; servem
    so para o aviso escrito de mira fora ao atirar */
 function frontConeZombies(){
-  return aliveZombies().filter(z=>angleToZombie(z)<0.24&&
+  /* 2.07: no Acessivel o cone da frente acompanha a largura da
+     lanterna, para a conta do aviso/tique ser a mesma da mira */
+  const cone=isAccessibleDifficulty()?
+    Math.max(0.24,ACCESSIBLE_AIM_CONE):0.24;
+  return aliveZombies().filter(z=>angleToZombie(z)<cone&&
     Math.abs((z.y||0)-playerY())<2.2)
     .sort((a,b)=>angleToZombie(a)-angleToZombie(b));
 }
@@ -12293,10 +12325,13 @@ function aimCueNow(){
     const pp=playerPos(),tp=testTargetPos();
     const d=Math.hypot(tp.x-pp.x,tp.z-pp.z);
     const ang=aimAngleToPoint(tp.x,tp.z);
-    if(ang>=0.24||d>weaponShotMax(G.weapon,w))return null;
+    const cone=isAccessibleDifficulty()?
+      Math.max(0.24,ACCESSIBLE_AIM_CONE):0.24; /* 2.07: lanterna */
+    if(ang>=cone||d>weaponShotMax(G.weapon,w))return null;
     const tol=aimToleranceForHalfWidth(0.52,d,G.weapon);
     return {z:null,angle:ang,tolerance:tol,exact:ang<=tol,
-      closeness:ang<=tol?1:clamp(1-(ang-tol)/(0.24-tol),0,1)};
+      closeness:ang<=tol?1:
+        clamp(1-(ang-tol)/Math.max(cone-tol,0.001),0,1)};
   }
   const cands=frontConeZombies()
     .filter(z=>canShootAt(z,G.weapon,w))
@@ -12307,8 +12342,10 @@ function aimCueNow(){
   if(!cands.length)return null;
   const c=cands[0];
   c.exact=c.angle<=c.tolerance;
+  const cone=isAccessibleDifficulty()?
+    Math.max(0.24,ACCESSIBLE_AIM_CONE):0.24; /* 2.07: lanterna */
   c.closeness=c.exact?1:
-    clamp(1-(c.angle-c.tolerance)/(0.24-c.tolerance),0,1);
+    clamp(1-(c.angle-c.tolerance)/Math.max(cone-c.tolerance,0.001),0,1);
   return c;
 }
 /* 1.58 (Mabolinho): dano e acerto por alcance. Cada arma tem a
@@ -12468,7 +12505,9 @@ function applyFriendlyShotFromGuest(d,r,weaponKey,w,zombieCands){
   if(Math.abs((m.y||0)-(r.y||0))>=2.2)return false;
   const facingA=(+d.yaw||0)+Math.PI;
   const ang=Math.abs(angDiff(Math.atan2(m.x-r.x,m.z-r.z),facingA));
-  if(ang>aimToleranceForHalfWidth(0.34,dist,weaponKey))return false;
+  /* 2.07: cone lanterna se quem atirou esta no Acessivel */
+  if(ang>aimToleranceForHalfWidth(0.34,dist,weaponKey,
+    !!(DIFFICULTIES[d&&d.difficulty]||{}).accessible))return false;
   if(zombieCands&&zombieCands.length){
     const zp=zombieCands[0].mesh.position;
     if(Math.hypot(zp.x-r.x,zp.z-r.z)<dist-0.15)return false;
@@ -27176,9 +27215,21 @@ function netHostShot(d){
     const dist=Math.hypot(p.x-r.x,p.z-r.z);
     if(dist>weaponShotMax(d.weapon,w))return false;
     const ang=Math.abs(angDiff(Math.atan2(p.x-r.x,p.z-r.z),facingA));
-    return ang<=aimToleranceForHalfWidth(zombieAimHalfWidth(z),dist,d.weapon);
-  }).sort((a,b)=>Math.hypot(a.mesh.position.x-r.x,a.mesh.position.z-r.z)-
-    Math.hypot(b.mesh.position.x-r.x,b.mesh.position.z-r.z));
+    /* 2.07: cone lanterna se o convidado esta no Acessivel */
+    return ang<=aimToleranceForHalfWidth(zombieAimHalfWidth(z),dist,
+      d.weapon,!!(DIFFICULTIES[d.difficulty]||{}).accessible);
+  }).sort((a,b)=>{
+    /* 2.07: no Acessivel do convidado, o mais no meio do feixe
+       primeiro, igual a mira local dele; senao, o mais perto */
+    if((DIFFICULTIES[d.difficulty]||{}).accessible){
+      const pa=a.mesh.position,pb=b.mesh.position;
+      const aa=Math.abs(angDiff(Math.atan2(pa.x-r.x,pa.z-r.z),facingA));
+      const ab=Math.abs(angDiff(Math.atan2(pb.x-r.x,pb.z-r.z),facingA));
+      if(aa!==ab)return aa-ab;
+    }
+    return Math.hypot(a.mesh.position.x-r.x,a.mesh.position.z-r.z)-
+      Math.hypot(b.mesh.position.x-r.x,b.mesh.position.z-r.z);
+  });
   if(applyFriendlyShotFromGuest(d,r,d.weapon,w,cands))return;
   const maxHits=d.weapon==="shotgun"?5:1;
   cands.slice(0,maxHits).forEach((z,idx)=>{
@@ -34447,12 +34498,17 @@ function joyRelease(){
    deslizando (trocar de arma / recarregar / repetir posicao), o tiro
    e cancelado e o deslize acontece sem gastar bala. Toque parado
    atira ao fim da janela; toque rapidissimo atira ao soltar.
-   1.58 (Mabolinho): janela bem menor (32ms acessivel, 85ms
-   normal; era 70/190) — o deslize de verdade cruza os 14px de
-   cancelamento dentro dela, e o toque parado atira quase na
-   hora que o dedo encosta.
+   2.07 (Sombria): a janela curta da 1.58 (32/85ms) disparava
+   antes do arrasto comecar — o dedo encosta, demora um instante
+   pra sair andando, e o tiro saia junto com a troca/recarga.
+   Agora a decisao espera 180ms: arrastou, nao atira; toque
+   rapido atira ao soltar; segurar parado atira depois da janela.
    O leitor de tela é só dos menus e nunca segura o toque de atirar. */
-const FIRE_GRACE_MS=85; /* 1.58: era 190ms — tiro quase na hora do dedo */
+const FIRE_GRACE_MS=180; /* 2.07 (Sombria): tempo de decidir o gesto —
+   arrastou pro lado troca de arma, pra cima recarrega, so toque
+   parado atira. A janela curta (32/85ms) disparava antes do
+   arrasto comecar, porque o dedo encosta e demora um instante
+   pra sair andando. Toque rapido atira ao soltar, sem esperar. */
 const FIRE_CANCEL_PX=14; /* mexeu mais que isso na janelinha = deslize */
 const SWIPE_X_PX=14,SWIPE_Y_PX=14; /* 2.02 (Mabolinho): deslize minimo ja troca de arma/recarrega sem atirar; era 36/40 (28/30 no acessivel) */
 /* 1.90 (Mabolinho): num mesmo deslize, a troca continua sempre
@@ -34537,7 +34593,7 @@ document.addEventListener("pointerdown",e=>{
       p.shotTimer=0;
       if(p.shotDone||p.gestured||p.suppressFire||p.moved>6)return;
       p.shotDone=true;shoot(true);
-    },isAccessibleDifficulty()?32:FIRE_GRACE_MS); /* 1.58: era 70/190ms */
+    },FIRE_GRACE_MS);
   }
 },{passive:true});
 document.addEventListener("pointermove",e=>{
@@ -34657,7 +34713,7 @@ setInterval(()=>{
        atraso segurando); agora comeca logo depois da janela do
        toque e confere a cada 10ms — o ritmo da arma continua
        mandando no intervalo entre tiros */
-    if(now-p.t<(isAccessibleDifficulty()?64:110))continue;
+    if(now-p.t<FIRE_GRACE_MS)continue; /* 2.07: segurar so atira depois da decisao do gesto */
     if(p.moved>(p.shotDone?FIRE_CANCEL_PX:6))continue; /* deslizando nao atira segurando */
     if(shoot()){p.shotDone=true;
       if(p.shotTimer){clearTimeout(p.shotTimer);p.shotTimer=0;}}

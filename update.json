@@ -1,7 +1,7 @@
 {
- "version": 200,
- "versionName": "2.06",
+ "version": 201,
+ "versionName": "2.07",
  "url": "index.html",
- "sha256": "14f202e18985441a681976db7067818a0e7bb567995bc2b395fe5aac50140c75",
- "notes": "Leitor dos menus completo: tela nova anuncia e pousa o cursor no primeiro item, item bloqueado aparece e avisa que esta bloqueado, ele diz o que cada coisa e (botao, titulo, ligado ou desligado), em lista longa fala item tal de tantos, dois dedos pro lado pula pro comeco ou pro fim da lista, e o fim da lista e falado."
+ "sha256": "2f1e2a913e5cf926e4c773829330a0a842a2f5e4f28146e57808b4b8797f1721",
+ "notes": "No modo Acessivel a mira agora funciona como uma lanterna: pega uma area maior na frente do personagem, e o zumbi dentro dessa area esta na mira, sem precisar estar bem no centro. Mira vermelha, tique, vibracao e tiro acompanham. Nos outros modos a mira continua igual. Arrastar o dedo pro lado troca de arma e pra cima recarrega sem disparar sem querer; so o toque parado atira."
 }
