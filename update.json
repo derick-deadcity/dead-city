@@ -1,7 +1,7 @@
 {
- "version": 196,
- "versionName": "2.02",
+ "version": 197,
+ "versionName": "2.03",
  "url": "index.html",
- "sha256": "96836929cfe40514b15bfa1a0fdc141377cee73f36c587b352f81ec4e8fc517f",
- "notes": "Deslize bem curtinho ja troca de arma ou recarrega, sem dar tiro. Varrer os menus com o dedo ficou firme, sem ficar trocando de item. O dinheiro e o personagem agora da pra alcancar e ouvir nos menus, na Loja e na Mochila."
+ "sha256": "3582193cd03aa79b78647b1838b6ac51112a2ce1b43415e4ae63e83ba2cae5ac",
+ "notes": "Varrer os menus nao pula mais: nao importa onde o dedo encosta, a varredura anda sempre do icone focado pro proximo. Toque seleciona, toque duplo abre o item focado."
 }
