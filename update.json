@@ -1,7 +1,7 @@
 {
- "version": 198,
- "versionName": "2.04",
+ "version": 199,
+ "versionName": "2.05",
  "url": "index.html",
- "sha256": "38e99b5ec02c5de8115642ed8b28988ebf1f808326ab399bb869fa726bccab0e",
- "notes": "Leitor dos menus com os dois jeitos de navegar: arrastar rapido pra direita vai so pro proximo icone e pra esquerda volta so pro anterior, um de cada vez. Deslizar o dedo devagar continua explorando, com o foco seguindo o dedo e lendo o icone debaixo dele."
+ "sha256": "627df3f91bdcfef3370c5c1ae7a70cab79f940a5f179c7d64f57524f99e91197",
+ "notes": "Leitor dos menus: toque duplo em qualquer lugar da tela abre o icone onde o cursor esta, nao o icone onde o dedo caiu. Toque simples continua selecionando o icone debaixo do dedo."
 }

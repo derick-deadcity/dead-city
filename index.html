@@ -10495,7 +10495,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 2.04`;
+    `Versão 2.05`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -34980,7 +34980,8 @@ function menuReaderOn(){
 const READER_EXCLUDE_SCREENS=["hud","train","knifeswap"];
 const READER_ITEM_SEL='button,input,select,textarea,a[href],[data-shop],[data-inv],[data-social],[data-fase],[role="button"],h2,h3,p,li,.attr-row,.card-item,#menuRec,.shop-coins,.pname,.pskin'; /* 2.02 (Mabolinho): dinheiro e personagem do cabecalho entram no leitor — menu, Loja, Mochila e Atributos */
 let readerFocusedEl=null,readerSpeakT=null,readerSuppressClickUntil=0,
-    readerActivating=false,readerLastTapAt=0,readerGesture=null;
+    readerActivating=false,readerLastTapAt=0,readerGesture=null,
+    readerPendingTapT=null;
 function readerRoot(){
   const pops=["buyConfirm","mailPopup","friendPopup"];
   for(const id of pops){const el=$(id);
@@ -35254,6 +35255,7 @@ document.addEventListener("touchend",e=>{
   const dist=Math.hypot(dx,dy);
   if(g.mode==="explore"){
     /* explorou com o dedo: foco fica onde o dedo parou */
+    clearTimeout(readerPendingTapT);readerPendingTapT=null;
     readerLastTapAt=0;
     return;
   }
@@ -35261,6 +35263,7 @@ document.addEventListener("touchend",e=>{
     /* varredura: direita/baixo = proximo, esquerda/cima =
        anterior, um item por arrasto, a partir do focado */
     clearTimeout(readerSpeakT);
+    clearTimeout(readerPendingTapT);readerPendingTapT=null;
     readerLastTapAt=0;
     const horiz=Math.abs(dx)>=Math.abs(dy);
     const dir=horiz?(dx>0?1:-1):(dy>0?1:-1);
@@ -35271,18 +35274,35 @@ document.addEventListener("touchend",e=>{
     readerMove(dir);
     return;
   }
-  if(dt<700&&dist<28&&g.moved<28){ /* toque: seleciona; duplo abre o focado */
-    if(now-readerLastTapAt<650&&readerFocusedEl){
+  if(dt<700&&dist<28&&g.moved<28){
+    /* 2.05 (Sombria): toque duplo abre o item onde o cursor
+       esta, nao importa onde o dedo caiu. O primeiro toque
+       nao troca o foco na hora: espera um instante pra ver
+       se vem o segundo; se nao vier, ai seleciona o item
+       debaixo do dedo, como antes. */
+    if(readerPendingTapT&&readerFocusedEl){
+      clearTimeout(readerPendingTapT);readerPendingTapT=null;
       readerLastTapAt=0;
       readerActivate();
-    }else{
+    }else if(!readerFocusedEl){
       const el=readerItemAt(t.clientX,t.clientY);
       if(el)readerFocus(el);
-      else if(readerFocusedEl)readerSpeak(readerLabel(readerFocusedEl));
+      readerLastTapAt=now;
+    }else{
+      const el=readerItemAt(t.clientX,t.clientY);
+      clearTimeout(readerPendingTapT);
+      readerPendingTapT=setTimeout(()=>{
+        readerPendingTapT=null;
+        if(!menuReaderActive())return;
+        if(el&&readerVisible(el))readerFocus(el);
+        else if(readerFocusedEl)
+          readerSpeak(readerLabel(readerFocusedEl));
+      },450);
       readerLastTapAt=now;
     }
   }else if(dist<28&&g.moved<28){
     /* dedo parado explorando: foca e le o item embaixo dele */
+    clearTimeout(readerPendingTapT);readerPendingTapT=null;
     readerLastTapAt=0;
     const el=readerItemAt(t.clientX,t.clientY);
     if(el)readerFocus(el);
