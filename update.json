@@ -1,7 +1,7 @@
 {
- "version": 202,
- "versionName": "2.08",
+ "version": 203,
+ "versionName": "2.09",
  "url": "index.html",
- "sha256": "707f46c53decd3f34b773d4a755acdbcbd145d79fd75bfd3060428019feb3e0c",
- "notes": "Pacote do modo Acessivel, sem mexer no modo comum. Item do chao agora pega passando perto: chave, mochila, saquinho de moedas, item de missao, bateria, lanterna, faca e arma. Arrastar o dedo pra baixo no Acessivel diz o que tem perto de voce: se tiver zumbi na mira ou perto na frente, a voz diz o nome dele, a direcao e se ele esta de frente, de lado ou de costas pra voce; senao diz o item mais perto e a direcao dele. Vale tambem na sala de teste, pro alvo e pros itens da sala. Nos mapas de chaves, cada chave ou item de missao devolve tempo ao relogio e da um respiro sem zumbi novo nascendo; completou tudo, a espera final cai pra no maximo 30 segundos. Com o tempo apertado, a chave chama mais seguido e mais alto, e a voz avisa faltando 1 minuto e 30 segundos."
+ "sha256": "4c838f33ce4568caf76b859158a5783567cea2e6e1219443d2e3193b6d3e5cbb",
+ "notes": "Correcao da 2.08: tira o aviso de relogio duplicado no modo Acessivel (a voz ja avisava faltando dois minutos, um minuto, trinta e dez segundos). O resto do pacote do Acessivel continua igual: pegar item passando perto, arrastar pra baixo diz o que tem perto, tempo devolvido por chave, respiro ao pegar, espera final curta e chave chamando mais forte no aperto."
 }

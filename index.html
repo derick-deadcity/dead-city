@@ -10528,7 +10528,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 2.08`;
+    `Versão 2.09`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -28962,18 +28962,6 @@ function updateMap(dt){
       if(returnDef&&!coopReturn&&m.brideReturnAt!=null&&m.elapsed>=m.brideReturnAt&&
          m.timeLeft>8&&!G.zombies.some(z=>z.type===returnDef.type&&z.state!=="dead"))
         spawnBride((m.bridePhase||1)+1); /* o boss do mapa retorna */
-    }
-  }
-  /* 2.08 (Sombria): no Acessivel, a voz avisa o relogio faltando
-     1 minuto e 30 segundos (so com chave faltando); se o bonus
-     de tempo empurrar o relogio pra cima, avisa de novo depois */
-  if(isAccessibleDifficulty()&&!m.coop&&m.kind!=="arena"&&
-     !isTestRoom()&&m.keysFound<m.keysNeeded){
-    if(m.timeLeft>65){m._clockWarn60=false;m._clockWarn30=false;}
-    else if(m.timeLeft<=60&&m.timeLeft>30&&!m._clockWarn60){
-      m._clockWarn60=true;speakAlways("Um minuto.",3);
-    }else if(m.timeLeft<=30&&m.timeLeft>10&&!m._clockWarn30){
-      m._clockWarn30=true;speakAlways("Trinta segundos.",3);
     }
   }
   /* 1.83 (Mabolinho): no modo chaves, faltando dez segundos,
