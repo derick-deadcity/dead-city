@@ -10495,7 +10495,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 2.03`;
+    `Versão 2.04`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -35083,30 +35083,30 @@ function readerItemAt(x,y){
    direto num item continua selecionando e lendo ele, e toque
    duplo abre o item focado. Sem item debaixo do dedo na
    conta, tambem nao ha tremida de borda: o foco so anda em
-   passos de viagem, uma vez por passo. */
-const READER_SCAN_STEP=48;
-function readerScan(g,x,y){
-  const dx=x-g.x,dy=y-g.y;
-  if(!g.axis){
-    if(Math.hypot(dx,dy)<24)return;
-    g.axis=Math.abs(dx)>=Math.abs(dy)?"x":"y";
-    g.anchor=g.axis==="x"?g.x:g.y;
+   passos de viagem, uma vez por passo.
+   2.04 (Sombria): os dois jeitos de navegar ficam. Arrastar
+   rapido e varredura: direita vai so pro proximo icone,
+   esquerda volta so pro anterior, um por arrasto. Deslizar
+   o dedo devagar e explorar: o foco segue o dedo e le o
+   item debaixo dele, ficando onde o dedo parar. */
+/* Explorar devagar com o dedo (2.04): perto da borda do item
+   focado (6px pra fora ainda conta como ele) o foco nao muda;
+   pra passar pro vizinho o dedo precisa entrar de verdade
+   nele, nao so encostar na linha entre os dois. */
+function readerDragFocus(x,y){
+  const cur=readerFocusedEl;
+  if(cur&&readerVisible(cur)){
+    const r=cur.getBoundingClientRect();
+    if(x>=r.left-6&&x<=r.right+6&&y>=r.top-6&&y<=r.bottom+6)return;
   }
-  const pos=g.axis==="x"?x:y;
-  let delta=pos-g.anchor;
-  while(delta>=READER_SCAN_STEP||delta<=-READER_SCAN_STEP){
-    const dir=delta>0?1:-1;
-    g.anchor+=dir*READER_SCAN_STEP;
-    delta=pos-g.anchor;
-    g.scanned=true;
-    const el=readerFocusedEl;
-    if(el&&el.tagName==="INPUT"&&el.type==="range"&&g.axis==="y"){
-      readerAdjustRange(el,dir>0?-1:1);
-    }else if(!readerMove(dir)){
-      g.anchor=pos; /* fim da lista: nao fica batendo no limite */
-      break;
-    }
+  const el=readerItemAt(x,y);
+  if(!el||el===cur)return;
+  if(cur){
+    const r=el.getBoundingClientRect();
+    const ix=Math.min(10,r.width*0.25),iy=Math.min(10,r.height*0.25);
+    if(x<r.left+ix||x>r.right-ix||y<r.top+iy||y>r.bottom-iy)return;
   }
+  readerFocus(el);
 }
 function readerMove(dir){
   const items=readerItems();if(!items.length)return false;
@@ -35187,7 +35187,8 @@ document.addEventListener("touchstart",e=>{
   /* 2.03: encostar o dedo nao muda o foco; a varredura sai
      sempre do icone focado, toque onde tocar */
   readerGesture={two:false,x:t.clientX,y:t.clientY,
-    t:performance.now(),moved:0,axis:null,anchor:0,scanned:false};
+    t:performance.now(),moved:0,axis:null,anchor:0,scanned:false,
+    mode:null,startEl:readerFocusedEl};
   e.preventDefault();
 },{capture:true,passive:false});
 document.addEventListener("touchmove",e=>{
@@ -35202,9 +35203,21 @@ document.addEventListener("touchmove",e=>{
     e.preventDefault();
     return;
   }
-  readerGesture.moved=Math.max(readerGesture.moved,
-    Math.hypot(t.clientX-readerGesture.x,t.clientY-readerGesture.y));
-  readerScan(readerGesture,t.clientX,t.clientY);
+  const dist=Math.hypot(t.clientX-readerGesture.x,
+    t.clientY-readerGesture.y);
+  readerGesture.moved=Math.max(readerGesture.moved,dist);
+  const elapsed=performance.now()-readerGesture.t;
+  if(!readerGesture.mode){
+    if(dist>=32&&elapsed<=300){
+      readerGesture.mode="swipe"; /* varredura: um item ao soltar */
+    }else if(dist>=18&&elapsed>=240){
+      readerGesture.mode="explore"; /* devagar: foco segue o dedo */
+      const el=readerItemAt(t.clientX,t.clientY);
+      if(el&&el!==readerFocusedEl)readerFocus(el);
+    }
+  }
+  if(readerGesture.mode==="explore")
+    readerDragFocus(t.clientX,t.clientY);
   e.preventDefault();
 },{capture:true,passive:false});
 document.addEventListener("touchend",e=>{
@@ -35239,13 +35252,26 @@ document.addEventListener("touchend",e=>{
     }
   }
   const dist=Math.hypot(dx,dy);
-  /* 2.03: aplica os passos que faltarem da viagem (deslize
-     rapido pode ter poucos eventos de movimento) e encerra:
-     o foco ja andou a partir do icone focado, sem voltar pro
-     item de onde saiu nem pular pro lugar do toque */
-  readerScan(g,t.clientX,t.clientY);
-  if(g.scanned){readerLastTapAt=0;return;}
-  if(dt<700&&dist<28){ /* toque: seleciona; duplo abre o focado */
+  if(g.mode==="explore"){
+    /* explorou com o dedo: foco fica onde o dedo parou */
+    readerLastTapAt=0;
+    return;
+  }
+  if((g.mode==="swipe"&&dist>=32)||(dt<600&&dist>56)){
+    /* varredura: direita/baixo = proximo, esquerda/cima =
+       anterior, um item por arrasto, a partir do focado */
+    clearTimeout(readerSpeakT);
+    readerLastTapAt=0;
+    const horiz=Math.abs(dx)>=Math.abs(dy);
+    const dir=horiz?(dx>0?1:-1):(dy>0?1:-1);
+    const el=g.startEl||readerFocusedEl;
+    if(el&&el.tagName==="INPUT"&&el.type==="range"&&!horiz){
+      readerAdjustRange(el,dy<0?1:-1);return;
+    }
+    readerMove(dir);
+    return;
+  }
+  if(dt<700&&dist<28&&g.moved<28){ /* toque: seleciona; duplo abre o focado */
     if(now-readerLastTapAt<650&&readerFocusedEl){
       readerLastTapAt=0;
       readerActivate();
@@ -35255,6 +35281,11 @@ document.addEventListener("touchend",e=>{
       else if(readerFocusedEl)readerSpeak(readerLabel(readerFocusedEl));
       readerLastTapAt=now;
     }
+  }else if(dist<28&&g.moved<28){
+    /* dedo parado explorando: foca e le o item embaixo dele */
+    readerLastTapAt=0;
+    const el=readerItemAt(t.clientX,t.clientY);
+    if(el)readerFocus(el);
   }
 },{capture:true,passive:false});
 document.addEventListener("touchcancel",()=>{readerGesture=null;},

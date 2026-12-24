@@ -1,7 +1,7 @@
 {
- "version": 197,
- "versionName": "2.03",
+ "version": 198,
+ "versionName": "2.04",
  "url": "index.html",
- "sha256": "3582193cd03aa79b78647b1838b6ac51112a2ce1b43415e4ae63e83ba2cae5ac",
- "notes": "Varrer os menus nao pula mais: nao importa onde o dedo encosta, a varredura anda sempre do icone focado pro proximo. Toque seleciona, toque duplo abre o item focado."
+ "sha256": "38e99b5ec02c5de8115642ed8b28988ebf1f808326ab399bb869fa726bccab0e",
+ "notes": "Leitor dos menus com os dois jeitos de navegar: arrastar rapido pra direita vai so pro proximo icone e pra esquerda volta so pro anterior, um de cada vez. Deslizar o dedo devagar continua explorando, com o foco seguindo o dedo e lendo o icone debaixo dele."
 }
