@@ -1,7 +1,7 @@
 {
- "version": 204,
- "versionName": "2.10",
+ "version": 205,
+ "versionName": "2.11",
  "url": "index.html",
- "sha256": "e49ea982175638820fbd9fda8d919bacc87556aee82d0f4c46e5a98645d87110",
- "notes": "Na Mochila, tocar em aprimorar na loja agora abre a loja ja no item que voce estava olhando: arma, roupa, colete, silenciador, lanterna, faca e packs de municao, sem precisar procurar de novo na lista. Vale tambem para a mochila do sobrevivente. Aprimorar continua sendo so na loja, aba Aprimoramentos, como sempre."
+ "sha256": "bc3b4fca33a4cabeaa7d4b0120a8f16eebc5cfe099b8096fc0cc649c99a391ff",
+ "notes": "Mini Uzis: toque curto agora da so alguns tiros com as casquinhas caindo, como a metralhadora. Segurando o dedo, a rajada longa toca com as casquinhas tambem e para quando solta."
 }
