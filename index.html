@@ -2389,7 +2389,7 @@
 <div id="difficulty" class="screen">
   <div class="card">
     <h2>Escolha a dificuldade</h2>
-    <p class="char-sub">Escolha <b>uma vez só</b>: depois, só muda <b>zerando o jogo do início</b>. No <b>Acessível</b>, a <b>voz de ajuda</b> vem ligada e os <b>menus leem igual ao TalkBack</b> (arraste para ouvir, toque duas vezes para abrir). No <b>fácil, médio e difícil</b>, ela vem desligada e você liga nas Configurações se quiser. No <b>Acessível</b>, vêm menos zumbis, mais lentos, o joystick é <b>livre, com trava nas quatro direções</b> (a direção mais forte do dedo vence: frente anda reto, lado gira no próprio eixo, nada de diagonal) e dá para jogar <b>com o TalkBack ligado</b>. Em todos os modos, os zumbis <b>não escutam faca, balestra nem arma com silenciador</b>.</p>
+    <p class="char-sub">Escolha <b>uma vez só</b>: a dificuldade depois só muda <b>zerando o jogo do início</b>. A <b>acessibilidade</b> dá pra ligar e desligar nas <b>Configurações</b>. No <b>Acessível</b>, a <b>voz de ajuda</b> vem ligada e os <b>menus leem igual ao TalkBack</b> (arraste para ouvir, toque duas vezes para abrir). No <b>fácil, médio e difícil</b>, ela vem desligada e você liga nas Configurações se quiser. No <b>Acessível</b>, vêm menos zumbis, mais lentos, o joystick é <b>livre, com trava nas quatro direções</b> (a direção mais forte do dedo vence: frente anda reto, lado gira no próprio eixo, nada de diagonal) e dá para jogar <b>com o TalkBack ligado</b>. Em todos os modos, os zumbis <b>não escutam faca, balestra nem arma com silenciador</b>.</p>
     <div class="diff-list" role="group">
       <button class="btn diff-opt" data-act="difficulty-facil" id="diffFacilBtn">Fácil<small>zumbis mais lentos, escutam e enxergam menos</small></button>
       <button class="btn diff-opt" data-act="difficulty-medio" id="diffMedioBtn">Médio<small>enxergam e escutam um pouco mais, mais rápidos e inteligentes</small></button>
@@ -2420,6 +2420,11 @@
       <div class="info"><div class="name">Leitor dos menus</div>
         <div class="desc">Nos <b>menus</b>, funciona igual ao <b>TalkBack</b>: arraste o dedo para ouvir o que está debaixo dele, deslize para passar de item e <b>toque duas vezes</b> para abrir. Na partida, nada muda. No <b>Acessível</b> vem ligado.</div></div>
       <button class="btn toggle" data-act="menu-reader" id="menuReaderBtn" aria-pressed="true">Leitor dos menus: <span class="state" id="menuReaderState">ligado</span></button>
+    </div>
+    <div class="setrow">
+      <div class="info"><div class="name">Acessibilidade</div>
+        <div class="desc">Liga o <b>modo Acessível</b> neste save, na <b>mesma dificuldade</b>, sem apagar progresso, mochila nem moedas: menos zumbis e mais lentos. Desligar volta ao normal, também na mesma dificuldade.</div></div>
+      <button class="btn toggle" data-act="accessibility" id="accessibilityBtn" aria-pressed="false">Acessibilidade: <span class="state" id="accessibilityState">desligada</span></button>
     </div>
     <div class="setrow">
       <div class="info"><div class="name">Música do menu</div>
@@ -2471,7 +2476,7 @@
     </div>
     <div class="setrow">
       <div class="info"><div class="name">Resetar tudo</div>
-        <div class="desc">Recomeçar o jogo do início, como jogador novo: apaga progresso, moedas, roupas, colete e armas compradas, níveis e desbloqueios de mapa. Você recomeça com <b>1.000 moedas</b>, <b>cria um personagem novo</b> (sexo e nome) e <b>escolhe a dificuldade de novo</b> — é o único jeito de mudar a dificuldade. Não tem volta.</div></div>
+        <div class="desc">Recomeçar o jogo do início, como jogador novo: apaga progresso, moedas, roupas, colete e armas compradas, níveis e desbloqueios de mapa. Você recomeça com <b>1.000 moedas</b>, <b>cria um personagem novo</b> (sexo e nome) e <b>escolhe a dificuldade de novo</b>. Não tem volta.</div></div>
       <button class="btn toggle danger-btn" data-act="reset-all" id="resetBtn">Resetar tudo</button>
     </div>
     <div class="reset-confirm" id="resetConfirm" role="group">
@@ -2519,6 +2524,7 @@
     <h2>🏆 FASE VENCIDA!</h2>
     <p id="scInfo"></p>
     <button class="btn primary" data-act="retry" id="scRetry" style="display:none">↻ Tentar novamente</button>
+    <button class="btn primary" data-act="next-map" id="scNext" style="display:none">▶ Próxima fase</button>
     <button class="btn primary" data-act="continue" id="scContinue">▶ Continuar</button>
     <button class="btn" data-act="quit">Voltar ao menu</button>
   </div>
@@ -2615,7 +2621,7 @@ if(!accountData||typeof accountData!=="object"){
 }
 function activeSlot(){return saveSlots.slots[saveSlots.active]||{};}
 function persistSlots(){store.set("saves",saveSlots);}
-let best=activeSlot().best||store.get("best",{wave:0,score:0});
+let best=activeSlot().best||((activeSlot().profile&&activeSlot().profile.createFull)?store.get("best",{wave:0,score:0}):{wave:0,score:0}); /* 2.23: save novo nao herda recorde do outro */
 function saveBest(){const sl=activeSlot();sl.best=best;persistSlots();store.set("best",best);}
 /* perfil persistente: moedas, trio carregado, roupa e melhorias.
    Desde a 1.06 a loja cobra de verdade: sem moedas, não compra. */
@@ -2627,7 +2633,7 @@ const PROFILE_DEFAULT={coins:1000,loadout:{rifle:"rifle",mg:"mg",pistol:"pistol"
   pieceEquipped:{},
   weaponParts:{},clothParts:{},vest:{owned:false,equipped:false,level:0}, /* colete de defesa */
   clothingLevels:{sobrevivente:0,motoqueiro:0,militar:0,parkaAlpinista:0},piecesRefunded126:true,clothingLevelsFixed127:true, /* 1.26: nivel da roupa; pecas fora. 1.27: roupa/arma comprada comeca nivel 0 */
-  silencers:{},darts:0,shotgunShells:0,knives:0,knifeWear:12,flashlight:false,flashBattery:100,flashUpgrade:0,knifeUpgrade:0,maquinistaLantern:false,maquinistaLanternLevel:0, /* 0.61: aprimoramentos da lanterna e da faca */menuMusic:true,turnSens:"medio",friends:[],mail:[],giftOutbox:[],updateGift187:false,shopListings:[],shopPayments:[],shopPaidTx:[],coopUnlocked:false,gameCompleted:false,coopCheckpoint:null,partnerGear:null, /* 1.51: equipamento do sobrevivente (loja do cooperativo) */ /* 1.47: save por fase do cooperativo */arenaUnlocked:false,arenaBest:0,arenaMilestones:{},tutorialSeen:false,difficulty:null,difficultyRechoose99:false};
+  silencers:{},darts:0,shotgunShells:0,knives:0,knifeWear:12,flashlight:false,flashBattery:100,flashUpgrade:0,knifeUpgrade:0,maquinistaLantern:false,maquinistaLanternLevel:0, /* 0.61: aprimoramentos da lanterna e da faca */menuMusic:true,voicePref:null,menuReaderPref:null,turnSens:"medio",friends:[],mail:[],giftOutbox:[],updateGift187:false,shopListings:[],shopPayments:[],shopPaidTx:[],coopUnlocked:false,gameCompleted:false,coopCheckpoint:null,partnerGear:null, /* 1.51: equipamento do sobrevivente (loja do cooperativo) */ /* 1.47: save por fase do cooperativo */arenaUnlocked:false,arenaBest:0,arenaMilestones:{},tutorialSeen:false,difficulty:null,difficultyRechoose99:false};
 const rawProfile=activeSlot().profile||store.get("profile",null);
 let profile=Object.assign({},PROFILE_DEFAULT,rawProfile||{});
 profile.loadout=Object.assign({},PROFILE_DEFAULT.loadout,profile.loadout||{});
@@ -2780,7 +2786,7 @@ if(skinMig107&&rawProfile)saveProfile(); /* 1.07: grava a troca para a skin das 
 /* missão das chaves: progresso de desbloqueio dos mapas (save próprio) */
 let mapUnlock=Object.assign({rua:false,floresta:false,supermercado:false,hospital:false,
   fabrica:false,escola:false,shopping:false,parque:false,praca:false,
-  cemiterio:false,mina:false,montanha:false,igreja:false,estacionamento:false,posto:false,estacao:false,trem:false,porto:false,navio:false,cidade:false,delegacia:false,aeroporto:false,proximo:false},activeSlot().mapUnlock||store.get("map_unlock",{}));
+  cemiterio:false,mina:false,montanha:false,igreja:false,estacionamento:false,posto:false,estacao:false,trem:false,porto:false,navio:false,cidade:false,delegacia:false,aeroporto:false,proximo:false},activeSlot().mapUnlock||(profile.createFull?store.get("map_unlock",{}):{mapMig55:true})); /* 2.23: save novo comeca com mapas fechados, igual a primeira vez */
 if(mapUnlock.proximo&&!mapUnlock.supermercado)mapUnlock.supermercado=true; /* save antigo */
 /* 1.75 (Mabolinho): Posto e Estacao entram antes do Trem.
    Quem ja tinha o Trem (ou mapa depois dele) desbloqueado ja
@@ -2938,6 +2944,24 @@ const DIFFICULTIES={
   "acessivel-dificil":{label:"Acessível difícil",accessible:true,speed:0.97,sight:1.50,hear:1.65,cone:1.30,react:0.28,lose:9,search:8}
 };
 if(!DIFFICULTIES[profile.difficulty])profile.difficulty=null;
+/* 2.23 (Mabolinho): novo save comeca igual a primeira vez.
+   Voz de ajuda e leitor dos menus sao escolha DESTE save:
+   sem escolha neste save, o padrao segue a dificuldade
+   escolhida nele (ligados no Acessivel, desligados no
+   normal), sem herdar o liga/desliga do outro save.
+   Save ja criado sem o campo herda uma vez a escolha
+   global antiga, para nao mudar o que a pessoa ja tinha. */
+/* campo presente (mesmo null = sem escolha neste save) manda;
+   so campo AUSENTE (save antigo) herda a escolha global uma vez */
+if(!(rawProfile&&"voicePref" in rawProfile))
+  profile.voicePref=profile.createFull?voicePref:null;
+else if(profile.voicePref!==true&&profile.voicePref!==false)
+  profile.voicePref=null;
+if(!(rawProfile&&"menuReaderPref" in rawProfile))
+  profile.menuReaderPref=profile.createFull?menuReaderPref:null;
+else if(profile.menuReaderPref!==true&&profile.menuReaderPref!==false)
+  profile.menuReaderPref=null;
+voicePref=profile.voicePref;menuReaderPref=profile.menuReaderPref;
 /* 0.99 (pedido do Mabolinho): ele apertou sem querer uma
    dificuldade que nao queria e nao vai resetar o jogo. A escolha
    aparece DE NOVO uma vez ao atualizar para esta versao, sem
@@ -10685,7 +10709,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.22`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.23`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -10696,6 +10720,12 @@ function updateSettingsUI(){
     const mrOn=typeof menuReaderOn==="function"&&menuReaderOn();
     $("menuReaderState").textContent=mrOn?"ligado":"desligado";
     $("menuReaderBtn").setAttribute("aria-pressed",mrOn?"true":"false");
+  }
+  /* 2.23 (Sombria): acessibilidade deste save, na mesma dificuldade */
+  if($("accessibilityState")){
+    const accOn=isAccessibleDifficulty();
+    $("accessibilityState").textContent=accOn?"ligada":"desligada";
+    $("accessibilityBtn").setAttribute("aria-pressed",accOn?"true":"false");
   }
   /* 1.59: TalkBack le o texto visivel do botao */
   $("menuMusicState").textContent=profile.menuMusic?"ligada":"desligada";
@@ -12341,10 +12371,15 @@ function saveRecord(){
    (bugava e ficava parado no mesmo lugar): Tentar novamente
    começa a partida do começo no mesmo mapa, ou Voltar ao menu.
    Continuar só na fase de ondas vencida, para a próxima fase. */
-function setEndButtons(retry){
-  const r=$("scRetry"),c=$("scContinue");
+function setEndButtons(retry,nextKind){
+  const r=$("scRetry"),c=$("scContinue"),n=$("scNext");
   if(r)r.style.display=retry?"":"none";
   if(c)c.style.display=retry?"none":"";
+  /* 2.23 (Sombria): Proxima fase so na vitoria do mapa das
+     chaves (solo), quando ha proximo mapa; ondas/Arena/coop
+     e morte nao mostram. Ultimo mapa (Aeroporto): sem botao. */
+  G.nextMapKind=nextKind||null;
+  if(n)n.style.display=nextKind?"":"none";
 }
 function stageClear(){
   setEndButtons(false);
@@ -13221,6 +13256,16 @@ function repeatPosition(){
   if(isTestRoom()){
     const tp=testTargetPos(),rel=relativeDirTo(tp.x,tp.z),pp=playerPos();
     const d=Math.round(Math.hypot(tp.x-pp.x,tp.z-pp.z));
+    if(!isAccessibleDifficulty()){
+      /* 2.23 (Sombria): fora do Acessivel, arrastar pra baixo
+         na sala de treino fala SO o alvo: direcao e distancia,
+         direto, sem anunciar a sala nem listar o que falta
+         testar. No Acessivel, o arrastar continua o de sempre
+         (sayNearbyScan). speakAlways respeita a voz desligada. */
+      speakAlways("Alvo "+rel.say+", a "+d+(d===1?" metro.":" metros."),3);
+      showDirection(rel.arrow+" ALVO "+rel.banner,false,3200);
+      return;
+    }
     const faltam=TEST_COMMANDS.filter(c=>!G.map.testDone[c.id])
       .map(c=>c.label.toLowerCase());
     speakAlways("Sala de teste. Alvo "+rel.say+", a "+d+" metros. "+
@@ -28048,8 +28093,8 @@ function exitTestRoom(){
   toMenu();
   speakAlways("Sala de teste encerrada. Menu principal.",3);
 }
-function mapSummary(title,sayTitle,extraHtml,extraSay,failed){
-  setEndButtons(true); /* fim de mapa: Tentar novamente + menu, sem Continuar */
+function mapSummary(title,sayTitle,extraHtml,extraSay,failed,nextKind){
+  setEndButtons(true,nextKind); /* fim de mapa: Tentar novamente + menu; Proxima fase so na vitoria das chaves */
   clearGroundWeapon();
   AudioSys.stopPlayerSteps();AudioSys.stopSurvivorSteps();
   AudioSys.forestAmbience(false);AudioSys.waterAmbience(false);AudioSys.trainAmbience(false);AudioSys.blizzardAmbience(false);AudioSys.cityWindAmbience(false);AudioSys.ruaRainAmbience(false);AudioSys.bossMusic(false);setRainBoost(false);AudioSys.stopEnvLoops();AudioSys.stopPostoGeneratorLoop();
@@ -29309,7 +29354,8 @@ function updateMap(dt){
        say:"Você não concluiu o objetivo e perdeu o saque: "+
          lootTxt+"."}):null;
     mapSummary("🏆 VOCÊ SOBREVIVEU!","Tempo acabado! Você sobreviveu no mapa "+
-      def.name+".",extraHtml,extraSay);
+      def.name+".",extraHtml,extraSay,false,
+      (passed&&!m.coop&&def.next&&mapUnlock[def.next])?def.next:null);
     return;}
   /* movimento proporcional pelo joystick esquerdo */
   const os=outfitStats();
@@ -34363,7 +34409,7 @@ function chooseDifficulty(key){
     (d.accessible?
       "Menos zumbis e mais lentos: no máximo cinco vivos, seis com um chefão. ":
       "")+
-    "Para mudar, só zerando o jogo do início."+
+    "A acessibilidade dá pra ligar e desligar nas Configurações."+
     (needsCreation()?" Agora crie seu personagem.":" Boa sorte na Dead City!");
   toast(msg,6200);
   if(talkBackOn())announceLive(msg);else speakAlways(msg,3);
@@ -35332,7 +35378,7 @@ function createSave(n){
   ACCOUNT_FIELDS.forEach(k=>{if(accountData[k]!==undefined)fresh[k]=accountData[k];});
   fresh.stageUnlocked=1;fresh.stageCleared=0;fresh.stageStars={};
   fresh.stageMig51=true;fresh.stageMig53=true;
-  saveSlots.slots[n]={profile:fresh,mapUnlock:null,best:{wave:0,score:0}};
+  saveSlots.slots[n]={profile:fresh,mapUnlock:{mapMig55:true},best:{wave:0,score:0}};
   saveSlots.active=n;persistSlots();
   try{sessionStorage.setItem("deadcity_save_announce",
     "Save "+n+". Sua partida atual fica salva.");}catch(e){}
@@ -35353,7 +35399,7 @@ function deleteSave(n){
           saveSlots.active=1;
           const fresh=JSON.parse(JSON.stringify(PROFILE_DEFAULT));
           ACCOUNT_FIELDS.forEach(k=>{if(accountData[k]!==undefined)fresh[k]=accountData[k];});
-          saveSlots.slots[1]={profile:fresh,mapUnlock:null,best:{wave:0,score:0}};
+          saveSlots.slots[1]={profile:fresh,mapUnlock:{mapMig55:true},best:{wave:0,score:0}};
         }
         persistSlots();
         if(wasActive){location.reload();return;}
@@ -35510,18 +35556,39 @@ function menuAction(act){
     }
   }
   else if(act==="voice"){
-    voiceOn=!voiceOn;voicePref=voiceOn;store.set("voice",voiceOn);updateSettingsUI();
+    voiceOn=!voiceOn;voicePref=voiceOn;profile.voicePref=voiceOn;saveProfile();store.set("voice",voiceOn);updateSettingsUI();
     if(voiceOn){speakSetting("Voz de ajuda ligada.");toast("Voz de ajuda ligada");}
     else{SpeechQ.clear();toast("Voz de ajuda desligada");}
   }
   else if(act==="menu-reader"){
     const turningOn=!(typeof menuReaderOn==="function"&&menuReaderOn());
-    menuReaderPref=turningOn;store.set("menuReader",turningOn);
+    menuReaderPref=turningOn;profile.menuReaderPref=turningOn;saveProfile();store.set("menuReader",turningOn);
     updateSettingsUI();
     const msg="Leitor dos menus "+(turningOn?"ligado":"desligado")+".";
     toast(msg);
     if(turningOn){try{SpeechQ.push(msg,3,"menu-reader");}catch(e){}}
     else speakSetting(msg);
+  }
+  else if(act==="accessibility"){
+    /* 2.23 (Sombria): ligar/desligar a acessibilidade NESTE
+       save, na mesma dificuldade (medio <-> acessivel-medio),
+       sem apagar progresso, mochila nem moedas. Voz/leitor
+       seguem o padrao do novo modo, respeitando escolha
+       explicita ja feita neste save. */
+    if(!profile.difficulty){openDifficulty();return;}
+    const tier=difficultyTier(profile.difficulty);
+    profile.difficulty=isAccessibleDifficulty()?tier:"acessivel-"+tier;
+    profile.difficultyRechoose99=true;
+    saveProfile();refreshVoiceDefault(true);
+    updateSettingsUI();updateMenuRec();renderCharacter();refreshModesUI();
+    if(typeof applyAccessibleHud==="function")applyAccessibleHud();
+    const accOn=isAccessibleDifficulty();
+    const msg="Acessibilidade "+(accOn?"ligada":"desligada")+
+      ". Dificuldade: "+difficultyLabel()+".";
+    toast(msg,4200);
+    if(accOn&&typeof menuReaderOn==="function"&&menuReaderOn()&&!talkBackOn()){
+      try{SpeechQ.push(msg,3,"accessibility");}catch(e){}
+    }else speakSetting(msg);
   }
   else if(act==="menu-music"){
     profile.menuMusic=!profile.menuMusic;saveProfile();updateSettingsUI();
@@ -35602,6 +35669,13 @@ function menuAction(act){
     G.hp=clamp(G.hp+40,0,maxPlayerHp());
     /* 0.89: continuar nas ondas infinitas NÃO repõe munição de graça */
     showScreen("game");startWave(G.wave+1);updateHUD();
+  }
+  else if(act==="next-map"){
+    /* 2.23 (Sombria): direto pra proxima fase das chaves, do
+       mesmo jeito que entrar pelo mapa; recompensa da vitoria
+       ja foi salva uma vez so, aqui nada e pago de novo. */
+    const nk=G.nextMapKind;G.nextMapKind=null;
+    if(nk&&MAP_DEFS[nk]&&mapUnlock[nk])startGame("mapa",nk,null,null);
   }
   else if(act==="quit")toMenu();
 }
