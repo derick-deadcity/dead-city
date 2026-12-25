@@ -1991,7 +1991,7 @@
   <div class="card">
     <h2>Nova partida</h2>
     <p>Sua partida atual fica salva.</p>
-    <div id="saveCards"></div>
+    <div id="saveCards" style="display:grid;grid-template-columns:1fr 1fr;gap:12px"></div>
   </div>
 </div>
 
@@ -10665,7 +10665,7 @@ function showScreen(id){
   if(notificationMenus.indexOf(id)<0&&
      !(id==="settings"&&G.settingsReturn!=="pause"))
     AudioSys.stopMailNotification();
-  ["menu","modes","waves","artilharia","howto","hud","train","pause","gameover","stageclear","settings","shop","inventory","mapselect","knifeswap","character","create","difficulty","cooptest","coopchoice","interacao","correio","chat","chatGlobal","lojaAmigos"].forEach(s=>{
+  ["menu","modes","waves","artilharia","howto","hud","train","pause","gameover","stageclear","settings","shop","inventory","mapselect","knifeswap","character","create","difficulty","saves","cooptest","coopchoice","interacao","correio","chat","chatGlobal","lojaAmigos"].forEach(s=>{
     $(s).classList.toggle("on",s===id);
   });
   /* 1.53: fundo transparente so na tela de morte; sair dela limpa */
@@ -10684,7 +10684,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.20`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.21`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
