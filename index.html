@@ -2291,6 +2291,7 @@
       <li><b>Sala de treino:</b> em <b>Modo de jogo</b> (e também no botão <b>▶ Testar personagem</b> da tela <b>Personagem</b>), abre uma <b>sala vazia e segura</b> (sem zumbis, sem tempo, sem gastar munição, faca nem bateria) com um <b>alvo que faz som de zumbi rosnando</b>, vindo da direção dele e repetindo de tempos em tempos, para você <b>localizar o alvo pelo ouvido</b> e testar <b>avançar, voltar, girar, giro de 180°, chamar, gritar, atirar, facada, recarregar, trocar de arma, lanterna e pegar bateria</b>. Você já começa <b>com a lanterna ligada</b> e há <b>baterias espalhadas</b> na sala: passe por cima para aprender a recarregar. A voz confirma cada comando testado e a lista na tela ganha <b></b>. Depois é só apertar <b>Voltar ao menu</b>.</li>
       <li><b>Câmera nos mapas:</b> em <b>Configurações</b> dá para escolher <b>primeira pessoa</b> (pelos olhos do personagem, o padrão) ou <b>terceira pessoa</b> (câmera atrás, vendo o personagem inteiro com a roupa vestida). Vale nos <b>mapas de exploração</b>; nas fases continua em primeira pessoa e a sala de treino é sempre em terceira pessoa. Os comandos, a voz de ajuda e o sonar não mudam.</li>
       <li><b>Primeiro acesso (uma vez só):</b> primeiro você escolhe a <b>dificuldade</b> — no <b>Acessível</b>, escolhe também o nível dentro dele e os <b>menus leem igual ao TalkBack</b>: arraste o dedo para ouvir o que está debaixo dele, deslize para passar de item, <b>toque duas vezes</b> para abrir (na partida, os comandos são os do jogo). Depois você cria o personagem: escolhe o <b>sexo</b> (homem ou mulher) e <b>escreve o nome</b> dele — o personagem é o <b>das fotos</b>: ela, <b>A Sobrevivente de Preto</b>, ou ele, <b>O Caçador de Zumbis</b>. Confirmou, <b>não troca mais</b>: essas opções somem do menu. No botão <b>Personagem</b> aparece o <b>nome</b>, o <b>personagem com o sexo</b> escolhido, a <b>roupa vestida</b> e a <b>câmera</b> (primeira ou terceira pessoa). A <b>roupa</b> não é definitiva: troca na <b>Mochila</b>. A <b>dificuldade é uma vez só</b>: <b>fácil, médio, difícil</b> ou <b>acessível</b> (fácil, médio e difícil dentro dela, com menos zumbis e mais lentos, no máximo 5 vivos e 6 com um chefão). No <b>Acessível</b>, a <b>voz de ajuda</b> vem ligada; no <b>fácil, médio e difícil</b>, vem desligada e você liga nas Configurações se quiser. Para trocar de personagem, de gênero ou de dificuldade, só <b>resetando o jogo</b> nas Configurações: começa do zero e cria um personagem novo, com sexo e nome. Em <b>Configurações</b>: <b>voz de ajuda</b> liga/desliga (a voz que avisa os lados dentro do jogo) e <b>velocidade da fala</b> (de 0,7x até <b>4x</b>, com botões rápidos de 1x a 4x). Os menus quem lê é o <b>leitor de tela do seu celular</b>, se estiver ligado.</li>
+      <li><b>No PC:</b> <b>WASD</b> anda (segure <b>Shift</b> para correr), <b>mouse</b> vira e mira, <b>clique</b> atira (segure para rajada), <b>R</b> recarrega, <b>Q/E</b> ou a <b>rodinha</b> troca de arma, <b>F</b> lanterna, <b>C</b> chama, <b>Esc</b> pausa. Clique na tela para prender o mouse; Esc solta.</li>
     </ul>
   </div>
 </div>
@@ -2927,7 +2928,7 @@ function accessibleKeyTimeBonus(){
 }
 function onMissionItemCollectedAccessible(final){
   const m=G.map;
-  if(!m||m.coop||m.kind==="arena"||isTestRoom())return 0;
+  if(!m||m.coop||m.kind==="arena"||m.kind==="estacao"||isTestRoom())return 0; /* Estacao ja tem 10min: sem bonus nem corte final, senao o boss cai nos 30s finais (Sombria) */
   const bonus=accessibleKeyTimeBonus();
   if(!bonus)return 0;
   if(final){if(m.timeLeft>30)m.timeLeft=30;return 0;}
@@ -10605,7 +10606,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 2.15`;
+    `Versão 2.16`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -12735,7 +12736,8 @@ function shoot(buffered){
       (toque curto x rajada longa); no toque, o tiro sai ao soltar,
       sem dedo na tela. Teclado: espaco segurado conta igual. */
    const triggerHeld=[...pointers.values()].some(p=>p.role==="right"&&
-     p.canFire&&!p.gestured)||!!keys[" "];
+     p.canFire&&!p.gestured)||!!keys[" "]||
+     (typeof pcMouseHeldNow==="function"&&pcMouseHeldNow()); /* 2.16: clique segurado conta igual ao dedo */
   AudioSys.gunshot(w.sound,silenced,burst,triggerHeld);
   if(G.weapon==="balestra"&&!isTestRoom()){
     profile.darts=Math.max(0,profile.darts-burst);saveProfile();
@@ -13946,6 +13948,7 @@ function toMenu(){
 function pauseGame(){
   if(G.mode!=="game")return;
   G.mode="pause";
+  if(typeof pcExitLock==="function")pcExitLock(); /* 2.16 PC: pausa solta o mouse */
   AudioSys.stopZombieSteps();AudioSys.stopPlayerSteps();AudioSys.stopSurvivorSteps();
   AudioSys.forestAmbience(false);AudioSys.waterAmbience(false);AudioSys.trainAmbience(false);AudioSys.blizzardAmbience(false);AudioSys.cityWindAmbience(false);AudioSys.ruaRainAmbience(false);AudioSys.bossMusic(false);setRainBoost(false);AudioSys.stopEnvLoops();AudioSys.stopPostoGeneratorLoop();
   $("pauseInfo").textContent=G.gameMode==="mapa"&&isArena()?
@@ -13961,6 +13964,7 @@ function pauseGame(){
 function resumeGame(){
   if(G.mode!=="pause")return;
   G.mode="game";showScreen("game");
+  if(typeof pcRelockIfWanted==="function")pcRelockIfWanted(); /* 2.16 PC */
   /* 1.97: ambiente volta tambem nas fases (nao so no mapa) */
   const ambKind=G.gameMode==="mapa"&&G.map?G.map.kind:
     G.gameMode==="fases"?stageKind(G.stage):null;
@@ -29196,6 +29200,16 @@ function updateMap(dt){
      travado nas quatro direcoes — nunca os dois eixos juntos:
      a direcao mais forte vence, frente/re anda reto e lado
      gira no proprio eixo. Fora do Acessivel, nada muda. */
+  /* 2.16 PC: teclado anda pelo mesmo canal do joystick
+     (mesma velocidade/colisao); dedo no joystick manda mais.
+     Fora do Acessivel, A/D anda de lado (strafe); no Acessivel
+     A/D gira no eixo igual ao joystick, quatro direcoes puras. */
+  let pcStrafe=0;
+  if(typeof pcMoveNow==="function"&&
+     !(typeof joyState!=="undefined"&&joyState.active)){
+    const pc=pcMoveNow();
+    if(pc){m.joyY=pc.joyY;m.joyX=pc.joyX;pcStrafe=pc.strafe;}
+  }
   if(isAccessibleDifficulty()){
     if(Math.abs(m.joyY)>=Math.abs(m.joyX))m.joyX=0;else m.joyY=0;
   }
@@ -29229,7 +29243,7 @@ function updateMap(dt){
     else fwd=0;
   }
   if(m.coop&&m.coop.stealth&&m.coop.stealth.failed)fwd=0;
-  m.running=Math.abs(fwd)>0.75;
+  m.running=Math.abs(fwd)>0.75||Math.abs(pcStrafe)>0.75;
   /* 1.18 (Mabolinho): som de pes ao virar no proprio eixo —
      mesmo loop de passos de andar, do chao do mapa (neve,
      tapete, madeira, terra, asfalto), com o ritmo seguindo a
@@ -29251,11 +29265,14 @@ function updateMap(dt){
     if(m.stepAcc>0.55){m.stepAcc=0;AudioSys.footstep(false);}
     return true;
   };
-  if(Math.abs(fwd)>0.06){
-    const speed=3.45*os.walk*(fwd>0?1:0.62);
+  if(Math.abs(fwd)>0.06||Math.abs(pcStrafe)>0.06){
+    const speed=3.45*os.walk*(fwd<-0.06?0.62:1);
     const fx=-Math.sin(G.yaw),fz=-Math.cos(G.yaw);
+    const rx=-fz,rz=fx; /* 2.16: direita do personagem (strafe) */
+    const diag=(Math.abs(fwd)>0.06&&Math.abs(pcStrafe)>0.06)?0.7071:1;
     const ox=m.x,oz=m.z;
-    const nx=m.x+fx*fwd*speed*dt,nz=m.z+fz*fwd*speed*dt;
+    const nx=m.x+(fx*fwd+rx*pcStrafe)*speed*diag*dt,
+          nz=m.z+(fz*fwd+rz*pcStrafe)*speed*diag*dt;
     let blocked=false;
     const bounds=currentMapBounds(m.kind);
     const tryMove=(tx,tz)=>{
@@ -29382,7 +29399,7 @@ function updateMap(dt){
       const stepRate=Math.abs(fwd)>0.75?1.35:(fwd<0?0.8:1);
       if(AudioSys.playerSteps(m.kind,stepRate))m.stepAcc=0;
       else{
-        m.stepAcc+=Math.abs(fwd)*speed*dt;
+        m.stepAcc+=Math.max(Math.abs(fwd),Math.abs(pcStrafe))*speed*dt;
         if(m.stepAcc>1.55){m.stepAcc=0;AudioSys.footstep(Math.abs(fwd)>0.75);}
       }
     }else if(!turnSteps())AudioSys.playerSteps(null,0);
@@ -34755,6 +34772,17 @@ document.addEventListener("pointerdown",e=>{
   window.__dcPointerDownAt=performance.now();
   hoverJoy.active=false; /* toque de verdade assume o analogico */
   if(!inGameTouch())return;
+  /* 2.16 PC: mouse de verdade na partida nao vira toque —
+     clique prende o mouse (sem atirar), com o mouse preso o
+     clique atira. Botao (pausa/lanterna/chamar/recarregar) e
+     bolinha lateral continuam clicaveis como antes. */
+  if(e.pointerType==="mouse"&&G.mode==="game"){
+    const bEl=e.target&&e.target.closest?e.target.closest("button"):null;
+    const sEl=e.target&&e.target.closest?e.target.closest(".wslot"):null;
+    if(!bEl){pcMouseDown(e);return;}
+    if(!sEl)return; /* botao do HUD: clique normal */
+    /* bolinha lateral: cai no fluxo antigo e escolhe a arma */
+  }
   const joyEl=e.target&&e.target.closest?e.target.closest("#joy"):null;
   const slotEl=e.target&&e.target.closest?e.target.closest(".wslot"):null;
   const otherBtn=e.target&&e.target.closest?e.target.closest("button"):null;
@@ -34924,6 +34952,9 @@ document.addEventListener("pointercancel",e=>endPointer(e,true),{passive:true});
    O joystick NÃO repete segurando: um puxão firme = um passo. */
 setInterval(()=>{
   if(G.mode!=="game")return;
+  /* 2.16 PC: clique/espaco segurado continua atirando no
+     ritmo da arma, igual ao dedo segurado */
+  if((typeof pcMouseHeldNow==="function"&&pcMouseHeldNow())||keys[" "])shoot();
   const now=performance.now();
   for(const p of pointers.values()){
     if(p.role!=="right"||p.gestured||p.control||!p.canFire||
@@ -34942,45 +34973,175 @@ document.addEventListener("contextmenu",e=>e.preventDefault());
 document.addEventListener("visibilitychange",()=>{
   if(document.hidden&&G.mode==="game")pauseGame();
 });
-/* teclado (desktop / teste) */
+/* ---------- PC: teclado e mouse (2.16) ----------
+   Aditivo: no celular nada muda. WASD/setas andam pelo mesmo
+   canal do joystick, mouse vira, clique atira pelo mesmo
+   caminho do toque (clique curto x segurar, mini Uzis
+   inclusive), R recarrega, Q/E e rodinha trocam de arma na
+   ordem do carrossel (longa, media, curta, faca). Shift corre
+   (empurrao forte do joystick: faz barulho, zumbi ouve).
+   No Acessivel, A/D gira no eixo igual ao joystick (quatro
+   direcoes puras, som guiado no centro); fora dele, A/D anda
+   de lado. Sem mira vertical: o jogo nao tem pitch, mouse
+   vira so na horizontal, igual ao giro do joystick. */
 const keys={};let kbFwdAt=0;
-document.addEventListener("keydown",e=>{
-  keys[e.key.toLowerCase()]=true;unlockAudio();
-  if(e.key===" "){e.preventDefault();if(G.mode==="game")shoot(true);
-    else if(G.mode==="train")trainConfirm();}
-  if(G.gameMode==="mapa"&&G.map&&G.mode==="game"){
-    if(e.key==="ArrowLeft"){G.yaw+=0.35*turnSensMul();G.yawTarget=G.yaw;AudioSys.turnSound(-1);
-      if(isTestRoom())testMark("girar");}
-    if(e.key==="ArrowRight"){G.yaw-=0.35*turnSensMul();G.yawTarget=G.yaw;AudioSys.turnSound(1);
-      if(isTestRoom())testMark("girar");}
-    if(e.key==="ArrowUp"){G.map.joyY=-1;kbFwdAt=performance.now();}
-    if(e.key==="ArrowDown"){G.map.joyY=1;
-      if(performance.now()-kbFwdAt<650&&triggerQuickTurn())G.map.joyY=0;}
-  }else{
-    if(e.key==="ArrowLeft")switchAlley(-1);
-    if(e.key==="ArrowRight")switchAlley(1);
-    if(e.key==="ArrowUp"){startReload(true);}
-    if(e.key==="ArrowDown")repeatPosition();
+let pcMouseHeld=false,pcMouseUsed=false,pcLockWanted=false,
+    pcLockIntentionalExit=false,pcRightDrag=false,pcAlleyAcc=0,
+    pcWheelAcc=0,pcWheelAt=0,pcMoveWasActive=false;
+function pcMouseHeldNow(){return pcMouseHeld;}
+function pcLocked(){return !!document.pointerLockElement;}
+function pcRequestLock(){
+  pcLockWanted=true;
+  const el=$("gl")||document.body;
+  if(!el.requestPointerLock)return false;
+  try{
+    const r=el.requestPointerLock();
+    if(r&&r.catch)r.catch(()=>{});
+  }catch(err){}
+  return true;
+}
+function pcExitLock(){
+  pcLockWanted=false;
+  if(document.pointerLockElement){
+    pcLockIntentionalExit=true;
+    try{document.exitPointerLock();}catch(err){}
   }
-  if(e.key.toLowerCase()==="r"){startReload(true);}
-  if(e.key.toLowerCase()==="f"&&G.mode==="game"&&
-     ((G.gameMode==="mapa"&&G.map)||isWaveMode()))
-    setFlashlight(isWaveMode()?!G.waveFlashOn:!G.map.flashOn,true);
-  if(e.key.toLowerCase()==="c"&&G.mode==="game"&&G.gameMode==="mapa")
-    callZombie(e.shiftKey);
-  if(e.key.toLowerCase()==="e")repeatPosition();
-  if(e.key.toLowerCase()==="q")cycleWeapon(-1);
-  if(e.key.toLowerCase()==="w")cycleWeapon(1);
-  if(e.key==="1")selectWeapon(carriedWeapons()[0]);
-  if(e.key==="2")selectWeapon(carriedWeapons()[1]);
-  if(e.key==="3")selectWeapon(carriedWeapons()[2]);
-  if(e.key==="4"&&carriedWeapons()[3])selectWeapon(carriedWeapons()[3]);
-  if(e.key==="5"&&carriedWeapons()[4])selectWeapon(carriedWeapons()[4]);
-  if(e.key==="6"&&carriedWeapons()[5])selectWeapon(carriedWeapons()[5]);
-  if(e.key==="Escape"){if(G.mode==="game")pauseGame();else if(G.mode==="pause")resumeGame();}
+}
+function pcRelockIfWanted(){
+  if(pcMouseUsed&&G.mode==="game"&&!pcLocked())pcRequestLock();
+}
+document.addEventListener("pointerlockchange",()=>{
+  if(pcLocked()){pcLockIntentionalExit=false;return;}
+  pcMouseHeld=false;pcRightDrag=false;
+  if(pcLockIntentionalExit){pcLockIntentionalExit=false;return;}
+  /* Esc soltou o mouse no meio da partida: pausa igual ao Esc */
+  if(pcLockWanted&&G.mode==="game")pauseGame();
 });
-document.addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false;
-  if(G.map&&(e.key==="ArrowUp"||e.key==="ArrowDown"))G.map.joyY=0;});
+/* movimento do teclado no formato do joystick (joyY -1 = frente);
+   soltou tudo, devolve zero uma vez pra nao ficar andando */
+function pcMoveNow(){
+  const f=keys["w"]||keys["arrowup"],b=keys["s"]||keys["arrowdown"],
+        l=keys["a"]||keys["arrowleft"],r=keys["d"]||keys["arrowright"];
+  if(!f&&!b&&!l&&!r){
+    if(pcMoveWasActive){pcMoveWasActive=false;
+      return {joyY:0,joyX:0,strafe:0};}
+    return null;
+  }
+  pcMoveWasActive=true;
+  const run=!!keys["shift"];
+  const joyY=f?-(run?1:0.72):b?0.85:0;
+  let joyX=0,strafe=0;
+  if(isAccessibleDifficulty()){
+    joyX=(r?0.72:0)-(l?0.72:0); /* gira no eixo, igual ao joystick */
+  }else{
+    strafe=(r?(run?1:0.72):0)-(l?(run?1:0.72):0);
+  }
+  return {joyY:joyY,joyX:joyX,strafe:strafe};
+}
+/* clique do mouse na partida (vem do pointerdown): o clique que
+   prende o mouse NUNCA atira; preso (ou sem pointer lock no
+   navegador), clique atira e segurar continua atirando */
+function pcMouseDown(e){
+  pcMouseUsed=true;
+  if(e.button===2){pcRightDrag=true;return;}
+  if(e.button!==0)return;
+  if(pcLocked()||!(($("gl")||document.body).requestPointerLock)){
+    pcMouseHeld=true;shoot(true);
+  }else pcRequestLock();
+}
+document.addEventListener("pointerup",e=>{
+  if(e.pointerType!=="mouse")return;
+  if(e.button===0)pcMouseHeld=false;
+  if(e.button===2)pcRightDrag=false;
+});
+document.addEventListener("mousemove",e=>{
+  if(G.mode!=="game")return;
+  /* mouse preso vira; sem prender, segurar o botao direito e
+     mexer vira igual (reserva se o pointer lock falhar) */
+  if(!pcLocked()&&!pcRightDrag)return;
+  const dx=e.movementX||0;
+  if(!dx)return;
+  pcMouseUsed=true;
+  if(G.gameMode==="mapa"&&G.map){
+    G.yaw-=dx*0.0022*turnSensMul();G.yawTarget=G.yaw;
+    if(isTestRoom()&&Math.abs(dx)>2)testMark("girar");
+  }else if(isWaveMode()){
+    /* ondas: virar e trocar de beco, acumulando o movimento */
+    pcAlleyAcc+=dx;
+    if(pcAlleyAcc>260){pcAlleyAcc=0;switchAlley(1);}
+    else if(pcAlleyAcc<-260){pcAlleyAcc=0;switchAlley(-1);}
+  }
+});
+document.addEventListener("wheel",e=>{
+  if(G.mode!=="game")return;
+  e.preventDefault();
+  const now=performance.now();
+  if(now-pcWheelAt>400)pcWheelAcc=0;
+  pcWheelAt=now;pcWheelAcc+=e.deltaY;
+  if(pcWheelAcc>=50){pcWheelAcc=0;cycleWeapon(1);}
+  else if(pcWheelAcc<=-50){pcWheelAcc=0;cycleWeapon(-1);}
+},{passive:false});
+window.addEventListener("blur",()=>{
+  for(const k in keys)keys[k]=false;
+  pcMouseHeld=false;pcRightDrag=false;
+});
+document.addEventListener("keydown",e=>{
+  const t=e.target;
+  /* digitando (chat, nome, busca): tecla e letra, nao comando */
+  if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||
+     t.tagName==="SELECT"||t.isContentEditable))return;
+  const k=e.key.toLowerCase();
+  keys[k]=true;unlockAudio();
+  if(k===" "||k.indexOf("arrow")===0)e.preventDefault();
+  const inMap=G.mode==="game"&&G.gameMode==="mapa"&&G.map;
+  const inAlley=G.mode==="train"||(G.mode==="game"&&isWaveMode());
+  if(k===" "){
+    if(G.mode==="game")shoot(true);
+    else if(G.mode==="train")trainConfirm();
+    return;
+  }
+  /* ondas/treino: A/D e setas trocam de beco (segurar repete,
+     igual as setas de antes) */
+  if(inAlley&&(k==="a"||k==="arrowleft")){switchAlley(-1);return;}
+  if(inAlley&&(k==="d"||k==="arrowright")){switchAlley(1);return;}
+  if(e.repeat)return; /* resto e comando de um toque so */
+  if(k==="w"||k==="arrowup")kbFwdAt=performance.now();
+  if(k==="arrowdown"){
+    if(inMap){
+      /* giro rapido de 180 das setas, como antes */
+      if(performance.now()-kbFwdAt<650&&triggerQuickTurn()&&G.map)
+        G.map.joyY=0;
+    }else if(G.mode==="game")repeatPosition();
+  }
+  if(G.mode!=="game"){
+    if(k==="escape"&&G.mode==="pause")resumeGame();
+    return;
+  }
+  if(k==="r")startReload(true);
+  else if(k==="q")cycleWeapon(-1);
+  else if(k==="e")cycleWeapon(1);
+  else if(k==="f"&&((G.gameMode==="mapa"&&G.map)||isWaveMode()))
+    setFlashlight(isWaveMode()?!G.waveFlashOn:!G.map.flashOn,true);
+  else if(k==="c"&&G.gameMode==="mapa"){
+    /* no online, C chama o amigo (botao Chamar); senao chama zumbi */
+    if(!(typeof netSurvivorCall==="function"&&netSurvivorCall()))
+      callZombie(e.shiftKey);
+  }
+  else if(k==="v"){
+    /* mesmo gesto de puxar pra baixo no toque */
+    if(isAccessibleDifficulty())sayNearbyScan();
+    else if(G.gameMode==="mapa"&&!isTestRoom())sayReserve();
+    else repeatPosition();
+  }
+  else if(k>="1"&&k<="6"){
+    const w=carriedWeapons()[Number(k)-1];
+    if(w)selectWeapon(w);
+  }
+  else if(k==="escape")pauseGame();
+});
+document.addEventListener("keyup",e=>{
+  keys[e.key.toLowerCase()]=false;
+});
 
 /* ---------- menus: toque normal; quem lê é o leitor da pessoa ---------- */
 function menuAction(act){

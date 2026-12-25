@@ -1,7 +1,7 @@
 {
-  "version": 209,
-  "versionName": "2.15",
+  "version": 210,
+  "versionName": "2.16",
   "url": "index.html",
-  "sha256": "be7f9b9abaa6eccf27b05a80c71ab5bf9355d70c4101e20a8153364734726801",
-  "notes": "Roletagem um arrasto uma arma. Batida na parede e clique de confirmacao aprovados pela Sombria (Breviceps, CC0)."
+  "sha256": "514265f31f016dc134e07d379a064555c71f00faab817aceb01015f3367b97c1",
+  "notes": "Agora da pra jogar no PC: WASD anda, mouse vira e mira, clique atira, R recarrega, Q/E troca de arma. Correcao da Estacao no Acessivel. No celular continua igual."
 }
