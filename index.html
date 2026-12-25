@@ -5401,7 +5401,7 @@ const AudioSys={
       const rate=type==="grandao"?0.8:type==="corredor"?1.1:0.95;
       const vol=(type==="grandao"?1.55:1.3)*clamp(boost,1,2.2);
       const played=this.playSampleTo("zombieHurt",vol,rate,dest,
-        {fadeIn:0.02,fadeOut:0.5});
+        {dur:1.5,fadeIn:0.02,fadeOut:0.5});
       if(played){
         this.lastDeath.sampleVol=vol;
         const tt2=t+0.55;
@@ -10709,7 +10709,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.23`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.24`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){

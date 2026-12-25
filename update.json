@@ -1,7 +1,7 @@
 {
-  "version": 217,
-  "versionName": "2.23",
+  "version": 218,
+  "versionName": "2.24",
   "url": "index.html",
-  "sha256": "70d1567d6d47b3cddd32e56a48c7062f5eb622568467fe60d3cc8a056ea9f052",
-  "notes": "Novo save começa igual à primeira vez. Nas Configurações, dá pra ligar a acessibilidade neste save sem apagar nada. Na sala de treino, arrastar pra baixo fala só o alvo e a distância. Vencendo um mapa, dá pra ir direto pra próxima fase."
+  "sha256": "52f4a5793677cc03252e4ec42e562d5d08c5040e167ecacdca8c463197fbaa6f",
+  "notes": "O gemido do zumbi ao morrer ficou curto, so o comeco, pra nao atrapalhar quem joga de ouvido."
 }
