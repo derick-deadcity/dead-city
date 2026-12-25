@@ -1,7 +1,7 @@
 {
-  "version": 208,
-  "versionName": "2.14",
+  "version": 209,
+  "versionName": "2.15",
   "url": "index.html",
-  "sha256": "7e4a445c9a5fbb6abb68775010ded7490022b3e62b91d72149d0274391eec42a",
-  "notes": "Mini Uzis: som de recarga carrega junto dos sons de acao e toca mais alto. Som: Uzi-Reload de ermfilm, Freesound, CC BY 4.0."
+  "sha256": "be7f9b9abaa6eccf27b05a80c71ab5bf9355d70c4101e20a8153364734726801",
+  "notes": "Roletagem um arrasto uma arma. Batida na parede e clique de confirmacao aprovados pela Sombria (Breviceps, CC0)."
 }
