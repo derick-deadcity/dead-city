@@ -1,7 +1,7 @@
 {
-  "version": 207,
-  "versionName": "2.13",
+  "version": 208,
+  "versionName": "2.14",
   "url": "index.html",
-  "sha256": "3bdc8fbda7a4323637e5c73fd7e0818ddaf2b53ff3f06150835350ad6e53d1d1",
-  "notes": "Mini Uzis: recarga com som de verdade (clique aprovado). Som de recarga: Uzi-Reload de ermfilm, Freesound, CC BY 4.0."
+  "sha256": "7e4a445c9a5fbb6abb68775010ded7490022b3e62b91d72149d0274391eec42a",
+  "notes": "Mini Uzis: som de recarga carrega junto dos sons de acao e toca mais alto. Som: Uzi-Reload de ermfilm, Freesound, CC BY 4.0."
 }

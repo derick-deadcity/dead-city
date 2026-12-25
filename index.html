@@ -3524,7 +3524,7 @@ const AudioSys={
     zombieHurt:1,dogHurt:1,brideHurt:1,choronaHurt:1,operadorHurt:1,alpinistaHurt:1,
     giro180Fem:1,giro180Masc:1,facada1:1,facada2:1,facada3:1,
     playerHurt1:1,playerHurt2:1,playerHurtM1:1,playerHurtM2:1,
-    miniUziTiro:1,miniUziTiroCurto:1},
+    miniUziTiro:1,miniUziTiroCurto:1,miniUziRecarga:1},
   /* AUDIO BINAURAL 3D (0.92, pedido do Gael): todo o audio da
      partida posicionado em 3D de verdade (PannerNode HRTF), para
      quem usa fone perceber onde estao zumbis e objetos. Zumbis,
@@ -3870,7 +3870,7 @@ const AudioSys={
       "dogHurt","giro180Fem","giro180Masc","facada1","facada2",
       "facada3","brideHurt","choronaHurt","operadorHurt","alpinistaHurt",
       "balestraReload","playerHurt1","playerHurt2","playerHurtM1",
-      "playerHurtM2","miniUziTiro","miniUziTiroCurto"]
+      "playerHurtM2","miniUziTiro","miniUziTiroCurto","miniUziRecarga"]
       .filter(n=>this.sampleData[n]);
     /* 1.97 (Mabolinho): fogo/fonte/alarme de carro/caldeira e
        ambientes decodificam logo depois dos criticos — antes
@@ -5722,7 +5722,7 @@ const AudioSys={
     if(!this.ctx)return;
     if(kind==="miniUzi"){
       /* 2.13 (Sombria): recarga das mini Uzis, clique real aprovado por ela; som Uzi-Reload de ermfilm (Freesound, CC BY 4.0). O sample antigo era silencio puro. */
-      if(this.playSample("miniUziRecarga",0.95,1,0,this.weaponDest()))return;
+      if(this.playSample("miniUziRecarga",1.25,1,0,this.weaponDest()))return;
       this.metalClack(0.1,0.35,1800,0);this.metalClack(D*0.8,0.45,1400,0);
       return;
     }
@@ -10601,7 +10601,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 2.13`;
+    `Versão 2.14`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
