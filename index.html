@@ -2730,6 +2730,7 @@ profile.flashUpgrade=clamp(profile.flashUpgrade|0,0,5); /* 0.61 */
 profile.maquinistaLantern=!!profile.maquinistaLantern; /* 1.81: recompensa secreta */
 profile.maquinistaLanternLevel=clamp(profile.maquinistaLanternLevel|0,0,10);
 if(profile.maquinistaLantern)profile.flashlight=true;
+profile.flashEquipped=profile.flashEquipped==null?!!profile.flashlight:!!profile.flashEquipped; /* 2.17: quem ja tinha continua equipada */
 profile.knifeUpgrade=clamp(profile.knifeUpgrade|0,0,5); /* 0.61 */
 profile.knifeWear=clamp(profile.knifeWear==null?12+6*profile.knifeUpgrade:profile.knifeWear|0,1,12+6*profile.knifeUpgrade);
 profile.flashlight=!!profile.flashlight;
@@ -9264,6 +9265,9 @@ function dampArmPose(armL,armR,elL,elR,gun,targets,dt){
     gun.position.z+=(targets[9]-gun.position.z)*k;
   }
 }
+function animK(at,dur){ /* 2.17: 0..1..0 suave */
+  if(at==null)return 0;const t=(G.time-at)/dur;
+  return t<0||t>1?0:Math.sin(t*Math.PI);}
 function buildPlayerModel(){
   if(playerModel){scene.remove(playerModel);playerModel=null;}
   const fem=profile.gender==="mulher",key=profile.clothing,skinKey=profile.skin;
@@ -9403,6 +9407,14 @@ function buildPlayerModel(){
     hip.userData.knee=knee;return hip;
   }
   const armL=arm(-1),armR=arm(1),legL=leg(-1),legR=leg(1);
+  /* 2.17 (Sombria): lanterna presa na cintura, visivel */
+  const waistFlash=new THREE.Group();
+  const wfBody=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.05,0.17,10),mat(0x2a2e34));
+  wfBody.rotation.x=Math.PI/2;waistFlash.add(wfBody);
+  const wfLensMat=new THREE.MeshBasicMaterial({color:0x554d33});
+  const wfLens=new THREE.Mesh(new THREE.CircleGeometry(0.04,12),wfLensMat);
+  wfLens.position.z=-0.09;wfLens.rotation.y=Math.PI;waistFlash.add(wfLens);
+  waistFlash.position.set(0.3,0.92,-0.08);body.add(waistFlash);
   /* arma simples na mão direita (troca de tamanho conforme a arma) */
   const gun=new THREE.Group();
   const gunBody=B(0.07,0.11,0.5,dcMat(0x23272d,0.42,0.55,"gunMetal").clone(),0,0,-0.18,gun); /* cor muda com a arma */
@@ -9417,7 +9429,7 @@ function buildPlayerModel(){
   g.scale.setScalar(0.88);
   g.visible=false;scene.add(g);
   playerModel=g;
-  playerParts={body,head,armL,armR,legL,legR,gun,gunBody,
+  playerParts={body,head,armL,armR,legL,legR,gun,gunBody,waistFlash,wfLensMat,
     elL:armL.userData.elbow,elR:armR.userData.elbow,
     kneeL:legL.userData.knee,kneeR:legR.userData.knee};
   return g;
@@ -9464,6 +9476,26 @@ function updatePlayerModel(dt){
   P.armL.rotation.y=P._aimYawOff;P.armR.rotation.y=P._aimYawOff;
   P.body.position.y=moving?Math.abs(Math.sin(G.time*(m.running?11:8)))*0.05:0;
   P.body.rotation.z=moving?Math.sin(G.time*(m.running?11:8))*0.03:0;
+  /* 2.17: lanterna na cintura acesa/apagada/piscando */
+  if(P.waistFlash){
+    const eq=!!profile.flashlight&&profile.flashEquipped!==false;
+    P.waistFlash.visible=eq;
+    if(eq){
+      const on=!!(G.map&&G.map.flashOn)&&profile.flashBattery>0;
+      const low=profile.flashBattery<15;
+      const blink=low&&on&&(Math.sin(G.time*14)>0);
+      P.wfLensMat.color.setHex(on&&!blink?0xffe9a8:0x554d33);
+    }
+  }
+  /* 2.17: abaixar pra pegar + reacao ao golpe (3a pessoa) */
+  const pk=animK(G.pickupAnimAt,0.45),hk=animK(G.hurtAnimAt,0.4);
+  if(pk>0){P.body.rotation.x=-0.55*pk;P.body.position.y-=0.16*pk;
+    P.armL.rotation.x+=0.9*pk;P.armR.rotation.x+=0.9*pk;}
+  else P.body.rotation.x=0;
+  if(hk>0){P.body.rotation.x+=0.3*hk;
+    P.armL.rotation.z=0.85*hk;P.armR.rotation.z=-0.85*hk;
+    P.head.rotation.x=-0.3*hk;}
+  else{P.armL.rotation.z=0;P.armR.rotation.z=0;}
   const wlen={rifle:1,riflePrecisao:1.25,mg:1.1,mgPesada:1.2,pistol:0.55,
     magnum:0.78,pistolRapida:0.5,balestra:1.05,shotgun:1.1,faca:0.45}[G.weapon]||1;
   P.gun.scale.set(1,1,wlen);
@@ -10606,7 +10638,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 2.16`;
+    `Versão 2.17`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -11449,6 +11481,17 @@ function updateZombies(dt){
       Math.abs(Math.cos(z.animT*(z.type==="cachorro"?11:z.type==="corredor"?7.5:4.6)))*
       (z.type==="grandao"?0.05:0.045);
     z.parts.body.rotation.z=Math.sin(z.animT*2.3)*0.07;
+    /* 2.17 (Sombria): cachorro da bote — pula de pezinho e morde */
+    if(z.type==="cachorro"){
+      if(attacking){
+        const ph=clamp(1-(z.attackT||0)/0.55,0,1);
+        const jump=Math.sin(ph*Math.PI);
+        z.parts.body.position.y+=jump*0.42;
+        z.parts.body.rotation.x=-0.65*jump;
+        z.parts.head.rotation.x=0.45-0.5*jump;
+        z.parts.armL.rotation.x=-1.2*jump;z.parts.armR.rotation.x=-1.2*jump;
+      }else z.parts.body.rotation.x=0;
+    }
     if(z.type!=="cachorro"){
       z.parts.armL.rotation.x=-Math.PI/2+Math.sin(z.animT*3.1)*0.16-(attacking?0.25:0);
       z.parts.armR.rotation.x=-Math.PI/2+Math.cos(z.animT*2.7)*0.16-(attacking?0.25:0);
@@ -11691,7 +11734,7 @@ function hurtPlayer(dmg,z){
      mapa e grandao batem menos em quem veste, por cima da defesa */
   if(z&&isBossZombieType(z.type))dmg*=1-(os.bossResist||0)/100;
   const taken=dmg*os.resist;
-  G.hp-=taken;G.hurtFlash=1;
+  G.hp-=taken;G.hurtFlash=1;G.hurtAnimAt=G.time; /* 2.17 */
   if(z)showThreatArrow(z,"dano"); /* 1.99: setinha do lado do golpe */
   if(G.gameMode==="fases"&&G.stageStats)G.stageStats.damage+=taken;
   AudioSys.playerHurt();vibrate([70,40,90]);
@@ -15331,12 +15374,21 @@ function buildSurvivorModel(opts){
   if(sArmR.userData&&sArmR.userData.elbow){
     sArmR.userData.elbow.add(sKnife);
     sArmR.userData.elbow.add(sPistol);}
+  /* 2.17: lanterna na cintura do sobrevivente */
+  const sWaistFlash=new THREE.Group();
+  const swfBody=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.05,0.17,10),sMat(0x2a2e34));
+  swfBody.rotation.x=Math.PI/2;sWaistFlash.add(swfBody);
+  const swfLensMat=new THREE.MeshBasicMaterial({color:0x554d33});
+  const swfLens=new THREE.Mesh(new THREE.CircleGeometry(0.04,12),swfLensMat);
+  swfLens.position.z=-0.09;swfLens.rotation.y=Math.PI;sWaistFlash.add(swfLens);
+  sWaistFlash.position.set(0.3,0.92,-0.08);surv.add(sWaistFlash);
   const sSign=new THREE.Group();sSign.visible=false; /* 1.55: sem plaquinha sobre o sobrevivente */
   sSign.position.y=2.85;sSign.scale.set(3.4,0.78,1);surv.add(sSign);
   return {group:surv,parts:{body:sBody,head:sHead,skin:sSkin,top:sTop,
     pack:sPack,parka:sParka,heart:sHeart,lip:sLip,hair:sHair,hairBack:sHairBack,
     hairL:sHairL,hairR:sHairR,glasses:sGlasses,sign:sSign,
     armL:sArmL,armR:sArmR,legL:sLegL,legR:sLegR,knife:sKnife,
+    waistFlash:sWaistFlash,wfLensMat:swfLensMat,
     pistol:sPistol}};
 }
 
@@ -18185,6 +18237,7 @@ function removeDrop(dr){
 }
 function clearDrops(){while(G.drops.length)removeDrop(G.drops[0]);}
 function collectDrop(dr){
+  G.pickupAnimAt=G.time; /* 2.17 */
   const type=dr.type;removeDrop(dr);
   if(type==="coinSack"){
     /* passou por cima, pegou: a voz diz quantas moedas tinha
@@ -19293,6 +19346,7 @@ function updateSoloMission(dt){
     if(it.callT<=0){coopItemCall(it,d);
       it.callT=clamp(2.6+d*0.06,2.6,4.2);}
     if(d<=pickupReach(1.7)){
+      G.pickupAnimAt=G.time;
       it.got=true;sm.got++;m.keysFound++;
       onMissionItemCollectedAccessible(m.keysFound>=m.keysNeeded);
       scene.remove(it.mesh);if(it.audio)it.audio.dispose();
@@ -19540,6 +19594,7 @@ function updateMissionKeys(dt){
     }
     if(Math.hypot(p.x-pp.x,p.z-pp.z)<=pickupReach(1.6)&&sameFloorY(ky.baseY)&&
        !(typeof isNetGuest==="function"&&isNetGuest())){
+      G.pickupAnimAt=G.time;
       scene.remove(ky.mesh);if(ky.audio)ky.audio.dispose();
       m.keys.splice(i,1);
       if(m.kind==="delegacia"&&m.rescue&&m.rescue.state==="preso"){
@@ -20149,7 +20204,7 @@ function setFlashlight(on,announce){
   if(isWaveMode()&&G.mode==="game"){
     /* 1.33 (Mabolinho): mapas escuros — lanterna comprada
        funciona no modo de ondas tambem, com a mesma bateria */
-    if(on&&!profile.flashlight){
+    if(on&&(!profile.flashlight||profile.flashEquipped===false)){
       if(announce)speakAlways("Você ainda não tem lanterna."+
         (tutorialVoice()?" Compre na loja por 200 moedas.":""),2);
       return;
@@ -20175,7 +20230,7 @@ function setFlashlight(on,announce){
       "Lanterna desligada.",2);
     updateHUD();return; /* 1.77: ligar/desligar nao completa a missao */
   }
-  if(on&&!profile.flashlight){
+  if(on&&(!profile.flashlight||profile.flashEquipped===false)){
     if(announce)speakAlways("Você ainda não tem lanterna."+(tutorialVoice()?" Ache uma escondida no mapa ou compre na loja por 200 moedas.":""),2);
     return;
   }
@@ -20295,8 +20350,8 @@ function updateFlashlight(dt){
       it.callT=3.8;
     }
     if(Math.hypot(p.x-pp.x,p.z-pp.z)<=pickupReach(1.6)&&sameFloorY(it.baseY)&&G.mode==="game"){
-      const had=profile.flashlight;
-      profile.flashlight=true;profile.flashBattery=100;saveProfile();
+      const had=profile.flashlight;G.pickupAnimAt=G.time;
+      profile.flashlight=true;profile.flashEquipped=true;profile.flashBattery=100;saveProfile();
       scene.remove(it.mesh);if(it.audio)it.audio.dispose();m.flashPickup=null;
       AudioSys.success();vibrate([50,40,90]);
       banner("LANTERNA!","Bateria cheia",3000);
@@ -20317,6 +20372,7 @@ function updateFlashlight(dt){
       b.callT=4.4;
     }
     if(Math.hypot(p.x-pp.x,p.z-pp.z)<=pickupReach(1.6)&&sameFloorY(b.baseY)&&G.mode==="game"){
+      G.pickupAnimAt=G.time;
       scene.remove(b.mesh);if(b.audio)b.audio.dispose();
       m.batteries.splice(i,1);
       const battBefore=profile.flashBattery;
@@ -28236,7 +28292,7 @@ function hurtSurvivor(dmg,z){
   /* 1.55: esperando chamando na cidade, ele se defende — dano
      pela metade, pra dar tempo de atravessar seguindo o chamado */
   if(r.state==="esperando")dmg*=0.5;
-  r.hp-=dmg;
+  r.hp-=dmg;r.hurtAnimAt=G.time; /* 2.17 */
   survivorHurtSound(r);
   vibrate([45,30,45]);
   /* grito de socorro com respiro, para nao virar parede de som */
@@ -28556,7 +28612,7 @@ function updateRescue(dt){
         scene.remove(b.mesh);if(b.audio)b.audio.dispose();
         m.batteries.splice(i,1);
         const battBefore=r.flashBattery;
-        r.flashBattery=clamp(r.flashBattery+55,0,100);
+        r.pickupAnimAt=G.time;r.flashBattery=clamp(r.flashBattery+55,0,100);
         if(r.flashBattery>25)r.flashWarn25=false;
         if(r.flashBattery>10)r.flashWarn10=false;
         r.flashOn=true;
@@ -28729,6 +28785,16 @@ function updateRescue(dt){
         dampArmPose(parts.armL,parts.armR,sElL,sElR,sGun,sPose,dt);
         if(parts.legL)parts.legL.rotation.x=sw;
         if(parts.legR)parts.legR.rotation.x=-sw;
+        /* 2.17: sobrevivente abaixa pra pegar e reage ao golpe */
+        if(parts.waistFlash){const seq=!!r.flashlight;
+          parts.waistFlash.visible=seq;
+          if(seq){const son=!!r.flashOn&&r.flashBattery>0;
+            const sblink=r.flashBattery<15&&son&&Math.sin(G.time*14)>0;
+            parts.wfLensMat.color.setHex(son&&!sblink?0xffe9a8:0x554d33);}}
+        const spk=animK(r.pickupAnimAt,0.45),shk=animK(r.hurtAnimAt,0.4);
+        sv.rotation.x=-0.55*spk+0.3*shk;
+        if(parts.armL)parts.armL.rotation.z=0.85*shk+0.5*spk;
+        if(parts.armR)parts.armR.rotation.z=-0.85*shk-0.5*spk;
       }
     }
     return;
@@ -28968,6 +29034,7 @@ function grantBossBonus(kind){
       profile.maquinistaLantern=true;
       profile.maquinistaLanternLevel=0;
       profile.flashlight=true;profile.flashBattery=100;
+      profile.flashEquipped=false; /* 2.17 (Sombria): vai pra Mochila, equipa la */
     }
     saveProfile();
     const attrs=maquinistaLanternAttrText();
@@ -33859,8 +33926,20 @@ function invAction(act,confirmed){
     if(parts[2]&&parts[3])shopSel={kind:parts[2],key:parts[3]};
     renderShop();showScreen("shop");
     if(parts[2]&&parts[3]&&typeof refocusShopCard==="function")refocusShopCard();
+    /* 2.17 (Sombria): vindo da Mochila, abre DIRETO o pop-up
+       sim/nao daquele item (mesma acao de tocar no cartao),
+       sem passar pela lista pra procurar de novo */
+    if(parts[2]&&parts[3]){
+      const act=shopCardAction(parts[2],parts[3]);
+      if(act)setTimeout(()=>shopAction(act,false,true),60);
+    }
     if(!shopClock)shopClock=setInterval(tickShopClock,1000);
     tickShopClock();
+  }else if(parts[0]==="flash-equip-toggle"){
+    profile.flashEquipped=profile.flashEquipped===false;
+    saveProfile();renderInventory();
+    shopSay(profile.flashEquipped?"Lanterna equipada na cintura.":
+      "Lanterna guardada na mochila.");
   }else if(parts[0]==="goto-character"){
     G.mode="character";renderCharacter();showScreen("character");
   }
@@ -33985,6 +34064,13 @@ function invPopupOptions(kind,key){
     balasMagnum:["Comprar pack de balas de Magnum na loja","armas"],
     facaLoja:["Comprar faca na loja","armas"],
     lanternaLoja:["Recarregar na loja","armas"]};
+  if(key==="lanternaMaquinista"||key==="lanternaLoja"){
+    const eq=profile.flashEquipped!==false;
+    add(eq?"Guardar a lanterna":"Equipar a lanterna na cintura",
+      eq?"Guardar a lanterna na mochila. Ela sai da cintura e nao acende.":
+         "Equipar a lanterna na cintura para poder acender.",
+      "flash-equip-toggle");
+  }
   const g=gotoMap[key]||["Ir para a loja","armas"];
   add(g[0],g[0]+", já neste item.","goto-shop:"+g[1]+":extra:"+key);
   {const sl2=sellOptionLabel("sell:extra:"+key);
@@ -36169,7 +36255,12 @@ function animate(nowMs){
       /* 1.65: parede/teto entre a camera e o personagem fica
          transparente (camFade), voltando ao normal ao sair. */
       camFade.update(pp);
-    }else{camFade.restoreAll();G.camDist=null;camera.position.set(pp.x,(pp.y||0)+1.65+bob,pp.z);}
+    }else{camFade.restoreAll();G.camDist=null;
+      const pk2=animK(G.pickupAnimAt,0.45),hk2=animK(G.hurtAnimAt,0.4);
+      camera.position.set(pp.x,(pp.y||0)+1.65+bob-0.22*pk2+
+        (hk2>0?Math.sin(G.time*55)*0.03*hk2:0),pp.z);
+      if(hk2>0)camera.rotation.z=Math.sin(G.time*48)*0.035*hk2;
+      if(pk2>0)camera.rotation.x=-0.18*pk2;}
     updatePlayerModel(dt);
     if(isThirdPerson())AudioSys.setListener(aimYawNow(),
       camera.position.x,camera.position.z,camera.position.y-1.65);

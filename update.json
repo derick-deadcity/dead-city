@@ -1,7 +1,7 @@
 {
-  "version": 210,
-  "versionName": "2.16",
+  "version": 211,
+  "versionName": "2.17",
   "url": "index.html",
-  "sha256": "514265f31f016dc134e07d379a064555c71f00faab817aceb01015f3367b97c1",
-  "notes": "Agora da pra jogar no PC: WASD anda, mouse vira e mira, clique atira, R recarrega, Q/E troca de arma. Correcao da Estacao no Acessivel. No celular continua igual."
+  "sha256": "64dea8f3132aaaeb80803905b823088dbaa24afbb74027a497f13e01229974fb",
+  "notes": "Mochila abre direto o pop-up de aprimorar. Lanterna na cintura, do Maquinista equipa na Mochila. Abaixar pra pegar item, cachorro da bote, reacao ao golpe."
 }
