@@ -1,7 +1,7 @@
 {
- "version": 206,
- "versionName": "2.12",
- "url": "index.html",
- "sha256": "6486da12bdf457ced45ba2fe32816205f0240ac61f1190aa11e408af2f86c5b6",
- "notes": "Correcao do som das mini Uzis: clicando varias vezes seguidas na tela, cada clique novo agora faz o som de tiro de novo. Antes so a primeira clicada soava e as seguintes ficavam mudas; apertar e segurar continua com a rajada longa e as casquinhas, como na 2.11."
+  "version": 207,
+  "versionName": "2.13",
+  "url": "index.html",
+  "sha256": "3bdc8fbda7a4323637e5c73fd7e0818ddaf2b53ff3f06150835350ad6e53d1d1",
+  "notes": "Mini Uzis: recarga com som de verdade (clique aprovado). Som de recarga: Uzi-Reload de ermfilm, Freesound, CC BY 4.0."
 }
