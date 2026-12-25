@@ -1972,6 +1972,7 @@
   <div class="menu-body">
     <div class="right" id="menuBtns">
     <button class="btn primary" data-act="modes">Modo de jogo<small>Ondas • mapas • sala de treino</small></button>
+    <button class="btn" data-act="nova-partida">Nova partida<small>Save 1 • Save 2 • criar nova</small></button>
     <button class="btn" data-act="artilharia">Artilharia<small>Loja • mochila</small></button>
     <button class="btn" data-act="interacao" id="interacaoBtn">Interação<small>Correio • chat • amigos • loja</small></button>
     <button class="btn" data-act="howto">Como jogar<small>Controles e dicas</small></button>
@@ -1982,6 +1983,15 @@
       <div class="sub">Do casarão à rua destruída.<br>Ouça o lado. Vire. Atire.</div>
       <div class="rec" id="menuRec"></div>
     </div>
+  </div>
+</div>
+
+<div id="saves" class="screen">
+  <button class="btn back-top" data-act="back">Voltar</button>
+  <div class="card">
+    <h2>Nova partida</h2>
+    <p>Sua partida atual fica salva.</p>
+    <div id="saveCards"></div>
   </div>
 </div>
 
@@ -2583,7 +2593,30 @@ function effectiveSpeechRate(){
   try{return window.AndroidTTS?Math.min(speechRate,2.5):speechRate;}
   catch(e){return speechRate;}
 }
-let best=store.get("best",{wave:0,score:0});
+/* 2.18 (Sombria): dois saves. Save atual vira Save 1 intacto.
+   Conta (amigos/correio/chat/loja entre amigos) igual nos dois. */
+const ACCOUNT_FIELDS=["friends","mail","giftOutbox","updateGift187",
+  "shopListings","shopPayments","shopPaidTx","chat","chatGroups","chatGroupMsgs"];
+let saveSlots=store.get("saves",null);
+if(!saveSlots||typeof saveSlots!=="object"||!saveSlots.slots){
+  const legacyProfile=store.get("profile",null);
+  saveSlots={active:1,slots:{1:{profile:legacyProfile,
+    mapUnlock:(activeSlot().mapUnlock||store.get("map_unlock",null)),best:store.get("best",null)},2:null}};
+  store.set("saves",saveSlots);
+}
+if(saveSlots.active!==2)saveSlots.active=1;
+if(!saveSlots.slots[saveSlots.active])saveSlots.active=1;
+let accountData=store.get("account",null);
+if(!accountData||typeof accountData!=="object"){
+  accountData={};
+  const lp=(saveSlots.slots[1]&&saveSlots.slots[1].profile)||{};
+  ACCOUNT_FIELDS.forEach(k=>{if(lp[k]!==undefined)accountData[k]=lp[k];});
+  store.set("account",accountData);
+}
+function activeSlot(){return saveSlots.slots[saveSlots.active]||{};}
+function persistSlots(){store.set("saves",saveSlots);}
+let best=activeSlot().best||store.get("best",{wave:0,score:0});
+function saveBest(){const sl=activeSlot();sl.best=best;persistSlots();store.set("best",best);}
 /* perfil persistente: moedas, trio carregado, roupa e melhorias.
    Desde a 1.06 a loja cobra de verdade: sem moedas, não compra. */
 /* jogador novo começa sempre com 1.000 moedas (perfil novo e após reset);
@@ -2595,9 +2628,10 @@ const PROFILE_DEFAULT={coins:1000,loadout:{rifle:"rifle",mg:"mg",pistol:"pistol"
   weaponParts:{},clothParts:{},vest:{owned:false,equipped:false,level:0}, /* colete de defesa */
   clothingLevels:{sobrevivente:0,motoqueiro:0,militar:0,parkaAlpinista:0},piecesRefunded126:true,clothingLevelsFixed127:true, /* 1.26: nivel da roupa; pecas fora. 1.27: roupa/arma comprada comeca nivel 0 */
   silencers:{},darts:0,shotgunShells:0,knives:0,knifeWear:12,flashlight:false,flashBattery:100,flashUpgrade:0,knifeUpgrade:0,maquinistaLantern:false,maquinistaLanternLevel:0, /* 0.61: aprimoramentos da lanterna e da faca */menuMusic:true,turnSens:"medio",friends:[],mail:[],giftOutbox:[],updateGift187:false,shopListings:[],shopPayments:[],shopPaidTx:[],coopUnlocked:false,gameCompleted:false,coopCheckpoint:null,partnerGear:null, /* 1.51: equipamento do sobrevivente (loja do cooperativo) */ /* 1.47: save por fase do cooperativo */arenaUnlocked:false,arenaBest:0,arenaMilestones:{},tutorialSeen:false,difficulty:null,difficultyRechoose99:false};
-const rawProfile=store.get("profile",null);
+const rawProfile=activeSlot().profile||store.get("profile",null);
 let profile=Object.assign({},PROFILE_DEFAULT,rawProfile||{});
 profile.loadout=Object.assign({},PROFILE_DEFAULT.loadout,profile.loadout||{});
+ACCOUNT_FIELDS.forEach(k=>{if(accountData[k]!==undefined)profile[k]=accountData[k];});
 /* 1.96: shotgun virou medio alcance — quem tinha ela no lugar
    do longo, ela passa pro lugar do medio sem sair do trio */
 if(profile.loadout.rifle==="shotgun"){
@@ -2736,7 +2770,12 @@ profile.knifeWear=clamp(profile.knifeWear==null?12+6*profile.knifeUpgrade:profil
 profile.flashlight=!!profile.flashlight;
 profile.flashBattery=clamp(profile.flashBattery==null?100:profile.flashBattery,0,100);
 profile.menuMusic=profile.menuMusic!==false; /* música do menu liga/desliga */
-function saveProfile(){store.set("profile",profile);}
+function saveProfile(){
+  ACCOUNT_FIELDS.forEach(k=>{accountData[k]=profile[k];});
+  store.set("account",accountData);
+  const sl=activeSlot();sl.profile=profile;persistSlots();
+  store.set("profile",profile); /* legado: downgrade mantem o save ativo */
+}
 if(skinMig107&&rawProfile)saveProfile(); /* 1.07: grava a troca para a skin das fotos */
 /* missão das chaves: progresso de desbloqueio dos mapas (save próprio) */
 let mapUnlock=Object.assign({rua:false,floresta:false,supermercado:false,hospital:false,
@@ -2751,7 +2790,8 @@ if(mapUnlock.proximo&&!mapUnlock.supermercado)mapUnlock.supermercado=true; /* sa
 if(mapUnlock.trem||mapUnlock.porto||mapUnlock.navio||mapUnlock.cidade||
    mapUnlock.delegacia||mapUnlock.aeroporto){
   mapUnlock.posto=true;mapUnlock.estacao=true;}
-function saveMapUnlock(){store.set("map_unlock",mapUnlock);}
+function saveMapUnlock(){const sl=activeSlot();sl.mapUnlock=mapUnlock;
+  persistSlots();store.set("map_unlock",mapUnlock);}
 /* CASARAO PRIMEIRO MAPA (0.55, pedido do Gael): o casarao entra nos
    mapas, antes da Rua Fechada, para explorar; a cadeia empurra uma
    chave (Rua 2 ... Aeroporto 21). MIGRACAO sem apagar progresso:
@@ -3215,7 +3255,8 @@ function arenaSummary(){
     (r.isRecord?" <b>Novo recorde!</b>":"")+"</span><br>"+
     ""+G.kills+" zumbis mortos • <b>"+G.score+" pontos</b><br>"+prize;
   document.querySelector("#stageclear h2").textContent="💀 VOCÊ MORREU NA ARENA";
-  showScreen("stageclear");updateMenuRec();refreshModesUI();
+  showScreen("stageclear");updateMenuRec();
+refreshModesUI();
   speakAlways("Você morreu na Arena. Tempo "+formatArenaTime(r.elapsed)+
     ". Recorde "+formatArenaTime(r.best)+"."+
     (r.isRecord?" Novo recorde!":"")+" "+G.kills+" zumbis mortos. "+
@@ -10607,7 +10648,7 @@ setInterval(()=>{
 },1500);
 function isTestRoom(){return !!(G.map&&G.map.kind==="teste");}
 function refreshMenuMusic(screenId){
-  const menus=["menu","modes","waves","artilharia","howto","shop","inventory","character","create","difficulty","mapselect","gameover","stageclear","cooptest","coopchoice","interacao","correio","chat","lojaAmigos"];
+  const menus=["menu","modes","waves","artilharia","howto","shop","inventory","character","create","difficulty","saves","mapselect","gameover","stageclear","cooptest","coopchoice","interacao","correio","chat","lojaAmigos"];
   /* na sala de teste a música do menu CONTINUA (ambiente calmo de
      treino, sem a música tensa da partida) */
   const on=profile.menuMusic&&(menus.indexOf(screenId)>=0||isTestRoom()||
@@ -10615,7 +10656,7 @@ function refreshMenuMusic(screenId){
   AudioSys.menuMusic(on);
 }
 function showScreen(id){
-  const notificationMenus=["menu","modes","waves","artilharia","howto","shop","inventory","character","create","difficulty","mapselect","cooptest","coopchoice","interacao","correio","chat","chatGlobal","lojaAmigos"];
+  const notificationMenus=["menu","modes","waves","artilharia","howto","shop","inventory","character","create","difficulty","saves","mapselect","cooptest","coopchoice","interacao","correio","chat","chatGlobal","lojaAmigos"];
   if(notificationMenus.indexOf(id)<0&&
      !(id==="settings"&&G.settingsReturn!=="pause"))
     AudioSys.stopMailNotification();
@@ -10638,7 +10679,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 2.17`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.18`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -12285,7 +12326,7 @@ function updateWaves(dt){
   }
 }
 function saveRecord(){
-  if(G.score>best.score){best={wave:G.wave,score:G.score};store.set("best",best);return true;}
+  if(G.score>best.score){best={wave:G.wave,score:G.score};saveBest();return true;}
   return false;
 }
 /* 1.05 (Mabolinho): tela final de mapa/morte sem Continuar
@@ -23056,7 +23097,7 @@ function updateCorreioBtn(){
     "Global • um pra um • grupo")+"</small>";
 }
 function socialMenuScreen(){
-  const menus=["menu","modes","waves","artilharia","howto","shop","inventory","character","create","difficulty","mapselect","cooptest","coopchoice","interacao","correio","chat","lojaAmigos"];
+  const menus=["menu","modes","waves","artilharia","howto","shop","inventory","character","create","difficulty","saves","mapselect","cooptest","coopchoice","interacao","correio","chat","lojaAmigos"];
   return menus.indexOf(G.mode)>=0||
     (G.mode==="settings"&&G.settingsReturn!=="pause");
 }
@@ -34423,6 +34464,7 @@ function resetAllProgress(){
   const keepUpdateGift187=profile.updateGift187===true;
   speechRate=1.1;store.set("rate",speechRate); /* 1.23: reset volta ao padrao */
   profile=JSON.parse(JSON.stringify(PROFILE_DEFAULT));
+  ACCOUNT_FIELDS.forEach(k=>{if(accountData[k]!==undefined)profile[k]=accountData[k];});
   profile.menuMusic=keepMusic;
   profile.updateGift187=keepUpdateGift187; /* presente da 1.87 nao volta depois de aceito, nem resetando */
   profile.stageUnlocked=1;profile.stageCleared=0;profile.stageStars={};profile.stageMig51=true;profile.stageMig53=true;
@@ -34430,7 +34472,7 @@ function resetAllProgress(){
   saveProfile();refreshVoiceDefault(true);
   mapUnlock={rua:false,floresta:false,supermercado:false,hospital:false,fabrica:false,escola:false,shopping:false,parque:false,praca:false,cemiterio:false,mina:false,montanha:false,igreja:false,estacionamento:false,posto:false,estacao:false,trem:false,porto:false,navio:false,cidade:false,delegacia:false,aeroporto:false,proximo:false,mapMig55:true};
   saveMapUnlock();
-  best={wave:0,score:0};store.set("best",best);
+  best={wave:0,score:0};saveBest();
   resetLoot();refreshWeaponStats();
   $("resetConfirm").classList.remove("on");
   updateSettingsUI();updateMenuRec();renderCharacter();refreshModesUI();
@@ -35229,10 +35271,94 @@ document.addEventListener("keyup",e=>{
   keys[e.key.toLowerCase()]=false;
 });
 
+
+/* 2.18 (Sombria): tela Nova partida — dois saves, alternar e apagar */
+function saveCardInfo(n){
+  const sl=saveSlots.slots[n];
+  if(!sl||!sl.profile||!sl.profile.charCreated)return null;
+  const pr=sl.profile;
+  return {name:pr.name||"SEM NOME",gender:pr.gender==="homem"?"Homem":"Mulher",
+    coins:pr.coins|0,difficulty:pr.difficulty||""};
+}
+function renderSaves(){
+  const box=$("saveCards");if(!box)return;
+  let html="";
+  [1,2].forEach(n=>{
+    const info=saveCardInfo(n),active=saveSlots.active===n;
+    if(info){
+      html+='<button class="btn'+(active?" primary":"")+'" data-act="save-load-'+n+'">'
+        +"Save "+n+": "+info.name+"<small>"+info.gender+" • "+info.coins
+        +" moedas"+(active?" • save ativo":" • tocar para jogar neste save")
+        +"</small></button>"
+        +'<button class="btn" data-act="save-delete-'+n+'">Apagar Save '+n
+        +"<small>"+info.name+"</small></button>";
+    }else{
+      html+='<button class="btn primary" data-act="save-create-'+n+'">'
+        +"Criar nova partida no Save "+n
+        +"<small>Escolher dificuldade, acessibilidade, sexo e nome</small></button>";
+    }
+  });
+  box.innerHTML=html;
+}
+function switchSave(n){
+  if(!saveSlots.slots[n])return;
+  saveProfile();saveMapUnlock();saveBest();
+  saveSlots.active=n;persistSlots();
+  const info=saveCardInfo(n);
+  try{sessionStorage.setItem("deadcity_save_announce",
+    "Save "+n+(info?", "+info.name:""));}catch(e){}
+  location.reload();
+}
+function createSave(n){
+  saveProfile();saveMapUnlock();saveBest();
+  const fresh=JSON.parse(JSON.stringify(PROFILE_DEFAULT));
+  ACCOUNT_FIELDS.forEach(k=>{if(accountData[k]!==undefined)fresh[k]=accountData[k];});
+  fresh.stageUnlocked=1;fresh.stageCleared=0;fresh.stageStars={};
+  fresh.stageMig51=true;fresh.stageMig53=true;
+  saveSlots.slots[n]={profile:fresh,mapUnlock:null,best:{wave:0,score:0}};
+  saveSlots.active=n;persistSlots();
+  try{sessionStorage.setItem("deadcity_save_announce",
+    "Save "+n+". Sua partida atual fica salva.");}catch(e){}
+  location.reload();
+}
+function deleteSave(n){
+  const info=saveCardInfo(n);if(!info)return;
+  askChoiceConfirm({title:"Apagar Save "+n+"?",
+    price:info.name,
+    detail:"Apaga so o Save "+n+" ("+info.name+"). O outro save fica intacto.",
+    options:[
+      {label:"Sim, apagar Save "+n,run:()=>{
+        const wasActive=saveSlots.active===n;
+        saveSlots.slots[n]=null;
+        if(wasActive)saveSlots.active=n===1?2:1;
+        if(!saveSlots.slots[saveSlots.active]){
+          /* apagou o unico: recomeca limpo no Save 1 */
+          saveSlots.active=1;
+          const fresh=JSON.parse(JSON.stringify(PROFILE_DEFAULT));
+          ACCOUNT_FIELDS.forEach(k=>{if(accountData[k]!==undefined)fresh[k]=accountData[k];});
+          saveSlots.slots[1]={profile:fresh,mapUnlock:null,best:{wave:0,score:0}};
+        }
+        persistSlots();
+        if(wasActive){location.reload();return;}
+        renderSaves();
+        const msg="Save "+n+" apagado. O outro save ficou intacto.";
+        toast(msg,4200);speakAlways(msg,3);
+      }},
+      {label:"Nao, manter",run:()=>{}}
+    ]});
+}
+
 /* ---------- menus: toque normal; quem lê é o leitor da pessoa ---------- */
 function menuAction(act){
   AudioSys.init();AudioSys.uiClick();
-  if(act==="modes"){G.mode="modes";refreshModesUI();showScreen("modes");}
+  if(act==="nova-partida"){G.mode="saves";renderSaves();showScreen("saves");
+    const info=saveCardInfo(saveSlots.active);
+    speakSetting("Nova partida. Save ativo: Save "+saveSlots.active+
+      (info?", "+info.name:"")+". Sua partida atual fica salva.");}
+  else if(act.indexOf("save-load-")===0)switchSave(parseInt(act.slice(10),10));
+  else if(act.indexOf("save-create-")===0)createSave(parseInt(act.slice(12),10));
+  else if(act.indexOf("save-delete-")===0)deleteSave(parseInt(act.slice(12),10));
+  else if(act==="modes"){G.mode="modes";refreshModesUI();showScreen("modes");}
   else if(act==="waves"){G.mode="waves";refreshStageSelect();showScreen("waves");
     const wc=document.querySelector("#waves .card");if(wc)wc.scrollTop=0;
     const fb=document.querySelector('#stageGrid [data-fase="1"]');
@@ -35471,6 +35597,9 @@ document.getElementById("stageGrid").addEventListener("click",e=>{
   const btn=e.target.closest("[data-act],[data-fase]");if(!btn)return;
   unlockAudio();
   menuAction(btn.dataset.act||("fase-"+btn.dataset.fase));});
+document.getElementById("saveCards").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-act]");if(!btn)return;
+  unlockAudio();menuAction(btn.dataset.act);});
 document.querySelectorAll(".btn[data-act]").forEach(btn=>{
   btn.addEventListener("pointerdown",unlockAudio);
   btn.addEventListener("click",()=>menuAction(btn.dataset.act));
@@ -36469,6 +36598,9 @@ updateSettingsUI();
 if(needsDifficulty())openDifficulty();
 else if(needsCreation())openCreate("novo");
 else showScreen("menu");
+try{const _sa=sessionStorage.getItem("deadcity_save_announce");
+  if(_sa){sessionStorage.removeItem("deadcity_save_announce");
+    setTimeout(()=>{toast(_sa,4200);speakAlways(_sa,3);},600);}}catch(e){}
 /* 1.16 (Mabolinho): ja entra com a musica do menu — tenta tocar
    na abertura e de novo nos primeiros segundos, sem esperar
    clique em letra nenhuma. Se o Android bloquear som antes do

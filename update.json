@@ -1,7 +1,7 @@
 {
-  "version": 211,
-  "versionName": "2.17",
+  "version": 212,
+  "versionName": "2.18",
   "url": "index.html",
-  "sha256": "64dea8f3132aaaeb80803905b823088dbaa24afbb74027a497f13e01229974fb",
-  "notes": "Mochila abre direto o pop-up de aprimorar. Lanterna na cintura, do Maquinista equipa na Mochila. Abaixar pra pegar item, cachorro da bote, reacao ao golpe."
+  "sha256": "5bebc71d62c563fa8f001dfd01fc6e5fff8bed654d84341b3e7b4348b380d212",
+  "notes": "Nova partida na tela inicial: dois saves, alternar e criar nova sem apagar a atual. Amigos, correio e chat iguais nos dois."
 }
