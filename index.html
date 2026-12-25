@@ -5520,7 +5520,13 @@ const AudioSys={
          continuacao mesmo se o aparelho lento esticar o intervalo
          entre disparos; apertada nova depois de um toque comeca
          pelo tiro curto de novo */
-      if((gapS<0.4||(held===true&&prevHeld===true))&&this._miniUziSrc){
+      /* 2.12 (Sombria): clique novo (dedo nao segurando) depois
+         que o tiro curto ja passou da parte dos tiros e apertada
+         nova e redispara o curto. Antes, cada clique rapido
+         renovava o LastTrig e a cadeia de cliques ficava presa
+         no "ja tocando", sem som nenhum nos cliques seguintes. */
+      if((gapS<0.4||(held===true&&prevHeld===true))&&this._miniUziSrc&&
+          !(held===false&&ageS>=0.30)){
         if(this._miniUziMode==="longo"){
           armStop();
           if(ageS<2.05)return; /* rajada longa ja tocando */
@@ -10595,7 +10601,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Versão 2.11`;
+    `Versão 2.12`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){

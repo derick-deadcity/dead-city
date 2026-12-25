@@ -1,7 +1,7 @@
 {
- "version": 205,
- "versionName": "2.11",
+ "version": 206,
+ "versionName": "2.12",
  "url": "index.html",
- "sha256": "bc3b4fca33a4cabeaa7d4b0120a8f16eebc5cfe099b8096fc0cc649c99a391ff",
- "notes": "Mini Uzis: toque curto agora da so alguns tiros com as casquinhas caindo, como a metralhadora. Segurando o dedo, a rajada longa toca com as casquinhas tambem e para quando solta."
+ "sha256": "6486da12bdf457ced45ba2fe32816205f0240ac61f1190aa11e408af2f86c5b6",
+ "notes": "Correcao do som das mini Uzis: clicando varias vezes seguidas na tela, cada clique novo agora faz o som de tiro de novo. Antes so a primeira clicada soava e as seguintes ficavam mudas; apertar e segurar continua com a rajada longa e as casquinhas, como na 2.11."
 }
