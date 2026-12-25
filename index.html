@@ -1972,10 +1972,10 @@
   <div class="menu-body">
     <div class="right" id="menuBtns">
     <button class="btn primary" data-act="modes">Modo de jogo<small>Ondas • mapas • sala de treino</small></button>
-    <button class="btn" data-act="nova-partida">Nova partida<small>Save 1 • Save 2 • criar nova</small></button>
     <button class="btn" data-act="artilharia">Artilharia<small>Loja • mochila</small></button>
     <button class="btn" data-act="interacao" id="interacaoBtn">Interação<small>Correio • chat • amigos • loja</small></button>
     <button class="btn" data-act="howto">Como jogar<small>Controles e dicas</small></button>
+    <button class="btn" data-act="nova-partida">Nova partida<small>Save 1 • Save 2 • criar nova</small></button>
     <button class="btn" data-act="settings">Configurações<small>Voz de ajuda • giro • vibração • fala • reset</small></button>
     </div>
     <div class="left">
@@ -5232,8 +5232,9 @@ const AudioSys={
     const nowB=this.now();
     this._lastBossHurtAt=this._lastBossHurtAt||{};
     if(nowB-(this._lastBossHurtAt[type]||-9)<0.55)return; /* 1.58: era 1,4s e engolia o dano seguinte */
-    if(this.samples[sample]&&this.playSampleTo(sample,vol||0.95,1,dest,
-      {fadeIn:0.02,fadeOut:0.18})){
+    const bossPlayed=this.samples[sample]?this.playSampleTo(sample,vol||0.95,1,dest,
+      {fadeIn:0.02,fadeOut:0.18}):null;
+    if(bossPlayed){this._hurtSrc=bossPlayed.src;this._hurtGain=bossPlayed.gain;this._hurtDest=dest;
       this._lastBossHurtAt[type]=nowB;
       if(type==="noiva")this._lastBrideHurtAt=nowB;
       return;}
@@ -5266,8 +5267,10 @@ const AudioSys={
     if(type==="cachorro"&&this.samples.dogHurt){
       const nowD=this.now();
       if(nowD-this._lastDogHurtAt<0.18)return; /* 1.58: era 0,4s */
-      if(this.playSampleTo("dogHurt",0.95,rand(0.97,1.05),dest,
-        {fadeIn:0.01,fadeOut:0.12})){this._lastDogHurtAt=nowD;return;}
+      const dogPlayed=this.playSampleTo("dogHurt",0.95,rand(0.97,1.05),dest,
+        {fadeIn:0.01,fadeOut:0.12});
+      if(dogPlayed){this._lastDogHurtAt=nowD;
+        this._hurtSrc=dogPlayed.src;this._hurtGain=dogPlayed.gain;this._hurtDest=dest;return;}
     }
     if(this.samples.zombieHurt){
       const now=this.now();
@@ -5290,7 +5293,7 @@ const AudioSys={
         {dur:1.5,fadeIn:0.02,fadeOut:0.35});
       if(played){
         this._lastHurtAt=now;
-        this._hurtSrc=played.src;this._hurtGain=played.gain;
+        this._hurtSrc=played.src;this._hurtGain=played.gain;this._hurtDest=dest;
         played.src.onended=()=>{
           if(this._hurtSrc===played.src){this._hurtSrc=null;this._hurtGain=null;}
         };
@@ -5315,8 +5318,8 @@ const AudioSys={
   deathGroan(dest,type,dist){
     this.lastDeath={type:type,at:performance.now(),dist:dist||null};
     /* 1.58: o gemido de dano anterior nao cobre o da morte */
-    if(this._hurtSrc){try{this._hurtSrc.stop();}catch(e){}
-      this._hurtSrc=null;this._hurtGain=null;}
+    if(this._hurtSrc&&this._hurtDest===dest){try{this._hurtSrc.stop();}catch(e){}
+      this._hurtSrc=null;this._hurtGain=null;this._hurtDest=null;}
     if(!this.ctx||!dest)return;const ctx=this.ctx,t=ctx.currentTime;
     /* bem mais alto que antes e com compensação de distância: matar de
        longe com o rifle não pode apagar o gemido (o panner atenua) */
@@ -9519,11 +9522,13 @@ function updatePlayerModel(dt){
   P.body.rotation.z=moving?Math.sin(G.time*(m.running?11:8))*0.03:0;
   /* 2.17: lanterna na cintura acesa/apagada/piscando */
   if(P.waistFlash){
-    const eq=!!profile.flashlight&&profile.flashEquipped!==false;
+    const testRoom=isTestRoom();
+    const batt=testRoom?(G.map.testBattery==null?10:G.map.testBattery):profile.flashBattery;
+    const eq=testRoom||(!!profile.flashlight&&profile.flashEquipped!==false);
     P.waistFlash.visible=eq;
     if(eq){
-      const on=!!(G.map&&G.map.flashOn)&&profile.flashBattery>0;
-      const low=profile.flashBattery<15;
+      const on=!!(G.map&&G.map.flashOn)&&batt>0;
+      const low=batt<15;
       const blink=low&&on&&(Math.sin(G.time*14)>0);
       P.wfLensMat.color.setHex(on&&!blink?0xffe9a8:0x554d33);
     }
@@ -10679,7 +10684,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.19`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.20`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -11059,7 +11064,7 @@ function aliveZombies(){return G.zombies.filter(z=>z.state!=="dead");}
    perderem ele de vista por alguns segundos, param onde estão. */
 let mapPerceptT=0;
 function zombiePerceive(z,how){
-  if(z.aware||z.state==="dead")return false;
+  if(z.aware||z.state==="dead"||z.hp<=0)return false; /* 2.20: tiro que mata nao gera gemido de percepcao */
   if(z.type==="cego"&&how==="visao")return false; /* cego não enxerga */
   z.aware=true;z.loseT=0;z.seeT=0;z.investigate=null;
   /* 1.75 (Mabolinho): na Mata, qualquer zumbi que percebe o
@@ -11842,7 +11847,9 @@ function bulletDamageVs(z,dmg){
   return z&&z.type==="acougueiro"?Math.max(1,dmg*0.1):dmg;}
 function killZombie(z){
   if(z.state==="dead")return; /* gemido de morte uma vez só */
-  z.state="dead";z.deadT=0;
+  z.state="dead";z.deadT=0;z.aware=false;z.screamT=0;z.screaming=0;
+  z.groanT=999;z.stepT=999; /* 2.20: morto nao geme nem faz passo */
+  AudioSys.stopZombieSteps(z);AudioSys.stopDogHowl(z);
   spawnBlood(z.mesh.position.x,(z.y||0)+1.0,z.mesh.position.z,true);
   spawnBloodPuddle(z.mesh.position.x,z.y||0,z.mesh.position.z);
   if(z.type==="cachorro")AudioSys.stopDogHowl(z);
@@ -20357,6 +20364,7 @@ function updateFlashlight(dt){
         b.callT=4.4;
       }
       if(Math.hypot(p.x-pp.x,p.z-pp.z)<=1.6&&G.mode==="game"){
+        G.pickupAnimAt=G.time; /* 2.20: abaixar pra pegar tambem na sala de treino */
         scene.remove(b.mesh);if(b.audio)b.audio.dispose();
         m.batteries.splice(i,1);
         const battBefore=m.testBattery;

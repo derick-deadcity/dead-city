@@ -1,7 +1,7 @@
 {
-  "version": 213,
-  "versionName": "2.19",
+  "version": 214,
+  "versionName": "2.20",
   "url": "index.html",
-  "sha256": "7f45ee711f0886ea3e94959fba67265434d02139daf9f7fd835f6e8b7dd17687",
-  "notes": "Correcao: jogo abre de novo. Dois saves e Nova partida na tela inicial."
+  "sha256": "8b9677cabb71d39ee3b7f862d197daaa67451407c0b87f854a76f296dcfef3bc",
+  "notes": "Nova partida penultima no menu. Zumbi morto nao geme nem faz passo. Abaixar pra pegar e lanterna na cintura na sala de treino."
 }
