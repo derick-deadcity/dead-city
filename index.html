@@ -2601,7 +2601,7 @@ let saveSlots=store.get("saves",null);
 if(!saveSlots||typeof saveSlots!=="object"||!saveSlots.slots){
   const legacyProfile=store.get("profile",null);
   saveSlots={active:1,slots:{1:{profile:legacyProfile,
-    mapUnlock:(activeSlot().mapUnlock||store.get("map_unlock",null)),best:store.get("best",null)},2:null}};
+    mapUnlock:store.get("map_unlock",null),best:store.get("best",null)},2:null}};
   store.set("saves",saveSlots);
 }
 if(saveSlots.active!==2)saveSlots.active=1;
@@ -2780,7 +2780,7 @@ if(skinMig107&&rawProfile)saveProfile(); /* 1.07: grava a troca para a skin das 
 /* missão das chaves: progresso de desbloqueio dos mapas (save próprio) */
 let mapUnlock=Object.assign({rua:false,floresta:false,supermercado:false,hospital:false,
   fabrica:false,escola:false,shopping:false,parque:false,praca:false,
-  cemiterio:false,mina:false,montanha:false,igreja:false,estacionamento:false,posto:false,estacao:false,trem:false,porto:false,navio:false,cidade:false,delegacia:false,aeroporto:false,proximo:false},store.get("map_unlock",{}));
+  cemiterio:false,mina:false,montanha:false,igreja:false,estacionamento:false,posto:false,estacao:false,trem:false,porto:false,navio:false,cidade:false,delegacia:false,aeroporto:false,proximo:false},activeSlot().mapUnlock||store.get("map_unlock",{}));
 if(mapUnlock.proximo&&!mapUnlock.supermercado)mapUnlock.supermercado=true; /* save antigo */
 /* 1.75 (Mabolinho): Posto e Estacao entram antes do Trem.
    Quem ja tinha o Trem (ou mapa depois dele) desbloqueado ja
@@ -10679,7 +10679,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.18`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.19`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
