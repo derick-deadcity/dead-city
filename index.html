@@ -10661,6 +10661,7 @@ function refreshMenuMusic(screenId){
   AudioSys.menuMusic(on);
 }
 function showScreen(id){
+  if(id!=="game"&&typeof pcExitLock==="function")pcExitLock(); /* 2.22 PC: fora da partida mouse volta a setinha */
   const notificationMenus=["menu","modes","waves","artilharia","howto","shop","inventory","character","create","difficulty","saves","mapselect","cooptest","coopchoice","interacao","correio","chat","chatGlobal","lojaAmigos"];
   if(notificationMenus.indexOf(id)<0&&
      !(id==="settings"&&G.settingsReturn!=="pause"))
@@ -10684,7 +10685,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.21`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.22`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -35120,7 +35121,7 @@ document.addEventListener("visibilitychange",()=>{
    direcoes puras, som guiado no centro); fora dele, A/D anda
    de lado. Sem mira vertical: o jogo nao tem pitch, mouse
    vira so na horizontal, igual ao giro do joystick. */
-const keys={};let kbFwdAt=0;
+const keys={};let kbFwdAt=0,pcCallDownAt=0;
 let pcMouseHeld=false,pcMouseUsed=false,pcLockWanted=false,
     pcLockIntentionalExit=false,pcRightDrag=false,pcAlleyAcc=0,
     pcWheelAcc=0,pcWheelAt=0,pcMoveWasActive=false;
@@ -35242,7 +35243,7 @@ document.addEventListener("keydown",e=>{
   if(inAlley&&(k==="d"||k==="arrowright")){switchAlley(1);return;}
   if(e.repeat)return; /* resto e comando de um toque so */
   if(k==="w"||k==="arrowup")kbFwdAt=performance.now();
-  if(k==="arrowdown"){
+  if(k==="arrowdown"||k==="s"){ /* 2.22: W depois S gira igual setas */
     if(inMap){
       /* giro rapido de 180 das setas, como antes */
       if(performance.now()-kbFwdAt<650&&triggerQuickTurn()&&G.map)
@@ -35259,9 +35260,10 @@ document.addEventListener("keydown",e=>{
   else if(k==="f"&&((G.gameMode==="mapa"&&G.map)||isWaveMode()))
     setFlashlight(isWaveMode()?!G.waveFlashOn:!G.map.flashOn,true);
   else if(k==="c"&&G.gameMode==="mapa"){
-    /* no online, C chama o amigo (botao Chamar); senao chama zumbi */
-    if(!(typeof netSurvivorCall==="function"&&netSurvivorCall()))
-      callZombie(e.shiftKey);
+    /* 2.22 (Sombria): C uma vez chama baixo, segurar chama alto.
+       Decisao no soltar; Shift+C continua alto na hora. */
+    if(e.shiftKey){if(!(typeof netSurvivorCall==="function"&&netSurvivorCall()))callZombie(true);}
+    else pcCallDownAt=performance.now();
   }
   else if(k==="v"){
     /* mesmo gesto de puxar pra baixo no toque */
@@ -35276,7 +35278,14 @@ document.addEventListener("keydown",e=>{
   else if(k==="escape")pauseGame();
 });
 document.addEventListener("keyup",e=>{
-  keys[e.key.toLowerCase()]=false;
+  const k=e.key.toLowerCase();keys[k]=false;
+  if(k==="c"&&pcCallDownAt){
+    const held=performance.now()-pcCallDownAt;pcCallDownAt=0;
+    if(G.mode==="game"&&G.gameMode==="mapa"){
+      if(!(typeof netSurvivorCall==="function"&&netSurvivorCall()))
+        callZombie(held>=350);
+    }
+  }
 });
 
 

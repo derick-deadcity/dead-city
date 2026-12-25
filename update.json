@@ -1,7 +1,7 @@
 {
-  "version": 215,
-  "versionName": "2.21",
+  "version": 216,
+  "versionName": "2.22",
   "url": "index.html",
-  "sha256": "3aa41ac1131cbf0a74c8cc531f21af6e9e1414f59e19164e2dafcb0f53a35a4d",
-  "notes": "Correcao: tela Nova partida abre e o leitor le os saves lado a lado."
+  "sha256": "168acff985318a347fa33b9425ad43055df2af5e9dbb952a5c49d654c7c41a7f",
+  "notes": "PC: mouse volta a setinha no menu, giro 180 com W+S, C chama baixo e segurar chama alto."
 }
