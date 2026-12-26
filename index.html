@@ -11021,7 +11021,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.37`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.38`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -23831,6 +23831,8 @@ function speakPartnerPickup(label,who,mission){
   speakCoopPickup("partner",label,who,mission);}
 function netCleanupConnection(){
   if(NET.heartbeatTimer){clearInterval(NET.heartbeatTimer);NET.heartbeatTimer=null;}
+  if(NET.reconnectTimer){clearInterval(NET.reconnectTimer);NET.reconnectTimer=null;}
+  NET.reconnecting=false;NET.reconnectUntil=0;
   NET.weakWarned=false;
   try{if(NET.conn)NET.conn.close();}catch(e){}
   try{if(NET.peer)NET.peer.destroy();}catch(e){}
@@ -27137,7 +27139,10 @@ async function netCreateRoom(tries){
     }
   });
   peer.on("connection",conn=>{
-    if(NET.conn){try{conn.close();}catch(e){}return;}
+    /* 2.38: durante a partida, conexao nova do parceiro e
+       reconexao: aceita e troca o canal velho, sem menu. */
+    if(NET.conn&&NET.conn.open&&!NET.reconnecting){
+      try{conn.close();}catch(e){}return;}
     NET.conn=conn;netBindConn(conn);
   });
   peer.on("error",err=>{
@@ -27182,10 +27187,23 @@ async function netJoinRoom(friendArg){
   peer.on("error",err=>netPeerError(err,false));
   peer.on("disconnected",()=>{try{peer.reconnect();}catch(e){}});
 }
+/* 2.38 (Mabolinho): erro do servidor de salas (broker) durante
+   a partida NAO derruba: ele so apresenta os dois celulares.
+   Reconecta por tras e segue jogando; menu so se o canal de
+   dados fechar e nao religar em 1 minuto, ou 1 minuto sem sinal. */
+const NET_BROKER_ERRORS=["network","socket-error","socket-closed",
+  "server-error","disconnected"];
 function netPeerError(err,isHost){
   const type=err&&err.type?String(err.type):"";
   if(NET.started){
-    netLeaveToMenu("A conexão com seu amigo caiu. Voltando pro menu.");
+    NET.lastDropReason="servidor de salas ("+(type||"erro")+")";
+    if(NET_BROKER_ERRORS.indexOf(type)>=0||
+       (NET.reconnecting&&type==="peer-unavailable")){
+      try{if(NET.peer&&NET.peer.disconnected)NET.peer.reconnect();}
+      catch(e){}
+      return;
+    }
+    netStartReconnect("erro de ligação ("+(type||"erro")+")");
     return;
   }
   if(type==="unavailable-id"){
@@ -27199,35 +27217,89 @@ function netPeerError(err,isHost){
   }
 }
 function netHelloMsg(){
-  return {t:"hello",name:netUpperName(profile.name),
+  return {t:"hello",relink:!!NET.started,
+    name:netUpperName(profile.name),
     gender:profile.gender==="homem"?"homem":"mulher",
     /* 2.34: cada um ve o parceiro com a skin e a roupa dele */
     skin:equippedCharSkinId(profile.gender),
     clothing:profile.clothing,
     hpMax:maxPlayerHp(),canPlay:coopPlayable()};
 }
+function netClearReconnect(say){
+  const was=NET.reconnecting;
+  NET.reconnecting=false;NET.reconnectUntil=0;NET.weakWarned=false;
+  if(NET.reconnectTimer){clearInterval(NET.reconnectTimer);
+    NET.reconnectTimer=null;}
+  if(was&&say&&NET.started){
+    toast("Reconectado!",2600);
+    speakAlways("Reconectado.",2,"reconectado");}
+}
+function netStartReconnect(reason){
+  if(!NET.started||NET.ended)return;
+  NET.lastDropReason=reason||"canal fechou";
+  if(NET.reconnecting)return;
+  NET.reconnecting=true;
+  NET.conn=null; /* canal velho morto: nao bloqueia o novo */
+  NET.reconnectUntil=performance.now()+60000;
+  toast("Reconectando...",4000);
+  speakAlways("Reconectando.",3,"reconectando");
+  const attempt=()=>{
+    if(!NET.started||NET.ended||!NET.reconnecting)return;
+    if(performance.now()>NET.reconnectUntil){
+      netLeaveToMenu("A conexão caiu ("+
+        (NET.lastDropReason||"não reconectou")+
+        "). Voltando pro menu.");return;}
+    try{if(NET.peer&&NET.peer.disconnected)NET.peer.reconnect();}
+    catch(e){}
+    /* convidado religa no mesmo anfitriao; anfitriao espera a
+       conexao nova chegar (aceita em peer.on connection) */
+    if(NET.role==="guest"&&NET.peer&&
+       !(NET.conn&&NET.conn.open)){
+      try{
+        const conn=NET.peer.connect(netRoomId(NET.roomName),
+          {reliable:true});
+        NET.conn=conn;netBindConn(conn);
+      }catch(e){}
+    }
+  };
+  attempt();
+  NET.reconnectTimer=setInterval(attempt,3000);
+}
 function netBindConn(conn){
   conn.on("open",()=>{
+    if(conn!==NET.conn)return;
     NET.lastSeen=performance.now();
     netSend(netHelloMsg());
-    if(NET.role==="guest")
+    if(NET.started)netClearReconnect(true);
+    else if(NET.role==="guest")
       netStatus("Ligado na sala de "+NET.roomName+". Começando...",true);
   });
-  conn.on("data",data=>{NET.lastSeen=performance.now();netOnData(data);});
+  conn.on("data",data=>{
+    if(conn!==NET.conn)return;
+    NET.lastSeen=performance.now();netOnData(data);});
   conn.on("close",()=>{
-    if(NET.ended)return;
-    if(NET.started)netLeaveToMenu("Seu amigo saiu. Voltando pro menu.");
+    if(conn!==NET.conn||NET.ended)return;
+    if(NET.started)netStartReconnect("canal fechou");
     else if(NET.active||NET.connecting)
       netFailLobby("A ligação fechou antes de começar. Tente de novo.");
   });
   conn.on("error",()=>{
-    if(NET.started)netLeaveToMenu("A conexão com seu amigo caiu. Voltando pro menu.");
+    if(conn!==NET.conn||NET.ended)return;
+    if(NET.started)netStartReconnect("erro no canal");
   });
 }
-function netSend(obj){
+function netBuffered(){
+  try{const dc=NET.conn&&NET.conn.dataChannel;
+    return dc?dc.bufferedAmount||0:0;}catch(e){return 0;}
+}
+function netSend(obj,droppable){
   if(NET.conn&&NET.conn.open){
-    try{NET.conn.send(obj);}catch(e){}
+    /* 2.38: posicao/snapshot sao substituiveis; fila cheia,
+       pula o velho em vez de segurar ping/evento atras dele */
+    if(droppable&&netBuffered()>65536)return false;
+    try{NET.conn.send(obj);return true;}catch(e){}
   }
+  return false;
 }
 function netOnData(d){
   if(!d||typeof d!=="object")return;
@@ -27254,6 +27326,18 @@ function netOnData(d){
       }else netFailLobby(msg);
       return;
     }
+    if(NET.started){
+      /* 2.38: hello no meio da partida = parceiro religou.
+         Nao reinicia a fase: devolve hello, confirma a fase
+         atual e manda snapshot completo. */
+      netClearReconnect(true);
+      if(NET.role==="host"){
+        netSend(netHelloMsg());
+        netSend({t:"relink",stage:NET.stage});
+        netSendSnapshot();
+      }
+      return;
+    }
     if(NET.role==="host"&&!NET.started){
       netSend(netHelloMsg());
       const stage=netCheckpointStage();
@@ -27276,6 +27360,7 @@ function netOnData(d){
     if(d.survSpot)NET.pendingSurvSpot=d.survSpot;
     netStartMatch(d.stage||"casarao");return;
   }
+  if(d.t==="relink"){netClearReconnect(true);return;}
   if(d.t==="ping"){netSend({t:"pong"});return;}
   if(d.t==="pong")return;
   if(d.t==="pos"){
@@ -27643,8 +27728,9 @@ function netEndMatch(msg,send){
 }
 function netLocalPosMsg(){
   const m=G.map;if(!m)return null;
-  return {t:"pos",x:m.x,z:m.z,y:m.y||0,floor:m.floor||0,
-    yaw:G.yaw,weapon:G.weapon,hp:G.hp,running:!!m.running,
+  const r2=v=>Math.round(v*100)/100;
+  return {t:"pos",x:r2(m.x),z:r2(m.z),y:r2(m.y||0),floor:m.floor||0,
+    yaw:r2(G.yaw),weapon:G.weapon,hp:G.hp,running:!!m.running,
     flash:!!(m.flashOn&&profile.flashBattery>0),
     flashMaq:!!(m.flashOn&&profile.flashBattery>0&&maquinistaLanternOwned()),
     skin:equippedCharSkinId(profile.gender),clothing:profile.clothing};
@@ -27657,8 +27743,17 @@ const NET_TIMEOUT_MS=60000;
 function netCheckTimeout(){
   if(!NET.active||!NET.started)return false;
   const silent=performance.now()-NET.lastSeen;
+  if(NET.reconnecting){
+    if(performance.now()>NET.reconnectUntil){
+      netLeaveToMenu("A conexão caiu ("+
+        (NET.lastDropReason||"não reconectou")+
+        "). Voltando pro menu.");
+      return true;
+    }
+    return false;
+  }
   if(silent>NET_TIMEOUT_MS){
-    netLeaveToMenu("A conexão com seu amigo caiu. Voltando pro menu.");
+    netLeaveToMenu("A conexão caiu (1 minuto sem sinal). Voltando pro menu.");
     return true;
   }
   if(silent>10000&&!NET.weakWarned){
@@ -27684,7 +27779,7 @@ function netUpdate(dt){
   if(netCheckTimeout())return;
   if(G.mode!=="game"||!G.map||G.coopTransitioning)return;
   NET.sendT-=dt;
-  if(NET.sendT<=0){NET.sendT=0.08;const p=netLocalPosMsg();if(p)netSend(p);}
+  if(NET.sendT<=0){NET.sendT=0.08;const p=netLocalPosMsg();if(p)netSend(p,true);}
   netSyncCallBtn();
   if(NET.role==="host"){
     NET.snapT-=dt;
@@ -28090,20 +28185,21 @@ function netSendSnapshot(){
   const m=G.map;if(!m||!m.coop)return;
   G.zombies.forEach(z=>{if(z._netId==null)z._netId=++NET.seq;});
   G.drops.forEach(dr=>{if(dr._netId==null)dr._netId=++NET.seq;});
+  const r2=v=>Math.round(v*100)/100;
   const key=(m.keys&&m.keys.length)?{
-    x:m.keys[0].mesh.position.x,z:m.keys[0].mesh.position.z,
+    x:r2(m.keys[0].mesh.position.x),z:r2(m.keys[0].mesh.position.z),
     floor:m.keys[0].floor||0,
     compId:m.keys[0].comp?m.keys[0].comp.id:null}:null;
   netSend({t:"snap",stage:NET.stage,key:key,
     keysFound:m.keysFound||0,keysNeeded:m.keysNeeded||0,
     timeLeft:m.timeLeft,mission:netMissionState(),
     zombies:G.zombies.map(z=>({id:z._netId,type:z.type,
-      x:z.mesh.position.x,z:z.mesh.position.z,y:z.y||0,
-      floor:z.floor||0,hp:z.hp,aware:!!z.aware,faceA:z.faceA,
+      x:r2(z.mesh.position.x),z:r2(z.mesh.position.z),y:r2(z.y||0),
+      floor:z.floor||0,hp:z.hp,aware:!!z.aware,faceA:r2(z.faceA||0),
       dead:z.state==="dead",killer:z._killer==="self"?"host":z._killer==="partner"?"guest":(z._killer||null)})),
     drops:G.drops.map(dr=>({id:dr._netId,type:dr.type,
-      x:dr.mesh.position.x,z:dr.mesh.position.z,
-      floor:dr.floor||0,contents:dr.contents||null}))});
+      x:r2(dr.mesh.position.x),z:r2(dr.mesh.position.z),
+      floor:dr.floor||0,contents:dr.contents||null}))},true);
 }
 function netApplyMission(d){
   const m=G.map,c=m.coop,ms=d.mission;

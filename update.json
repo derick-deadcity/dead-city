@@ -1,7 +1,7 @@
 {
-  "version": 231,
-  "versionName": "2.37",
+  "version": 232,
+  "versionName": "2.38",
   "url": "index.html",
-  "sha256": "80a45b3069d79497115006a6f78894e0fc6c022a9c2e59cd71c1943ba722a1fe",
-  "notes": "Coop online: voz so anuncia item de missao coletado e chefao derrubado, com o nome de quem fez, dos dois lados. Zumbi comum e item comum do parceiro nao anunciam mais."
+  "sha256": "9a7ede08fa3e3502cd302e94ada7195d68659e1894aac64ecad192297b3bdf8f",
+  "notes": "Coop online: erro do servidor de salas nao derruba a partida, reconexao automatica por ate 1 minuto com aviso Reconectando, fila de rede controlada."
 }
