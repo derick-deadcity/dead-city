@@ -1,7 +1,7 @@
 {
-  "version": 222,
-  "versionName": "2.28",
+  "version": 223,
+  "versionName": "2.29",
   "url": "index.html",
-  "sha256": "62e168f4b2ccdefcb1abc0150ddd8b9033a94c712d341849dfeb16f205c295c3",
-  "notes": "No leitor dos menus, onde o cursor para o item ja fica selecionado e as informacoes aparecem. Dois toques abrem o pop-up do item selecionado."
+  "sha256": "7e6dc81a5c30a3ad43e64017cbdf7987cc8eb5a1c2b3d31b077db76458d8c292",
+  "notes": "Na loja, os atributos da arma aparecem dentro do pop-up do item, junto das opcoes de comprar. Aprimorar saiu da loja: na Mochila, tocar no item abre o pop-up com colocar no trio ou aprimorar."
 }
