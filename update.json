@@ -1,7 +1,7 @@
 {
-  "version": 227,
-  "versionName": "2.33",
+  "version": 228,
+  "versionName": "2.34",
   "url": "index.html",
-  "sha256": "f6068e85dfab429e6658a5b9c9b6423994efb60900f91895366e3b2f370ed06b",
-  "notes": "Gorila rugindo continuo; lanterna do parceiro ilumina perto (sobrevivente e online); lanterna de maquinista com raio maior; armas iniciais vendem na mochila."
+  "sha256": "2fce6c7f0ffb054e6cd582338539366571574bbedcd1db7229729d6d1da84bfc",
+  "notes": "Dar itens da mochila ao sobrevivente ja com upgrade (armas, faca, lanternas e roupas); aba Skins na loja com 10 skins so de aparencia por 1000 moedas; roupa com atributo se adapta ao visual da skin; coop online ve a skin do parceiro."
 }
