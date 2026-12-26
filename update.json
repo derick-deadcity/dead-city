@@ -1,7 +1,7 @@
 {
-  "version": 226,
-  "versionName": "2.32",
+  "version": 227,
+  "versionName": "2.33",
   "url": "index.html",
-  "sha256": "596424d1d38bd4e4d1fd706853abf02b902bd746034f7e76754d02c7dde74a77",
-  "notes": "Mochila municao, leitor, premium 5.000, balestra 8.000, municoes caras ajustadas."
+  "sha256": "f6068e85dfab429e6658a5b9c9b6423994efb60900f91895366e3b2f370ed06b",
+  "notes": "Gorila rugindo continuo; lanterna do parceiro ilumina perto (sobrevivente e online); lanterna de maquinista com raio maior; armas iniciais vendem na mochila."
 }
