@@ -11021,7 +11021,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.36`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.37`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -12402,13 +12402,12 @@ function killZombie(z,killer){ /* 2.27: killer=self|partner|survivor|boss */
     }
     if(z.killedByBoss){/* morto pelo chefao: sem saque nem drop */}
     else if(G.gameMode==="mapa"&&brideFinal){maybeDrop(z);
-      /* 2.36: no coop fala o nome de quem matou (eu, parceiro
-         online ou sobrevivente); solo continua como era */
-      if(inCoopGame())speakCoopKill(killer,z);
-      else if(killer==="self")speakWaveZombieDead();}
+      /* 2.37 (Sombria): zumbi comum do parceiro NAO anuncia
+         (polui o audio); so o meu confirma, como antes da 2.36.
+         Chefao derrubado continua anunciado com o nome, acima. */
+      if(killer==="self")speakWaveZombieDead();}
     else{maybeWaveKillDrop(z); /* 1.33: ondas dropam ao matar */
-      if(inCoopGame())speakCoopKill(killer,z);
-      else if(killer==="self")speakWaveZombieDead();}
+      if(killer==="self")speakWaveZombieDead();}
   }
   /* sem sonzinho de moeda na morte (pedido do Gael): quem confirma
      que morreu é o gemido de dano inteiro e mais alto, no deathGroan.
@@ -18826,11 +18825,10 @@ function clearDrops(){while(G.drops.length)removeDrop(G.drops[0]);}
 function collectDrop(dr){
   G.pickupAnimAt=G.time; /* 2.17 */
   const type=dr.type;removeDrop(dr);
-  /* 2.36: quem pegou pelo nome, aqui e na tela do parceiro */
-  speakCoopPickup("self",dropSayLabel(type,dr.contents));
+  /* 2.37 (Sombria): item comum nao anuncia quem pegou, nem
+     aqui nem na tela do parceiro; a voz do proprio drop
+     (quantidade etc.) continua abaixo, como sempre */
   if(typeof isNetHost==="function"&&isNetHost()){
-    netSend({t:"partnerPickup",who:myCoopName(),
-      label:dropSayLabel(type,dr.contents)});
     /* municao da mochila tambem vai pro convidado, mesma qtd */
     if(type==="backpack"&&dr.contents&&dr.contents.ammoType){
       const t2=ammoTypeByKey(dr.contents.ammoType);
@@ -23242,7 +23240,7 @@ function updateNavioMission(dt){
         nv.coal.splice(nv.coal.indexOf(co),1);
         if(byGuest){
           NET.remoteCoal++;
-          speakCoopPickup("partner","carvão");
+          speakCoopPickup("partner","carvão",null,true);
           netSend({t:"coal",n:NET.remoteCoal,got:true,
             who:partnerCoopName()});
         }else{
@@ -23557,9 +23555,10 @@ function updateCoopGeneric(dt){
     const itemActor=coopNearActor(it.x,it.z,1.7);
     if(itemActor){
       it.got=true;c.itemsGot++;
-      speakCoopPickup(itemActor,"o item "+it.def.name);
+      speakCoopPickup(itemActor,"o item "+it.def.name,null,true);
       if(typeof isNetHost==="function"&&isNetHost())
-        netSend({t:"partnerPickup",who:coopActorName(itemActor),
+        netSend({t:"partnerPickup",mission:true,
+          who:coopActorName(itemActor),
           label:"o item "+it.def.name});
       scene.remove(it.mesh);if(it.audio)it.audio.dispose();
       AudioSys.success();vibrate([60,40,60,40,140]);
@@ -23821,22 +23820,15 @@ function coopActorName(actor){
     myCoopName():partnerCoopName();
   return myCoopName();}
 function inCoopGame(){return !!(G.map&&G.map.coop);}
-function speakCoopPickup(actor,label,who){
-  if(!inCoopGame())return;
+function speakCoopPickup(actor,label,who,mission){
+  /* 2.37 (Sombria): no online a voz so anuncia item de MISSAO
+     coletado (com o nome de quem coletou, dos dois lados).
+     Item comum do parceiro nao anuncia: polui o audio. */
+  if(!inCoopGame()||!mission)return;
   speakAlways((who||coopActorName(actor))+
     " coletou "+label+".",2);}
-let lastCoopKillVoiceAt=-1e9;
-function speakCoopKill(actor,z){
-  if(!inCoopGame()||actor==="boss"||isMapBossType(z.type))
-    return false; /* chefao tem fala propria com o nome */
-  const now=performance.now();
-  if(now-lastCoopKillVoiceAt<1100)return false;
-  const text=coopActorName(actor)+" matou um zumbi.";
-  if(SpeechQ.current&&SpeechQ.current.text===text)return false;
-  if(SpeechQ.queue.some(q=>q.text===text))return false;
-  lastCoopKillVoiceAt=now;speakAlways(text,2);return true;}
-function speakPartnerPickup(label,who){
-  speakCoopPickup("partner",label,who);}
+function speakPartnerPickup(label,who,mission){
+  speakCoopPickup("partner",label,who,mission);}
 function netCleanupConnection(){
   if(NET.heartbeatTimer){clearInterval(NET.heartbeatTimer);NET.heartbeatTimer=null;}
   NET.weakWarned=false;
@@ -27436,7 +27428,9 @@ function netOnData(d){
       banner("FACÃO DO AÇOUGUEIRO!","Nunca quebra",4200);}
     return;}
   if(d.t==="partnerPickup"&&NET.role==="guest"){
-    speakPartnerPickup(d.label||"um item",d.who);return;}
+    /* 2.37: so item de missao anuncia; comum fica em silencio */
+    if(d.mission)speakPartnerPickup(d.label||"um item",d.who,true);
+    return;}
   if(d.t==="dropGot"&&NET.role==="guest"){netApplyDrop(d);return;}
   if(d.t==="heal"&&NET.role==="guest"){
     G.hp=d.hp!=null?clamp(+d.hp,0,maxPlayerHp()):
@@ -27941,7 +27935,7 @@ function netHostMission(dt){
         NET.remoteCarrying=ky.comp;
         scene.remove(ky.mesh);if(ky.audio)ky.audio.dispose();
         m.keys.splice(0,1);m.keySpawnT=null;
-        speakCoopPickup("partner","o componente "+ky.comp.name);
+        speakCoopPickup("partner","o componente "+ky.comp.name,null,true);
         netSend({t:"carry",who:partnerCoopName(),
           comp:{id:ky.comp.id,
           name:ky.comp.name,emoji:ky.comp.emoji}});
@@ -28043,8 +28037,7 @@ function netHostMission(dt){
           if(t2)grantAmmoType(t2.key,
             coopAmmoQty(contents.ammoQty||(contents.life?t2.chestQty:t2.dropQty)));
         }
-        speakPartnerPickup(dropSayLabel(type,contents),
-          partnerCoopName());
+        /* 2.37: drop comum do parceiro nao anuncia quem pegou */
         netSend({t:"dropGot",type:type,contents:contents,
           who:partnerCoopName()});
       }
@@ -28694,7 +28687,7 @@ function netHostNoise(d){
 }
 function netApplyDrop(d){
   const type=d.type,contents=d.contents||null;
-  speakCoopPickup("self",dropSayLabel(type,contents),d.who);
+  /* 2.37: item comum nao anuncia quem pegou; so o ganho abaixo */
   if(type==="coinSack"){
     const n=(contents&&contents.coins!=null)?contents.coins:180;
     AudioSys.coinSackPickup();vibrate([60,40,60,40,140]);
@@ -28921,9 +28914,10 @@ function updateCoop(dt){
       const bagActor=coopNearActor(b.x,b.z,1.7);
       if(bagActor){
         b.got=true;c.bagsGot++;
-        speakCoopPickup(bagActor,"a mochila de suprimento");
+        speakCoopPickup(bagActor,"a mochila de suprimento",null,true);
         if(typeof isNetHost==="function"&&isNetHost())
-          netSend({t:"partnerPickup",who:coopActorName(bagActor),
+          netSend({t:"partnerPickup",mission:true,
+            who:coopActorName(bagActor),
             label:"a mochila de suprimento"});
         scene.remove(b.mesh);if(b.audio)b.audio.dispose();
         if(bd<=1.7)G.hp=clamp(G.hp+35,0,maxPlayerHp());

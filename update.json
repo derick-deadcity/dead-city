@@ -1,7 +1,7 @@
 {
-  "version": 230,
-  "versionName": "2.36",
+  "version": 231,
+  "versionName": "2.37",
   "url": "index.html",
-  "sha256": "01ef16c228e75ec12c3587a1933bdfbfb0121f4a546055df90071197802f7bae",
-  "notes": "Coop: voz diz o nome de quem coletou, quem matou e quem derrubou o chefao. Online: conexao so cai apos 1 minuto sem sinal, com aviso de conexao fraca."
+  "sha256": "80a45b3069d79497115006a6f78894e0fc6c022a9c2e59cd71c1943ba722a1fe",
+  "notes": "Coop online: voz so anuncia item de missao coletado e chefao derrubado, com o nome de quem fez, dos dois lados. Zumbi comum e item comum do parceiro nao anunciam mais."
 }
