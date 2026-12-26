@@ -1,7 +1,7 @@
 {
-  "version": 220,
-  "versionName": "2.26",
+  "version": 221,
+  "versionName": "2.27",
   "url": "index.html",
-  "sha256": "5bee0f17185257c2ff57c103b507de0c488df05d1f05d1d9ff6c5482863e10a2",
-  "notes": "Voltar pra sua sala no cooperativo. Acessivel atravessa obstaculos. Sobrevivente busca municao, remedio e faca com mais inteligencia."
+  "sha256": "a727ffc15d374d7f80855a3d4d7d183fc5f90a425cf1c47427652245c12a9bb2",
+  "notes": "No cooperativo online, dinheiro, municao e remedio coletados sao dos dois. Dropa um pouco mais de municao no cooperativo. A voz nao anuncia zumbi que o parceiro matou e diz quem pegou o item. O gorila gigante vem quebrando as arvores da floresta, e agora acerta os zumbis no caminho dele."
 }
