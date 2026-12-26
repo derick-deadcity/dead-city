@@ -1,7 +1,7 @@
 {
-  "version": 232,
-  "versionName": "2.38",
+  "version": 233,
+  "versionName": "2.39",
   "url": "index.html",
-  "sha256": "9a7ede08fa3e3502cd302e94ada7195d68659e1894aac64ecad192297b3bdf8f",
-  "notes": "Coop online: erro do servidor de salas nao derruba a partida, reconexao automatica por ate 1 minuto com aviso Reconectando, fila de rede controlada."
+  "sha256": "3bb36a1dcfdb8f2deeb2f93c6961360f53736ee686adffd2613ea152562d87e4",
+  "notes": "Facao na mochila sem bateria; Shopping coop os dois pegam chaves; Delegacia chave certa abre cela e chefao sai; boss da Praca gigante; Rua Nova e Rua Principal furtivas; facao so do anfitriao online; ordem dos modos arrumada."
 }
