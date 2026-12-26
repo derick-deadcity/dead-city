@@ -1,7 +1,7 @@
 {
-  "version": 219,
-  "versionName": "2.25",
+  "version": 220,
+  "versionName": "2.26",
   "url": "index.html",
-  "sha256": "051457710a48359c3c36c7edc2931cd28bf74d1cfc299ff0920156f94d500174",
-  "notes": "Acertar o sobrevivente ficou mais dificil que acertar zumbi: so bem na frente dele."
+  "sha256": "5bee0f17185257c2ff57c103b507de0c488df05d1f05d1d9ff6c5482863e10a2",
+  "notes": "Voltar pra sua sala no cooperativo. Acessivel atravessa obstaculos. Sobrevivente busca municao, remedio e faca com mais inteligencia."
 }

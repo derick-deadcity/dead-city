@@ -2974,6 +2974,16 @@ profile.difficultyRechoose99=!!profile.difficultyRechoose99;
 function difficulty(){return DIFFICULTIES[profile.difficulty]||DIFFICULTIES.medio;}
 function difficultyLabel(){return profile.difficulty?difficulty().label:"ainda não escolhida";}
 function isAccessibleDifficulty(){return !!difficulty().accessible;}
+/* 2.26 (Sombria): no Acessivel, nos mapas de chaves, cooperativo
+   e arena, o personagem atravessa obstaculos (banco, arvore,
+   carro, objetos do mapa) pra nao ficar batendo sem enxergar.
+   Parede/limite do mapa e escada continuam valendo. Zumbi nao
+   atravessa: ele desvia. */
+function accessibleGhost(m){
+  return isAccessibleDifficulty()&&!!m&&
+    (G.gameMode==="mapa"||!!m.coop||m.kind==="arena")&&
+    m.kind!=="teste";
+}
 /* 2.08 (Sombria): no Acessivel, item do chao pega passando PERTO,
    nao so bem por cima — chave, mochila, saquinho de moedas, item
    de missao, bateria, lanterna, faca e arma no chao. Quem ouve
@@ -10709,7 +10719,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.25`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.26`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -22968,6 +22978,10 @@ function openCoopTest(){
   const myEl=document.getElementById("coopTestMyName");
   if(myEl)myEl.textContent=mine||"SEM NOME";
   const cp=netCheckpointStage();
+  const cb=document.getElementById("coopTestCreateBtn");
+  if(cb)cb.textContent=(NET.peer&&NET.role==="host"&&!NET.started)?
+    "Minha sala está aberta":
+    (cp!=="casarao"?"Voltar pra minha sala":"Criar sala com meu nome");
   netStatus(mine?
     "Sua sala é o seu nome: "+mine+". Crie a sala e peça pro seu amigo digitar "+mine+"."+
     (cp!=="casarao"?" A rota continua de onde parou na sua sala.":""):
@@ -26297,12 +26311,16 @@ async function shopBuy(listingId){
   await shopPayAndReceive(pay);
 }
 
-async function netCreateRoom(){
+async function netCreateRoom(tries){
+  if(NET.peer&&NET.role==="host"&&!NET.started&&!NET.connecting){
+    netStatus("Sua sala já está aberta. Chame seu amigo na lista abaixo.",true);
+    return;
+  }
   if(NET.connecting||NET.active||!coopPlayable())return;
   const mine=netUpperName(profile.name);
   if(!mine){netStatus("Crie o personagem primeiro.",true);return;}
   NET.connecting=true;NET.role="host";NET.roomName=mine;
-  netStatus("Criando a sala "+mine+"...",true);
+  netStatus(tries?"Reabrindo sua sala "+mine+"...":"Criando a sala "+mine+"...",true);
   const ok=await netLoadPeerJs();
   if(!ok){netFailLobby("Sem conexão. Tente de novo.");return;}
   let peer;
@@ -26321,7 +26339,18 @@ async function netCreateRoom(){
     if(NET.conn){try{conn.close();}catch(e){}return;}
     NET.conn=conn;netBindConn(conn);
   });
-  peer.on("error",err=>netPeerError(err,true));
+  peer.on("error",err=>{
+    /* 2.26: sair da partida destroi a sala, mas o broker demora
+       a soltar o nome; reabrir a mesma sala tenta de novo em vez
+       de travar em "ja existe uma sala com seu nome". */
+    if(err&&err.type==="unavailable-id"&&(tries||0)<8&&!NET.started){
+      netCleanupConnection();NET.connecting=false;
+      netStatus("Sua sala ainda estava fechando. Reabrindo...",true);
+      setTimeout(()=>{if(!NET.active&&!NET.started)netCreateRoom((tries||0)+1);},1800);
+      return;
+    }
+    netPeerError(err,true);
+  });
   peer.on("disconnected",()=>{try{peer.reconnect();}catch(e){}});
 }
 async function netJoinRoom(friendArg){
@@ -28147,6 +28176,7 @@ function mapPointBlocked(kind,x,z,floor){
 }
 /* aviso ANTES de bater: objeto grande à frente + direção livre */
 function warnObstacleAhead(m,fx,fz){
+  if(accessibleGhost(m))return; /* atravessa, sem aviso */
   if(G.time-m.obstacleWarnAt<3.5)return;
   let label=null;
   for(const d of [1.3,1.9,2.5]){
@@ -28549,8 +28579,14 @@ function updateRescue(dt){
        no chao quando esta sem arma (Delegacia) ou sem bala
        (Aeroporto). Antes ele so pegava se passasse em cima
        seguindo o jogador, e quase nunca acontecia. */
-    let seek=null,seekD=7;
-    if(!furtivo&&(m.kind==="aeroporto"||m.coop)&&r.hp<85)for(const dr of (G.drops||[])){
+    let seek=null,seekD=14; /* 2.26: busca mais longe */
+    const semBala=m.coop?partnerTotalAmmo(r)<=0:(r.pistolAmmo||0)<=0;
+    if(!furtivo&&semBala&&!r.knife)
+      for(const ky of (m.knifeDrops||[])){
+        const d=Math.hypot(ky.mesh.position.x-r.x,ky.mesh.position.z-r.z);
+        if(d<seekD){seekD=d;seek={x:ky.mesh.position.x,z:ky.mesh.position.z};}
+      }
+    if(!furtivo&&!seek&&(m.kind==="aeroporto"||m.coop)&&r.hp<85)for(const dr of (G.drops||[])){
       if(dr.type!=="backpack"||!dr.contents||!dr.contents.life)continue;
       const d=Math.hypot(dr.mesh.position.x-r.x,dr.mesh.position.z-r.z);
       if(d<seekD){seekD=d;seek={x:dr.mesh.position.x,z:dr.mesh.position.z};}
@@ -28570,7 +28606,7 @@ function updateRescue(dt){
         if(d<seekD){seekD=d;seek={x:b.mesh.position.x,
           z:b.mesh.position.z};}
       }
-    if(!furtivo&&!seek&&m.coop)for(const dr of (G.drops||[])){
+    if(!furtivo&&!seek&&m.coop&&partnerTotalAmmo(r)<48)for(const dr of (G.drops||[])){
       /* 1.55: ele coleta municao das armas dele — antes so
          mochila com remedio e machucado, bala nunca */
       if(dr.type!=="backpack"||!dr.contents||!dr.contents.ammoType)
@@ -28584,10 +28620,10 @@ function updateRescue(dt){
       if(d<seekD){seekD=d;seek={x:dr.mesh.position.x,
         z:dr.mesh.position.z};}
     }
-    if(seek&&distP<14){tx=seek.x;tz=seek.z;}
+    if(seek&&distP<20){tx=seek.x;tz=seek.z;}
     const ddx=tx-r.x,ddz=tz-r.z,dd=Math.hypot(ddx,ddz);
     let moving=0;
-    if(dd>0.45&&distP>1.1){
+    if(dd>0.45&&(distP>1.1||seek)){ /* 2.26: vai buscar mesmo colado no jogador */
       const spd=furtivo?(distP>10?3.1:distP>5?2.6:2.15):
         distP>10?4.4:distP>5?3.9:3.55;
       const step=Math.min(dd,spd*dt);
@@ -29439,12 +29475,13 @@ function updateMap(dt){
     const bounds=currentMapBounds(m.kind);
     const tryMove=(tx,tz)=>{
       if(Math.abs(tx)>bounds.x||Math.abs(tz)>bounds.z)return false;
-      if(m.kind==="floresta"){
+      const ghost=accessibleGhost(m);
+      if(m.kind==="floresta"&&!ghost){
         /* tronco de árvore, fogueira e cabana não atravessam */
         for(const t0 of FOREST_TREES){const t=forestTreeWorld(t0);
           if(Math.hypot(tx-t.x,tz-t.z)<t.r+0.34)return false;}
       }else if(m.kind==="rua"){
-        if(Math.hypot(tx,tz)<2.3)return false; /* carro virado no meio */
+        if(!ghost&&Math.hypot(tx,tz)<2.3)return false; /* carro virado no meio */
         /* 1.55: fachada do mercado no cooperativo nao atravessa;
            so a porta no meio (|x|<1.3) deixa passar */
         if(m.coop&&m.coop.stage==="cidade"&&tz<-27.1&&Math.abs(tx)>1.3)
@@ -29464,7 +29501,7 @@ function updateMap(dt){
           if(m.floor&&tz>-14.5&&!inShipStair(tx,tz))return false;
         }
         /* objetos grandes do mapa interno não atravessam (por andar) */
-        for(const o of (MAP_OBSTACLES[m.kind]||[]))
+        for(const o of (ghost?[]:(MAP_OBSTACLES[m.kind]||[])))
           if((o.floor||0)===(m.floor||0)&&
             Math.abs(tx-o.x)<o.hw+0.34&&Math.abs(tz-o.z)<o.hd+0.34)return false;
       }
