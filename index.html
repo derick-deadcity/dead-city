@@ -10709,7 +10709,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.24`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.25`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -12664,7 +12664,7 @@ function survivorAimTarget(){
   cand.dist=Math.hypot(cand.x-pp.x,cand.z-pp.z);
   if(cand.dist>weaponShotMax(G.weapon,w))return null;
   cand.angle=aimAngleToPoint(cand.x,cand.z);
-  cand.tolerance=aimToleranceForHalfWidth(0.34,cand.dist,G.weapon);
+  cand.tolerance=Math.min(0.10,aimToleranceForHalfWidth(0.10,cand.dist,G.weapon,false)); /* 2.25: acertar sobrevivente e mais dificil que zumbi, so bem na frente */
   return cand.angle<=cand.tolerance?cand:null;
 }
 function friendlyShotHitRoll(weaponKey,w,dist){
@@ -12737,9 +12737,8 @@ function applyFriendlyShotFromGuest(d,r,weaponKey,w,zombieCands){
   if(Math.abs((m.y||0)-(r.y||0))>=2.2)return false;
   const facingA=(+d.yaw||0)+Math.PI;
   const ang=Math.abs(angDiff(Math.atan2(m.x-r.x,m.z-r.z),facingA));
-  /* 2.07: cone lanterna se quem atirou esta no Acessivel */
-  if(ang>aimToleranceForHalfWidth(0.34,dist,weaponKey,
-    !!(DIFFICULTIES[d&&d.difficulty]||{}).accessible))return false;
+  /* 2.25: amigo so na frente, sem cone largo */
+  if(ang>Math.min(0.10,aimToleranceForHalfWidth(0.10,dist,weaponKey,false)))return false;
   if(zombieCands&&zombieCands.length){
     const zp=zombieCands[0].mesh.position;
     if(Math.hypot(zp.x-r.x,zp.z-r.z)<dist-0.15)return false;

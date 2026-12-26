@@ -1,7 +1,7 @@
 {
-  "version": 218,
-  "versionName": "2.24",
+  "version": 219,
+  "versionName": "2.25",
   "url": "index.html",
-  "sha256": "52f4a5793677cc03252e4ec42e562d5d08c5040e167ecacdca8c463197fbaa6f",
-  "notes": "O gemido do zumbi ao morrer ficou curto, so o comeco, pra nao atrapalhar quem joga de ouvido."
+  "sha256": "051457710a48359c3c36c7edc2931cd28bf74d1cfc299ff0920156f94d500174",
+  "notes": "Acertar o sobrevivente ficou mais dificil que acertar zumbi: so bem na frente dele."
 }
