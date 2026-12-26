@@ -1,7 +1,7 @@
 {
-  "version": 228,
-  "versionName": "2.34",
+  "version": 229,
+  "versionName": "2.35",
   "url": "index.html",
-  "sha256": "2fce6c7f0ffb054e6cd582338539366571574bbedcd1db7229729d6d1da84bfc",
-  "notes": "Dar itens da mochila ao sobrevivente ja com upgrade (armas, faca, lanternas e roupas); aba Skins na loja com 10 skins so de aparencia por 1000 moedas; roupa com atributo se adapta ao visual da skin; coop online ve a skin do parceiro."
+  "sha256": "377196f11987f1ef432185836854ba62b11fc8ee4bb87bd081ca47ce967162d5",
+  "notes": "Loja com Armas, Roupas, Extras e Skins lado a lado na parte de cima, no mesmo design: aba Skins visivel para comprar as skins de aparencia por 1000 moedas."
 }

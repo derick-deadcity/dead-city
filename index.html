@@ -373,6 +373,11 @@
      + botao de alternar mochila: quebra linha em vez de espremer */
   #invTabs{flex-wrap:wrap}
   #invTabs .shop-tab{padding:0 1.2vw}
+  /* 2.35 (Sombria): loja com Armas, Roupas, Extras e Skins
+     no mesmo nivel, todas visiveis e do mesmo tamanho */
+  #shopTabs{flex-wrap:nowrap}
+  #shopTabs .shop-tab{flex:1 1 0;min-width:0;padding:0 .4vw;
+    white-space:nowrap}
   .shop-tab{appearance:none;border:none;cursor:pointer;font-family:inherit;
     background:linear-gradient(180deg,#0e5cab,#0a4390);color:#dff1ff;
     font-size:3vh;font-weight:900;letter-spacing:.05em;padding:0 2.1vw}
@@ -2322,7 +2327,7 @@
 <div id="shop" class="screen">
   <div class="shop-top">
     <button class="btn shop-back" data-act="back-artilharia">Voltar</button>
-    <nav class="shop-tabs" id="shopTabs"></nav>
+    <nav class="shop-tabs" id="shopTabs" aria-label="Categorias da loja: Armas, Roupas, Extras e Skins"></nav>
     <div class="shop-coins" id="shopCoins" aria-label="Suas moedas"></div>
   </div>
   <div class="shop-main">
@@ -11016,7 +11021,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.34`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.35`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -31716,7 +31721,16 @@ function shopSections(){
     feat:[],daily:CHAR_SKIN_ORDER
       .filter(k=>CHAR_SKINS[k].gender===profile.gender)
       .map(k=>["charskin",k]),cols2:false};
-  if(shopTab==="roupa")return {head:"ROUPA — roupas e colete",
+  if(shopTab==="extras")return {head:"EXTRAS — munição, faca, lanterna e silenciadores",
+    feat:[],daily:MAIN_AMMO_ORDER.map(t=>["extra",MAIN_AMMO_PACKS[t].extra])
+      .concat(coopPlayable()?
+        partnerEquippedAmmoTypes().map(t=>["pammo",t]):[])
+      .concat([["extra","dardosBalestra"]])
+      .concat(hasShotgun()?[["extra","balasShotgun"]]:[])
+      .concat([["extra","facaLoja"],["extra","lanternaLoja"]])
+      .concat(WEAPON_ORDER.filter(k=>k!=="magnum"&&k!=="balestra"&&k!=="shotgun"&&k!=="miniUzi")
+        .map(k=>["silencer",k])),cols2:false};
+  if(shopTab==="roupa")return {head:"ROUPAS — roupas e colete",
     feat:[],daily:CLOTHES.filter(k=>k!=="parkaAlpinista"||
       isOwned("clothing",k)||
       (coopPlayable()&&partnerGear().clothingOwned[k]))
@@ -32346,15 +32360,18 @@ function renderShop(){
   /* 0.64: categorias claras do Gael */
   /* 1.60 (Mabolinho): sem botao Jogar duplicado — voltar e so
      o VOLTAR la de cima */
+  /* 2.35 (Sombria): Armas, Roupas, Extras e Skins lado a lado
+     na parte de cima da loja, mesmo nivel, Skins visivel */
   const tabs=[["armas","ARMAS","Categoria Armas. Todas as armas, da comum verde à média marrom, à rara roxa e às especiais azuis, mais a munição, a faca, a lanterna e os silenciadores."],
-    ["roupa","ROUPA",isOwned("clothing","parkaAlpinista")?
-      "Categoria Roupa. Roupas do personagem, Sobrevivente, Motoqueiro, Militar e Parka do Alpinista, com atributos, e o colete de defesa.":
-      "Categoria Roupa. Só as roupas do personagem, Sobrevivente, Motoqueiro e Militar, com atributos, e o colete de defesa."],
+    ["roupa","ROUPAS",isOwned("clothing","parkaAlpinista")?
+      "Categoria Roupas. Roupas do personagem, Sobrevivente, Motoqueiro, Militar e Parka do Alpinista, com atributos, e o colete de defesa.":
+      "Categoria Roupas. Só as roupas do personagem, Sobrevivente, Motoqueiro e Militar, com atributos, e o colete de defesa."],
+    ["extras","EXTRAS","Categoria Extras. Munição, flechas, faca, lanterna e silenciadores."],
     ["skins","SKINS","Categoria Skins. Skins só de aparência do seu personagem, 1.000 moedas cada. Não mudam atributo: a roupa com atributo continua valendo e se adapta ao visual da skin."]];
   /* 1.57 (Mabolinho): a mochila do sobrevivente NAO aparece na
      loja; ela so existe dentro da mochila do personagem. */
   $("shopTabs").innerHTML=tabs.map(t=>
-    `<button class="shop-tab${shopTab===t[0]?" active":""}" data-shop="tab:${t[0]}" >${t[1]}</button>`).join("");
+    `<button class="shop-tab${shopTab===t[0]?" active":""}" data-shop="tab:${t[0]}" aria-label="${t[1]}" aria-selected="${shopTab===t[0]}">${t[1]}</button>`).join("");
   const sec=shopSections();
   $("shopFeatSec").style.display=sec.feat.length?"":"none";
   $("shopFeat").innerHTML=sec.feat.map(it=>shopCardHTML(it[0],it[1],true)).join("");
@@ -33127,6 +33144,14 @@ function shopAction(act,confirmed,fromCard){
     const first=shopSections().daily[0];
     if(first)shopSel={kind:first[0],key:first[1]};
     renderShop();
+    /* 2.35: leitor pousa na aba aberta (o botao antigo some no
+       redesenho); arrastar so foca, dois toques abrem */
+    if(typeof menuReaderActive==="function"&&menuReaderActive()&&
+       typeof readerFocus==="function"){
+      const tabEl=document.querySelector(
+        '#shopTabs [data-shop="tab:'+shopTab+'"]');
+      if(tabEl)readerFocus(tabEl);
+    }
     /* 0.65: sem fala longa ao trocar de categoria */
     if(talkBackOn()){
       const el=document.querySelector('#shopTabs [data-shop="tab:'+shopTab+'"]');
