@@ -1,7 +1,7 @@
 {
-  "version": 229,
-  "versionName": "2.35",
+  "version": 230,
+  "versionName": "2.36",
   "url": "index.html",
-  "sha256": "377196f11987f1ef432185836854ba62b11fc8ee4bb87bd081ca47ce967162d5",
-  "notes": "Loja com Armas, Roupas, Extras e Skins lado a lado na parte de cima, no mesmo design: aba Skins visivel para comprar as skins de aparencia por 1000 moedas."
+  "sha256": "01ef16c228e75ec12c3587a1933bdfbfb0121f4a546055df90071197802f7bae",
+  "notes": "Coop: voz diz o nome de quem coletou, quem matou e quem derrubou o chefao. Online: conexao so cai apos 1 minuto sem sinal, com aviso de conexao fraca."
 }

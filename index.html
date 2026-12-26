@@ -11021,7 +11021,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.35`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.36`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -12364,7 +12364,9 @@ function killZombie(z,killer){ /* 2.27: killer=self|partner|survivor|boss */
         bossReturnAt(m.bridePhase||1),m.elapsed+25);
       banner((bd?bd.emoji+" ":"")+(bd?bd.art+" "+bd.name.toUpperCase():"O BOSS")+
         " CAIU...","Mas vai voltar!",4200);
-      speakAlways((bd?bd.art+" "+bd.name:"Boss")+" caiu. Vai voltar.",3);
+      speakAlways((inCoopGame()?
+        coopActorName(killer)+" derrubou o chefão. ":"")+
+        (bd?bd.art+" "+bd.name:"Boss")+" caiu. Vai voltar.",3);
       vibrate([80,50,80]);
     }
     if(isMapBossType(z.type)&&brideFinal){ /* morte definitiva: 300 moedas e baú no saque */
@@ -12380,7 +12382,9 @@ function killZombie(z,killer){ /* 2.27: killer=self|partner|survivor|boss */
       banner((bd?bd.emoji:"")+"🏆 "+(bd?(bd.art+" "+bd.name).toUpperCase():"BOSS")+
         (bd&&bd.art==="A"?" DERROTADA!":" DERROTADO!"),
         reward>0?"+"+reward.toLocaleString("pt-BR")+" moedas no saque":"",4200);
-      speakAlways((bd?bd.art+" "+bd.name:"Boss")+
+      speakAlways((inCoopGame()?
+        coopActorName(killer)+" derrubou o chefão. ":"")+
+        (bd?bd.art+" "+bd.name:"Boss")+
         (bd&&bd.art==="A"?" derrotada. ":" derrotado. ")+
         (reward>0?"Mais "+reward+" ouros.":""),3);
       /* 1.96: Acougueiro dropa a chave e o facao */
@@ -12398,11 +12402,13 @@ function killZombie(z,killer){ /* 2.27: killer=self|partner|survivor|boss */
     }
     if(z.killedByBoss){/* morto pelo chefao: sem saque nem drop */}
     else if(G.gameMode==="mapa"&&brideFinal){maybeDrop(z);
-      /* 2.27 (Mabolinho): no coop a voz so confirma os zumbis
-         que o proprio jogador matou; kill do parceiro nao fala */
-      if(killer==="self")speakWaveZombieDead();}
+      /* 2.36: no coop fala o nome de quem matou (eu, parceiro
+         online ou sobrevivente); solo continua como era */
+      if(inCoopGame())speakCoopKill(killer,z);
+      else if(killer==="self")speakWaveZombieDead();}
     else{maybeWaveKillDrop(z); /* 1.33: ondas dropam ao matar */
-      if(killer==="self")speakWaveZombieDead();}
+      if(inCoopGame())speakCoopKill(killer,z);
+      else if(killer==="self")speakWaveZombieDead();}
   }
   /* sem sonzinho de moeda na morte (pedido do Gael): quem confirma
      que morreu é o gemido de dano inteiro e mais alto, no deathGroan.
@@ -18820,9 +18826,11 @@ function clearDrops(){while(G.drops.length)removeDrop(G.drops[0]);}
 function collectDrop(dr){
   G.pickupAnimAt=G.time; /* 2.17 */
   const type=dr.type;removeDrop(dr);
-  /* 2.27: anfitriao pegou, convidado acessivel ouve quem foi */
+  /* 2.36: quem pegou pelo nome, aqui e na tela do parceiro */
+  speakCoopPickup("self",dropSayLabel(type,dr.contents));
   if(typeof isNetHost==="function"&&isNetHost()){
-    netSend({t:"partnerPickup",label:dropSayLabel(type,dr.contents)});
+    netSend({t:"partnerPickup",who:myCoopName(),
+      label:dropSayLabel(type,dr.contents)});
     /* municao da mochila tambem vai pro convidado, mesma qtd */
     if(type==="backpack"&&dr.contents&&dr.contents.ammoType){
       const t2=ammoTypeByKey(dr.contents.ammoType);
@@ -20221,7 +20229,8 @@ function updateMissionKeys(dt){
         else AudioSys.success();
         vibrate([50,40,90]);
         m.carryingComp=ky.comp;m.keySpawnT=null;m.heliCallT=0.4;
-        speakAlways(ky.comp.name+". Leve ao helicóptero.",3);
+        speakAlways((m.coop?myCoopName()+" coletou ":"")+
+          ky.comp.name+". Leve ao helicóptero.",3);
         banner(ky.comp.emoji+" "+ky.comp.name.toUpperCase(),
           "Leve ao helicóptero",2600);
         toast(ky.comp.emoji+" "+ky.comp.name+
@@ -20244,7 +20253,8 @@ function updateMissionKeys(dt){
       }else{
         m.keySpawnT=null;m.idleT=0; /* 0.82: contagem de parado começa daqui */
         if(m.coop){ /* 1.44: chave do casarao libera a saida pra cidade */
-          speakAlways("Chave. Saída liberada.",3);
+          speakAlways(myCoopName()+
+            " coletou a chave. Saída liberada.",3);
           banner("CHAVE NA MÃO!","Saída liberada — siga o som até a porta",3200);
           toast("Chave na mão! Saída do casarão liberada",3400);
         }else{
@@ -21744,6 +21754,17 @@ function coopNear(x,z,r){
     return Math.hypot(x-NET.remote.x,z-NET.remote.z)<=r;
   return false;
 }
+/* 2.36: quem encostou no item (o mais perto), pra voz nomear */
+function coopNearActor(x,z,r){
+  const m=G.map;if(!m)return null;
+  const dSelf=Math.hypot(x-m.x,z-m.z);
+  let dPartner=1e9;
+  if(typeof isNetHost==="function"&&isNetHost()&&NET.remote&&
+     Math.abs((NET.remote.y||0)-(m.y||0))<3.4)
+    dPartner=Math.hypot(x-NET.remote.x,z-NET.remote.z);
+  if(dSelf>r&&dPartner>r)return null;
+  return dPartner<dSelf?"partner":"self";
+}
 function coopCheckpoint(){
   const cp=profile.coopCheckpoint;
   if(!cp||typeof cp!=="object")return null;
@@ -23221,11 +23242,13 @@ function updateNavioMission(dt){
         nv.coal.splice(nv.coal.indexOf(co),1);
         if(byGuest){
           NET.remoteCoal++;
-          netSend({t:"coal",n:NET.remoteCoal,got:true});
+          speakCoopPickup("partner","carvão");
+          netSend({t:"coal",n:NET.remoteCoal,got:true,
+            who:partnerCoopName()});
         }else{
           nv.carrying++;
           AudioSys.backpackPickup();vibrate([50,40,90]);
-          speakAlways("Você pegou carvão.",2);
+          speakAlways(myCoopName()+" coletou carvão.",2);
           banner("CARVÃO!","Leve para uma caldeira",2600);
         }
         updateHUD();
@@ -23310,7 +23333,7 @@ function updateNavioMission(dt){
       scene.remove(co.mesh);if(co.audio)co.audio.dispose();
       nv.coal.splice(nv.coal.indexOf(co),1);
       AudioSys.backpackPickup();vibrate([50,40,90]);
-      speakAlways("Você pegou carvão.",2);
+      speakAlways(myCoopName()+" coletou carvão.",2);
       banner("CARVÃO!","Leve para uma caldeira",2600);
       updateHUD();
     }
@@ -23531,8 +23554,13 @@ function updateCoopGeneric(dt){
     it.callT-=dt;
     if(it.callT<=0){coopItemCall(it,d);
       it.callT=clamp(2.6+d*0.06,2.6,4.2);}
-    if(coopNear(it.x,it.z,1.7)){
+    const itemActor=coopNearActor(it.x,it.z,1.7);
+    if(itemActor){
       it.got=true;c.itemsGot++;
+      speakCoopPickup(itemActor,"o item "+it.def.name);
+      if(typeof isNetHost==="function"&&isNetHost())
+        netSend({t:"partnerPickup",who:coopActorName(itemActor),
+          label:"o item "+it.def.name});
       scene.remove(it.mesh);if(it.audio)it.audio.dispose();
       AudioSys.success();vibrate([60,40,60,40,140]);
       if(it.def.id==="cura"&&m.rescue){
@@ -23613,7 +23641,7 @@ const NET={active:false,role:null,peer:null,conn:null,roomName:"",
   snapT:0,pingT:0,avatar:null,parts:null,avatarAudio:null,
   callT:3,animT:0,snapshotProfile:null,ended:false,
   connecting:false,libPromise:null,guestZombies:{},guestDrops:{},
-  seq:0,entryKeep:null,missionDone:false,missionPrev:null,
+  seq:0,entryKeep:null,missionDone:false,missionPrev:null,weakWarned:false,heartbeatTimer:null,
   repairing:false,ready:false,remoteCarrying:null,restarting:false};
 function isNetTest(){return !!NET.active;}
 function isNetHost(){return NET.active&&NET.role==="host";}
@@ -23777,13 +23805,41 @@ function dropSayLabel(type,contents){
   if(type==="backpack")return "a mochila de munição";
   return "um item";
 }
-function speakPartnerPickup(label){
-  /* so no Acessivel: quem joga de ouvido nao acha que foi ele */
-  if(!isAccessibleDifficulty())return;
-  const who=NET.friendName||"Seu amigo";
-  speakAlways(who+" coletou "+label+".",2);
-}
+/* 2.36 (Mabolinho): no coop a voz diz o NOME de quem pegou,
+   quem matou e quem derrubou o chefao, nas duas telas. O nome
+   vai explicito no evento (who), sem inferir pelo papel da tela,
+   que era o que trocava anfitriao e convidado. */
+function myCoopName(){return netUpperName(profile.name)||"Você";}
+function partnerCoopName(){
+  return NET.friendName||NET.roomName||"Seu amigo";}
+function coopActorName(actor){
+  if(actor==="partner")return partnerCoopName();
+  if(actor==="survivor")return survivorDisplayName();
+  if(actor==="host")return NET.role==="guest"?
+    partnerCoopName():myCoopName();
+  if(actor==="guest")return NET.role==="guest"?
+    myCoopName():partnerCoopName();
+  return myCoopName();}
+function inCoopGame(){return !!(G.map&&G.map.coop);}
+function speakCoopPickup(actor,label,who){
+  if(!inCoopGame())return;
+  speakAlways((who||coopActorName(actor))+
+    " coletou "+label+".",2);}
+let lastCoopKillVoiceAt=-1e9;
+function speakCoopKill(actor,z){
+  if(!inCoopGame()||actor==="boss"||isMapBossType(z.type))
+    return false; /* chefao tem fala propria com o nome */
+  const now=performance.now();
+  if(now-lastCoopKillVoiceAt<1100)return false;
+  const text=coopActorName(actor)+" matou um zumbi.";
+  if(SpeechQ.current&&SpeechQ.current.text===text)return false;
+  if(SpeechQ.queue.some(q=>q.text===text))return false;
+  lastCoopKillVoiceAt=now;speakAlways(text,2);return true;}
+function speakPartnerPickup(label,who){
+  speakCoopPickup("partner",label,who);}
 function netCleanupConnection(){
+  if(NET.heartbeatTimer){clearInterval(NET.heartbeatTimer);NET.heartbeatTimer=null;}
+  NET.weakWarned=false;
   try{if(NET.conn)NET.conn.close();}catch(e){}
   try{if(NET.peer)NET.peer.destroy();}catch(e){}
   NET.conn=null;NET.peer=null;NET.connecting=false;
@@ -23794,7 +23850,7 @@ function netResetState(){
   NET.guestZombies={};NET.guestDrops={};NET.entryKeep=null;
   NET.missionDone=false;NET.missionPrev=null;
   NET.repairing=false;NET.ready=false;NET.remoteCarrying=null;
-  NET.restarting=false;NET.sharedCoins=0;NET.coinSeq=0;NET.coinSeen={};
+  NET.restarting=false;NET.friendName="";NET.sharedCoins=0;NET.coinSeq=0;NET.coinSeen={};
   if(NET.avatarAudio){NET.avatarAudio.dispose();NET.avatarAudio=null;}
   if(NET.partnerAudio){NET.partnerAudio.dispose();NET.partnerAudio=null;}
   if(NET.stepAudio){NET.stepAudio.dispose();NET.stepAudio=null;}
@@ -27183,7 +27239,7 @@ function netSend(obj){
 }
 function netOnData(d){
   if(!d||typeof d!=="object")return;
-  NET.lastSeen=performance.now();
+  NET.lastSeen=performance.now();NET.weakWarned=false;
   if(d.t==="hello"){
     NET.friendName=netUpperName(d.name)||NET.roomName;
     NET.friendGender=d.gender==="mulher"?"mulher":"homem";
@@ -27295,7 +27351,7 @@ function netOnData(d){
     if(m&&m.coop&&m.coop.navio){
       m.coop.navio.carrying=d.n|0;
       if(d.got){AudioSys.backpackPickup();vibrate([50,40,90]);
-        speakAlways("Você pegou carvão.",2);
+        speakAlways((d.who||myCoopName())+" coletou carvão.",2);
         banner("CARVÃO!","Leve para uma caldeira",2600);}
       if(d.fed){AudioSys.success();vibrate([50,40,90]);
         speakAlways("Caldeira alimentada.",2);
@@ -27380,7 +27436,7 @@ function netOnData(d){
       banner("FACÃO DO AÇOUGUEIRO!","Nunca quebra",4200);}
     return;}
   if(d.t==="partnerPickup"&&NET.role==="guest"){
-    speakPartnerPickup(d.label||"um item");return;}
+    speakPartnerPickup(d.label||"um item",d.who);return;}
   if(d.t==="dropGot"&&NET.role==="guest"){netApplyDrop(d);return;}
   if(d.t==="heal"&&NET.role==="guest"){
     G.hp=d.hp!=null?clamp(+d.hp,0,maxPlayerHp()):
@@ -27403,7 +27459,8 @@ function netOnData(d){
       m.carryingComp=d.comp||null;
       if(d.comp){
         AudioSys.success();vibrate([50,40,90]);
-        speakAlways(d.comp.name+". Leve ao helicóptero.",3);
+        speakAlways((d.who||myCoopName())+" coletou "+
+          d.comp.name+". Leve ao helicóptero.",3);
         banner(String(d.comp.name).toUpperCase(),
           "Leve ao helicóptero",2600);
       }
@@ -27415,7 +27472,8 @@ function netOnData(d){
     const m=G.map;
     if(m&&m.coop&&!m.coop.keyGot){m.coop.keyGot=true;
       m.keysFound=m.keysNeeded;clearMissionKeys();
-      speakAlways("Chave. Saída liberada.",3);
+      speakAlways((d.who||partnerCoopName())+
+        " coletou a chave. Saída liberada.",3);
       banner("CHAVE NA MÃO!","Saída liberada — siga o som até a porta",3200);
       updateHUD();}
     return;
@@ -27426,7 +27484,7 @@ function netOnData(d){
   }
 }
 function netStartMatch(stage){
-  NET.active=true;NET.started=true;NET.ended=false;
+  NET.active=true;NET.started=true;NET.ended=false;NET.weakWarned=false;netEnsureHeartbeat();
   NET.connecting=false;NET.lastSeen=performance.now();
   NET.sharedCoins=0;NET.coinSeq=0;NET.coinSeen={};
   NET.remoteHp=NET.remoteMax||100;
@@ -27597,15 +27655,39 @@ function netLocalPosMsg(){
     flashMaq:!!(m.flashOn&&profile.flashBattery>0&&maquinistaLanternOwned()),
     skin:equippedCharSkinId(profile.gender),clothing:profile.clothing};
 }
+/* 2.36 (Mabolinho): queda so apos 1 minuto sem sinal (era 15s,
+   caia rapido demais com oscilacao). Heartbeat por setInterval
+   fora do rAF: tela apagada/segundo plano para o rAF, mas o
+   ping continua (o navegador pode espacar o timer em fundo). */
+const NET_TIMEOUT_MS=60000;
+function netCheckTimeout(){
+  if(!NET.active||!NET.started)return false;
+  const silent=performance.now()-NET.lastSeen;
+  if(silent>NET_TIMEOUT_MS){
+    netLeaveToMenu("A conexão com seu amigo caiu. Voltando pro menu.");
+    return true;
+  }
+  if(silent>10000&&!NET.weakWarned){
+    NET.weakWarned=true;
+    toast("Conexão fraca...",3000);
+    speakAlways("Conexão fraca.",2,"conexao-fraca");
+  }
+  return false;
+}
+function netEnsureHeartbeat(){
+  if(NET.heartbeatTimer)return;
+  NET.heartbeatTimer=setInterval(()=>{
+    if(!NET.active||!NET.started)return;
+    netSend({t:"ping"});
+    netCheckTimeout();
+  },2000);
+}
 function netUpdate(dt){
   if(!NET.active||!NET.started)return;
-  const now=performance.now();
+  netEnsureHeartbeat();
   NET.pingT-=dt;
   if(NET.pingT<=0){NET.pingT=2;netSend({t:"ping"});}
-  if(now-NET.lastSeen>15000){
-    netLeaveToMenu("A conexão com seu amigo caiu. Voltando pro menu.");
-    return;
-  }
+  if(netCheckTimeout())return;
   if(G.mode!=="game"||!G.map||G.coopTransitioning)return;
   NET.sendT-=dt;
   if(NET.sendT<=0){NET.sendT=0.08;const p=netLocalPosMsg();if(p)netSend(p);}
@@ -27845,9 +27927,10 @@ function netHostMission(dt){
       scene.remove(ky.mesh);if(ky.audio)ky.audio.dispose();
       m.keys.splice(0,1);m.keysFound=m.keysNeeded;c.keyGot=true;
       AudioSys.success();vibrate([50,40,90]);
-      speakAlways("Chave. Saída liberada.",3);
+      speakAlways(partnerCoopName()+
+        " coletou a chave. Saída liberada.",3);
       banner("CHAVE NA MÃO!","Saída liberada — siga o som até a porta",3200);
-      netSend({t:"key"});updateHUD();
+      netSend({t:"key",who:partnerCoopName()});updateHUD();
     }
   }
   if(NET.stage==="aeroporto"&&r){
@@ -27858,10 +27941,12 @@ function netHostMission(dt){
         NET.remoteCarrying=ky.comp;
         scene.remove(ky.mesh);if(ky.audio)ky.audio.dispose();
         m.keys.splice(0,1);m.keySpawnT=null;
-        netSend({t:"carry",comp:{id:ky.comp.id,
+        speakCoopPickup("partner","o componente "+ky.comp.name);
+        netSend({t:"carry",who:partnerCoopName(),
+          comp:{id:ky.comp.id,
           name:ky.comp.name,emoji:ky.comp.emoji}});
         banner(String(ky.comp.name).toUpperCase(),
-          "Seu amigo está levando ao helicóptero",2600);
+          partnerCoopName()+" está levando ao helicóptero",2600);
         updateHUD();
       }
     }
@@ -27958,8 +28043,10 @@ function netHostMission(dt){
           if(t2)grantAmmoType(t2.key,
             coopAmmoQty(contents.ammoQty||(contents.life?t2.chestQty:t2.dropQty)));
         }
-        speakPartnerPickup(dropSayLabel(type,contents));
-        netSend({t:"dropGot",type:type,contents:contents});
+        speakPartnerPickup(dropSayLabel(type,contents),
+          partnerCoopName());
+        netSend({t:"dropGot",type:type,contents:contents,
+          who:partnerCoopName()});
       }
     }
   }
@@ -28607,6 +28694,7 @@ function netHostNoise(d){
 }
 function netApplyDrop(d){
   const type=d.type,contents=d.contents||null;
+  speakCoopPickup("self",dropSayLabel(type,contents),d.who);
   if(type==="coinSack"){
     const n=(contents&&contents.coins!=null)?contents.coins:180;
     AudioSys.coinSackPickup();vibrate([60,40,60,40,140]);
@@ -28830,8 +28918,13 @@ function updateCoop(dt){
         AudioSys.backpackCall(b.audio?b.audio.panner:null,bd,0);
         b.callT=clamp(2.8+bd*0.06,2.8,4.4);
       }
-      if(coopNear(b.x,b.z,1.7)){
+      const bagActor=coopNearActor(b.x,b.z,1.7);
+      if(bagActor){
         b.got=true;c.bagsGot++;
+        speakCoopPickup(bagActor,"a mochila de suprimento");
+        if(typeof isNetHost==="function"&&isNetHost())
+          netSend({t:"partnerPickup",who:coopActorName(bagActor),
+            label:"a mochila de suprimento"});
         scene.remove(b.mesh);if(b.audio)b.audio.dispose();
         if(bd<=1.7)G.hp=clamp(G.hp+35,0,maxPlayerHp());
         if(typeof isNetHost==="function"&&isNetHost()&&NET.remote&&
@@ -29724,11 +29817,11 @@ function updateRescue(dt){
       }
       AudioSys.backpackPickup();vibrate([35,30,60]);
       if(heal){
-        speakAlways("O sobrevivente pegou remédio. Vida dele mais "+
+        speakAlways(survivorDisplayName()+" coletou remédio. Vida dele mais "+
           heal+"."+extra,3);
         banner("SOBREVIVENTE SE CUROU","Vida dele: "+Math.ceil(r.hp),2600);
       }else{
-        speakAlways("O sobrevivente pegou munição."+extra,3);
+        speakAlways(survivorDisplayName()+" coletou munição."+extra,3);
         banner("SOBREVIVENTE PEGOU MUNIÇÃO","",2600);
       }
       updateHUD();
@@ -29751,7 +29844,7 @@ function updateRescue(dt){
         if(r.flashBattery>10)r.flashWarn10=false;
         r.flashOn=true;
         AudioSys.success();vibrate([35,30,60]);
-        speakAlways("O sobrevivente coletou bateria.",3);
+        speakAlways(survivorDisplayName()+" coletou bateria.",3);
         banner("SOBREVIVENTE COLETOU BATERIA",
           "Lanterna dele com "+Math.round(r.flashBattery)+"%",2800);
         updateHUD();
