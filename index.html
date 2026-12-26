@@ -11067,7 +11067,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.39`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.40`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -19613,7 +19613,7 @@ function buildComponentMesh(comp){
 function componentRemainingNames(){
   const m=G.map;
   if(!m||!m.components)return "";
-  const left=m.components.slice((m.keysFound||0)+(m.carryingComp?1:0))
+  const left=m.components.slice(m.compNext!=null?m.compNext:((m.keysFound||0)+(m.carryingComp?1:0)))
     .map(c=>c.name.toLowerCase());
   const count={};left.forEach(n=>count[n]=(count[n]||0)+1);
   return Object.keys(count).map(n=>
@@ -20053,7 +20053,7 @@ function spawnMissionKeys(kind){
     m.keysNeeded=m.components.length;
     /* 1.34: pegou nao basta — carrega e ENTREGA no helicoptero;
        so entregue conta (keysFound = entregues) */
-    m.carryingComp=null;m.heli={x:0,z:-23};
+    m.carryingComp=null;m.compNext=0;m.heli={x:0,z:-23};
     m.heliCallT=2;m.heliAudio=null;
   }else{m.components=null;m.carryingComp=null;m.heli=null;}
   m.keySpawnT=null;m.lastKeyPos=null;m.idleT=0;
@@ -20061,8 +20061,22 @@ function spawnMissionKeys(kind){
 }
 function spawnNextMissionKey(kind){
   const m=G.map;
-  if(!m||m.keys.length||m.keysFound>=m.keysNeeded)return false;
-  if(kind==="aeroporto"&&m.carryingComp)return false; /* entrega antes */
+  if(!m||m.keysFound>=m.keysNeeded)return false;
+  /* 2.40 (Sombria): Aeroporto online tem um componente no
+     chao pra cada jogador livre — os dois coletam e entregam,
+     contagem compartilhada (entregues = keysFound) */
+  const aeroOnline=kind==="aeroporto"&&
+    typeof isNetHost==="function"&&isNetHost();
+  if(m.keys.length>=(aeroOnline?2:1))return false;
+  if(kind==="aeroporto"&&m.carryingComp&&!aeroOnline)
+    return false; /* entrega antes */
+  if(aeroOnline){
+    const carrying=(m.carryingComp?1:0)+
+      (NET.remoteCarrying?1:0);
+    if(m.keysFound+carrying+m.keys.length>=m.keysNeeded)
+      return false; /* todos ja entregues/carregados/no chao */
+    if(m.keys.length>=2-carrying)return false;
+  }
   /* 1.28 Delegacia: chave candidata so nasce com o sobrevivente
      preso e sem chave na mao — pegou uma, tem que ir testar na
      cela antes de aparecer outra. */
@@ -20087,7 +20101,9 @@ function spawnNextMissionKey(kind){
       Math.hypot(last.x-pos.x,last.z-pos.z)>=minGap)break;
     pos=randomMapPos(kind,1.4,12,kFloor);
   }
-  const comp=kind==="aeroporto"&&m.components?m.components[k]:null;
+  const compIdx=kind==="aeroporto"&&m.compNext!=null?m.compNext:k;
+  const comp=kind==="aeroporto"&&m.components?m.components[compIdx]:null;
+  if(comp)m.compNext=compIdx+1;
   const mesh=comp?buildComponentMesh(comp):buildKeyMesh();
   mesh.position.set(pos.x,pos.y||0,pos.z);scene.add(mesh);
   let audio=null;
@@ -20159,6 +20175,8 @@ function updateMissionKeys(dt){
        !(typeof isNetGuest==="function"&&isNetGuest())){
       const comp=m.carryingComp;m.carryingComp=null;
       m.keysFound++;
+      if(typeof isNetHost==="function"&&isNetHost())
+        NET.lastDelivery={who:myCoopName(),name:comp.name};
       onMissionItemCollectedAccessible(m.keysFound>=m.keysNeeded);
       AudioSys.success();vibrate([60,40,60,40,140]);
       const faltaC=m.keysNeeded-m.keysFound;
@@ -20216,10 +20234,23 @@ function updateMissionKeys(dt){
     }
   }
   /* 0.82: espaço bem curto e a próxima chave dropa em outro lugar */
-  if(m.keySpawnT!=null&&!m.keys.length&&m.keysFound<m.keysNeeded&&
+  const aeroOnlineSpawn=m.kind==="aeroporto"&&
+    typeof isNetHost==="function"&&isNetHost();
+  if(aeroOnlineSpawn&&m.keySpawnT==null&&
+     m.keysFound<m.keysNeeded){
+    const carryingSpawn=(m.carryingComp?1:0)+
+      (NET.remoteCarrying?1:0);
+    if(m.keys.length<2-carryingSpawn&&
+       m.keysFound+carryingSpawn+m.keys.length<m.keysNeeded)
+      m.keySpawnT=2.5; /* componente pro outro jogador */
+  }
+  if(m.keySpawnT!=null&&(aeroOnlineSpawn||!m.keys.length)&&
+     m.keysFound<m.keysNeeded&&
      !(typeof isNetGuest==="function"&&isNetGuest())){
     m.keySpawnT-=dt;
-    if(m.keySpawnT<=0&&spawnNextMissionKey(m.kind)){
+    if(m.keySpawnT<=0&&!spawnNextMissionKey(m.kind))
+      m.keySpawnT=0.5; /* os dois carregando: tenta ja ja */
+    else if(m.keySpawnT<=0){
       /* 1.20: a voz nao avisa que a chave nasceu — quem guia e o
          som das chaves balancando; banner/toast visuais ficam */
       if(m.kind==="aeroporto"){
@@ -20261,6 +20292,7 @@ function updateMissionKeys(dt){
       coopNearActor(p.x,p.z,pickupReach(1.6)):null;
     if(((Math.hypot(p.x-pp.x,p.z-pp.z)<=pickupReach(1.6)&&
         sameFloorY(ky.baseY))||keyActor)&&
+       !(m.kind==="aeroporto"&&m.carryingComp)&&
        !(typeof isNetGuest==="function"&&isNetGuest())){
       if(!keyActor||keyActor==="self")G.pickupAnimAt=G.time;
       scene.remove(ky.mesh);if(ky.audio)ky.audio.dispose();
@@ -20307,6 +20339,11 @@ function updateMissionKeys(dt){
         m.carryingComp=ky.comp;m.keySpawnT=null;m.heliCallT=0.4;
         speakAlways((m.coop?myCoopName()+" coletou ":"")+
           ky.comp.name+". Leve ao helicóptero.",3);
+        if(typeof isNetHost==="function"&&isNetHost())
+          netSend({t:"partnerPickup",mission:true,
+            who:myCoopName(),
+            label:"o componente "+ky.comp.name+
+              ", pra levar ao helicóptero"});
         banner(ky.comp.emoji+" "+ky.comp.name.toUpperCase(),
           "Leve ao helicóptero",2600);
         toast(ky.comp.emoji+" "+ky.comp.name+
@@ -27691,6 +27728,7 @@ function netStartMatch(stage){
 }
 function netEnterStageOnline(stage,keep){
   NET.repairing=false;NET.ready=false;NET.remoteCarrying=null;
+  NET.lastDelivery=null;
   if(stage==="casarao")coopEnterCasarao(keep);
   else if(stage==="cidade"){
     if(!keep&&G.map)keep=coopKeepFromCurrent();
@@ -28140,11 +28178,14 @@ function netHostMission(dt){
   if(NET.stage==="aeroporto"&&r){
     /* componente: o amigo pega e entrega igual ao anfitriao */
     if(!NET.remoteCarrying&&m.keys&&m.keys.length){
-      const ky=m.keys[0],p=ky.mesh.position;
-      if(Math.hypot(p.x-r.x,p.z-r.z)<=1.6&&ky.comp){
+      const ki=m.keys.findIndex(ky=>ky.comp&&
+        Math.hypot(ky.mesh.position.x-r.x,
+          ky.mesh.position.z-r.z)<=pickupReach(1.6));
+      const ky=ki>=0?m.keys[ki]:null;
+      if(ky){
         NET.remoteCarrying=ky.comp;
         scene.remove(ky.mesh);if(ky.audio)ky.audio.dispose();
-        m.keys.splice(0,1);m.keySpawnT=null;
+        m.keys.splice(ki,1);m.keySpawnT=null;
         speakCoopPickup("partner","o componente "+ky.comp.name,null,true);
         netSend({t:"carry",who:partnerCoopName(),
           comp:{id:ky.comp.id,
@@ -28159,6 +28200,7 @@ function netHostMission(dt){
       const comp=NET.remoteCarrying;NET.remoteCarrying=null;
       netSend({t:"carry",comp:null});
       m.keysFound++;
+      NET.lastDelivery={who:partnerCoopName(),name:comp.name};
       AudioSys.success();vibrate([60,40,60,40,140]);
       const faltaC=m.keysNeeded-m.keysFound;
       if(faltaC>0){
@@ -28296,18 +28338,19 @@ function netMissionState(){
     bossState:m.bossState?Object.fromEntries(
       Object.entries(m.bossState).map(([k,v])=>
         [k,{phase:v.phase||0,defeated:!!v.defeated}])):null,
-    repairing:!!NET.repairing,ready:!!NET.ready};
+    repairing:!!NET.repairing,ready:!!NET.ready,
+    lastDelivery:NET.lastDelivery||null};
 }
 function netSendSnapshot(){
   const m=G.map;if(!m||!m.coop)return;
   G.zombies.forEach(z=>{if(z._netId==null)z._netId=++NET.seq;});
   G.drops.forEach(dr=>{if(dr._netId==null)dr._netId=++NET.seq;});
   const r2=v=>Math.round(v*100)/100;
-  const key=(m.keys&&m.keys.length)?{
-    x:r2(m.keys[0].mesh.position.x),z:r2(m.keys[0].mesh.position.z),
-    floor:m.keys[0].floor||0,
-    compId:m.keys[0].comp?m.keys[0].comp.id:null}:null;
-  netSend({t:"snap",stage:NET.stage,key:key,
+  const snapKeys=(m.keys||[]).map(ky=>({
+    x:r2(ky.mesh.position.x),z:r2(ky.mesh.position.z),
+    floor:ky.floor||0,compId:ky.comp?ky.comp.id:null}));
+  const key=snapKeys[0]||null;
+  netSend({t:"snap",stage:NET.stage,key:key,keys:snapKeys,
     keysFound:m.keysFound||0,keysNeeded:m.keysNeeded||0,
     timeLeft:m.timeLeft,mission:netMissionState(),
     zombies:G.zombies.map(z=>({id:z._netId,type:z.type,
@@ -28582,9 +28625,14 @@ function netApplyMission(d){
     if(NET.stage==="aeroporto"&&d.keysFound>prev.keysFound){
       const faltaC=(d.keysNeeded||10)-d.keysFound;
       if(faltaC>0&&!ms.repairing)
-        speakAlways("Componente entregue. "+
-          (faltaC===1?"Falta 1 componente.":
-           "Faltam "+faltaC+" componentes."),3);
+        speakAlways(ms.lastDelivery?
+          ms.lastDelivery.who+" entregou "+
+            ms.lastDelivery.name+". "+
+            (faltaC===1?"Falta 1 componente.":
+             "Faltam "+faltaC+" componentes."):
+          "Componente entregue. "+
+            (faltaC===1?"Falta 1 componente.":
+             "Faltam "+faltaC+" componentes."),3);
     }
     if(ms.repairing&&!prev.repairing){
       speakAlways("Componentes completos. "+
@@ -28624,24 +28672,44 @@ function netApplySnapshot(d){
   if(d.timeLeft!=null&&(NET.stage==="aeroporto"||
      NET.stage==="posto"||NET.stage==="shopping"))
     m.timeLeft=d.timeLeft;
-  if(d.key&&m.keys&&m.keys.length){
-    const ky=m.keys[0];
-    ky.mesh.position.x=d.key.x;ky.mesh.position.z=d.key.z;
-    ky.floor=d.key.floor||0;ky.baseY=0;
-    if(d.key.compId&&typeof AIRPORT_COMPONENTS!=="undefined"){
-      const comp=AIRPORT_COMPONENTS.find(x=>x.id===d.key.compId);
-      if(comp)ky.comp=comp;
+  if(NET.stage==="aeroporto"||NET.stage==="casarao"||
+     NET.stage==="shopping"||NET.stage==="delegacia"){
+    /* 2.40: reconcilia TODAS as chaves/componentes do
+       anfitriao aqui — cria os que faltam (antes o convidado
+       ficava sem som/mesh do proximo componente e so o
+       anfitriao coletava), move os que ficam e apaga os
+       pegos, sem apagar o que o convidado esta carregando */
+    const snapKeys=d.keys||(d.key?[d.key]:[]);
+    if(!m.keys)m.keys=[];
+    const wanted={};
+    snapKeys.forEach((sk,i)=>{wanted[sk.compId||("k"+i)]=sk;});
+    for(let i=m.keys.length-1;i>=0;i--){
+      const ky=m.keys[i],id=ky.comp?ky.comp.id:("k"+i);
+      if(!wanted[id]){scene.remove(ky.mesh);
+        if(ky.audio)ky.audio.dispose();m.keys.splice(i,1);}
     }
-    if(ky.audio)ky.audio.setPos(d.key.x,1,d.key.z);
-    m.lastKeyPos={x:d.key.x,z:d.key.z,floor:ky.floor};
-  }else if(!d.key&&m.keys&&m.keys.length&&
-     (NET.stage==="aeroporto"||NET.stage==="casarao"||
-     NET.stage==="shopping"||NET.stage==="delegacia")){
-    /* anfitriao pegou: some daqui tambem (sem apagar o que
-       o convidado esta carregando) */
-    m.keys.forEach(ky=>{scene.remove(ky.mesh);
-      if(ky.audio)ky.audio.dispose();});
-    m.keys=[];
+    snapKeys.forEach((sk,i)=>{
+      const id=sk.compId||("k"+i);
+      let ky=m.keys.find(x=>(x.comp?x.comp.id:null)===sk.compId&&
+        (sk.compId||m.keys.indexOf(x)===i));
+      if(!ky){
+        const comp=sk.compId&&typeof AIRPORT_COMPONENTS!=="undefined"?
+          AIRPORT_COMPONENTS.find(x=>x.id===sk.compId):null;
+        const mesh=comp?buildComponentMesh(comp):buildKeyMesh();
+        mesh.position.set(sk.x,0,sk.z);scene.add(mesh);
+        let audio=null;
+        if(AudioSys.ctx){audio=AudioSys.makePanner();
+          audio.setPos(sk.x,1,sk.z);}
+        ky={mesh:mesh,audio:audio,callT:0.6,
+          phase:rand(0,TAU),floor:sk.floor||0,baseY:0,comp:comp};
+        m.keys.push(ky);
+      }
+      ky.mesh.position.x=sk.x;ky.mesh.position.z=sk.z;
+      ky.floor=sk.floor||0;ky.baseY=0;
+      if(ky.audio)ky.audio.setPos(sk.x,1,sk.z);
+    });
+    if(snapKeys.length)m.lastKeyPos={x:snapKeys[0].x,
+      z:snapKeys[0].z,floor:snapKeys[0].floor||0};
   }
   netApplyMission(d);
   const seen={};

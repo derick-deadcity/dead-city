@@ -1,7 +1,7 @@
 {
-  "version": 233,
-  "versionName": "2.39",
+  "version": 234,
+  "versionName": "2.40",
   "url": "index.html",
-  "sha256": "3bb36a1dcfdb8f2deeb2f93c6961360f53736ee686adffd2613ea152562d87e4",
-  "notes": "Facao na mochila sem bateria; Shopping coop os dois pegam chaves; Delegacia chave certa abre cela e chefao sai; boss da Praca gigante; Rua Nova e Rua Principal furtivas; facao so do anfitriao online; ordem dos modos arrumada."
+  "sha256": "0cc7aefced6e2f8a72c386dd257ca359cef4d429147b5cd54bb403c46484038f",
+  "notes": "Aeroporto online: os dois coletam componentes e entregam no helicoptero, contagem compartilhada."
 }
