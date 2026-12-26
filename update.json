@@ -1,7 +1,7 @@
 {
-  "version": 224,
-  "versionName": "2.30",
+  "version": 225,
+  "versionName": "2.31",
   "url": "index.html",
-  "sha256": "9c60284e183263b7baef2f2a5eb7827f1adbfe73ec7b01e96de021f3febc1c90",
-  "notes": "Coop online: trio, faca, moeda, vida, municao e facao pros dois. Boss sem tremer. PC: espaco pausa, direito recarrega."
+  "sha256": "9ce2adbd4282c01638afab70a85829b7f0582c7325d739cf10d11439cf99a988",
+  "notes": "Mata: o zumbi te viu, pare em 4 segundos. Parado, ele olha, vira e fica seguro. Andando, a missao falha. Parceiro online nao anda mais de costas e da pra ouvir tiro, recarga e passos dele."
 }

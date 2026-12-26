@@ -141,6 +141,18 @@
      jogador: frente em cima, tras embaixo, esquerda/direita nos
      lados. So visual, nao bloqueia toque. */
   #threatArrows{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  /* 2.31 (Mabolinho): olho de deteccao da Mata, estilo Far Cry —
+     enche enquanto o zumbi esta te vendo; cheio, conta 4s pra
+     parar; parado, ele olha um tempo e depois vira. So visual. */
+  #mataEye{position:absolute;left:50%;top:16%;transform:translateX(-50%);
+    display:none;flex-direction:column;align-items:center;gap:.4vh;
+    pointer-events:none;z-index:8}
+  #mataEyeTxt{font-size:4.6vh;font-weight:800;color:#ffdf6b;
+    text-shadow:0 2px 6px #000,0 0 2.2vh rgba(255,60,30,.8)}
+  #mataEyeTrack{width:26vh;height:1.5vh;border-radius:1vh;overflow:hidden;
+    background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.45)}
+  #mataEyeBar{height:100%;width:0;background:linear-gradient(90deg,#ffd21f,#ff3b1f)}
+  #mataEye.stare #mataEyeTxt{color:#fff}
   .threat-arrow{position:absolute;left:50%;top:50%;width:8.5vh;height:8.5vh;
     margin:-4.25vh 0 0 -4.25vh;pointer-events:none;opacity:0;
     background:linear-gradient(180deg,#ff5a4a,#c40f0f);
@@ -1903,6 +1915,7 @@
 
 <div id="hud" class="screen">
   <div id="threatArrows" aria-hidden="true"></div>
+  <div id="mataEye" aria-hidden="true"><div id="mataEyeTxt">👁</div><div id="mataEyeTrack"><div id="mataEyeBar"></div></div></div>
   <div id="cross" aria-hidden="true"><div class="dot"></div></div>
   <div id="hitmark" aria-hidden="true"></div>
   <div id="lifeTop" role="status" aria-live="off" aria-label="Vida 100">
@@ -6408,6 +6421,71 @@ const AudioSys={
     o.connect(og);og.connect(dest);o.start(t);o.stop(t+0.24);
     return true;
   },
+  /* 2.31 (Mabolinho): tiro do parceiro no coop online, no lugar
+     onde ele esta (binaural), com o som da arma dele. Antes o
+     tiro do convidado chegava no anfitriao sem som nenhum e o
+     tiro do anfitriao nem era avisado ao convidado. Mini Uzis:
+     toque = tiro curto aprovado; segurando = rajada longa
+     aprovada, sem empilhar a cada disparo. */
+  _partnerUziSrc:null,_partnerUziUntil:0,
+  partnerGunshot(kind,silenced,burst,held,dest){
+    if(!this.ctx||!dest)return false;
+    if(silenced){
+      let played=false;
+      for(let i=0;i<(burst||1);i++)
+        played=this.playSampleTo("silencer",0.85,1,dest,
+          {when:i*0.12,fadeIn:0.01,fadeOut:0.05})||played;
+      if(played)return true;
+    }
+    if(kind==="miniUzi"){
+      const now=this.ctx.currentTime;
+      if(held){
+        if(now<this._partnerUziUntil)return true; /* longa ja tocando */
+        this._partnerUziUntil=now+0.45;
+        const played=this.playSampleTo("miniUziTiro",0.9,1,dest,
+          {fadeIn:0,fadeOut:0.08});
+        if(played){this._partnerUziSrc=played;return true;}
+      }else{
+        this._partnerUziUntil=0;
+        if(this.playSampleTo("miniUziTiroCurto",0.9,1,dest,
+          {fadeIn:0,fadeOut:0.05}))return true;
+        if(this.playSampleTo("miniUziTiro",0.9,1,dest,
+          {fadeIn:0,fadeOut:0.08}))return true;
+      }
+    }
+    const SMP={pistol:["pistol",0.9,1],magnum:["pistol",1.0,0.6],
+      pistolRapida:["pistol",0.78,1.14],mg:["mgRajada",0.92,1],
+      balestra:["balestra",0.95,1],mgPesada:["mg",0.95,0.84],
+      rifle:["rifle",0.95,1],shotgun:["shotgun",1.0,1],
+      riflePrecisao:["rifle",1.0,0.84]}[kind];
+    if(SMP&&this.playSampleTo(SMP[0],SMP[1],SMP[2],dest,
+      {fadeIn:0.005,fadeOut:0.08}))return true;
+    /* reserva sintetizada, no lugar dele */
+    const ctx=this.ctx,t=ctx.currentTime;
+    const n=this.noiseSrc(false),f=ctx.createBiquadFilter(),
+      g=ctx.createGain();
+    f.type="lowpass";f.frequency.setValueAtTime(2400,t);
+    f.frequency.exponentialRampToValueAtTime(140,t+0.3);
+    this.env(g,t,0.002,0.85,0.3);
+    n.connect(f);f.connect(g);g.connect(dest);
+    n.start(t);n.stop(t+0.4);
+    return true;
+  },
+  /* recarga do parceiro, espacializada nele */
+  partnerReload(kind,dest){
+    if(!this.ctx||!dest)return false;
+    if(kind==="miniUzi"&&this.playSampleTo("miniUziRecarga",1.1,1,
+      dest,{fadeIn:0.01,fadeOut:0.08}))return true;
+    if(kind==="balestra"&&this.playSampleTo("balestraReload",0.85,1,
+      dest,{fadeIn:0.01,fadeOut:0.08}))return true;
+    this.playSampleTo("reload",0.5,1,dest,
+      {fadeIn:0.01,fadeOut:0.08});
+    const prev=this._forceDest;this._forceDest=dest;
+    this.metalClack(0.08,0.32,1700,0);
+    this.metalClack(0.55,0.42,1300,0);
+    this._forceDest=prev;
+    return true;
+  },
   stopSurvivorSteps(){
     if(!this._survStepSrc)return;
     const src=this._survStepSrc,g=this._survStepGain;
@@ -10740,7 +10818,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.30`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.31`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -11125,16 +11203,31 @@ function aliveZombies(){return G.zombies.filter(z=>z.state!=="dead");}
    levarem tiro/esbarrão. Perseguindo, andam até o jogador; se
    perderem ele de vista por alguns segundos, param onde estão. */
 let mapPerceptT=0;
-function zombiePerceive(z,how){
+function zombiePerceive(z,how,who){
   if(z.aware||z.state==="dead"||z.hp<=0)return false; /* 2.20: tiro que mata nao gera gemido de percepcao */
   if(z.type==="cego"&&how==="visao")return false; /* cego não enxerga */
+  /* 2.31 (Mabolinho): na Mata, ser percebido — visto, ouvido
+     (tiro/recarga/corrida), facada que nao mata — nao falha
+     mais na hora: entra o alerta de 4s pra parar (mataSpot).
+     Tiro/facada silenciosa que mata na hora continua furtiva.
+     Convidado nao simula percepcao: quem decide e o anfitriao. */
+  if(typeof isCoopMata==="function"&&isCoopMata()&&z.hp>0){
+    if(typeof isNetGuest==="function"&&isNetGuest())return false;
+    const st=mataStealth();
+    if(st&&!st.failed){
+      if(who!=="local"&&who!=="remote"){
+        who="local";
+        if(typeof isNetHost==="function"&&isNetHost()&&NET.remote){
+          const zp=z.mesh.position;
+          if(Math.hypot(zp.x-NET.remote.x,zp.z-NET.remote.z)<
+             zombieDist(z))who="remote";
+        }
+      }
+      mataSpot(z,who,how);
+      return false;
+    }
+  }
   z.aware=true;z.loseT=0;z.seeT=0;z.investigate=null;
-  /* 1.75 (Mabolinho): na Mata, qualquer zumbi que percebe o
-     jogador — viu, ouviu tiro/recarga/corrida, sentiu a
-     facada — falha a missao. Excecao: tiro/facada silenciosa
-     que mata na hora, sem ninguem ouvir, continua furtiva. */
-  if(typeof isCoopMata==="function"&&isCoopMata()&&z.hp>0)
-    coopMataSpotted();
   if(z.audio)AudioSys.groan(z.audio.panner,z.type,1,true);
   const m=G.map;
   /* gritador percebeu: para, enche o peito e grita (dá tempo de
@@ -11312,39 +11405,58 @@ function updateZombiePerception(step){
        m.coop.stealth){
       const st=m.coop.stealth;
       if(st.failed||st.graceT>0){z.seeT=0;return;}
+      /* 2.31: zumbi em alerta/olhando ou na carencia pos-seguro
+         nao re-dispara; um alerta por jogador de cada vez */
+      if(z.mataStare||(z.mataGraceUntil&&G.time<z.mataGraceUntil)){
+        z.seeT=0;return;}
       const dif=difficulty();
       const luz=!!(m.flashOn&&profile.flashBattery>0);
       const alcance=luz?15+7*dif.sight:5+2.2*dif.sight;
       const cone=(luz?0.78:0.62)*dif.cone;
       const ang=Math.abs(angDiff(toPlayer,z.faceA));
-      if(dist<1.6&&sameFloor)vendo=true; /* esbarrou nele */
+      let vendoLocal=false,vendoNet=false;
+      if(dist<1.6&&sameFloor)vendoLocal=true; /* esbarrou nele */
       else if(sameFloor&&dist<alcance&&ang<cone&&!atrasDele)
-        vendo=true;
-      if(m.running&&dist<6.2*dif.hear)vendo=true;
+        vendoLocal=true;
+      if(m.running&&dist<6.2*dif.hear)vendoLocal=true;
       /* 1.79 online: o amigo tambem pode ser visto na Mata —
          lanterna dele acesa denuncia igual, correndo faz barulho */
       if(netR){
         const alcR=netR.flash?15+7*dif.sight:5+2.2*dif.sight;
         const toNet=Math.atan2(netR.x-p.x,netR.z-p.z);
         const atrasNet=Math.abs(angDiff(toNet,z.faceA))>2.0;
-        if(netDist<1.6)vendo=true;
+        if(netDist<1.6)vendoNet=true;
         else if(netDist<alcR&&
-          Math.abs(angDiff(toNet,z.faceA))<cone&&!atrasNet)vendo=true;
-        if(netR.running&&netDist<6.2*dif.hear)vendo=true;
+          Math.abs(angDiff(toNet,z.faceA))<cone&&!atrasNet)vendoNet=true;
+        if(netR.running&&netDist<6.2*dif.hear)vendoNet=true;
       }
-      if(vendo){
-        const react=dif.react*(dist<1.6?0.35:
-          0.55+0.9*Math.min(1,dist/alcance));
+      if(vendoLocal||vendoNet){
+        /* 2.31: o aviso e de quem foi visto (o mais perto, se os dois) */
+        const who=vendoLocal&&vendoNet?
+          (dist<=netDist?"local":"remote"):
+          vendoLocal?"local":"remote";
+        if(mataAlertState(st)[who]){z.seeT=0;return;}
+        const whoDist=who==="local"?dist:netDist;
+        const react=dif.react*(whoDist<1.6?0.35:
+          0.55+0.9*Math.min(1,whoDist/alcance));
         z.seeT+=step;
+        /* olho enchendo, estilo Far Cry, so na tela de quem esta
+           sendo visto (o convidado recebe o alerta cheio) */
+        if(who==="local")
+          mataEyeUI("warn",Math.min(1,z.seeT/react),"👁");
         if(z.seeT>=0.12&&G.time-(st.warnAt||-9)>5){
           st.warnAt=G.time;
-          showDirection("UM ZUMBI ESTÁ TE VENDO!",true,2400);
+          showDirection(who==="local"?
+            "UM ZUMBI ESTÁ TE VENDO!":
+            "UM ZUMBI ESTÁ VENDO SEU AMIGO!",true,2400);
           vibrate([45,30,45]);
           if(z.audio)AudioSys.groan(z.audio.panner,z.type,1,true);
-          speakAlways("Cuidado!",3);
         }
-        if(z.seeT>=react)zombiePerceive(z,"visao");
-      }else z.seeT=Math.max(0,z.seeT-step*2.5);
+        if(z.seeT>=react)zombiePerceive(z,"visao",who);
+      }else{
+        z.seeT=Math.max(0,z.seeT-step*2.5);
+        if(z.seeT===0&&!mataAlertState(st).local)mataEyeUI(null);
+      }
       return;
     }
     if(netR&&Math.abs((z.y||0)-(netR.y||0))<1.7){
@@ -12987,6 +13099,12 @@ function shoot(buffered){
      p.canFire&&!p.gestured)||!!keys[" "]||
      (typeof pcMouseHeldNow==="function"&&pcMouseHeldNow()); /* 2.16: clique segurado conta igual ao dedo */
   AudioSys.gunshot(w.sound,silenced,burst,triggerHeld);
+  /* 2.31: o parceiro ouve meu tiro onde eu estou (o convidado
+     avisa pelo "shot" abaixo; o anfitriao, por este aviso) */
+  if(typeof isNetHost==="function"&&isNetHost())
+    netSend({t:"partnerShot",weapon:G.weapon,burst:burst,
+      silenced:silenced,held:!!triggerHeld,
+      x:G.map.x,z:G.map.z,y:G.map.y||0});
   if(G.weapon==="balestra"&&!isTestRoom()){
     profile.darts=Math.max(0,profile.darts-burst);saveProfile();
   } /* dardo gasto sai do estoque salvo; sala de teste não gasta */
@@ -13017,6 +13135,7 @@ function shoot(buffered){
     /* coop online: o tiro sai aqui (som, municao, mira) e quem
        confirma o acerto e o anfitriao, no mundo dele */
     netSend({t:"shot",weapon:G.weapon,burst:burst,silenced:silenced,
+      held:!!triggerHeld,
       difficulty:profile.difficulty,
       yaw:G.yaw,x:G.map.x,z:G.map.z,y:G.map.y||0,floor:G.map.floor||0});
     vibrate(G.weapon==="magnum"||G.weapon==="shotgun"?[55,30,40]:
@@ -13212,6 +13331,10 @@ function startReload(manual){
   cancelPendingShots(); /* 1.77: recarregar nao dispara */
   G.reloading=w.reload;G.lowAmmoWarned=false;
   AudioSys.reloadSounds(w.sound,w.reload);
+  /* 2.31: o parceiro ouve minha recarga onde eu estou */
+  if(typeof NET!=="undefined"&&NET.active&&G.map)
+    netSend({t:"partnerReload",weapon:G.weapon,
+      x:G.map.x,z:G.map.z,y:G.map.y||0});
   if(isTestRoom())testMark("recarregar");
   if(G.gameMode==="mapa"&&G.weapon!=="balestra"&&!silencerActive(G.weapon)){
     attractByNoise(G.weapon==="magnum"?10:7,false); /* recarregar faz barulho; balestra e arma com silenciador, nao */
@@ -22029,6 +22152,187 @@ function spawnMataGuards(initial){
 /* 1.75: foi visto na Mata — missao falha e volta pro comeco
    da etapa pelo checkpoint (perde so o saque da etapa, igual
    morrer nela). Um instante de aviso antes do recomeco. */
+/* 2.31 (Mabolinho): deteccao da Mata estilo Far Cry 4. O zumbi
+   viu um personagem: somzinho de alerta, voz "O zumbi te viu.
+   Pare!", olho cheio na tela e 4 segundos pra parar. Parou a
+   tempo: o zumbi fica olhando um tempo, depois vira pra outro
+   lado e a voz diz "Seguro. Pode ir." — com carencia pra ele
+   nao re-disparar na hora. Continuou andando os 4s, ou voltou
+   a andar depois de parar (no aviso ou enquanto ele olha):
+   missao falha, igual antes. Vale na Mata do cooperativo com
+   sobrevivente e no online; no online cada um recebe o aviso
+   do proprio personagem (anfitriao decide, convidado e avisado
+   na tela dele). Lanterna acesa, corrida, tiro, recarga e
+   facada que nao mata alimentam o mesmo alerta. */
+function mataStealth(){
+  const m=G.map;
+  return (m&&m.coop&&m.coop.stealth)||null;
+}
+function mataAlertState(st){
+  if(!st.alert)st.alert={local:null,remote:null};
+  return st.alert;
+}
+function mataWhoPos(who){
+  if(who==="remote"&&typeof NET!=="undefined"&&NET.remote)
+    return {x:NET.remote.x,z:NET.remote.z};
+  const pp=playerPos();
+  return {x:pp.x,z:pp.z};
+}
+function mataEyeUI(phase,frac,label){
+  const el=$("mataEye");if(!el)return;
+  if(!phase){el.style.display="none";return;}
+  el.style.display="flex";
+  el.classList.toggle("stare",phase==="stare");
+  const bar=$("mataEyeBar"),txt=$("mataEyeTxt");
+  if(bar)bar.style.width=Math.round(clamp(frac||0,0,1)*100)+"%";
+  if(txt)txt.textContent=label||"👁";
+}
+/* aviso na tela de quem foi visto; pro anfitriao, o do amigo e
+   so informacao curta, sem confundir com o dele */
+function mataAlertCue(who,phase,z){
+  if(who==="remote"){
+    if(phase==="warn"){
+      showDirection("UM ZUMBI VIU SEU AMIGO!",true,2400);
+      speakAlways("Seu amigo foi visto.",3);
+    }else if(phase==="safe")speakAlways("Seu amigo está seguro.",2);
+    return;
+  }
+  if(phase==="warn"){
+    AudioSys.aimTick(1);
+    setTimeout(()=>AudioSys.aimTick(1),140);
+    if(z&&z.audio)AudioSys.groan(z.audio.panner,z.type,1,true);
+    vibrate([70,40,70]);
+    showDirection("O ZUMBI TE VIU! PARE!",true,4000);
+    speakAlways("O zumbi te viu. Pare!",3);
+    if(z)showThreatArrow(z,"viu");
+  }else if(phase==="safe"){
+    AudioSys.success();vibrate(45);
+    showDirection("SEGURO. PODE IR.",false,2400);
+    speakAlways("Seguro. Pode ir.",3);
+  }
+}
+function mataSpot(z,who,how){
+  const st=mataStealth();
+  if(!st||st.failed||!z||z.state==="dead"||z.hp<=0)return false;
+  if(typeof isNetGuest==="function"&&isNetGuest())return false;
+  who=who==="remote"?"remote":"local";
+  const alerts=mataAlertState(st);
+  if(alerts[who])return true; /* um alerta por jogador de cada vez */
+  if(z.mataGraceUntil&&G.time<z.mataGraceUntil)return false;
+  z.aware=false;z.seeT=0;z.investigate=null;z.idleHunt=false;
+  const pos=mataWhoPos(who);
+  alerts[who]={z:z,phase:"warn",t:4,stareT:2.2,stillT:0,
+    stopped:false,stopX:pos.x,stopZ:pos.z,lastSpeed:9,tickT:1,
+    hist:[{t:G.time,x:pos.x,z:pos.z}],how:how||"visao"};
+  z.mataStare=who;
+  mataAlertCue(who,"warn",z);
+  if(who==="local")mataEyeUI("warn",1,"👁 4");
+  if(who==="remote"&&typeof netSend==="function")
+    netSend({t:"mataAlert",phase:"warn",
+      x:z.mesh.position.x,z:z.mesh.position.z});
+  return true;
+}
+function mataAlertSafe(who,killed){
+  const st=mataStealth();if(!st)return;
+  const alerts=mataAlertState(st),a=alerts[who];
+  if(!a)return;
+  alerts[who]=null;
+  const z=a.z;
+  if(z){
+    z.mataStare=null;z.seeT=0;
+    if(!killed){
+      /* ele vira pra outro lado e da uma carencia antes de
+         poder ver de novo */
+      z.mataGraceUntil=G.time+3.5;
+      z.faceA+=2.4;z.mesh.rotation.y=z.faceA;
+    }
+  }
+  if(who==="local")mataEyeUI(null);
+  mataAlertCue(who,"safe",null);
+  if(who==="remote"&&typeof netSend==="function")
+    netSend({t:"mataAlert",phase:"safe"});
+}
+function mataAlertFail(who){
+  const st=mataStealth();if(!st)return;
+  const alerts=mataAlertState(st),a=alerts[who];
+  alerts[who]=null;
+  if(a&&a.z)a.z.mataStare=null;
+  if(who==="local")mataEyeUI(null);
+  if(who==="remote"&&typeof netSend==="function")
+    netSend({t:"mataAlert",phase:"fail"});
+  coopMataSpotted(); /* game over da etapa, igual antes */
+}
+function mataAlertUpdate(dt){
+  const st=mataStealth();if(!st||st.failed)return;
+  if(typeof isNetGuest==="function"&&isNetGuest()){
+    mataGuestAlertTick(dt);return;
+  }
+  const alerts=mataAlertState(st);
+  ["local","remote"].forEach(who=>{
+    const a=alerts[who];if(!a)return;
+    const z=a.z;
+    if(!z||z.state==="dead"||z.hp<=0){mataAlertSafe(who,true);return;}
+    const pos=mataWhoPos(who);
+    /* velocidade numa janelinha de 0,45s: a posicao do convidado
+       chega em saltos, medir quadro a quadro quebraria o "parou" */
+    a.hist.push({t:G.time,x:pos.x,z:pos.z});
+    while(a.hist.length>2&&G.time-a.hist[0].t>0.45)a.hist.shift();
+    const h0=a.hist[0],span=Math.max(0.2,G.time-h0.t);
+    a.lastSpeed=Math.hypot(pos.x-h0.x,pos.z-h0.z)/span;
+    /* o zumbi encara quem ele viu, parado olhando */
+    z.faceA=Math.atan2(pos.x-z.mesh.position.x,
+      pos.z-z.mesh.position.z);
+    z.mesh.rotation.y=z.faceA;
+    if(a.lastSpeed<0.4){
+      a.stillT+=dt;
+      if(!a.stopped&&a.stillT>=0.2){
+        a.stopped=true;a.stopX=pos.x;a.stopZ=pos.z;
+      }
+    }else a.stillT=0;
+    /* parou e voltou a andar: ele confirma e a missao falha */
+    if(a.stopped&&Math.hypot(pos.x-a.stopX,pos.z-a.stopZ)>0.35){
+      mataAlertFail(who);return;
+    }
+    a.tickT-=dt;
+    if(a.phase==="warn"){
+      a.t-=dt;
+      if(a.tickT<=0){
+        a.tickT=1;
+        if(who==="local"){
+          AudioSys.aimTick(0.6+0.4*Math.max(0,1-a.t/4));
+          vibrate(35);
+        }
+      }
+      if(who==="local")
+        mataEyeUI("warn",1,"👁 "+Math.max(0,Math.ceil(a.t)));
+      if((a.stopped&&a.stillT>=0.6)||
+         (a.t<=0&&(a.stopped||a.lastSpeed<0.4))){
+        a.phase="stare";a.tickT=1;
+        if(who==="local")
+          showDirection("PARADO. ELE ESTÁ OLHANDO...",true,2200);
+        if(who==="remote"&&typeof netSend==="function")
+          netSend({t:"mataAlert",phase:"stare"});
+      }else if(a.t<=0){mataAlertFail(who);return;}
+    }else{ /* olhando: parado ate ele virar */
+      a.stareT-=dt;
+      if(who==="local")
+        mataEyeUI("stare",Math.max(0,a.stareT/2.2),"👁");
+      if(a.stareT<=0){mataAlertSafe(who,false);return;}
+    }
+  });
+}
+/* convidado: espelho visual/sonoro do alerta dele; quem julga
+   se parou e o anfitriao, que manda warn/stare/safe/fail */
+function mataGuestAlertTick(dt){
+  const g=G._mataGuestAlert;if(!g)return;
+  g.t-=dt;g.tickT-=dt;
+  if(g.phase==="warn"){
+    if(g.tickT<=0&&g.t>0){
+      g.tickT=1;AudioSys.aimTick(0.8);vibrate(35);
+    }
+    mataEyeUI("warn",1,"👁 "+Math.max(0,Math.ceil(g.t)));
+  }else mataEyeUI("stare",Math.max(0,g.t/2.2),"👁");
+}
 function coopMataSpotted(){
   const m=G.map,c=m&&m.coop;
   if(!c||!c.stealth||c.stealth.failed)return false;
@@ -22864,7 +23168,8 @@ function coopEnterStage(id,keep,partner){
     /* 1.75 (Mabolinho): Mata grande, atravessar sem ser visto.
        Carencia curta na entrada pra se orientar/apagar a
        lanterna; guardas ja espalhados pela travessia. */
-    n.coop.stealth={failed:false,restartT:0,graceT:2,warnAt:-9};
+    n.coop.stealth={failed:false,restartT:0,graceT:2,warnAt:-9,
+      alert:{local:null,remote:null}};
     if(n.rescue)n.rescue.flashOn=false; /* lanterna dele apaga aqui */
     if(typeof partnerFlash!=="undefined")partnerFlash.intensity=0;
     if(!(typeof isNetGuest==="function"&&isNetGuest()))
@@ -22927,6 +23232,7 @@ function updateCoopGeneric(dt){
   if(!def)return;
   if(c.stealth){
     if(c.stealth.graceT>0)c.stealth.graceT-=dt;
+    mataAlertUpdate(dt); /* 2.31: alerta de 4s da Mata */
     if(c.stealth.failed){
       c.stealth.restartT-=dt;
       if(c.stealth.restartT<=0){
@@ -23249,6 +23555,10 @@ function netResetState(){
   NET.repairing=false;NET.ready=false;NET.remoteCarrying=null;
   NET.restarting=false;NET.sharedCoins=0;NET.coinSeq=0;NET.coinSeen={};
   if(NET.avatarAudio){NET.avatarAudio.dispose();NET.avatarAudio=null;}
+  if(NET.partnerAudio){NET.partnerAudio.dispose();NET.partnerAudio=null;}
+  if(NET.stepAudio){NET.stepAudio.dispose();NET.stepAudio=null;}
+  NET._stepPrev=null;NET._stepSpeed=null;
+  if(typeof AudioSys!=="undefined")AudioSys.stopSurvivorSteps();
   NET.avatar=null;NET.parts=null;
 }
 function netLeaveToMenu(msg){
@@ -26680,6 +26990,8 @@ function netOnData(d){
     return;
   }
   if(d.t==="shot"&&NET.role==="host"){netHostShot(d);return;}
+  if(d.t==="partnerShot"){netPartnerShotSound(d);return;}
+  if(d.t==="partnerReload"){netPartnerReloadSound(d);return;}
   if(d.t==="friendlyHit"&&NET.role==="guest"){
     G.hurtFlash=1;AudioSys.playerHurt();vibrate([60,40,90]);
     const falta=Math.max(0,d.left|0);
@@ -26743,6 +27055,27 @@ function netOnData(d){
     AudioSys.stationBell(bp.x,bp.z);
     toast("O sino do relógio está badalando",3200);
     return;}
+  if(d.t==="mataAlert"&&NET.role==="guest"){
+    /* 2.31: o zumbi viu o convidado — aviso na tela dele */
+    if(d.phase==="warn"){
+      G._mataGuestAlert={phase:"warn",t:4,tickT:1};
+      mataAlertCue("local","warn",null);
+      if(d.x!=null&&d.z!=null)
+        showThreatArrowAt(d.x,d.z,"viu",null);
+      mataEyeUI("warn",1,"👁 4");
+    }else if(d.phase==="stare"){
+      if(G._mataGuestAlert){
+        G._mataGuestAlert.phase="stare";G._mataGuestAlert.t=2.2;}
+      showDirection("PARADO. ELE ESTÁ OLHANDO...",true,2200);
+    }else if(d.phase==="safe"){
+      G._mataGuestAlert=null;mataEyeUI(null);
+      mataAlertCue("local","safe",null);
+    }else if(d.phase==="fail"){
+      G._mataGuestAlert=null;mataEyeUI(null);
+      vibrate([90,50,90]);
+    }
+    return;
+  }
   if(d.t==="snap"&&NET.role==="guest"){netApplySnapshot(d);return;}
   if(d.t==="stage"&&NET.role==="guest"){
     if(d.survSpot)NET.pendingSurvSpot=d.survSpot;
@@ -27039,7 +27372,13 @@ function netUpdateAvatar(dt){
     const p=NET.avatar.position;
     const k=clamp(dt*10,0,1);
     p.x+=(r.x-p.x)*k;p.z+=(r.z-p.z)*k;p.y+=((r.y||0)-p.y)*k;
-    NET.avatar.rotation.y=r.yaw+Math.PI;
+    /* 2.31 (Mabolinho): o parceiro andava de costas, bracos pra
+       tras tipo Naruto. Causa: rotation.y=yaw+PI invertia o
+       boneco (o modelo do jogador usa rotation.y=yaw) e os
+       bracos tinham rotacao negativa, que joga o braco pra tras
+       (pra frente e positivo, igual armPoseTargets). Agora ele
+       encara o rumo dele e anda com os bracos balancando. */
+    NET.avatar.rotation.y=r.yaw;
     NET.animT+=dt*(r.running?9:6.5);
     const moving=Math.hypot(r.x-p.x,r.z-p.z)>0.08;
     const sw=moving?Math.sin(NET.animT)*0.55:0;
@@ -27047,11 +27386,39 @@ function netUpdateAvatar(dt){
     if(parts){
       if(parts.legL)parts.legL.rotation.x=sw;
       if(parts.legR)parts.legR.rotation.x=-sw;
-      if(parts.armL)parts.armL.rotation.x=-0.9-sw*0.4;
-      if(parts.armR)parts.armR.rotation.x=-1.25+sw*0.2;
       if(parts.pistol)parts.pistol.visible=r.weapon!=="faca";
       if(parts.knife)parts.knife.visible=r.weapon==="faca";
+      const pose=armPoseTargets(
+        r.weapon==="faca"?"knife":"idle",sw);
+      dampArmPose(parts.armL,parts.armR,
+        parts.armL&&parts.armL.userData.elbow,
+        parts.armR&&parts.armR.userData.elbow,
+        (parts.pistol&&parts.pistol.visible)?parts.pistol:
+          parts.knife,pose,dt);
     }
+  }
+  /* 2.31 (Mabolinho): passos do parceiro andando, no chao do
+     mapa e espacializados nele — volume cai com a distancia
+     pelo panner HRTF. Antes o parceiro andava em silencio. */
+  if(AudioSys.ctx&&G.mode==="game"){
+    const nowP=performance.now()/1000;
+    const prev=NET._stepPrev;
+    NET._stepPrev={x:r.x,z:r.z,t:nowP};
+    let speed=0;
+    if(prev&&nowP>prev.t)
+      speed=Math.hypot(r.x-prev.x,r.z-prev.z)/(nowP-prev.t);
+    NET._stepSpeed=NET._stepSpeed==null?speed:
+      NET._stepSpeed*0.7+speed*0.3;
+    const dStep=Math.hypot(r.x-m.x,r.z-m.z);
+    if(NET._stepSpeed>0.7&&dStep<28){
+      if(!NET.stepAudio)NET.stepAudio=AudioSys.makePanner();
+      if(NET.stepAudio){
+        NET.stepAudio.setPos(r.x,(r.y||0)+0.2,r.z);
+        AudioSys.survivorSteps(m.kind,
+          clamp(NET._stepSpeed/3.55,0.7,1.4),
+          NET.stepAudio.panner);
+      }
+    }else AudioSys.stopSurvivorSteps();
   }
   /* som do parceiro: chamado espacializado de tempos em tempos,
      so quando ele esta longe o bastante pra pessoa se perder */
@@ -27853,7 +28220,33 @@ function netGuestZombieVisual(dt){
   stepCands.sort((a,b)=>a.dist-b.dist);
   AudioSys.zombieSteps(stepCands,false);
 }
+/* 2.31 (Mabolinho): ouvir o parceiro no coop online — tiro,
+   recarga e passos espacializados na posicao dele, dos dois
+   lados. O panner acompanha o parceiro (netUpdateAvatar). */
+function netPartnerPanner(x,y,z){
+  if(!AudioSys.ctx)return null;
+  if(!NET.partnerAudio)NET.partnerAudio=AudioSys.makePanner();
+  if(NET.partnerAudio)
+    NET.partnerAudio.setPos(x,(y||0)+1.35,z);
+  return NET.partnerAudio?NET.partnerAudio.panner:null;
+}
+function netPartnerShotSound(d){
+  const w=WEAPONS[d.weapon];if(!w||d.weapon==="faca")return;
+  const r=(d.x!=null)?{x:+d.x,z:+d.z,y:+d.y||0}:NET.remote;
+  if(!r)return;
+  const dest=netPartnerPanner(r.x,r.y,r.z);
+  if(dest)AudioSys.partnerGunshot(w.sound,!!d.silenced,
+    clamp(d.burst|0,1,w.burst||1),!!d.held,dest);
+}
+function netPartnerReloadSound(d){
+  const w=WEAPONS[d.weapon];if(!w||d.weapon==="faca")return;
+  const r=(d.x!=null)?{x:+d.x,z:+d.z,y:+d.y||0}:NET.remote;
+  if(!r)return;
+  const dest=netPartnerPanner(r.x,r.y,r.z);
+  if(dest)AudioSys.partnerReload(w.sound,dest);
+}
 function netHostShot(d){
+  netPartnerShotSound(d); /* 2.31: anfitriao ouve o tiro do convidado */
   const r=(d.x!=null)?{x:+d.x,z:+d.z,y:+d.y||0}:NET.remote;
   if(!r)return;
   const w=WEAPONS[d.weapon];if(!w||d.weapon==="faca")return;
