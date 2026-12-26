@@ -1,7 +1,7 @@
 {
-  "version": 221,
-  "versionName": "2.27",
+  "version": 222,
+  "versionName": "2.28",
   "url": "index.html",
-  "sha256": "a727ffc15d374d7f80855a3d4d7d183fc5f90a425cf1c47427652245c12a9bb2",
-  "notes": "No cooperativo online, dinheiro, municao e remedio coletados sao dos dois. Dropa um pouco mais de municao no cooperativo. A voz nao anuncia zumbi que o parceiro matou e diz quem pegou o item. O gorila gigante vem quebrando as arvores da floresta, e agora acerta os zumbis no caminho dele."
+  "sha256": "62e168f4b2ccdefcb1abc0150ddd8b9033a94c712d341849dfeb16f205c295c3",
+  "notes": "No leitor dos menus, onde o cursor para o item ja fica selecionado e as informacoes aparecem. Dois toques abrem o pop-up do item selecionado."
 }
