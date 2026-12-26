@@ -1,7 +1,7 @@
 {
-  "version": 223,
-  "versionName": "2.29",
+  "version": 224,
+  "versionName": "2.30",
   "url": "index.html",
-  "sha256": "7e6dc81a5c30a3ad43e64017cbdf7987cc8eb5a1c2b3d31b077db76458d8c292",
-  "notes": "Na loja, os atributos da arma aparecem dentro do pop-up do item, junto das opcoes de comprar. Aprimorar saiu da loja: na Mochila, tocar no item abre o pop-up com colocar no trio ou aprimorar."
+  "sha256": "9c60284e183263b7baef2f2a5eb7827f1adbfe73ec7b01e96de021f3febc1c90",
+  "notes": "Coop online: trio, faca, moeda, vida, municao e facao pros dois. Boss sem tremer. PC: espaco pausa, direito recarrega."
 }
