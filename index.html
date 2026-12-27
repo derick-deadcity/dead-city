@@ -7512,7 +7512,35 @@ const fill=new THREE.PointLight(0xffe2b8,2.6,3.2,1.2);fill.position.set(-0.25,0.
 const partnerFlash=new THREE.SpotLight(0xfff2d8,0,44,0.55,0.65,1.55);
 scene.add(partnerFlash);scene.add(partnerFlash.target);
 let lightningT=0;
-window.__DC_flash=()=>{lightningT=0.55;};
+/* 2.45 (Mabolinho): relampago de verdade no ceu — raio
+   desenhado longe, clarão clareando ceu e neblina por um
+   instante, junto do trovao que ja existia. */
+const lightningBolt=(()=> {
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",
+    new THREE.BufferAttribute(new Float32Array(14*3),3));
+  const line=new THREE.Line(geo,new THREE.LineBasicMaterial({
+    color:0xeaf2ff,transparent:true,opacity:0,fog:false}));
+  line.frustumCulled=false;scene.add(line);return line;
+})();
+const _boltGlow=new THREE.Sprite(new THREE.SpriteMaterial({
+  color:0xcfe0ff,transparent:true,opacity:0,depthWrite:false,
+  fog:false}));
+_boltGlow.scale.set(90,55,1);scene.add(_boltGlow);
+function strikeLightning(){
+  lightningT=0.55;
+  const a=Math.random()*Math.PI*2,r=95;
+  const bx=Math.sin(a)*r,bz=Math.cos(a)*r;
+  const pos=lightningBolt.geometry.attributes.position;
+  let x=bx,z=bz;
+  for(let i=0;i<14;i++){
+    pos.setXYZ(i,x,68-i*4.6,z);
+    x+=(Math.random()-0.5)*7;z+=(Math.random()-0.5)*7;
+  }
+  pos.needsUpdate=true;
+  _boltGlow.position.set(bx,52,bz);
+}
+window.__DC_flash=strikeLightning;
 
 /* texturas procedurais */
 function canvasTex(w,h,draw,rx,ry){
@@ -8070,6 +8098,19 @@ const rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0xe8d9b8,siz
   transparent:true,opacity:0.5}));
 scene.add(rain);
 rainGeo.setDrawRange(0,850); /* resto so na Rua Fechada (1.66) */
+/* 2.45 (Mabolinho): chuva de verdade sao RISCOS retos caindo
+   rapido, nao pontinhos flutuando (parecia neve). Os mesmos
+   pontos viram linhas verticais quando e chuva; neve continua
+   pontinho devagar, como sempre foi. */
+const rainLinePos=new Float32Array(RAIN_N*6);
+const rainLineGeo=new THREE.BufferGeometry();
+rainLineGeo.setAttribute("position",
+  new THREE.BufferAttribute(rainLinePos,3));
+const rainLines=new THREE.LineSegments(rainLineGeo,
+  new THREE.LineBasicMaterial({color:0xcfe0f2,transparent:true,
+    opacity:0.55}));
+rainLines.visible=false;rainLines.frustumCulled=false;
+scene.add(rainLines);
 let rainBoost=false;
 /* 1.74 (Mabolinho): tempestade na Rua Fechada — a chuva de la
    estava fraca, parecendo neve caindo devagarzinho (menos de
@@ -8138,6 +8179,8 @@ function precipKindNow(){
     if(G.gameMode==="mapa"&&m){
       if(m.kind==="montanha")return "snow";
       if(m.kind==="rua")return "rain"; /* Rua Fechada das chaves */
+      if(m.kind==="cidade")return "rain"; /* 2.45: Cidade Grande
+        com chuva reta e relampagos, pedido do Mabolinho */
       if(m.kind==="arena"||m.kind==="teste")return "snow"; /* como ja era */
       return "none"; /* resto do mapa das chaves: sem neve */
     }
@@ -8146,25 +8189,33 @@ function precipKindNow(){
   return "snow"; /* treino de sons e fundo do menu: como ja era */
 }
 function precipState(){
-  return {kind:precipKindNow(),visible:rain.visible,boost:rainBoost,
+  return {kind:precipKindNow(),visible:rain.visible||rainLines.visible,boost:rainBoost,
     draw:rainGeo.drawRange.count};
 }
 function updateRain(dt){
   const precip=precipKindNow();
   if(precip==="rain"&&!rainBoost)setRainBoost(true);
   else if(precip!=="rain"&&rainBoost)setRainBoost(false);
-  rain.visible=precip!=="none";
+  rain.visible=precip==="snow"; /* pontinho so pra neve */
+  rainLines.visible=precip==="rain";
   if(precip==="none")return;
-  const fall=rainBoost?11:1; /* tempestade: queda de verdade */
-  const windX=rainBoost?3.4:0.9,windZ=rainBoost?1.2:0.35;
+  const fall=rainBoost?14:1; /* chuva: queda rapida e RETA */
+  const windX=rainBoost?0.35:0.9,windZ=rainBoost?0.12:0.35;
   const n=rainBoost?RAIN_N:850;
   for(let i=0;i<n;i++){
     rainPos[i*3+1]-=rainVel[i]*dt*fall;
     rainPos[i*3]+=dt*windX;rainPos[i*3+2]+=dt*windZ;
     if(rainPos[i*3+1]<0){rainPos[i*3+1]=rand(6,14);
       rainPos[i*3]=rand(-26,26);rainPos[i*3+2]=rand(-26,26);}
+    if(precip==="rain"){ /* risco vertical: topo e base da gota */
+      const x=rainPos[i*3],y=rainPos[i*3+1],z=rainPos[i*3+2];
+      rainLinePos[i*6]=x;rainLinePos[i*6+1]=y;rainLinePos[i*6+2]=z;
+      rainLinePos[i*6+3]=x;rainLinePos[i*6+4]=y-0.55;
+      rainLinePos[i*6+5]=z;
+    }
   }
   rainGeo.attributes.position.needsUpdate=true;
+  if(precip==="rain")rainLineGeo.attributes.position.needsUpdate=true;
   if(rainBoost){ /* respingos pulando no chao molhado */
     for(let i=0;i<SPLASH_N;i++){
       splashPhase[i]+=dt*rand(2.2,3.4);
@@ -8384,20 +8435,97 @@ const zGeo={
   shoe:new THREE.BoxGeometry(0.1,0.07,0.27),
   wound:new THREE.SphereGeometry(0.09,10,8)
 };
+/* 2.45 (Mabolinho): textura de verdade nos zumbis — pele
+   apodrecida com veias e feridas, roupa suja/rasgada com
+   sangue, cabelo e pelo em fios. Textura procedural em canvas,
+   cacheada (3 variantes por tipo) e tingida pela cor de cada
+   zumbi/roupa: visual bem mais rico sem pesar no celular. */
+const _zTexCache={};
+function zombieTex(kind,variant){
+  const key=kind+variant;
+  if(_zTexCache[key])return _zTexCache[key];
+  let seed=1234+variant*777+(kind.length*131);
+  const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;};
+  const tex=canvasTex(256,256,(g,w,h)=>{
+    if(kind==="skin")g.fillStyle="#d9d2c4";
+    else if(kind==="hair"||kind==="fur")g.fillStyle="#c9c9c9";
+    else g.fillStyle="#dedede";
+    g.fillRect(0,0,w,h);
+    const blotch=(n,colors,rMin,rMax,aMax)=>{
+      for(let i=0;i<n;i++){
+        g.globalAlpha=0.08+rnd()*aMax;
+        g.fillStyle=colors[Math.floor(rnd()*colors.length)];
+        const r=rMin+rnd()*(rMax-rMin);
+        g.beginPath();g.ellipse(rnd()*w,rnd()*h,r,r*(0.5+rnd()*0.8),
+          rnd()*3.2,0,7);g.fill();
+      }g.globalAlpha=1;};
+    if(kind==="skin"){
+      blotch(90,["#8a9478","#6e7a5e","#9a8a72","#7a6a8a","#5e5a48"],8,42,0.34);
+      blotch(46,["#4a4438","#3e4a3a"],3,14,0.4);
+      /* veias escuras serpenteando */
+      g.strokeStyle="#3a3f4a";g.lineWidth=1.6;
+      for(let i=0;i<22;i++){
+        g.globalAlpha=0.25+rnd()*0.4;g.beginPath();
+        let x=rnd()*w,y=rnd()*h;g.moveTo(x,y);
+        for(let k=0;k<5;k++){x+=(rnd()-0.5)*46;y+=rnd()*30;g.lineTo(x,y);}
+        g.stroke();}
+      g.globalAlpha=1;
+      /* feridas e sangue seco */
+      blotch(16,["#5e1410","#7a1a12","#43100c"],4,17,0.75);
+      blotch(60,["#2e2a22"],1,4,0.5); /* sujeira/crostas */
+    }else if(kind==="cloth"){
+      /* trama do tecido */
+      g.globalAlpha=0.10;g.strokeStyle="#555";
+      for(let y=0;y<h;y+=3){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();}
+      g.globalAlpha=0.07;
+      for(let x=0;x<w;x+=3){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke();}
+      g.globalAlpha=1;
+      blotch(70,["#6e6250","#4e4a42","#7a6e58","#3c3a34"],10,48,0.36); /* sujeira */
+      blotch(20,["#5e1410","#7a1a12"],5,22,0.7); /* sangue */
+      /* rasgos escuros */
+      g.strokeStyle="#1e1c18";g.lineCap="round";
+      for(let i=0;i<14;i++){
+        g.globalAlpha=0.5+rnd()*0.5;g.lineWidth=1.5+rnd()*3;
+        const x=rnd()*w,y=rnd()*h,a=rnd()*3.2,l=12+rnd()*38;
+        g.beginPath();g.moveTo(x,y);
+        g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke();}
+      g.globalAlpha=1;
+    }else{ /* hair / fur: fios */
+      for(let i=0;i<900;i++){
+        g.globalAlpha=0.18+rnd()*0.5;
+        g.strokeStyle=rnd()<0.6?"#2a2a2a":"#f0f0f0";
+        g.lineWidth=1+rnd()*1.6;
+        const x=rnd()*w,y=rnd()*h,l=14+rnd()*36,dx=(rnd()-0.5)*8;
+        g.beginPath();g.moveTo(x,y);g.lineTo(x+dx,y+l);g.stroke();}
+      g.globalAlpha=1;
+      if(kind==="fur")blotch(18,["#5e1410","#4a3a2a"],4,16,0.5);
+    }
+  },2,2);
+  _zTexCache[key]=tex;return tex;
+}
+function zombieMat(color,rough,emissiveI,texKind,mats){
+  const opts={color,roughness:rough==null?0.92:rough,
+    emissive:color,emissiveIntensity:emissiveI==null?0.05:emissiveI};
+  if(texKind){
+    const tex=zombieTex(texKind,Math.floor(Math.random()*3));
+    opts.map=tex;opts.bumpMap=tex;opts.bumpScale=0.5;
+  }
+  const m=new THREE.MeshStandardMaterial(opts);
+  mats.push({mat:m,base:color,baseI:m.emissiveIntensity});
+  return m;
+}
 function buildDogMesh(t,look){
   const mats=[];
-  function mat(color,rough,emissiveI){
-    const m=new THREE.MeshStandardMaterial({color,roughness:rough==null?0.95:rough,
-      emissive:color,emissiveIntensity:emissiveI==null?0.05:emissiveI});
-    mats.push({mat:m,base:color,baseI:m.emissiveIntensity});
-    return m;
+  function mat(color,rough,emissiveI,texKind){
+    return zombieMat(color,rough==null?0.95:rough,
+      emissiveI==null?0.05:emissiveI,texKind,mats);
   }
   /* 1.74 (Mabolinho): cachorro marrom, preto e branco misturados;
      na neve, so branco (ver zombieLookFor). Visual so: vida,
      dano, comportamento e som nao mudam. */
   const pal=look==="cachorroPreto"?[0x23232b,0x101014]:
     look==="cachorroBranco"?[0xe9e4d8,0xb9b2a2]:[t.skin,t.hair];
-  const furMat=mat(pal[0],0.98,0.03),darkFur=mat(pal[1],1,0.02);
+  const furMat=mat(pal[0],0.98,0.03,"fur"),darkFur=mat(pal[1],1,0.02,"fur");
   const woundMat=mat(0x5e1410,0.65,0.22),teethMat=mat(0xcfc7a8,0.6,0.12);
   const eyeMat=new THREE.MeshBasicMaterial({color:t.eye});
   mats.push({mat:eyeMat,base:t.eye,baseI:0,basic:true});
@@ -8469,16 +8597,13 @@ function buildZombieMesh(type,lookKey){
   const lookHair=look&&look.hair!=null?look.hair:
     fem?[0x1c1410,0x2e1e12,0x4a3220,0x0e0c0a][Math.floor(Math.random()*4)]:t.hair;
   const mats=[];
-  function mat(color,rough,emissiveI){
-    const m=new THREE.MeshStandardMaterial({color,roughness:rough==null?0.92:rough,
-      emissive:color,emissiveIntensity:emissiveI==null?0.05:emissiveI});
-    mats.push({mat:m,base:color,baseI:m.emissiveIntensity});
-    return m;
+  function mat(color,rough,emissiveI,texKind){
+    return zombieMat(color,rough,emissiveI,texKind,mats);
   }
-  const skinMat=mat(t.skin,0.88,0.03);
-  const shirtMat=mat(lookShirt,0.97,0.04);
-  const pantsMat=mat(look&&look.pants!=null?look.pants:t.pants,0.97,0.04);
-  const hairMat=mat(lookHair,1,0.02);
+  const skinMat=mat(t.skin,0.88,0.03,"skin");
+  const shirtMat=mat(lookShirt,0.97,0.04,"cloth");
+  const pantsMat=mat(look&&look.pants!=null?look.pants:t.pants,0.97,0.04,"cloth");
+  const hairMat=mat(lookHair,1,0.02,"hair");
   const darkMat=mat(0x1c1210,0.8,0.1);
   const woundMat=mat(0x5e1410,0.65,0.22);
   const teethMat=mat(0xcfc7a8,0.6,0.12);
@@ -11116,7 +11241,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.44`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.45`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -38525,9 +38650,23 @@ function animate(nowMs){
   if(lightningT>0){
     lightningT-=dt;
     const f=Math.max(0,lightningT)*1.6*(Math.random()<0.6?1:0.3);
-    hemi.intensity=baseAmb+f*0.3;
-    moonLight.intensity=baseMoon+f*0.4;
-  }else{hemi.intensity=baseAmb;moonLight.intensity=baseMoon;}
+    hemi.intensity=baseAmb+f*0.85;
+    moonLight.intensity=baseMoon+f*1.1;
+    lightningBolt.material.opacity=Math.min(1,f*1.5);
+    _boltGlow.material.opacity=Math.min(0.75,f*0.85);
+    if(scene.background&&scene.background.isColor){
+      if(!window._bgBeforeFlash)
+        window._bgBeforeFlash=scene.background.clone();
+      scene.background.copy(window._bgBeforeFlash)
+        .lerp(new THREE.Color(0x8fa8c8),Math.min(0.8,f*0.9));
+    }
+  }else{hemi.intensity=baseAmb;moonLight.intensity=baseMoon;
+    lightningBolt.material.opacity=0;_boltGlow.material.opacity=0;
+    if(window._bgBeforeFlash&&scene.background&&
+       scene.background.isColor){
+      scene.background.copy(window._bgBeforeFlash);
+      window._bgBeforeFlash=null;
+    }}
   fill.intensity=(arenaLvl!=null?0.22+(2.6-0.22)*arenaLvl:
     mapDark?0.22:nightScene?0.85:2.6)*
     (fabricaLuz<1?0.6:fabricaLuz>1?1.8:1); /* luzinha da câmera não substitui a lanterna */

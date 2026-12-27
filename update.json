@@ -1,7 +1,7 @@
 {
-  "version": 238,
-  "versionName": "2.44",
+  "version": 239,
+  "versionName": "2.45",
   "url": "index.html",
-  "sha256": "6b40483c969e89a4cf2a842d599f0661a2f841cdf1eaece82dd7abe073e64e7f",
-  "notes": "Mini Uzis sem travada: salva menos, reaproveita particulas, HUD leve, crossfade e recarga para a rajada."
+  "sha256": "87d8ce0915d423467b548b236f56d1c9474bb19f616f64152440d4a0beaa6760",
+  "notes": "Zumbis com textura de pele apodrecida e roupa rasgada. Chuva caindo reta na Cidade Grande e na Rua, com relampagos no ceu."
 }
