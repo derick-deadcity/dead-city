@@ -1,7 +1,7 @@
 {
-  "version": 234,
-  "versionName": "2.40",
+  "version": 235,
+  "versionName": "2.41",
   "url": "index.html",
-  "sha256": "0cc7aefced6e2f8a72c386dd257ca359cef4d429147b5cd54bb403c46484038f",
-  "notes": "Aeroporto online: os dois coletam componentes e entregam no helicoptero, contagem compartilhada."
+  "sha256": "de5cb6887aa29e6cc5fa0f23a02fe912e1bd492661350db906083dc9ebfa4383",
+  "notes": "Acessivel: pegar a ultima chave nao corta mais o tempo para 30 segundos; bonus de tempo mantido."
 }

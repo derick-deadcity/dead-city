@@ -3023,7 +3023,7 @@ function onMissionItemCollectedAccessible(final){
   if(!m||m.coop||m.kind==="arena"||m.kind==="estacao"||isTestRoom())return 0; /* Estacao ja tem 10min: sem bonus nem corte final, senao o boss cai nos 30s finais (Sombria) */
   const bonus=accessibleKeyTimeBonus();
   if(!bonus)return 0;
-  if(final){if(m.timeLeft>30)m.timeLeft=30;return 0;}
+  /* 2.41: sem corte final pra 30s, inclusive na ultima chave */
   m.timeLeft+=bonus;
   if(m.spawnT!=null&&m.spawnT<5)m.spawnT=5; /* respiro pra se orientar */
   return bonus;
@@ -11067,7 +11067,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.40`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.41`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
