@@ -6028,7 +6028,7 @@ const AudioSys={
      personagem (dela ou dele, gravada por ele, byte a byte),
      DEPOIS dois pezinhos rapidinhos batendo no chao, um
      pouquinho separados da voz (separacao aprovada nas
-     previas: ela 0,45s, ele 1,30s). Os pezinhos sao do chao
+     previas: ela 0,45s; ele junto com a voz, na hora do giro). Os pezinhos sao do chao
      do mapa: neve, carpete/tapete, madeira, folhas/floresta
      ou asfalto, mesmo sample dos passos de andar. Girar de
      novo rapido nao empilha: corta o som anterior e comeca
@@ -6039,7 +6039,7 @@ const AudioSys={
     if(!this.ctx)return false;
     const fem=(gender||profile.gender)!=="homem";
     const voice=fem?"giro180Fem":"giro180Masc";
-    const delay=fem?0.45:1.30;
+    const delay=fem?0.45:0;
     const stepName=kind==="montanha"?"snowSteps":
       kind==="trem"?"carpetSteps":
       (kind==="casarao"||kind==="igreja")?"woodSteps":
@@ -11067,7 +11067,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.42`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.43`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){

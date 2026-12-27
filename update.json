@@ -1,7 +1,7 @@
 {
-  "version": 236,
-  "versionName": "2.42",
+  "version": 237,
+  "versionName": "2.43",
   "url": "index.html",
-  "sha256": "59419421c93e8ab8d84c875fc4ff21d127f0b2b7309450ad0c8b149144ca32cd",
-  "notes": "Giro 180 masculino: voz comeca na hora, sem atraso."
+  "sha256": "9db20dfd85116932998a1468b37b55442a12d008def83488b0cc684774ea6126",
+  "notes": "Giro 180 masculino: voz e pezinhos juntos na hora de girar, sem vacuo."
 }
