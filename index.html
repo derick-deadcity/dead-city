@@ -3611,7 +3611,7 @@ const AudioSys={
      dano da Noiva ~710ms e do Operador ~370ms. */
   _sampleOnset:{mgRajada:0.040,rifle:0.012,shotgun:0.045,
     silencer:0.003,emptyGun:0.058,balestra:0.060,balestraReload:0.040,
-    giro180Fem:0.100,giro180Masc:0.041,facada1:0.026,facada2:0.023,
+    giro180Fem:0.100,giro180Masc:0.950,facada1:0.026,facada2:0.023,
     facada3:0.021,brideHurt:0.710,operadorHurt:0.370},
   _criticalSamples:{notificacaoCorreio:1,pistol:1,mg:1,mgRajada:1,rifle:1,shotgun:1,
     silencer:1,balestra:1,balestraReload:1,reload:1,emptyGun:1,
@@ -11067,7 +11067,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.41`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.42`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){

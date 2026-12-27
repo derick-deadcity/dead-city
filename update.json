@@ -1,7 +1,7 @@
 {
-  "version": 235,
-  "versionName": "2.41",
+  "version": 236,
+  "versionName": "2.42",
   "url": "index.html",
-  "sha256": "de5cb6887aa29e6cc5fa0f23a02fe912e1bd492661350db906083dc9ebfa4383",
-  "notes": "Acessivel: pegar a ultima chave nao corta mais o tempo para 30 segundos; bonus de tempo mantido."
+  "sha256": "59419421c93e8ab8d84c875fc4ff21d127f0b2b7309450ad0c8b149144ca32cd",
+  "notes": "Giro 180 masculino: voz comeca na hora, sem atraso."
 }
