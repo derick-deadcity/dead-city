@@ -2799,6 +2799,24 @@ function saveProfile(){
   const sl=activeSlot();sl.profile=profile;persistSlots();
   store.set("profile",profile); /* legado: downgrade mantem o save ativo */
 }
+/* 2.44 (Sombria): tiro rapido (mini Uzis) nao salva o perfil a cada
+   disparo — 4 gravacoes sincronas por tiro engasgavam o aparelho.
+   Agenda 1 salvamento por segundo; recarga e saida da pagina
+   gravam na hora, entao municao gasta nao se perde. */
+let _saveSoonTimer=0;
+function saveProfileSoon(){
+  if(_saveSoonTimer)return;
+  _saveSoonTimer=setTimeout(()=>{_saveSoonTimer=0;saveProfile();},1000);
+}
+function flushSaveSoon(){
+  if(!_saveSoonTimer)return;
+  clearTimeout(_saveSoonTimer);_saveSoonTimer=0;saveProfile();
+}
+try{
+  window.addEventListener("pagehide",flushSaveSoon);
+  document.addEventListener("visibilitychange",()=>{
+    if(document.visibilityState==="hidden")flushSaveSoon();});
+}catch(e){}
 if(skinMig107&&rawProfile)saveProfile(); /* 1.07: grava a troca para a skin das fotos */
 /* missão das chaves: progresso de desbloqueio dos mapas (save próprio) */
 let mapUnlock=Object.assign({rua:false,floresta:false,supermercado:false,hospital:false,
@@ -3612,6 +3630,7 @@ const AudioSys={
   _sampleOnset:{mgRajada:0.040,rifle:0.012,shotgun:0.045,
     silencer:0.003,emptyGun:0.058,balestra:0.060,balestraReload:0.040,
     giro180Fem:0.100,giro180Masc:0.950,facada1:0.026,facada2:0.023,
+    miniUziTiro:0.029,miniUziTiroCurto:0.029, /* 2.44: silencio inicial medido */
     facada3:0.021,brideHurt:0.710,operadorHurt:0.370},
   _criticalSamples:{notificacaoCorreio:1,pistol:1,mg:1,mgRajada:1,rifle:1,shotgun:1,
     silencer:1,balestra:1,balestraReload:1,reload:1,emptyGun:1,
@@ -5595,6 +5614,17 @@ const AudioSys={
      quando solta o dedo (ou acaba a municao); as casquinhas
      caem no fim. O tiro curto do toque nunca e cortado aqui:
      ele toca inteiro, com as casquinhas que ele aprovou. */
+  /* 2.44: apaga uma fonte das mini Uzis com fade de ~60ms,
+     sem corte seco e sem casquinhas por cima */
+  _fadeOutMiniUziSrc(cur){
+    if(!cur||!this.ctx)return;
+    const t=this.ctx.currentTime;
+    try{
+      cur.gain.gain.cancelScheduledValues(t);
+      cur.gain.gain.setTargetAtTime(0.0001,t,0.02);
+      cur.src.stop(t+0.09);
+    }catch(e){}
+  },
   stopMiniUziLong(){
     clearTimeout(this._miniUziStopTimer);this._miniUziStopTimer=0;
     if(this._miniUziMode!=="longo")return;
@@ -5679,12 +5709,13 @@ const AudioSys={
         }else if(ageS<0.30||held===false||!this.samples.miniUziTiro){
           return; /* tiro curto ja tocando, cobre esses disparos */
         }
-        /* dedo segurando: a rajada longa assume do mesmo ponto */
+        /* dedo segurando: a rajada longa assume do mesmo ponto.
+           2.44: crossfade curto em vez de corte seco (soava travada) */
         const off=this._miniUziMode==="longo"?0:Math.min(ageS,1.5);
         const old=this._miniUziSrc;this._miniUziSrc=null;
-        try{old.src.stop();}catch(e){}
+        this._fadeOutMiniUziSrc(old);
         const played=this.playSampleTo("miniUziTiro",0.95,1,
-          this.weaponDest(),{fadeIn:0,fadeOut:0.05,offset:off});
+          this.weaponDest(),{fadeIn:0.06,fadeOut:0.05,offset:off});
         if(played){this._miniUziSrc=played;this._miniUziMode="longo";
           this._miniUziShotAt=nowS-off;armStop();}
         else this._miniUziMode=null;
@@ -5693,17 +5724,17 @@ const AudioSys={
       /* apertada nova: tiro curto aprovado, inteiro */
       clearTimeout(this._miniUziStopTimer);this._miniUziStopTimer=0;
       if(this._miniUziSrc){
-        try{this._miniUziSrc.src.stop();}catch(e){}
+        this._fadeOutMiniUziSrc(this._miniUziSrc);
         this._miniUziSrc=null;}
       if(this.samples.miniUziTiroCurto){
         const played=this.playSampleTo("miniUziTiroCurto",0.95,1,
-          this.weaponDest(),{fadeIn:0,fadeOut:0.05});
+          this.weaponDest(),{fadeIn:0.05,fadeOut:0.05});
         if(played){this._miniUziSrc=played;this._miniUziMode="curto";
           this._miniUziShotAt=nowS;return;}
       }
       /* curto ainda decodificando: rajada longa com prazo de parar */
       const played=this.playSampleTo("miniUziTiro",0.95,1,
-        this.weaponDest(),{fadeIn:0,fadeOut:0.05});
+        this.weaponDest(),{fadeIn:0.05,fadeOut:0.05});
       if(played){this._miniUziSrc=played;this._miniUziMode="longo";
         this._miniUziShotAt=nowS;armStop();return;}
       this._miniUziMode=null;
@@ -5867,6 +5898,12 @@ const AudioSys={
       at:Math.round(st[1]*D*1000)/1000}));
     if(!this.ctx)return;
     if(kind==="miniUzi"){
+      /* 2.44: recarregar para a rajada na hora — antes ela seguia
+         tocando (com casquinhas) por cima do clique da recarga */
+      clearTimeout(this._miniUziStopTimer);this._miniUziStopTimer=0;
+      if(this._miniUziSrc){this._fadeOutMiniUziSrc(this._miniUziSrc);
+        this._miniUziSrc=null;}
+      this._miniUziMode=null;this._miniUziShotAt=-9;
       /* 2.13 (Sombria): recarga das mini Uzis, clique real aprovado por ela; som Uzi-Reload de ermfilm (Freesound, CC BY 4.0). O sample antigo era silencio puro. */
       if(this.playSample("miniUziRecarga",1.25,1,0,this.weaponDest()))return;
       this.metalClack(0.1,0.35,1800,0);this.metalClack(D*0.8,0.45,1400,0);
@@ -9926,11 +9963,21 @@ function showWeaponMesh(key){
 /* fumaça do cano + cápsulas ejetadas */
 const fxParticles=[];
 const smokeTex=lampGlowTex;
+/* 2.44 (Sombria): reaproveita fumaca/capsula/sangue em vez de criar
+   material/geometria novos a cada tiro da mini Uzi (engasgo) */
+const fxPools={smoke:[],shell:[],blood:[],puddle:[]};
+const shellGeoShared=typeof THREE!=="undefined"?
+  new THREE.CylinderGeometry(0.008,0.009,0.032,8):null;
+const shellMatShared=typeof THREE!=="undefined"?
+  new THREE.MeshStandardMaterial({color:0xd8a83c,roughness:0.3,metalness:0.85}):null;
+const puddleGeoShared=typeof THREE!=="undefined"?
+  new THREE.CircleGeometry(1,18):null;
 function spawnMuzzleSmoke(mesh){
   const m=mesh.userData.muzzle;if(!m)return;
   for(let i=0;i<3;i++){
-    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:smokeTex,color:0xd8d2c4,
+    const sp=fxPools.smoke.pop()||new THREE.Sprite(new THREE.SpriteMaterial({map:smokeTex,color:0xd8d2c4,
       transparent:true,opacity:0.4,depthWrite:false}));
+    sp.material.opacity=0.4;
     sp.position.set(RIG_BASE.x+m.x*1.12,RIG_BASE.y+m.y*1.12,RIG_BASE.z+m.z*1.12);
     sp.scale.set(0.09,0.09,1);sp.layers.set(1);camera.add(sp);
     fxParticles.push({obj:sp,life:0,max:rand(0.5,0.85),
@@ -9939,8 +9986,8 @@ function spawnMuzzleSmoke(mesh){
 }
 function spawnShell(mesh){
   const e=mesh.userData.eject;if(!e)return;
-  const sh=new THREE.Mesh(new THREE.CylinderGeometry(0.008,0.009,0.032,8),
-    new THREE.MeshStandardMaterial({color:0xd8a83c,roughness:0.3,metalness:0.85}));
+  const sh=fxPools.shell.pop()||
+    new THREE.Mesh(shellGeoShared,shellMatShared);
   sh.position.set(RIG_BASE.x+e.x*1.12,RIG_BASE.y+e.y*1.12,RIG_BASE.z+e.z*1.12);
   sh.layers.set(1);camera.add(sh);
   fxParticles.push({obj:sh,life:0,max:0.85,
@@ -9951,7 +9998,9 @@ function updateFx(dt){
   for(let i=fxParticles.length-1;i>=0;i--){
     const f=fxParticles[i];f.life+=dt;
     if(f.life>=f.max){camera.remove(f.obj);
-      if(f.obj.material)f.obj.material.dispose();
+      if(f.smoke&&fxPools.smoke.length<36)fxPools.smoke.push(f.obj);
+      else if(f.shell&&fxPools.shell.length<24)fxPools.shell.push(f.obj);
+      else if(f.obj.material&&!f.shell)f.obj.material.dispose();
       fxParticles.splice(i,1);continue;}
     if(f.shell)f.vy-=3.4*dt;
     f.obj.position.x+=f.vx*dt;f.obj.position.y+=f.vy*dt;f.obj.position.z+=f.vz*dt;
@@ -11067,7 +11116,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.43`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.44`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -11187,6 +11236,23 @@ function cycleWeapon(dir){
   const ni=((i+dir)%order.length+order.length)%order.length;
   selectWeapon(order[ni]);
   return true;
+}
+/* 2.44 (Sombria): por tiro so a municao muda — atualizar o HUD
+   inteiro (dezenas de escritas + carrossel) a cada disparo da
+   mini Uzi engasgava. Score/kills/vida seguem no updateHUD
+   dos eventos que os mudam (morte, dano, coleta). */
+function updateAmmoHUD(){
+  const w=WEAPONS[G.weapon];if(!w||G.weapon==="faca"){updateHUD();return;}
+  $("hudWeapon").textContent=w.rangeLabel+" • "+w.name+
+    (G.reloading>0?" • recarregando":"");
+  const am=$("hudAmmo"),rv=$("hudReserve");
+  am.textContent=G.ammo[G.weapon];
+  am.classList.toggle("low",G.ammo[G.weapon]<=(w.burst||2));
+  rv.textContent=isTestRoom()?"reserva ∞ (teste)":
+    "reserva "+G.reserve[G.weapon]+(G.weapon==="magnum"?" • raríssima":
+      G.weapon==="balestra"?" dardos":
+      w.burst?" • rajada de "+w.burst:"");
+  rv.classList.toggle("empty",!isTestRoom()&&G.reserve[G.weapon]<=0);
 }
 function updateHUD(){
   if(isTestRoom()){
@@ -12320,8 +12386,9 @@ function spawnBlood(x,y,z,big){
   const n=big?10:6;
   for(let i=0;i<n;i++){
     if(bloodFx.length>140)break;
-    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:smokeTex,
+    const sp=fxPools.blood.pop()||new THREE.Sprite(new THREE.SpriteMaterial({map:smokeTex,
       color:0x8a0f14,transparent:true,opacity:0.85,depthWrite:false}));
+    sp.material.opacity=0.85;
     sp.position.set(x+rand(-0.15,0.15),y+rand(-0.2,0.25),z+rand(-0.15,0.15));
     const sc=rand(0.12,0.3);sp.scale.set(sc,sc,1);scene.add(sp);
     bloodFx.push({obj:sp,life:0,max:rand(0.35,0.6),puddle:false,
@@ -12332,10 +12399,13 @@ function spawnBloodPuddle(x,y,z){
   if(typeof THREE==="undefined"||!scene)return;
   const puddles=bloodFx.filter(f=>f.puddle);
   if(puddles.length>=24){const old=puddles[0];
-    scene.remove(old.obj);bloodFx.splice(bloodFx.indexOf(old),1);}
-  const m=new THREE.Mesh(new THREE.CircleGeometry(rand(0.55,0.85),18),
+    scene.remove(old.obj);bloodFx.splice(bloodFx.indexOf(old),1);
+    if(fxPools.puddle.length<24)fxPools.puddle.push(old.obj);}
+  const m=fxPools.puddle.pop()||new THREE.Mesh(puddleGeoShared,
     new THREE.MeshBasicMaterial({color:0x5e0a10,transparent:true,
       opacity:0.75,depthWrite:false}));
+  const pr=rand(0.55,0.85);m.scale.set(pr,pr,1);
+  m.material.opacity=0.75;
   m.rotation.x=-Math.PI/2;m.position.set(x,(y||0)+0.03,z);scene.add(m);
   bloodFx.push({obj:m,life:0,max:26,puddle:true,vx:0,vy:0,vz:0});
 }
@@ -12343,8 +12413,10 @@ function updateBlood(dt){
   for(let i=bloodFx.length-1;i>=0;i--){
     const f=bloodFx[i];f.life+=dt;
     if(f.life>=f.max){scene.remove(f.obj);
-      if(f.obj.material)f.obj.material.dispose();
-      if(f.obj.geometry)f.obj.geometry.dispose();
+      if(f.puddle){if(fxPools.puddle.length<24)fxPools.puddle.push(f.obj);
+        else if(f.obj.material)f.obj.material.dispose();}
+      else if(fxPools.blood.length<80)fxPools.blood.push(f.obj);
+      else if(f.obj.material)f.obj.material.dispose();
       bloodFx.splice(i,1);continue;}
     if(!f.puddle){
       f.vy-=4.5*dt;
@@ -12356,7 +12428,9 @@ function updateBlood(dt){
   }
 }
 function clearBlood(){
-  bloodFx.forEach(f=>{scene.remove(f.obj);});
+  bloodFx.forEach(f=>{scene.remove(f.obj);
+    if(f.puddle){if(fxPools.puddle.length<24)fxPools.puddle.push(f.obj);}
+    else if(fxPools.blood.length<80)fxPools.blood.push(f.obj);});
   bloodFx.length=0;
 }
 /* 1.96: colete do Acougueiro — bala quase nao machuca, faca sim */
@@ -13302,7 +13376,7 @@ function wearSilencer(key,count){
     banner("SILENCIADOR GASTOU!","Repare na loja por 700 moedas",3400);
     vibrate([80,50,80]);
   }
-  saveProfile();
+  if(sl.shots<=0)saveProfile();else saveProfileSoon(); /* 2.44 */
 }
 function shoot(buffered){
   if(G.mode!=="game"||G.coopTransitioning)return false;
@@ -13370,10 +13444,10 @@ function shoot(buffered){
       silenced:silenced,held:!!triggerHeld,
       x:G.map.x,z:G.map.z,y:G.map.y||0});
   if(G.weapon==="balestra"&&!isTestRoom()){
-    profile.darts=Math.max(0,profile.darts-burst);saveProfile();
+    profile.darts=Math.max(0,profile.darts-burst);saveProfileSoon();
   } /* dardo gasto sai do estoque salvo; sala de teste não gasta */
   if(G.weapon==="shotgun"&&!isTestRoom()){
-    profile.shotgunShells=Math.max(0,profile.shotgunShells-burst);saveProfile();
+    profile.shotgunShells=Math.max(0,profile.shotgunShells-burst);saveProfileSoon();
   } /* 0.93: bala da shotgun sai do estoque salvo */
   /* 1.89 (Mabolinho): pack comprado na loja principal so gasta
      depois da municao gratuita da partida e da coletada no drop
@@ -13389,13 +13463,13 @@ function shoot(buffered){
       const colUse=Math.min(freeUse,Math.max(0,G.collectedAmmo[pool]|0));
       if(colUse>0){G.collectedAmmo[pool]-=colUse;
         profile.ammoStock[pool]=Math.max(0,(profile.ammoStock[pool]|0)-colUse);
-        saveProfile();}
+        saveProfileSoon();}
       const paidUse=burst-freeUse;
       if(paidUse>0){
         profile.ammoStock=profile.ammoStock||{};
         profile.ammoStock[pool]=Math.max(0,
           (profile.ammoStock[pool]|0)-paidUse);
-        saveProfile();
+        saveProfileSoon();
       }
     }
   }
@@ -13424,7 +13498,7 @@ function shoot(buffered){
     if(G.ammo[G.weapon]<=(w.burst||2)&&G.ammo[G.weapon]>0)AudioSys.lowAmmoCue();
     if(G.ammo[G.weapon]<=0&&G.reserve[G.weapon]>0&&G.mode==="game")
       startReload();
-    updateHUD();
+    updateAmmoHUD(); /* 2.44 */
     return true;
   }
   if(!silenced&&G.gameMode==="mapa"&&G.map){ /* tiro atrai: seguidos, mais longe */
@@ -13572,7 +13646,7 @@ function shoot(buffered){
      municao (lowAmmoCue, acima) continua, nao e voz. */
   if(G.ammo[G.weapon]<=0&&G.reserve[G.weapon]>0&&G.mode==="game")
     startReload(); /* 1.58: recarga automatica sem espera de 260ms */
-  updateHUD();
+  updateAmmoHUD(); /* 2.44 */
   return true;
 }
 function startReload(manual){
@@ -13598,6 +13672,7 @@ function startReload(manual){
     return false;
   }
   cancelPendingShots(); /* 1.77: recarregar nao dispara */
+  flushSaveSoon(); /* 2.44: municao gasta gravada ao recarregar */
   G.reloading=w.reload;G.lowAmmoWarned=false;
   AudioSys.reloadSounds(w.sound,w.reload);
   /* 2.31: o parceiro ouve minha recarga onde eu estou */
