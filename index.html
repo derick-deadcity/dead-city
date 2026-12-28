@@ -11117,7 +11117,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.48`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.49`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -13220,8 +13220,43 @@ function aimTargetNow(){
    como ja era quando um dos dois caia. Rajada/shotgun contam
    um tiro por toque no gatilho. Fora da faixa ideal da arma,
    a bala pode errar dele e seguir, igual ao zumbi. */
-function friendlyFireLimit(tier){
-  return tier==="dificil"?1:tier==="medio"?3:0;
+function friendlyFireLimit(tier,shots){
+  /* 2.46 (Sombria): 3 a 5 tiros pra matar, conforme a roupa e o
+     colete — dificil nao e mais 1 tiro. Facil continua imune. */
+  if(tier==="facil")return 0;
+  return clamp(Math.round(shots||4),3,5);
+}
+/* quantos tiros do jogador ele aguenta: vida efetiva (vida maxima
+   dividida pelo multiplicador de dano) entre o minimo (roupa
+   inicial sem colete) e o maximo (Parka nivel 10 + colete nivel 5)
+   vira 3..5. Vale a vida REAL: machucado pelos zumbis, cai com
+   menos; curado, volta a aguentar. */
+function partnerFriendlyShots(){
+  const eff=partnerMaxHp()/partnerResist();
+  const base=clothingAttrs("sobrevivente",0);
+  const top=clothingAttrs("parkaAlpinista",10);
+  const sexHp=partnerGender()==="homem"?10:0;
+  const sexResist=partnerGender()==="homem"?0.88:1;
+  const effMin=(100+base.hp+sexHp)/
+    (Math.max(0.35,(1-base.defense/100)*0.95*sexResist));
+  const effMax=(100+top.hp+sexHp)/
+    (Math.max(0.35,(1-top.defense/100)*0.95*sexResist)*(1-40/100));
+  const score=clamp((eff-effMin)/Math.max(1,effMax-effMin),0,1);
+  return 3+2*score;
+}
+function playerFriendlyShots(){
+  const os=outfitStats();
+  const eff=os.maxHp/os.resist;
+  const base=clothingAttrs("sobrevivente",0);
+  const top=clothingAttrs("parkaAlpinista",10);
+  const sexHp=profile.gender==="homem"?10:0;
+  const sexResist=profile.gender==="homem"?0.88:1;
+  const effMin=(100+base.hp+sexHp)/
+    (Math.max(0.35,(1-base.defense/100)*0.95*sexResist));
+  const effMax=(100+top.hp+sexHp)/
+    (Math.max(0.35,(1-top.defense/100)*0.95*sexResist)*(1-40/100));
+  const score=clamp((eff-effMin)/Math.max(1,effMax-effMin),0,1);
+  return 3+2*score;
 }
 function survivorAimTarget(){
   if(G.mode!=="game"||G.gameMode!=="mapa"||!G.map||isTestRoom())
@@ -13242,6 +13277,12 @@ function survivorAimTarget(){
   if(Math.abs((cand.y||0)-(pp.y||0))>=2.2)return null;
   cand.dist=Math.hypot(cand.x-pp.x,cand.z-pp.z);
   if(cand.dist>weaponShotMax(G.weapon,w))return null;
+  /* 2.46 (Sombria): so bem na FRENTE do corpo — do lado ou atras
+     a mira nao pega nele (em 3a pessoa a camera alinhava nele
+     mesmo ele estando ao lado/atras do personagem) */
+  const bodyAng=Math.abs(angDiff(
+    Math.atan2(cand.x-pp.x,cand.z-pp.z),G.yaw+Math.PI));
+  if(bodyAng>0.10)return null;
   cand.angle=aimAngleToPoint(cand.x,cand.z);
   cand.tolerance=Math.min(0.10,aimToleranceForHalfWidth(0.10,cand.dist,G.weapon,false)); /* 2.25: acertar sobrevivente e mais dificil que zumbi, so bem na frente */
   return cand.angle<=cand.tolerance?cand:null;
@@ -13259,7 +13300,9 @@ function friendlyHitFeedback(){
    Retorna true se a bala parou nele. */
 function applyFriendlyShotLocal(target){
   if(!target)return false;
-  const tier=difficultyTier(),limit=friendlyFireLimit(tier);
+  const tier=difficultyTier();
+  const limit=friendlyFireLimit(tier,
+    target.kind==="survivor"?partnerFriendlyShots():4);
   if(!limit)return false; /* facil: nao se aplica, bala passa */
   const zombie=aimTargetNow();
   if(zombie&&zombieDist(zombie)<target.dist-0.15)return false;
@@ -13286,16 +13329,17 @@ function applyFriendlyShotLocal(target){
     return true;
   }
   const r=target.rescue;
-  r.friendlyHits=(r.friendlyHits||0)+1;
-  const hits=r.friendlyHits;
-  if(hits>=limit){
+  /* 2.46: o tiro tira da vida real dele — 1/limite da vida maxima
+     por toque no gatilho (rajada/shotgun contam um). Roupa no
+     maximo + colete = 5 tiros; roupa inicial sem colete = 3. */
+  const maxHp=partnerMaxHp();
+  r.hp-=maxHp/limit;
+  if(r.hp<=0){
     r.hp=0;updateHUD();rescueFail("tiro");
     return true;
   }
-  const maxHp=G.map.coop?partnerMaxHp():100;
-  r.hp=Math.min(r.hp,Math.ceil(maxHp*(limit-hits)/limit));
   survivorHurtSound(r);
-  const falta=limit-hits;
+  const falta=Math.max(1,Math.ceil(r.hp/(maxHp/limit)-0.001));
   speakAlways("Atingiu "+target.name+". "+
     (falta===1?"Mais um tiro e morre.":
      "Faltam "+falta+" tiros."),3);
@@ -13308,7 +13352,7 @@ function applyFriendlyShotLocal(target){
 /* convidado atirou no anfitriao: anfitriao confirma no mundo dele */
 function applyFriendlyShotFromGuest(d,r,weaponKey,w,zombieCands){
   const tier=difficultyTier(d&&d.difficulty);
-  const limit=friendlyFireLimit(tier);
+  const limit=friendlyFireLimit(tier,playerFriendlyShots());
   if(!limit)return false;
   const m=G.map;if(!m)return false;
   const dist=Math.hypot(m.x-r.x,m.z-r.z);
@@ -19024,7 +19068,8 @@ function collectDrop(dr){
     const qty=coopAmmoQty(dr.contents.ammoQty||t.chestQty); /* 2.27 */
     const esc=G.map&&G.map.kind==="aeroporto"?G.map.rescue:null;
     AudioSys.backpackPickup();vibrate([35,30,60]);
-    if(esc&&esc.state==="seguindo"&&t.key==="pistola"){
+    if(esc&&esc.state==="seguindo"&&t.key==="pistola"&&
+        partnerAmmoTypeIsHis(esc,"pistola")){
       esc.pistolAmmo=(esc.pistolAmmo||0)+qty;
       speakAlways("Mochila. Remédio. Vida mais "+heal+". "+qty+
         " balas de pistola para o sobrevivente. Ele tem "+
@@ -19050,7 +19095,8 @@ function collectDrop(dr){
        no chao vai DIRETO para o sobrevivente — ele so pega esse
        tipo; os outros continuam do jogador, como sempre */
     const esc=G.map&&G.map.kind==="aeroporto"?G.map.rescue:null;
-    if(esc&&esc.state==="seguindo"&&t.key==="pistola"){
+    if(esc&&esc.state==="seguindo"&&t.key==="pistola"&&
+        partnerAmmoTypeIsHis(esc,"pistola")){
       esc.pistolAmmo=(esc.pistolAmmo||0)+coopAmmoQty(dr.contents.ammoQty||t.dropQty);
       AudioSys.backpackPickup();vibrate([35,30,60]);
       speakAlways("Mochila. "+coopAmmoQty(dr.contents.ammoQty||t.dropQty)+
@@ -21818,13 +21864,22 @@ function partnerWeaponDamage(key){
   return Math.round(w.baseDamage*
     (1+damageUpgradePct(key)*partnerWeaponLevel(key)));}
 function partnerMaxHp(){
+  /* 2.46 (Sombria): vida dele cresce igual a do personagem
+     principal — base 100 + roupa + 10 se ele for homem */
   return 100+clothingAttrs(partnerGear().clothing,
-    partnerClothingLevel(partnerGear().clothing)).hp;}
-function partnerDefensePct(){
+    partnerClothingLevel(partnerGear().clothing)).hp+
+    (partnerGender()==="homem"?10:0);}
+/* multiplicador de dano dele, MESMA conta do outfitStats do
+   principal: roupa, pele (0,95), traco do sexo dele e colete
+   equipado por cima do piso de 0,35 */
+function partnerResist(){
   const cloth=clothingAttrs(partnerGear().clothing,
     partnerClothingLevel(partnerGear().clothing)).defense;
+  let r=(1-cloth/100)*0.95*(partnerGender()==="homem"?0.88:1);
   const vest=partnerVestEquipped()?partnerVestDefense():0;
-  return cloth+vest*(1-cloth/100);}
+  return Math.max(0.35,r)*(1-vest/100);}
+function partnerDefensePct(){
+  return (1-partnerResist())*100;}
 function partnerBossResistPct(){
   return clothingAttrs(partnerGear().clothing,
     partnerClothingLevel(partnerGear().clothing)).bossResist||0;}
@@ -21969,9 +22024,23 @@ function partnerSpendAmmoPersist(key){
       cp.partner.partnerAmmo[key]=
         Math.max(0,(cp.partner.partnerAmmo[key]|0)-1);}
   saveProfileSoon();}
+/* 2.46 (Sombria): ele usa SO as armas equipadas no trio da
+   mochila dele. A pistola da cidade so ocupa um espaco LIVRE do
+   trio (comecando sem arma comprada); trio cheio, ela nao vira
+   arma extra. No Aeroporto solo partnerWeapons nao existe e a
+   pistola continua sendo a arma dele. */
+function partnerCityPistolAllowed(r){
+  const keys=(r&&r.partnerWeapons)||[];
+  return keys.indexOf("pistol")<0&&
+    keys.length<partnerWeaponCapacity();}
+function partnerAmmoTypeIsHis(r,type){
+  if(((r&&r.partnerWeapons)||[]).some(k=>
+      ammoPoolOfWeapon(k)===type))return true;
+  return type==="pistola"&&partnerCityPistolAllowed(r);}
 function partnerTotalAmmo(r){
   return (r.partnerWeapons||[]).reduce((a,k)=>a+partnerAmmoOf(r,k),0)+
-    ((r.partnerWeapons||[]).indexOf("pistol")>=0?0:(r.pistolAmmo||0));}
+    ((r.partnerWeapons||[]).indexOf("pistol")>=0?0:
+      partnerCityPistolAllowed(r)?(r.pistolAmmo||0):0);}
 /* 1.57 (Mabolinho): o sobrevivente troca de arma SOZINHO pela
    necessidade — perto pede curto alcance, distancia media pede
    medio, longe pede longo. Ele escolhe entre as DUAS armas
@@ -21984,7 +22053,7 @@ function partnerTotalAmmo(r){
    que nao esta — e ele coleta das duas. */
 function partnerGunCandidates(r){
   const keys=(r.partnerWeapons||[]).slice();
-  if(keys.indexOf("pistol")<0&&(r.pistolAmmo||0)>0)keys.push("pistol");
+  if(partnerCityPistolAllowed(r)&&(r.pistolAmmo||0)>0)keys.push("pistol");
   return keys.filter(k=>WEAPONS[k]&&partnerAmmoOf(r,k)>0);}
 function partnerPickWeapon(r,dist){
   const order={"CURTO":0,"MÉDIO":1,"LONGO":2};
@@ -21997,9 +22066,12 @@ function partnerPickWeapon(r,dist){
        da curva de alcance. A da faixa certa ganha; sozinha fora
        da faixa, ela atira assim mesmo, errando e com dano baixo */
     const prof=rangeShotProfile(k,w,dist);
+    /* 2.46 (Sombria): a faixa manda — longe arma de longe, medio
+       arma de medio, perto arma de perto; dentro da faixa certa
+       decide a eficacia (acerto x dano) */
     let score=-(prof.hit*prof.damage)*10+
       Math.abs((order[w.rangeLabel]==null?1:
-      order[w.rangeLabel])-want)*0.01+i*0.001;
+      order[w.rangeLabel])-want)*1000+i*0.001;
     if(k===r.partnerGunKey)score-=0.05; /* nao fica trocando a toa */
     if(score<bestScore){bestScore=score;best=k;}});
   return best;}
@@ -22035,8 +22107,16 @@ function partnerSetupGear(r,partner){
     if(k==="pistol")r.pistolAmmo=v;else r.partnerAmmo[k]=v;});
   if(r.partnerWeapons.indexOf("pistol")<0)
     r.pistolAmmo=partner?Math.max(0,partner.pistolAmmo|0):0;
+  /* 2.46 (Sombria): trio cheio sem pistola equipada = pistola da
+     cidade nao entra como arma extra; checkpoint velho nao
+     ressuscita arma fora do trio */
+  if(!partnerCityPistolAllowed(r))r.pistolAmmo=0;
   partnerSyncAmmo(r);
   r.maxHp=partnerMaxHp();
+  /* 2.46: comecando a rota ele entra com a vida maxima da roupa
+     dele (antes nascia com 100 mesmo com roupa de 205); na
+     passagem/checkpoint vale a vida que trouxe */
+  if(!partner||partner.hp==null)r.hp=r.maxHp;
   if(r.hp>r.maxHp)r.hp=r.maxHp;
   /* 1.56: com a faca definitiva comprada, ele sempre entra com
      ela (nunca quebra); usa quando ficar sem bala */
@@ -29924,7 +30004,7 @@ function setupRescue(){
   const gender=profile.gender==="homem"?"mulher":"homem";
   const skin="sobreviventes"; /* 1.07: só o personagem das fotos */
   G.map.rescue={gender:gender,skin:skin,
-    hp:100,state:"preso", /* preso | seguindo | morto */
+    hp:partnerMaxHp(),state:"preso", /* preso | seguindo | morto */
     timeLeft:240, /* tempo limite para abrir a cela (1.28) */
     /* chave certa sorteada: e a 3a a 7a chave candidata */
     correctAt:3+Math.floor(Math.random()*5),
@@ -29954,7 +30034,7 @@ function setupRescue(){
 function setupAirportEscort(){
   const gender=profile.gender==="homem"?"mulher":"homem";
   G.map.rescue={gender:gender,skin:"sobreviventes",
-    hp:100,state:"seguindo",
+    hp:partnerMaxHp(),state:"seguindo",
     timeLeft:0,correctAt:0,hasCandidate:false,candidateTry:0,
     callT:0,callHigh:false,warn120:false,warn60:false,warn30:false,
     warnHp50:false,warnHp25:false,animT:0,stuckT:0,
@@ -30075,9 +30155,11 @@ function hurtSurvivor(dmg,z){
   const m=G.map,r=m&&m.rescue;
   if(!r||(r.state!=="seguindo"&&r.state!=="reparando"&&r.state!=="esperando")||
      G.mode!=="game")return;
-  if(G.map.coop){dmg=dmg*(1-partnerDefensePct()/100);
-    if(z&&isBossZombieType(z.type))
-      dmg*=1-partnerBossResistPct()/100;}
+  /* 2.46 (Sombria): roupa e colete dele protegem igual ao
+     principal, contra inimigo em qualquer fase dele */
+  dmg=dmg*partnerResist();
+  if(z&&isBossZombieType(z.type))
+    dmg*=1-partnerBossResistPct()/100;
   /* 1.55: esperando chamando na cidade, ele se defende — dano
      pela metade, pra dar tempo de atravessar seguindo o chamado */
   if(r.state==="esperando")dmg*=0.5;
@@ -30090,9 +30172,10 @@ function hurtSurvivor(dmg,z){
      esperando ser encontrado). Sem grito, sem atrair zumbi
      pelo dano. */
   /* voz enxuta: so o critico; machucado ele ja grita sozinho */
-  if(r.hp<=50&&r.hp>25&&!r.warnHp50){r.warnHp50=true;
+  const maxHpS=partnerMaxHp();
+  if(r.hp<=maxHpS*0.5&&r.hp>maxHpS*0.25&&!r.warnHp50){r.warnHp50=true;
     banner("SOBREVIVENTE MACHUCADO","Proteja ele!",2600);}
-  if(r.hp<=25&&r.hp>0&&!r.warnHp25){r.warnHp25=true;
+  if(r.hp<=maxHpS*0.25&&r.hp>0&&!r.warnHp25){r.warnHp25=true;
     speakAlways("O sobrevivente está quase morrendo! Proteja ele!",3);
     banner("SOBREVIVENTE QUASE MORRENDO","Proteja ele!",3000);}
   updateHUD();
@@ -30278,8 +30361,7 @@ function updateRescue(dt){
       if(dr.type!=="backpack"||!dr.contents||!dr.contents.ammoType)
         continue;
       const at=dr.contents.ammoType;
-      const his=at==="pistola"||(r.partnerWeapons||[]).some(k=>
-        ammoPoolOfWeapon(k)===at);
+      const his=partnerAmmoTypeIsHis(r,at); /* 2.46: so das equipadas */
       if(!his)continue;
       const d=Math.hypot(dr.mesh.position.x-r.x,
         dr.mesh.position.z-r.z);
@@ -30353,19 +30435,16 @@ function updateRescue(dt){
        pistola no Aeroporto vai para ele, o resto para o jogador) */
     if(!furtivo&&(m.kind==="aeroporto"||m.coop))for(const dr of (G.drops||[]).slice()){
       if(dr.type!=="backpack"||!dr.contents)continue;
-      const wantsLife=!!dr.contents.life&&
-        r.hp<(m.coop?partnerMaxHp():100);
+      const wantsLife=!!dr.contents.life&&r.hp<partnerMaxHp();
       const wantsAmmo=m.coop&&dr.contents.ammoType&&
-        (dr.contents.ammoType==="pistola"||
-        (r.partnerWeapons||[]).some(k=>
-          ammoPoolOfWeapon(k)===dr.contents.ammoType));
+        partnerAmmoTypeIsHis(r,dr.contents.ammoType);
       if(!wantsLife&&!wantsAmmo)continue;
       if(Math.hypot(dr.mesh.position.x-r.x,dr.mesh.position.z-r.z)>1.6)continue;
       const heal=wantsLife?dr.contents.life:0,at=dr.contents.ammoType;
       removeDrop(dr);
-      if(heal)r.hp=clamp(r.hp+heal,0,G.map.coop?partnerMaxHp():100);
-      if(r.hp>50)r.warnHp50=false;
-      if(r.hp>25)r.warnHp25=false;
+      if(heal)r.hp=clamp(r.hp+heal,0,partnerMaxHp());
+      if(r.hp>partnerMaxHp()*0.5)r.warnHp50=false;
+      if(r.hp>partnerMaxHp()*0.25)r.warnHp25=false;
       let extra="";
       if(at){
         const t=ammoTypeByKey(at)||ammoTypeByKey("rifle");
@@ -30376,7 +30455,8 @@ function updateRescue(dt){
         const partnerWants=m.coop&&(r.partnerWeapons||[])
           .filter(k=>ammoPoolOfWeapon(k)===t.key)
           .sort((a,b)=>partnerAmmoOf(r,a)-partnerAmmoOf(r,b))[0];
-        if(partnerWants||((m.kind==="aeroporto"||m.coop)&&t.key==="pistola")){
+        if(partnerWants||(t.key==="pistola"&&
+            partnerCityPistolAllowed(r))){
           if(partnerWants)partnerAddAmmo(r,partnerWants,qty);
           else r.pistolAmmo=(r.pistolAmmo||0)+qty;
           extra=" "+qty+" "+t.say.replace(/^bala /,"balas ")+
@@ -30425,7 +30505,10 @@ function updateRescue(dt){
     r.knifeCd=Math.max(0,(r.knifeCd||0)-dt);
     r.knifeAnimT=Math.max(0,(r.knifeAnimT||0)-dt);
     if(!furtivo&&r.knife&&r.knifeCd<=0&&G.mode==="game"&&
-       ((m.kind!=="aeroporto"&&!m.coop)||(m.coop?partnerTotalAmmo(r)<=0:(r.pistolAmmo||0)<=0))){
+       ((m.kind!=="aeroporto"&&!m.coop)||m.coop||
+        (r.pistolAmmo||0)<=0)){
+      /* 2.46 (Sombria): zumbi colado nele, ele usa a faca mesmo
+         tendo bala — perto e faca ou arma de perto */
       const alvo=aliveZombies()
         .filter(z=>Math.hypot(z.mesh.position.x-r.x,
           z.mesh.position.z-r.z)<=2.2)
@@ -30465,7 +30548,7 @@ function updateRescue(dt){
     if((m.kind==="aeroporto"||m.coop)&&parts){
       const comBala=m.coop?partnerTotalAmmo(r)>0:(r.pistolAmmo||0)>0;
       if(parts.pistol)parts.pistol.visible=!furtivo&&comBala;
-      if(parts.knife)parts.knife.visible=!furtivo&&!comBala&&!!r.knife;
+      if(parts.knife)parts.knife.visible=!furtivo&&!!r.knife&&(!comBala||r.knifeAnimT>0);
     }
     r.pistolCd=Math.max(0,(r.pistolCd||0)-dt);
     r.pistolAnimT=Math.max(0,(r.pistolAnimT||0)-dt);
@@ -30485,7 +30568,8 @@ function updateRescue(dt){
           z.mesh.position.z-r.z);
         if(d<alvoD){alvoD=d;alvo=z;}}
       if(alvo&&alvoD<=24){
-        let pick=partnerPickWeapon(r,alvoD);
+        let pick=(alvoD<=2.2&&r.knife&&r.knifeAnimT>0.1)?null:
+          partnerPickWeapon(r,alvoD);
         /* respiro entre trocas: se a da mao ainda alcanca e tem
            bala, nao fica pingando de arma em arma */
         const cur=r.partnerGunKey;
@@ -35275,7 +35359,8 @@ function partnerCheckpointPartner(){
 }
 function partnerCityPistol(){
   const cp=partnerCheckpointPartner();
-  return !!(cp&&cp.armed&&!partnerOwnsWeapon("pistol"));
+  return !!(cp&&cp.armed&&!partnerOwnsWeapon("pistol")&&
+    partnerGear().weapons.length<partnerWeaponCapacity());
 }
 function partnerAmmoDisplay(key){
   const w=WEAPONS[key];if(!w)return 0;

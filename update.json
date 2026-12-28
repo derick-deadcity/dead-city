@@ -1,1 +1,7 @@
-{"notes":"Municao gasta de verdade: o pack da aba Extras baixa a cada tiro e o sobrevivente gasta a municao dele atirando, baixando na mochila dele na hora. Retomar a fase do cooperativo nao devolve municao ja gasta. Transferencia de municao com fase salva nao quebra mais, e nao da para mandar municao de arma que ele nao tem.","sha256":"6f06b04d9352a0c6bb0e029cf8b25fd6c1f77aa70cd274cfa6bfdb0d135e3bdf","url":"index.html","version":242,"versionName":"2.48"}
+{
+  "version": 243,
+  "versionName": "2.49",
+  "url": "index.html",
+  "sha256": "6f2813dd219aa0e695a55f40871c47c8adff9623a9a3b76498735620f1d9c09f",
+  "notes": "Sobrevivente usa so as armas equipadas no trio dele, trocando por distancia e coletando municao dessas armas; mira do jogador so pega nele bem na frente e sao 3 a 5 tiros conforme roupa e colete; vida e resistencia dele crescem igual ao personagem principal."
+}
