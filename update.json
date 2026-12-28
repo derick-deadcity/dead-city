@@ -1,7 +1,7 @@
 {
-  "version": 244,
-  "versionName": "2.50",
+  "version": 250,
+  "versionName": "2.55",
   "url": "index.html",
-  "sha256": "0d9903de08858a4811d5dd79a574b404c97d29cc11d68ffe884fac17bccac195",
-  "notes": "Pop-up de aprimorar e comprar municao fica aberto ate apertar Voltar, aprimorando nivel apos nivel sem procurar o item de novo; atalho de comprar pack de balas de mini Uzi (e da shotgun) na mochila funcionando; tiro do sobrevivente e do parceiro online com o som da arma que ele esta usando; na cidade depois do casarao a arma do sobrevivente e sempre para procurar antes de sair, chamando com som e longe do mercado."
+  "sha256": "6dbcbc2c00b2d74932975ed474c07c3128bae19ab628eb1eb6184eed7e58efd4",
+  "notes": "Imagens das skins refeitas: sempre a mesma pessoa — ela, A Sobrevivente de Preto, em todas as meninas e ele, o de oculos, em todos os meninos — mesma expressao e mesmo tom de pele, cada skin com sua arte propria no estilo dela, sem cara copiada. Bonecos dentro da partida como estavam."
 }
