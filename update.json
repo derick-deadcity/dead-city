@@ -1,7 +1,7 @@
 {
-  "version": 252,
-  "versionName": "2.57",
+  "version": 253,
+  "versionName": "2.58",
   "url": "index.html",
-  "sha256": "b8f96143996e5edd2cc2f09666695c03aee47a97c006673d991b1e7bfcd6a4da",
-  "notes": "Armas refeitas com design novo e acabamento proprio por arma: pistola, pistola rapida de faixa vermelha, magnum cromada com cabo de madeira, mini uzis azuis, metralhadoras, rifle verde-oliva, rifle de precisao com luneta, shotgun de madeira, balestra amarela e preta, faca nova e o Facao do Acougueiro com modelo proprio de facao. Silenciador aparece montado na arma quando equipado. As armas do trio ficam visiveis nas costas, no coldre e na bainha, e ao trocar o personagem tira a arma das costas com o som aprovado da troca. Vale primeira pessoa, terceira pessoa, sobrevivente e parceiro online. Dano, sons e precos iguais. Presente da atualizacao: 10.000 moedas no Correio (Interacao > Correio) para todo mundo que atualizar, uma unica vez — e so aceitar que o saldo sobe. Na loja e na mochila as armas aparecem em imagens bonitas com acabamento proprio, e dentro do jogo o modelo 3D foi caprichado."
+  "sha256": "45af5d5daa0eee7dd97172c421241fcae187912aa95fcf26e7de4aed3636ccfd",
+  "notes": "Mesma 2.57 (armas novas, tirar das costas com som, presente de 10.000 moedas no Correio), em arquivo mais leve para o atualizador do jogo conseguir baixar. Se voce estava travado na 2.50, esta e a que destrava."
 }
