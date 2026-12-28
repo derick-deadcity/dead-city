@@ -448,9 +448,10 @@
   .badge-eq{position:absolute;top:1vh;right:.6vw;z-index:2;pointer-events:none;
     background:#ffd21f;color:#231a00;font-weight:900;font-size:2.15vh;
     padding:.45vh .8vw;border-radius:.6vh;box-shadow:0 2px 6px rgba(0,0,0,.45)}
-  /* 1.58 (Mabolinho): bolinha de notificacao no cantinho do cartao
-     da loja — vermelha = ainda nao comprou; azul = tem aprimoracao
-     disponivel. O TalkBack fala o mesmo no rotulo do cartao. */
+  /* 1.58 (Mabolinho): bolinha de notificacao no cantinho do cartao.
+     2.47: vermelha fica na loja (ainda nao comprou); azul vai para
+     a MOCHILA (tem aprimoracao disponivel), porque e na mochila
+     que se aprimora. O TalkBack fala o mesmo no rotulo do cartao. */
   .mark-dot{position:absolute;top:1vh;right:1vh;z-index:3;pointer-events:none;
     width:3.4vh;height:3.4vh;min-width:18px;min-height:18px;border-radius:50%;
     border:.45vh solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.65)}
@@ -11116,7 +11117,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.46`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.47`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -32205,11 +32206,14 @@ function shopCardAction(kind,key){
 }
 
 /* 1.58 (Mabolinho): marcacao do cartao da loja. Bolinha vermelha =
-   ainda nao comprou; bolinha azul = tem aprimoracao disponivel.
-   O texto vai junto no aria-label, pro TalkBack falar igual. */
+   ainda nao comprou. 2.47: a bolinha AZUL saiu da loja e foi para
+   a Mochila (invUpgradeSay/partnerUpgradeSay), porque e na mochila
+   que se aprimora — na loja fica so a vermelha, e o rotulo da loja
+   nao anuncia mais aprimoracao. */
 function shopMark(kind,key){
   const red=t=>({dot:"vermelha",say:t});
-  const blue=t=>({dot:"azul",say:t});
+  const blue=t=>({dot:null,
+    say:t.replace(" Tem aprimoração disponível.","")});
   const none=t=>({dot:null,say:t||""});
   if(kind==="weapon"){
     if(!isOwned(kind,key))return red("Você ainda não comprou esta arma.");
@@ -34949,11 +34953,59 @@ function invSay(kind,key){
       "pop-up do item, até 5 vezes.";
   return "Lanterna. Bateria "+Math.round(profile.flashBattery)+" por cento. Aprimoramento nível "+flashUpgradeLevel()+" de 5: a bateria dura uns "+Math.round(flashDuration())+" segundos ligada. Ilumina a frente nos mapas escuros; baterias escondidas nos mapas recarregam. Aprimorar é na loja, pop-up do item na Mochila.";
 }
+/* 2.47 (Mabolinho): bolinha AZUL na Mochila — tem aprimoracao
+   disponivel neste item, com a MESMA condicao que acendia o azul
+   na loja (custo existe = ainda nao esta no nivel maximo). O texto
+   vai no aria-label, pro TalkBack falar igual. */
+function invUpgradeSay(kind,key){
+  const up=". Tem aprimoração disponível.";
+  if(kind==="weapon")
+    return weaponUpgradeCostFor(key,weaponUpgradeLevel(key))?up:"";
+  if(kind==="clothing")
+    return clothingUpgradeCost(key,clothingLevel(key))!=null?up:"";
+  if(kind==="silencer"){
+    const sl=silencerOf(key);
+    if(!sl||sl.type!=="comum")return "";
+    return sl.shots<=0?". Silenciador quebrado: dá para reparar.":
+      ". Dá para virar premium.";
+  }
+  if(key==="coleteDefesa"||key==="aprimorarColete")
+    return vestOwned()&&vestLevel()<VEST_MAX_UPGRADES?up:"";
+  if(key==="facaLoja"||key==="aprimorarFaca")
+    return gearUpgradeCost(knifeUpgradeLevel())?up:"";
+  if(key==="facao"||key==="aprimorarFacao")
+    return gearUpgradeCost(facaoLevel())?up:"";
+  if(key==="lanternaLoja"||key==="aprimorarLanterna")
+    return gearUpgradeCost(flashUpgradeLevel())?up:"";
+  if(key==="lanternaMaquinista"||key==="aprimorarLanternaMaquinista")
+    return maquinistaLanternCost()!=null?up:"";
+  if(key==="upgradeMochila")
+    return profile.bagUpgrades<BAG_MAX_UPGRADES?up:"";
+  return "";
+}
+function partnerUpgradeSay(kind,key){
+  const up=". Tem aprimoração disponível.";
+  if(kind==="pweapon"){
+    if(key==="pistol"&&partnerCityPistol())return "";
+    return weaponUpgradeCostFor(key,partnerWeaponLevel(key))?up:"";
+  }
+  if(kind==="pclothing")
+    return clothingUpgradeCost(key,partnerClothingLevel(key))!=null?up:"";
+  if(kind==="pvest")
+    return partnerVestOwned()&&partnerVestLevel()<VEST_MAX_UPGRADES?up:"";
+  if(kind==="pknife")
+    return partnerKnifeOwned()&&gearUpgradeCost(partnerKnifeLevel())?up:"";
+  if(kind==="pflash")
+    return partnerFlashOwned()&&gearUpgradeCost(partnerFlashLevel())?up:"";
+  return "";
+}
 function invCardHTML(kind,key){
   const it=shopItemInfo(kind,key),st=invStatus(kind,key);
   const sel=invSel.kind===kind&&invSel.key===key;
   const eq=st.badge==="SILENCIADOR"||st.badge==="NO TRIO"||st.badge==="EQUIPADO"||st.badge==="VESTINDO"||st.badge==="EM USO";
-  return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${eq?" equipped":""}${sel?" selected":""}" data-inv="card:${kind}:${key}" aria-label="${it.name}, ${st.foot}">
+  const upSay=invUpgradeSay(kind,key);
+  return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${eq?" equipped":""}${sel?" selected":""}" data-inv="card:${kind}:${key}" aria-label="${it.name}, ${st.foot}${upSay}">
+    ${upSay?`<span class="mark-dot azul" aria-hidden="true"></span>`:""}
     <span class="art">${it.art}</span>
     <span class="meta"><span class="nm">${it.name}</span></span>
     <span class="price">${st.foot}</span>
@@ -35450,7 +35502,9 @@ function partnerCardHTML(kind,key){
     kind==="pcharskin"?(key==="padrao"?clothingArt(g.clothing,partnerGender()):
       `<img src="${charSkinArt(key)}" alt="" aria-hidden="true" draggable="false">`):
     clothingArt(g.clothing,partnerGender());
-  return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${eq?" equipped":""}${sel?" selected":""}" data-inv="card:${kind}:${key}" aria-label="${partnerInvName(kind,key)}, ${partnerInvFoot(kind,key)}">
+  const upSay=partnerUpgradeSay(kind,key);
+  return `<button class="card-item rar-${SHOP_RARITY[key]||"azul"}${eq?" equipped":""}${sel?" selected":""}" data-inv="card:${kind}:${key}" aria-label="${partnerInvName(kind,key)}, ${partnerInvFoot(kind,key)}${upSay}">
+    ${upSay?`<span class="mark-dot azul" aria-hidden="true"></span>`:""}
     <span class="art">${art}</span>
     <span class="meta"><span class="nm">${partnerInvName(kind,key)}</span></span>
     <span class="price">${partnerInvFoot(kind,key)}</span>

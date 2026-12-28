@@ -1,7 +1,7 @@
 {
-  "version": 240,
-  "versionName": "2.46",
+  "version": 241,
+  "versionName": "2.47",
   "url": "index.html",
-  "sha256": "fd9408a66ec52895ad55e34b12d5239b791e4cabc1b605036a94a6ec1d37d8da",
-  "notes": "Mochila do sobrevivente com autonomia total: dar e pegar munição de volta, e pegar arma, roupa, colete, faca e lanterna dele de volta. Apanhando, ele faz gemido de dano, nao o ei de chamar. No online, o parceiro so chama quando usar o comando."
+  "sha256": "1e5c9c896a06e73a8120bfe4d17d019c045ae2fd2ecd9453232e85be0c104e4b",
+  "notes": "Bolinha azul de aprimoracao saiu da loja e foi para a Mochila, onde se aprimora: arma, roupa, colete, faca, lanterna e silenciador com aprimoracao disponivel ganham a bolinha azul na mochila, e na do sobrevivente tambem. Na loja fica so a bolinha vermelha do que ainda nao comprou."
 }
