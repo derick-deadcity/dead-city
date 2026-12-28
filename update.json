@@ -1,7 +1,7 @@
 {
-  "version": 243,
-  "versionName": "2.49",
+  "version": 245,
+  "versionName": "2.50",
   "url": "index.html",
-  "sha256": "6f2813dd219aa0e695a55f40871c47c8adff9623a9a3b76498735620f1d9c09f",
-  "notes": "Sobrevivente usa so as armas equipadas no trio dele, trocando por distancia e coletando municao dessas armas; mira do jogador so pega nele bem na frente e sao 3 a 5 tiros conforme roupa e colete; vida e resistencia dele crescem igual ao personagem principal."
+  "sha256": "37665601c64984b30f041e98daa04a8868ffd7ab9cf89d4cd0bb2a70e9b40e42",
+  "notes": "Todos os personagens com o nivel de detalhe aprovado: cada skin com a cara e a roupa dela dentro da partida, no jogador em terceira pessoa, no sobrevivente e no parceiro online. So visual."
 }
