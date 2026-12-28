@@ -1,7 +1,7 @@
 {
-  "version": 250,
-  "versionName": "2.55",
+  "version": 246,
+  "versionName": "2.51",
   "url": "index.html",
-  "sha256": "6dbcbc2c00b2d74932975ed474c07c3128bae19ab628eb1eb6184eed7e58efd4",
-  "notes": "Imagens das skins refeitas: sempre a mesma pessoa — ela, A Sobrevivente de Preto, em todas as meninas e ele, o de oculos, em todos os meninos — mesma expressao e mesmo tom de pele, cada skin com sua arte propria no estilo dela, sem cara copiada. Bonecos dentro da partida como estavam."
+  "sha256": "d822e0798473d380ddc9d874656cc4a45e8b9fc59d59802c71d4dbc2e037ddca",
+  "notes": "No cooperativo com o sobrevivente o saque deposita a cada fase sobrevivida, na passagem para a proxima, sem esperar zerar: o dinheiro entra na conta e da para aprimorar o sobrevivente no caminho, e a municao coletada fica guardada. Morrer na fase atual perde so o saque dela. O facao do Acougueiro continua unico. Zerar a rota manda um premio de 10.000 moedas no Correio, de incentivo, para aceitar."
 }
