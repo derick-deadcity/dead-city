@@ -1,7 +1,7 @@
 {
-  "version": 245,
+  "version": 244,
   "versionName": "2.50",
   "url": "index.html",
-  "sha256": "37665601c64984b30f041e98daa04a8868ffd7ab9cf89d4cd0bb2a70e9b40e42",
-  "notes": "Todos os personagens com o nivel de detalhe aprovado: cada skin com a cara e a roupa dela dentro da partida, no jogador em terceira pessoa, no sobrevivente e no parceiro online. So visual."
+  "sha256": "0d9903de08858a4811d5dd79a574b404c97d29cc11d68ffe884fac17bccac195",
+  "notes": "Pop-up de aprimorar e comprar municao fica aberto ate apertar Voltar, aprimorando nivel apos nivel sem procurar o item de novo; atalho de comprar pack de balas de mini Uzi (e da shotgun) na mochila funcionando; tiro do sobrevivente e do parceiro online com o som da arma que ele esta usando; na cidade depois do casarao a arma do sobrevivente e sempre para procurar antes de sair, chamando com som e longe do mercado."
 }
