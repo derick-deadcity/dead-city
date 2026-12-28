@@ -1,7 +1,7 @@
 {
-  "version": 239,
-  "versionName": "2.45",
+  "version": 240,
+  "versionName": "2.46",
   "url": "index.html",
-  "sha256": "5af6aebc9a3d7f304ba315151eb49fb7bf96530988fd123c66c36f88b8ea1cd6",
-  "notes": "Loja compra roupa, colete e skin para o sobrevivente; upgrade de mochila dele por 1500 (3 armas e a faca); pack de municao entra na retomada do coop sem duplicar."
+  "sha256": "fd9408a66ec52895ad55e34b12d5239b791e4cabc1b605036a94a6ec1d37d8da",
+  "notes": "Mochila do sobrevivente com autonomia total: dar e pegar munição de volta, e pegar arma, roupa, colete, faca e lanterna dele de volta. Apanhando, ele faz gemido de dano, nao o ei de chamar. No online, o parceiro so chama quando usar o comando."
 }

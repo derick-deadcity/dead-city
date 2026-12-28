@@ -11116,7 +11116,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.45`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.46`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -11604,6 +11604,10 @@ function callZombie(alto){
   if(G.time-(m.callAt||-9)<1.8)return false;
   m.callAt=G.time;
   AudioSys.callZombieSound(alto);vibrate(alto?[40,30,70]:[30,25,30]);
+  /* 2.46: no online, o parceiro escuta o seu chamado uma vez,
+     espacializado em voce — so pelo comando, nunca sozinho */
+  if(typeof NET!=="undefined"&&NET.active&&NET.started)
+    netSend({t:"partnerCall",alto:!!alto});
   if(isTestRoom()){ /* sem zumbis: só testa o som e o gesto */
     showDirection(alto?"GRITO ALTO (teste)":"CHAMADA BAIXA (teste)",false,2200);
     testMark(alto?"chamarAlto":"chamarBaixo");
@@ -12367,6 +12371,8 @@ function hurtPlayer(dmg,z){
   if(z)showThreatArrow(z,"dano"); /* 1.99: setinha do lado do golpe */
   if(G.gameMode==="fases"&&G.stageStats)G.stageStats.damage+=taken;
   AudioSys.playerHurt();vibrate([70,40,90]);
+  if(typeof NET!=="undefined"&&NET.active&&NET.started)
+    netSend({t:"partnerHurt"});
   if(G.hp<=maxPlayerHp()*0.32&&!G.lowHpWarned){G.lowHpWarned=true;
     speakAlways("Vida baixa! Cuidado!",3);}
   if(G.hp<=0){G.hp=0;
@@ -21866,6 +21872,64 @@ function partnerBuyAmmoPack(type){
       cp.partner.partnerAmmo=cp.partner.partnerAmmo||{};
       cp.partner.partnerAmmo[key]=total;}}
   return {key:key,qty:pack.qty,total:partnerAmmoDisplay(key)};}
+/* 2.46 (Mabolinho): autonomia total na mochila do sobrevivente —
+   municao vai e volta entre a sua mochila e a dele, por tipo,
+   sem duplicar nem perder: o que sai de um entra no outro e
+   salva nos dois lados (perfil + checkpoint da fase). */
+const PARTNER_AMMO_ORDER=["rifle","pistola","metralhadora",
+  "magnum","miniUzi","flecha"];
+function playerAmmoStockOf(type){
+  if(type==="flecha")return Math.max(0,profile.darts|0);
+  return mainAmmoStock(type);}
+function playerAmmoAdd(type,qty){
+  if(type==="flecha"){
+    profile.darts=Math.max(0,(profile.darts|0)+qty);
+    coopCheckpointAddAmmo("darts",qty);return;}
+  profile.ammoStock=profile.ammoStock||{};
+  profile.ammoStock[type]=Math.max(0,mainAmmoStock(type)+qty);
+  coopCheckpointAddAmmo(type,qty);}
+function partnerAmmoPoolKeys(type){
+  const t=ammoTypeByKey(type);return t?t.weapons:[];}
+function partnerAmmoTotalOf(type){
+  return partnerAmmoPoolKeys(type).reduce(
+    (a,k)=>a+partnerAmmoDisplay(k),0);}
+function partnerAmmoSet(key,total){
+  const g=partnerGear();
+  g.ammo[key]=Math.max(0,total|0);
+  const cp=profile.coopCheckpoint;
+  if(cp&&cp.partner){
+    if(key==="pistol")cp.partner.pistolAmmo=g.ammo[key];
+    else{cp.partner.partnerAmmo=cp.partner.partnerAmmo||{};
+      cp.partner.partnerAmmo[key]=g.ammo[key];}}}
+function transferAmmoPartner(type,dir,frac){
+  /* dir "give": sua mochila -> dele. "take": dele -> sua.
+     frac 1 = tudo, 0.5 = metade (arredonda pra cima). */
+  if(PARTNER_AMMO_ORDER.indexOf(type)<0)return null;
+  const mine=playerAmmoStockOf(type),his=partnerAmmoTotalOf(type);
+  const from=dir==="give"?mine:his;
+  const qty=frac>=1?from:Math.ceil(from/2);
+  if(qty<=0)return null;
+  const g=partnerGear();
+  if(dir==="give"){
+    playerAmmoAdd(type,-qty);
+    const keys=partnerAmmoPoolKeys(type);
+    const target=keys.filter(k=>partnerEquippedWeapon(k))
+      .sort((a,b)=>partnerAmmoDisplay(a)-partnerAmmoDisplay(b))[0]||
+      keys.filter(k=>partnerOwnsWeapon(k))[0]||keys[0];
+    partnerAmmoSet(target,partnerAmmoDisplay(target)+qty);
+  }else{
+    let left=qty;
+    partnerAmmoPoolKeys(type).forEach(k=>{
+      if(left<=0)return;
+      const cur=partnerAmmoDisplay(k),take=Math.min(cur,left);
+      if(take>0){partnerAmmoSet(k,cur-take);left-=take;}});
+    playerAmmoAdd(type,qty-left);
+    if(left>0)return null;
+  }
+  saveProfile();
+  return {qty:qty,mine:playerAmmoStockOf(type),
+    his:partnerAmmoTotalOf(type)};
+}
 function partnerTotalAmmo(r){
   return (r.partnerWeapons||[]).reduce((a,k)=>a+partnerAmmoOf(r,k),0)+
     ((r.partnerWeapons||[]).indexOf("pistol")>=0?0:(r.pistolAmmo||0));}
@@ -27724,6 +27788,30 @@ function netOnData(d){
     if(r)netAttractFrom(r.x,r.z,14);
     return;
   }
+  if(d.t==="partnerCall"){
+    /* 2.46: chamado de verdade do parceiro, uma vez por comando */
+    const r=NET.remote;
+    if(r&&AudioSys.ctx){
+      if(!NET.avatarAudio)NET.avatarAudio=AudioSys.makePanner();
+      if(NET.avatarAudio){
+        NET.avatarAudio.setPos(r.x,(r.y||0)+1.6,r.z);
+        AudioSys.survivorCallSound(!!d.alto,NET.friendGender,
+          NET.avatarAudio.panner);}
+    }
+    return;
+  }
+  if(d.t==="partnerHurt"){
+    /* 2.46: gemido de dano do parceiro, espacializado nele */
+    const r=NET.remote;
+    if(r&&AudioSys.ctx){
+      if(!NET.avatarAudio)NET.avatarAudio=AudioSys.makePanner();
+      if(NET.avatarAudio){
+        NET.avatarAudio.setPos(r.x,(r.y||0)+1.6,r.z);
+        AudioSys.survivorHurt(NET.friendGender,
+          NET.avatarAudio.panner);}
+    }
+    return;
+  }
   if(d.t==="found"&&NET.role==="guest"){
     NET.found=true;
     if(G.map&&G.map.coop)G.map.coop.partnerFound=true;
@@ -28158,24 +28246,10 @@ function netUpdateAvatar(dt){
       }
     }else AudioSys.stopSurvivorSteps();
   }
-  /* som do parceiro: chamado espacializado de tempos em tempos,
-     so quando ele esta longe o bastante pra pessoa se perder */
-  NET.callT-=dt;
-  const pp=playerPos();
-  const d=Math.hypot(r.x-pp.x,r.z-pp.z);
-  const sameFloor=Math.abs((r.y||0)-pp.y)<1.7;
-  if(NET.callT<=0){
-    NET.callT=rand(4.5,6.5);
-    if(d>7&&sameFloor&&AudioSys.ctx&&
-       !(NET.stage==="cidade"&&!NET.found)){
-      if(!NET.avatarAudio)NET.avatarAudio=AudioSys.makePanner();
-      if(NET.avatarAudio){
-        NET.avatarAudio.setPos(r.x,(r.y||0)+1.6,r.z);
-        AudioSys.survivorCallSound(Math.random()<0.5,NET.friendGender,
-          NET.avatarAudio.panner);
-      }
-    }
-  }
+  /* 2.46 (Mabolinho): parceiro online NAO chama sozinho como
+     guia. Dele so se escuta passos, tiro/recarga e gemido de
+     dano, espacializados. O "ei" so quando ele fizer o comando
+     de chamar zumbi de verdade (partnerCall, uma vez). */
 }
 /* convidado: chamadas pelo ouvido da missao espelhada —
    passagem, mochilas, itens, fabrica e tabuas chamando onde
@@ -29172,7 +29246,16 @@ function netApplyDrop(d){
   updateHUD();refreshDirBanner(true);
 }
 function netHurtRemote(dmg,z){
-  /* anfitriao: zumbi bateu no convidado */
+  /* anfitriao: zumbi bateu no convidado — gemido de dano dele,
+     espacializado na posicao dele (2.46: nunca o "ei") */
+  const r=NET.remote;
+  if(r&&AudioSys.ctx){
+    if(!NET.avatarAudio)NET.avatarAudio=AudioSys.makePanner();
+    if(NET.avatarAudio){
+      NET.avatarAudio.setPos(r.x,(r.y||0)+1.6,r.z);
+      AudioSys.survivorHurt(NET.friendGender,
+        NET.avatarAudio.panner);}
+  }
   NET.remoteHp=clamp((NET.remoteHp||100)-dmg,0,NET.remoteMax||100);
   netSend({t:"hurt",hp:NET.remoteHp,
     zx:z?z.mesh.position.x:null,zz:z?z.mesh.position.z:null});
@@ -29962,10 +30045,11 @@ function hurtSurvivor(dmg,z){
   r.hp-=dmg;r.hurtAnimAt=G.time; /* 2.17 */
   survivorHurtSound(r);
   vibrate([45,30,45]);
-  /* grito de socorro com respiro, para nao virar parede de som */
-  if(r.hp>0&&!isCoopStealth()&&G.time-(r.shoutAt||-9)>3){
-    r.shoutAt=G.time;survivorShout(r);
-  }
+  /* 2.46 (Mabolinho): apanhando ele faz o GEMIDO de dano do
+     sexo dele, espacializado — nao o "ei" de chamar. O "ei"
+     fica so quando ele chama de verdade (preso na cela,
+     esperando ser encontrado). Sem grito, sem atrair zumbi
+     pelo dano. */
   /* voz enxuta: so o critico; machucado ele ja grita sozinho */
   if(r.hp<=50&&r.hp>25&&!r.warnHp50){r.warnHp50=true;
     banner("SOBREVIVENTE MACHUCADO","Proteja ele!",2600);}
@@ -35139,7 +35223,8 @@ function partnerInvItems(){
   /* 1.61: igual a mochila do personagem — Atributos do
      sobrevivente e aba propria; Extras so faca e lanterna */
   if(invTab==="atributos")return [["pattrs","atributos"]];
-  return [["pknife","faca"],["pflash","lanterna"],["pbag","mochila"]];
+  return [["pknife","faca"],["pflash","lanterna"],["pbag","mochila"]]
+    .concat(PARTNER_AMMO_ORDER.map(t=>["pmunicao",t]));
 }
 function partnerInvName(kind,key){
   if(kind==="pweapon")return WEAPONS[key].name;
@@ -35148,6 +35233,8 @@ function partnerInvName(kind,key){
   if(kind==="pcharskin")return key==="padrao"?"APARÊNCIA PADRÃO":
     "SKIN "+charSkinDef(key).name.toUpperCase();
   if(kind==="pbag")return "MOCHILA DO SOBREVIVENTE";
+  if(kind==="pmunicao")
+    return "MUNIÇÃO DE "+ammoTypeByKey(key).label.replace("BALA DE ","").replace("FLECHA DE ","");
   if(kind==="pknife")return partnerKnifeOwned()?
     "FACA DEFINITIVA":"FACA";
   if(kind==="pflash")return "LANTERNA";
@@ -35177,6 +35264,9 @@ function partnerInvFoot(kind,key){
   if(kind==="pbag")
     return partnerBagUpgradeOwned()?"3 armas e a faca":
       "2 armas e a faca • upgrade na loja";
+  if(kind==="pmunicao")
+    return "você "+playerAmmoStockOf(key)+" • ele "+
+      partnerAmmoTotalOf(key);
   if(kind==="pknife"){
     if(partnerKnifeOwned())
       return "Nv "+partnerKnifeLevel()+"/5 • nunca quebra";
@@ -35258,6 +35348,15 @@ function partnerInvSay(kind,key){
       ". Só aparência: não muda atributo nenhum dele. "+
       (partnerEquippedSkinId()===key?"Está em uso nele agora.":
        "Está guardada. Toque de novo para usar nele.");
+  }
+  if(kind==="pmunicao"){
+    const t=ammoTypeByKey(key);
+    return "Munição "+t.say.replace(/^bala /,"de ").replace(/^flecha /,"de ")+
+      ". Você tem "+playerAmmoStockOf(key)+" na sua mochila e o "+
+      "sobrevivente tem "+partnerAmmoTotalOf(key)+" na dele. "+
+      "Toque de novo para dar munição da sua mochila para ele "+
+      "ou pegar a dele de volta para a sua, tudo ou metade. "+
+      "Você tem autonomia total na mochila do sobrevivente.";
   }
   if(kind==="pbag")
     return partnerBagUpgradeOwned()?
@@ -35346,6 +35445,8 @@ function partnerCardHTML(kind,key){
     kind==="pflash"?extraArt("extra","lanternaLoja"):
     kind==="pvest"?extraArt("extra","coleteDefesa"):
     kind==="pbag"?extraArt("extra","upgradeMochila"):
+    kind==="pmunicao"?extraArt("extra",
+      key==="flecha"?"dardosBalestra":mainAmmoPack(key).extra):
     kind==="pcharskin"?(key==="padrao"?clothingArt(g.clothing,partnerGender()):
       `<img src="${charSkinArt(key)}" alt="" aria-hidden="true" draggable="false">`):
     clothingArt(g.clothing,partnerGender());
@@ -35572,6 +35673,12 @@ function partnerInvPopupOptions(kind,key){
       "Aprimorar a "+WEAPONS[key].say+" do sobrevivente aqui na mochila dele, no pop-up do item. Nível atual "+
       partnerWeaponLevel(key)+" de 5.",
       "inv-upgrade:upgrade-partner-weapon:"+key);
+    add("Pegar de volta pra minha mochila",
+      "Pegar a "+WEAPONS[key].say+" do sobrevivente de volta "+
+      "para a sua mochila, no nível "+partnerWeaponLevel(key)+
+      " de 5. A munição dela continua com ele; para trazer a "+
+      "munição, use o cartão de munição nos Extras dele.",
+      "p-takeback:weapon:"+key);
     {const sl2=sellOptionLabel("p-sell:pweapon:"+key);
      if(sl2)add(sl2,sl2+".","p-sell:pweapon:"+key);}
     return {title:WEAPONS[key].name+" do sobrevivente • nível "+
@@ -35593,6 +35700,12 @@ function partnerInvPopupOptions(kind,key){
       "Ir para a loja, aba Aprimoramentos, já nesta roupa, para aprimorar para "+
       "o sobrevivente. Nível atual "+partnerClothingLevel(key)+
       " de 10.","inv-upgrade:upgrade-partner-clothing:"+key);
+    if(key!=="sobrevivente")
+      add("Pegar de volta pra minha mochila",
+        "Pegar a "+clothingName(key,partnerGender())+
+        " do sobrevivente de volta para a sua mochila, no nível "+
+        partnerClothingLevel(key)+" de 10.",
+        "p-takeback:clothing:"+key);
     {const sl2=sellOptionLabel("p-sell:pclothing:"+key);
      if(sl2)add(sl2,sl2+".","p-sell:pclothing:"+key);}
     return {title:clothingName(key,partnerGender())+" do sobrevivente",
@@ -35606,6 +35719,10 @@ function partnerInvPopupOptions(kind,key){
         partnerVestEquipped()?"Guardar o colete do sobrevivente na mochila dele.":
         "Equipar o colete no sobrevivente para ele tomar "+
         partnerVestDefense()+" por cento menos dano.","p-vest-toggle");
+      add("Pegar de volta pra minha mochila",
+        "Pegar o colete do sobrevivente de volta para a sua "+
+        "mochila, no nível "+partnerVestLevel()+" de 5.",
+        "p-takeback:vest:coleteDefesa");
       if(partnerVestLevel()<VEST_MAX_UPGRADES)
         add("Aprimorar para ele",
           "Aprimorar o colete do sobrevivente por 1.000 moedas. "+
@@ -35635,6 +35752,34 @@ function partnerInvPopupOptions(kind,key){
     return {title:partnerInvName(kind,key),
       price:partnerInvFoot(kind,key),
       detail:"Só aparência: não muda atributo nenhum dele.",options:opts};
+  }
+  if(kind==="pmunicao"){
+    const t=ammoTypeByKey(key);
+    const mine=playerAmmoStockOf(key),his=partnerAmmoTotalOf(key);
+    const nome=t.say.replace(/^bala /,"balas de ").replace(/^flecha /,"flechas de ");
+    if(mine>0){
+      add("Dar tudo pra ele ("+mine+")",
+        "Dar todas as suas "+mine+" "+nome+" para o sobrevivente.",
+        "p-ammo:give:"+key+":all");
+      if(mine>1)add("Dar metade pra ele ("+Math.ceil(mine/2)+")",
+        "Dar metade das suas "+nome+", "+Math.ceil(mine/2)+
+        ", para o sobrevivente.","p-ammo:give:"+key+":half");
+    }
+    if(his>0){
+      add("Pegar tudo de volta ("+his+")",
+        "Pegar todas as "+his+" "+nome+" do sobrevivente de "+
+        "volta para a sua mochila.","p-ammo:take:"+key+":all");
+      if(his>1)add("Pegar metade de volta ("+Math.ceil(his/2)+")",
+        "Pegar metade das "+nome+" do sobrevivente, "+
+        Math.ceil(his/2)+", de volta para a sua mochila.",
+        "p-ammo:take:"+key+":half");
+    }
+    if(!mine&&!his)add("Comprar pack na loja",
+      "Ir para a loja comprar munição.","goto-shop:armas");
+    return {title:partnerInvName(kind,key),
+      price:"Você "+mine+" • ele "+his,
+      detail:"Dar da sua mochila para ele ou pegar a dele de volta?",
+      options:opts};
   }
   if(kind==="pbag"){
     if(!partnerBagUpgradeOwned())
@@ -35667,6 +35812,11 @@ function partnerInvPopupOptions(kind,key){
         "Ir para a loja, categoria Armas, para comprar a faca "+
         "definitiva do sobrevivente por 100 moedas.",
       partnerKnifeOwned()?"inv-upgrade:upgrade-partner-knife":"goto-shop:armas:extra:facaLoja");
+    if(partnerKnifeOwned())
+      add("Pegar de volta pra minha mochila",
+        "Pegar a faca definitiva do sobrevivente de volta para "+
+        "a sua mochila, no nível "+partnerKnifeLevel()+" de 5.",
+        "p-takeback:knife:faca");
     {const sl2=sellOptionLabel("p-sell:pknife:faca");
      if(sl2)add(sl2,sl2+".","p-sell:pknife:faca");}
     return {title:partnerInvName(kind,key)+
@@ -35688,6 +35838,11 @@ function partnerInvPopupOptions(kind,key){
         "Ir para a loja, categoria Armas, para comprar a "+
         "lanterna do sobrevivente por 200 moedas.",
       partnerFlashOwned()?"inv-upgrade:upgrade-partner-flash":"goto-shop:armas:extra:lanternaLoja");
+    if(partnerFlashOwned())
+      add("Pegar de volta pra minha mochila",
+        "Pegar a lanterna do sobrevivente de volta para a sua "+
+        "mochila, com a bateria que ela tem agora.",
+        "p-takeback:flash:lanterna");
     {const sl2=sellOptionLabel("p-sell:pflash:lanterna");
      if(sl2)add(sl2,sl2+".","p-sell:pflash:lanterna");}
     return {title:"Lanterna do sobrevivente"+
@@ -36356,6 +36511,101 @@ function invAction(act,confirmed){
       "de novo. "+(saiu?WEAPONS[saiu].name+" ficou guardada na "+
       "mochila dele. ":"")+"Ele carrega: "+
       g.weapons.map(k=>WEAPONS[k].name).join(" e ")+".");
+  }else if(parts[0]==="p-ammo"){
+    if(!coopPlayable())return;
+    const dir=parts[1],type=parts[2],frac=parts[3]==="all"?1:0.5;
+    invPartnerSel={kind:"pmunicao",key:type};
+    const r=transferAmmoPartner(type,dir,frac);
+    renderInventory();refocusInvCard();
+    if(!r){shopSay("Não tem essa munição para transferir.");return;}
+    const t=ammoTypeByKey(type);
+    const nome=t.say.replace(/^bala /,"balas de ").replace(/^flecha /,"flechas de ");
+    try{AudioSys.shopBuy();}catch(e){}
+    shopSay(dir==="give"?
+      "Você deu "+r.qty+" "+nome+" para o sobrevivente. "+
+      "Você ficou com "+r.mine+" e ele com "+r.his+".":
+      "Você pegou "+r.qty+" "+nome+" do sobrevivente de volta. "+
+      "Você ficou com "+r.mine+" e ele com "+r.his+".");
+  }else if(parts[0]==="p-takeback"){
+    if(!coopPlayable())return;
+    const kind=parts[1],key=parts[2],g=partnerGear();
+    let msg="";
+    if(kind==="weapon"&&partnerOwnsWeapon(key)){
+      const lv=partnerWeaponLevel(key),w=WEAPONS[key];
+      g.ownedWeapons=g.ownedWeapons.filter(k=>k!==key);
+      g.weapons=g.weapons.filter(k=>k!==key);
+      g.levels[key]=0;
+      if(profile.starterSold)delete profile.starterSold[key];
+      markOwned("weapon",key);
+      const nl=Math.max(weaponUpgradeLevel(key),lv);
+      profile.upgrades[key]={damage:nl,mag:nl,reload:nl,rate:nl};
+      if(!profile.loadout[w.cat])profile.loadout[w.cat]=key;
+      invPartnerSel={kind:"pweapon",key:key};
+      msg=w.name+" de volta na sua mochila, nível "+nl+
+        " de 5. A munição dela continua com o sobrevivente.";
+    }else if(kind==="clothing"&&key!=="sobrevivente"&&
+        g.ownedClothing.indexOf(key)>=0){
+      const lv=partnerClothingLevel(key);
+      g.ownedClothing=g.ownedClothing.filter(k=>k!==key);
+      delete g.clothingOwned[key];g.clothingLevels[key]=0;
+      if(g.clothing===key)g.clothing="sobrevivente";
+      markOwned("clothing",key);markOwned("outfit",key);
+      profile.clothingLevels=profile.clothingLevels||{};
+      profile.clothingLevels[key]=
+        Math.max(clothingLevel(key),lv);
+      invPartnerSel={kind:"pclothing",key:key};
+      msg=clothingName(key)+" de volta na sua mochila, nível "+
+        profile.clothingLevels[key]+" de 10.";
+    }else if(kind==="vest"&&partnerVestOwned()){
+      const lv=partnerVestLevel();
+      g.vest={owned:false,equipped:false,level:0};
+      profile.vest=profile.vest||{owned:false,equipped:false,level:0};
+      profile.vest.owned=true;
+      profile.vest.level=Math.max(vestLevel(),lv);
+      invPartnerSel={kind:"pvest",key:"coleteDefesa"};
+      msg="Colete de defesa de volta na sua mochila, nível "+
+        profile.vest.level+" de 5. Equipe na sua Mochila.";
+    }else if(kind==="knife"&&partnerKnifeOwned()){
+      if(profile.knives>=knifeCapacity()){
+        renderInventory();refocusInvCard();
+        shopSay("Sua mochila de facas está cheia: "+
+          profile.knives+" de "+knifeCapacity()+
+          ". A faca continua com o sobrevivente.");
+        return;}
+      const lv=partnerKnifeLevel();
+      g.knifeOwned=false;g.knifeLevel=0;
+      profile.knives=Math.max(0,profile.knives|0)+1;
+      profile.knifeUpgrade=Math.max(knifeUpgradeLevel(),lv);
+      invPartnerSel={kind:"pknife",key:"faca"};
+      msg="Faca de volta na sua mochila, nível "+
+        profile.knifeUpgrade+" de 5. Você tem "+
+        profile.knives+" de "+knifeCapacity()+" facas.";
+    }else if(kind==="flash"&&partnerFlashOwned()){
+      const maq=!!g.maquinistaLantern;
+      const lv=maq?(g.maquinistaLanternLevel|0):partnerFlashLevel();
+      profile.flashBattery=Math.round(partnerFlashBatteryDisplay());
+      g.flashlight=false;g.flashLevel=0;
+      g.maquinistaLantern=false;g.maquinistaLanternLevel=0;
+      profile.flashlight=true;
+      if(maq){profile.maquinistaLantern=true;
+        profile.maquinistaLanternLevel=
+          Math.max(maquinistaLanternLevel(),lv);}
+      else profile.flashUpgrade=
+        Math.max(flashUpgradeLevel(),lv);
+      invPartnerSel={kind:"pflash",key:"lanterna"};
+      msg=(maq?"Lanterna de maquinista":"Lanterna")+
+        " de volta na sua mochila, bateria "+
+        Math.round(profile.flashBattery)+" por cento.";
+    }else{
+      renderInventory();refocusInvCard();
+      shopSay("Esse item não está com o sobrevivente.");
+      return;
+    }
+    saveProfile();refreshWeaponStats();
+    try{applyOutfitHands();}catch(e){}
+    renderInventory();refocusInvCard();updateMenuRec();
+    try{AudioSys.shopBuy();}catch(e){}
+    shopSay(msg);
   }else if(parts[0]==="tab"){
     invTab=parts[1];invPreviewKey="";renderInventory();
     const tab=INV_TABS.find(t=>t[0]===invTab);
