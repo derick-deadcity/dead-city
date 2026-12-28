@@ -1,7 +1,7 @@
 {
-  "version": 246,
-  "versionName": "2.51",
+  "version": 251,
+  "versionName": "2.56",
   "url": "index.html",
-  "sha256": "d822e0798473d380ddc9d874656cc4a45e8b9fc59d59802c71d4dbc2e037ddca",
-  "notes": "No cooperativo com o sobrevivente o saque deposita a cada fase sobrevivida, na passagem para a proxima, sem esperar zerar: o dinheiro entra na conta e da para aprimorar o sobrevivente no caminho, e a municao coletada fica guardada. Morrer na fase atual perde so o saque dela. O facao do Acougueiro continua unico. Zerar a rota manda um premio de 10.000 moedas no Correio, de incentivo, para aceitar."
+  "sha256": "9e03804db58fdeaa4fe20d9276556aade96c1a1e240a55f15b3c7f420b1f8e06",
+  "notes": "Personagens refeitos em 3D dentro da partida e imagens das skins refeitas (sempre a mesma pessoa), junto com tudo da 2.51: no cooperativo com o sobrevivente o saque deposita a cada fase sobrevivida, morrer perde so o saque da fase atual, facao do Acougueiro unico e premio de 10.000 moedas no Correio ao zerar a rota. As skins Noiva Zumbi e Perseguidor sao os chefoes jogaveis, bem feitos: ela de vestido longo branco sujo manchado, veu, tiara e buque murcho; ele de capa escura longa, capuz com ponta, olhos vermelhos brilhando e garras. Vale pro jogador, sobrevivente e parceiro online."
 }
