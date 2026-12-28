@@ -9236,8 +9236,8 @@ function applyOutfitHands(){
   const sleeve=cs?cs.top:(pal[profile.clothing]||pal.sobrevivente);
   gloveMat.color.setHex(cs?0x141419:sleeve);
   skinHandMat.color.setHex(skinTone);
-  sleeveStripeMat.color.setHex(profile.clothing==="parkaAlpinista"?0x19c8e8:
-    cs?cs.acc:sleeve);
+  sleeveStripeMat.color.setHex(cs?cs.acc:
+    profile.clothing==="parkaAlpinista"?0x19c8e8:sleeve);
 }
 applyOutfitHands();
 function box(w,h,d,mat,x,y,z,rx){
@@ -10323,13 +10323,13 @@ function buildPlayerModel(){
       ch.rotation.x=Math.PI/2;ch.position.set(0,1.56,0);body.add(ch);
       S(0.04,mat(0x9b4dca),0,1.53,-0.14);} /* gargantilha com pedra */
   }
-  if(key==="militar"){B(0.56,0.44,0.36,mat(cs?clothPal.top:0x37492a),0,1.22,0);
+  if(key==="militar"&&!cs){B(0.56,0.44,0.36,mat(cs?clothPal.top:0x37492a),0,1.22,0);
     B(0.16,0.18,0.05,mat(cs?pal.acc:0x4c6338),-0.14,1.14,-0.2);
     B(0.16,0.18,0.05,mat(cs?pal.acc:0x4c6338),0.14,1.14,-0.2);}
-  if(key==="motoqueiro"){B(0.05,0.56,0.02,mat(0x9aa4b2),0,1.18,-0.16);
+  if(key==="motoqueiro"&&!cs){B(0.05,0.56,0.02,mat(0x9aa4b2),0,1.18,-0.16);
     B(0.3,0.2,0.02,mat(pal.acc),0,1.1,-0.16);}
   if(key==="sobrevivente"&&!cs)B(0.34,0.14,0.34,mat(pal.acc),0,1.52,0); /* lenço */
-  if(key==="parkaAlpinista"){ /* 1.71: parka moderna azul gelo
+  if(key==="parkaAlpinista"&&!cs){ /* 1.71: parka moderna azul gelo
        profundo com ciano e preto (foto aprovada, uma para cada
        personagem): casaco volumoso, paineis pretos, ziper e
        filetes ciano, cinto e bolsos pretos, cachecol, mochila
@@ -10445,7 +10445,7 @@ function buildPlayerModel(){
   if(key==="motoqueiro"&&!cs){ /* bandana vermelha da roupa motoqueiro */
     const bd=S(0.225,mat(0x8a1f2e),0,0.09,0,head,0.78);
     B(0.1,0.22,0.03,mat(0x8a1f2e),0.16,-0.05,0.14,head);}
-  if(key==="parkaAlpinista"){ /* capuz azul gelo com pelo cinza
+  if(key==="parkaAlpinista"&&!cs){ /* capuz azul gelo com pelo cinza
        atras da cabeca, como na foto aprovada */
     const hood=S(0.28,mat(0x1d4e6e),0,0.03,0.14,head,1.08);hood.scale.z=0.92;
     const fur=new THREE.Mesh(new THREE.TorusGeometry(0.2,0.05,8,22),
@@ -11057,8 +11057,8 @@ function skinDesc(key,gender){const o=SKINS[key]||SKINS.sobreviventes;
 
 /* 2.34 (Sombria): SKINS so de aparencia, aba propria na loja,
    1.000 moedas cada. Nao mudam atributo nenhum: a roupa com
-   atributo continua valendo igual e se adapta ao visual da
-   skin (camada por cima, no modelo 3D e nas maos em 1a pessoa).
+   atributo continua valendo igual, mas nao aparece por cima
+   da skin (2.60: skin pura no 3D e nas maos em 1a pessoa).
    Ela tem 5, ele tem 5; a loja mostra as do sexo do personagem. */
 const CHAR_SKINS={
  loiraCouro:{name:"Loira de Couro",gender:"mulher",price:1000,
@@ -11854,7 +11854,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.59`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.60`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -26606,7 +26606,7 @@ function globalChatRelay(msg,exceptPeer){
   Object.keys(GLOBAL_CHAT.clients).forEach(pid=>{
     if(pid===exceptPeer)return;
     const c=GLOBAL_CHAT.clients[pid];
-    try{if(c.conn.open)c.conn.send({t:"global-chat",id:msg.id,from:msg.from,text:msg.text,gender:msg.gender,clothing:msg.clothing});}catch(e){}
+    try{if(c.conn.open)c.conn.send({t:"global-chat",id:msg.id,from:msg.from,text:msg.text,gender:msg.gender,clothing:msg.clothing,skin:msg.skin});}catch(e){}
   });
 }
 function globalChatScheduleRestart(ms){
@@ -26946,11 +26946,14 @@ function chatMarkRead(){
 }
 function chatMyAvatar(){
   return {gender:profile.gender==="homem"?"homem":"mulher",
-    clothing:CLOTHES.indexOf(profile.clothing)>=0?profile.clothing:"sobrevivente"};
+    clothing:CLOTHES.indexOf(profile.clothing)>=0?profile.clothing:"sobrevivente",
+    skin:equippedCharSkinId(profile.gender)};
 }
 function chatCleanAvatar(d){
-  return {gender:d&&d.gender==="homem"?"homem":"mulher",
-    clothing:d&&CLOTHES.indexOf(d.clothing)>=0?d.clothing:"sobrevivente"};
+  const gender=d&&d.gender==="homem"?"homem":"mulher";
+  return {gender:gender,
+    clothing:d&&CLOTHES.indexOf(d.clothing)>=0?d.clothing:"sobrevivente",
+    skin:d?validCharSkinId(d.skin,gender):null};
 }
 function chatMsgHtml(m){
   const av=chatCleanAvatar(m);
@@ -26959,7 +26962,11 @@ function chatMsgHtml(m){
   if(clothing==="parkaAlpinista"&&m.from!==socialMyName()&&
      !(typeof isOwned==="function"&&isOwned("clothing","parkaAlpinista")))
     clothing="sobrevivente";
-  const src=(OUTFIT_ART[av.gender]&&OUTFIT_ART[av.gender][clothing])||
+  /* 2.60: fotinha do chat e a skin em uso (a minha, a atual) */
+  const chatSkin=m.from===socialMyName()?
+    equippedCharSkinId(profile.gender):av.skin;
+  const src=(chatSkin&&charSkinArt(chatSkin))||
+    (OUTFIT_ART[av.gender]&&OUTFIT_ART[av.gender][clothing])||
     OUTFIT_ART.mulher.sobrevivente;
   return '<div class="chat-msg'+(m.from===socialMyName()?" mine":"")+
     '"><img class="chat-avatar" src="'+src+
@@ -30810,7 +30817,7 @@ function applySurvivorSkin(parts,gender,skinId,clothing){
   if(parts.pack)parts.pack.material.color.setHex(
     cloth==="militar"?0x4a5d3a:cloth==="motoqueiro"?0x2a2a30:
     cloth==="parkaAlpinista"?0x14202c:fem?0x7a4a2a:0x6b7280);
-  if(parts.parka)parts.parka.visible=cloth==="parkaAlpinista";
+  if(parts.parka)parts.parka.visible=!cs&&cloth==="parkaAlpinista";
   if(parts.heart)parts.heart.visible=!cs&&fem&&cloth!=="parkaAlpinista";
   if(parts.lip){parts.lip.visible=fem||!!cs;
     if(cs)parts.lip.material.color.setHex(cs.lip);}
@@ -30832,7 +30839,7 @@ function applySurvivorSkin(parts,gender,skinId,clothing){
   const bare=cs?!!cs.bare:fem;
   [parts.armL,parts.armR].forEach(arm=>{
     if(!arm||!arm.userData)return;
-    const m=(bare&&cloth!=="parkaAlpinista")?parts.skin:parts.top;
+    const m=bare?parts.skin:parts.top;
     if(arm.userData.upper)arm.userData.upper.material=m;
     if(arm.userData.fore)arm.userData.fore.material=m;});
   /* pecas extras da skin e camada da roupa, refeitas a cada troca */
@@ -30892,11 +30899,11 @@ function applySurvivorSkin(parts,gender,skinId,clothing){
           mat(0xd8d2c4));
         claw.position.set(x,-0.44,-0.03);claw.rotation.x=Math.PI;g.add(claw);});});
   }
-  /* camada da roupa com atributo, adaptada ao visual */
-  if(cloth==="militar"){B(0.56,0.44,0.36,clothPal.top,0,1.22,0);
+  /* 2.60: com skin, nada da roupa de atributo por cima */
+  if(!cs&&cloth==="militar"){B(0.56,0.44,0.36,clothPal.top,0,1.22,0);
     B(0.16,0.18,0.05,cs?cs.acc:0x4c6338,-0.14,1.14,-0.2);
     B(0.16,0.18,0.05,cs?cs.acc:0x4c6338,0.14,1.14,-0.2);}
-  else if(cloth==="motoqueiro")B(0.54,0.07,0.32,cs?cs.acc:0xc22e2e,0,1.34,0);
+  else if(!cs&&cloth==="motoqueiro")B(0.54,0.07,0.32,cs?cs.acc:0xc22e2e,0,1.34,0);
   else if(cloth==="sobrevivente"&&!cs)B(0.34,0.14,0.34,0xb33a2e,0,1.52,0);
 }
 function setupRescue(){
@@ -32847,7 +32854,7 @@ function shopItemInfo(kind,key){
       equipped:eq,badge:"SKIN",
       say:"Skin "+d.name+". "+d.desc+". Só aparência: não muda "+
         "vida, defesa, velocidade nem dano. A roupa com atributo "+
-        "continua valendo e se adapta ao visual da skin. "+
+        "continua valendo e não aparece por cima da skin. "+
         (eq?"Está em uso agora. Toque duas vezes para trocar ou "+
             "voltar à aparência padrão.":
          own?"Você já tem esta skin. Toque duas vezes para usar.":
@@ -32863,7 +32870,7 @@ function shopItemInfo(kind,key){
       equipped:eq,badge:"SOBREVIVENTE",
       say:"Skin "+d.name+" para o sobrevivente. "+d.desc+
         ". Só aparência: não muda vida, defesa, velocidade nem dano dele. "+
-        "A roupa com atributo dele continua valendo e se adapta ao visual. "+
+        "A roupa com atributo dele continua valendo e não aparece por cima da skin. "+
         (eq?"Está em uso nele agora. Toque duas vezes para trocar ou voltar à aparência padrão dele.":
          own?"Ele já tem esta skin. Toque duas vezes para usar nele.":
          "Custa 1.000 moedas. Comprando, ela já entra em uso nele.")};
@@ -33903,7 +33910,7 @@ function renderShopDetail(){
     dn="Skin "+d.name+" do sobrevivente";
     dd=d.desc+".<br><b>Só aparência</b>: não muda vida, defesa, "+
       "velocidade nem dano do sobrevivente. A <b>roupa com atributo</b> "+
-      "dele continua valendo e se adapta ao visual da skin.<br>"+
+      "dele continua valendo e não aparece por cima da skin.<br>"+
       (eq?"Esta skin está <b>em uso nele</b> agora.<br>":
        own?"<b>Ele já tem</b> esta skin.<br>":
        "1.000 moedas — cobrado de verdade das suas moedas. "+
@@ -33926,7 +33933,7 @@ function renderShopDetail(){
     dn="Skin "+d.name;
     dd=d.desc+".<br><b>Só aparência</b>: não muda vida, defesa, "+
       "velocidade nem dano. A <b>roupa com atributo</b> continua "+
-      "valendo e se adapta ao visual da skin.<br>"+
+      "valendo e não aparece por cima da skin.<br>"+
       (eq?"Esta skin está <b>em uso</b> agora.<br>":
        own?"<b>Você já tem</b> esta skin.<br>":
        "1.000 moedas — cobrado de verdade das suas moedas. "+
@@ -34152,7 +34159,7 @@ function renderShop(){
       "Categoria Roupas. Roupas do personagem, Sobrevivente, Motoqueiro, Militar e Parka do Alpinista, com atributos, e o colete de defesa.":
       "Categoria Roupas. Só as roupas do personagem, Sobrevivente, Motoqueiro e Militar, com atributos, e o colete de defesa."],
     ["extras","EXTRAS","Categoria Extras. Munição, flechas, faca, lanterna e silenciadores."],
-    ["skins","SKINS","Categoria Skins. Skins só de aparência do seu personagem, 1.000 moedas cada. Não mudam atributo: a roupa com atributo continua valendo e se adapta ao visual da skin."]];
+    ["skins","SKINS","Categoria Skins. Skins só de aparência do seu personagem, 1.000 moedas cada. Não mudam atributo: a roupa com atributo continua valendo e não aparece por cima da skin."]];
   /* 1.57 (Mabolinho): a mochila do sobrevivente NAO aparece na
      loja; ela so existe dentro da mochila do personagem. */
   $("shopTabs").innerHTML=tabs.map(t=>
@@ -35383,7 +35390,7 @@ function shopAction(act,confirmed,fromCard){
     askChoiceConfirm({title:"Skin "+d.name,
       price:eq?"Em uso agora":"Você já tem esta skin",
       detail:"Só aparência: a roupa com atributo continua valendo "+
-        "e se adapta ao visual da skin. O que você quer fazer?",
+        "e não aparece por cima da skin. O que você quer fazer?",
       options:opts});
     return;
   }else if(parts[0]==="equip-charskin"){
@@ -35694,7 +35701,7 @@ function shopAction(act,confirmed,fromCard){
     askChoiceConfirm({title:"Skin "+d.name+" do sobrevivente",
       price:eq?"Em uso nele agora":"Ele já tem esta skin",
       detail:"Só aparência: a roupa com atributo dele continua valendo "+
-        "e se adapta ao visual da skin. O que você quer fazer?",
+        "e não aparece por cima da skin. O que você quer fazer?",
       options:opts});
     return;
   }else if(parts[0]==="equip-partner-charskin"){
@@ -36797,9 +36804,9 @@ function attrsScreenHTML(partner){
   const a=charAttributes();
   return `<div class="attrs-screen"><div class="char-main">`+
     `<div class="char-hero">`+
-    `<span class="art" aria-hidden="true">${clothingArt(profile.clothing)}</span>`+
+    `<span class="art" aria-hidden="true">${skinArt(profile.skin,profile.gender)}</span>`+
     `<div class="who"><div class="pname">${profile.name||skinName(profile.skin)}</div>`+
-    `<div class="pskin">${skinName(profile.skin)} • ${profile.gender} • vestindo ${clothingName(profile.clothing)} (nível ${clothingLevel(profile.clothing)} de 10)</div>`+
+    `<div class="pskin">${equippedCharSkinId(profile.gender)?"Skin "+charSkinDef(equippedCharSkinId(profile.gender)).name:skinName(profile.skin)} • ${profile.gender} • vestindo ${clothingName(profile.clothing)} (nível ${clothingLevel(profile.clothing)} de 10)</div>`+
     `<p class="char-diff"><b>Dificuldade: ${difficultyLabel()}</b></p>`+
     `</div></div>`+
     `<div class="char-attrs" role="region"><h3>Atributos</h3>`+
@@ -38094,7 +38101,7 @@ function invPopupOptions(kind,key){
       "goto-shop:skins");
     return {title:it.name,price:eq?"Em uso agora":"Guardada",
       detail:"Só aparência: a roupa com atributo continua valendo "+
-        "e se adapta ao visual da skin. O que você quer fazer?",
+        "e não aparece por cima da skin. O que você quer fazer?",
       options:opts};
   }
   if(kind==="weapon"){
@@ -38581,7 +38588,7 @@ function renderCharacter(){
   $("charName").textContent=profile.name||skinName(profile.skin);
   /* 1.26: no comum só o título (ela A Sobrevivente de Preto, ele
      O Caçador de Zumbis); a descrição completa fica só no leitor */
-  $("charSkin").textContent=skinName(profile.skin)+" • "+profile.gender+
+  $("charSkin").textContent=(equippedCharSkinId(profile.gender)?"Skin "+charSkinDef(equippedCharSkinId(profile.gender)).name:skinName(profile.skin))+" • "+profile.gender+
     " • vestindo "+clothingName(profile.clothing)+
     " (nível "+clothingLevel(profile.clothing)+" de 10)";
   const cd=$("charDifficulty");
@@ -41478,13 +41485,8 @@ function dcVariant(fem,clothing,skinId){
   let cfg;
   if(skinId&&DC_SKINS[skinId]){
     cfg=Object.assign({},DC_SKINS[skinId]);
-    /* camada da roupa com atributo por cima da skin (como ja era) */
-    if(clothing==='parkaAlpinista'){
-      cfg.torso='parka';cfg.top='#1d4e7e';cfg.sleeve='long';
-      cfg.sleeveColor='#1d4e7e';cfg.backpack='parka';cfg.hood=true;
-      cfg.scarf=cfg.scarf||'#14406e';cfg.vest=null;cfg.badge=false;
-    }else if(clothing==='militar'){cfg.vest='#3d4a2c';}
-    else if(clothing==='motoqueiro'){cfg.stripe=true;}
+    /* 2.60 (Sombria): skin pura, sem camada da roupa de atributo
+       por cima nem misturada; atributos dela valem por baixo */
   }else{
     const outfits=DC_OUTFITS[fem?'F':'M'];
     cfg=Object.assign({},outfits[clothing]||outfits.sobrevivente);

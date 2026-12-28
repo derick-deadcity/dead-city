@@ -1,7 +1,7 @@
 {
-  "version": 254,
-  "versionName": "2.59",
+  "version": 255,
+  "versionName": "2.60",
   "url": "index.html",
-  "sha256": "b1af44ff8988649d8b02bcc6b714e459c1c6d606ec8d986db42ed1d7ef0f9af7",
-  "notes": "Itens da loja com imagens bonitas (municoes, lanternas, colete, mochila, silenciador), botoes Loja e Mochila com arte, menu mais bonito, confetes ao vencer a fase, cartoes dos mapas com foto de verdade de cada mapa e silenciador comprado direto na arma do sobrevivente, ja montado."
+  "sha256": "0ac73051c14107001e8f10ec3eb92a16506321af2e56f1e3e6d40a0101a39952",
+  "notes": "Skin e roupa com atributo nao se misturam mais: com skin em uso aparece so a skin pura na gameplay, sua e do sobrevivente, sem Parka, Militar ou Motoqueiro por cima, e os atributos da roupa continuam valendo por baixo. Sem skin, a roupa aparece como antes. A fotinha acompanha a skin em uso no HUD, na tela de personagem e atributos e no chat, e a do sobrevivente nos atributos dele; voltando para a aparencia padrao, a fotinha volta tambem."
 }
