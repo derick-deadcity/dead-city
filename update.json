@@ -1,7 +1,7 @@
 {
-  "version": 253,
-  "versionName": "2.58",
+  "version": 254,
+  "versionName": "2.59",
   "url": "index.html",
-  "sha256": "45af5d5daa0eee7dd97172c421241fcae187912aa95fcf26e7de4aed3636ccfd",
-  "notes": "Mesma 2.57 (armas novas, tirar das costas com som, presente de 10.000 moedas no Correio), em arquivo mais leve para o atualizador do jogo conseguir baixar. Se voce estava travado na 2.50, esta e a que destrava."
+  "sha256": "b1af44ff8988649d8b02bcc6b714e459c1c6d606ec8d986db42ed1d7ef0f9af7",
+  "notes": "Itens da loja com imagens bonitas (municoes, lanternas, colete, mochila, silenciador), botoes Loja e Mochila com arte, menu mais bonito, confetes ao vencer a fase, cartoes dos mapas com foto de verdade de cada mapa e silenciador comprado direto na arma do sobrevivente, ja montado."
 }
