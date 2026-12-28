@@ -1,7 +1,1 @@
-{
-  "version": 241,
-  "versionName": "2.47",
-  "url": "index.html",
-  "sha256": "1e5c9c896a06e73a8120bfe4d17d019c045ae2fd2ecd9453232e85be0c104e4b",
-  "notes": "Bolinha azul de aprimoracao saiu da loja e foi para a Mochila, onde se aprimora: arma, roupa, colete, faca, lanterna e silenciador com aprimoracao disponivel ganham a bolinha azul na mochila, e na do sobrevivente tambem. Na loja fica so a bolinha vermelha do que ainda nao comprou."
-}
+{"notes":"Municao gasta de verdade: o pack da aba Extras baixa a cada tiro e o sobrevivente gasta a municao dele atirando, baixando na mochila dele na hora. Retomar a fase do cooperativo nao devolve municao ja gasta. Transferencia de municao com fase salva nao quebra mais, e nao da para mandar municao de arma que ele nao tem.","sha256":"6f06b04d9352a0c6bb0e029cf8b25fd6c1f77aa70cd274cfa6bfdb0d135e3bdf","url":"index.html","version":242,"versionName":"2.48"}
