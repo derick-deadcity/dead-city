@@ -1,7 +1,7 @@
 {
-  "version": 260,
-  "versionName": "2.65",
+  "version": 261,
+  "versionName": "2.66",
   "url": "index.html",
-  "sha256": "0c006489e20e645229018b5c762318002dd902d164219d63955aadcc52e01e38",
-  "notes": "Os personagens dos botoes com imagem (modos, menu e Interacao) agora estao vestidos de espiao, de oculos escuros. A imagem dentro dos botoes ficou um pouquinho menor, sem diminuir o botao, pra nao cortar o rosto deles. Nos Atributos da mochila a imagem do personagem tambem diminuiu pra caber o rosto inteiro. No cooperativo online agora da pra ver o amigo mirando: arma levantada e apontada pra frente quando ele mira ou atira, dos dois lados. E o online foi aliviado pra enroscar menos: fila de posicao/retrato curta, retrato do anfitriao mais leve e giro do parceiro suave."
+  "sha256": "2bd4238bd12633e9989ceb22f20890b3530f83504fdb3e408c60e4739d0fffd9",
+  "notes": "No modo acessivel a voz nao fala mais a porcentagem de vida dos chefoes. A barrinha de vida sobre a cabeca do chefao continua aparecendo quando voce acerta ele."
 }

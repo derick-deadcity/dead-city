@@ -11960,7 +11960,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.65`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.66`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -12059,14 +12059,7 @@ function updateBossBars(){
     const nowMs=performance.now();
     if(z._bossPrevHp!=null&&z.hp<z._bossPrevHp)z._bossHitAt=nowMs;
     z._bossPrevHp=z.hp;
-    /* voz no acessivel ao cruzar cada 20% */
-    const band=Math.ceil(pct/20);
-    if(z._bossBand==null)z._bossBand=band;
-    else if(band<z._bossBand){z._bossBand=band;
-      if(band>=1&&dist<=30&&isAccessibleDifficulty()){
-        const def=bossDefForType(z.type);
-        speakAlways((def?def.name:"Chefão")+" com "+(band*20)+
-          " por cento de vida.",2,"bossHp");}}
+    /* 2.66: sem voz de porcentagem do chefao; so a barrinha visual ao acertar */
     if(dist>28||!z._bossHitAt||nowMs-z._bossHitAt>4000){
       el.style.display="none";return;}
     const scale=(ZTYPES[z.type]&&ZTYPES[z.type].scale)||1;
