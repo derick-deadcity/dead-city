@@ -1,7 +1,7 @@
 {
-  "version": 255,
-  "versionName": "2.60",
+  "version": 257,
+  "versionName": "2.62",
   "url": "index.html",
-  "sha256": "0ac73051c14107001e8f10ec3eb92a16506321af2e56f1e3e6d40a0101a39952",
-  "notes": "Skin e roupa com atributo nao se misturam mais: com skin em uso aparece so a skin pura na gameplay, sua e do sobrevivente, sem Parka, Militar ou Motoqueiro por cima, e os atributos da roupa continuam valendo por baixo. Sem skin, a roupa aparece como antes. A fotinha acompanha a skin em uso no HUD, na tela de personagem e atributos e no chat, e a do sobrevivente nos atributos dele; voltando para a aparencia padrao, a fotinha volta tambem."
+  "sha256": "d71f3081fbabaf1abb8388d56301a55327a77789f8a87ecf5d4f4a35bd2d5df2",
+  "notes": "Modo de ondas arrumado (foto quadradinha no cartao, sem sobrepor), botoes de modo de jogo, do menu principal e agora da Interacao (Correio, Chat, Loja entre amigos e Amigos) com imagem bonita. Botoezinhos de arma da partida de volta ao design de antes (circulo amarelo e silhueta cinza inclinadinha na diagonal), e arrastar pra trocar de arma agora segue a ordem dos botoes: pra direita traz a arma da esquerda, pra esquerda traz a da direita. No Aeroporto a gasolina aditivada saiu dos componentes do helicoptero e entrou uma segunda mochila de suprimentos, mantendo os 10 componentes. Nome dos botoes continua escrito e falado."
 }
