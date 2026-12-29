@@ -1,7 +1,7 @@
 {
-  "version": 261,
-  "versionName": "2.66",
+  "version": 262,
+  "versionName": "2.67",
   "url": "index.html",
-  "sha256": "2bd4238bd12633e9989ceb22f20890b3530f83504fdb3e408c60e4739d0fffd9",
-  "notes": "No modo acessivel a voz nao fala mais a porcentagem de vida dos chefoes. A barrinha de vida sobre a cabeca do chefao continua aparecendo quando voce acerta ele."
+  "sha256": "49c669d546a12f06287604edeb221842a1b17438a6608e8000059f8f2132a601",
+  "notes": "Na Estacao de Trem agora da pra saber quantas pecas faltam tambem no cooperativo e no online: o HUD mostra pecas pegas de 6, a voz diz quantas faltam ao pegar uma peca dos dois lados e ao olhar os itens. As pecas tambem caem mais rapido: uma a cada 1 minuto, no solo e no cooperativo. Logo da Mabo Games no canto do menu: Desenvolvido por Mabo Games."
 }
