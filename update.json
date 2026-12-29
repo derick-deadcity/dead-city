@@ -1,7 +1,7 @@
 {
-  "version": 258,
-  "versionName": "2.63",
+  "version": 259,
+  "versionName": "2.64",
   "url": "index.html",
-  "sha256": "287bf0e61eff89565b807b8047773efc66909fe468b2645df03e586041e6035f",
-  "notes": "Sala de treino e Treino de sons agora com imagem bonita nos botoes, igual aos outros modos de jogo. Nome e subtitulo continuam escritos e falados."
+  "sha256": "a204eb88d3bd341daeedfc4f72526317c9eb26b91c9f4dcb89ec67e6359ab878",
+  "notes": "Timer pequeno embaixo das informacoes do meio. Faixa do meio sempre do mesmo tamanho, so o texto muda, sem cobrir a vida. Embaixo da vida do personagem vai a vida do sobrevivente: barra menor, azul, sem foto, so quando houver sobrevivente na partida. Botõezinhos de arma com a sombrinha cinza claro de cada arma, limpa e reconhecivel: faca, facao, pistola, pistola rapida, magnum, mini uzis, metralhadora, pesada, rifle, precisao, shotgun e balestra. A vida do chefao em cima da cabeca dele so aparece quando voce acertar ele, e some depois de alguns segundos sem acertar; rodando pela fase sem enfrentar, ela nao aparece. No modo acessivel a voz avisa quando a vida do chefao cai de 20 em 20 por cento. A lanterna pegavel no mapa agora parece lanterna de verdade: corpo, lente acesa na frente e alca, flutuando e girando. O sobrevivente da Delegacia e do Aeroporto agora aparece com o modelo novo do sexo nao escolhido (antes ficava com o boneco antigo, de oculos, parecendo homem tambem)."
 }
