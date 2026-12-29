@@ -1,7 +1,7 @@
 {
-  "version": 257,
-  "versionName": "2.62",
+  "version": 258,
+  "versionName": "2.63",
   "url": "index.html",
-  "sha256": "d71f3081fbabaf1abb8388d56301a55327a77789f8a87ecf5d4f4a35bd2d5df2",
-  "notes": "Modo de ondas arrumado (foto quadradinha no cartao, sem sobrepor), botoes de modo de jogo, do menu principal e agora da Interacao (Correio, Chat, Loja entre amigos e Amigos) com imagem bonita. Botoezinhos de arma da partida de volta ao design de antes (circulo amarelo e silhueta cinza inclinadinha na diagonal), e arrastar pra trocar de arma agora segue a ordem dos botoes: pra direita traz a arma da esquerda, pra esquerda traz a da direita. No Aeroporto a gasolina aditivada saiu dos componentes do helicoptero e entrou uma segunda mochila de suprimentos, mantendo os 10 componentes. Nome dos botoes continua escrito e falado."
+  "sha256": "287bf0e61eff89565b807b8047773efc66909fe468b2645df03e586041e6035f",
+  "notes": "Sala de treino e Treino de sons agora com imagem bonita nos botoes, igual aos outros modos de jogo. Nome e subtitulo continuam escritos e falados."
 }
