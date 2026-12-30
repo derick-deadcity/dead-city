@@ -1,7 +1,7 @@
 {
-  "version": 269,
-  "versionName": "2.74",
+  "version": 271,
+  "versionName": "2.76",
   "url": "index.html",
-  "sha256": "c5cfef7154cd3621390d17bae0a2896a6fdc2cf2407ff6019367203434131eb4",
-  "notes": "Com cacador ou cacadora equipado, os monstros dropam vida, flechas do arco e pedras do estilingue. Sem municao comum, sem lanterna e sem bateria para o cacador."
+  "sha256": "03ad364901a028fae46aaf1d2cf550b6e30759758169969eb530b4d37414bc19",
+  "notes": "Estilingue com som novo ao atirar. Armas dos cacadores com artes e modelos novos. Rede com som novo ao arremessar. Porrete com som de porrada ao acertar o zumbi. Golpe corpo a corpo que erra faz som de porrada no vazio. Lanca com som novo ao golpear. Pedra de estilingue no chao chama com som de bolinha de gude. Arpao com som novo ao arremessar. Armadilha com som novo ao colocar no lugar. Armadilha com som novo ao capturar o zumbi. Ao zerar o cooperativo online, a sala volta pro Casarao nos dois aparelhos pra jogar a rota de novo desde o comeco. Ao zerar o cooperativo, tela final com taca e ranking geral: zumbis e chefoes mortos juntos, saque total e ganhos, com Nova jogatina ou Voltar ao menu. Corneta de vitoria tocando na tela final enquanto ve o ranking geral. Trio de armas do cacador destacado na mochila igual ao do sobrevivente. Cacador igual ao sobrevivente: carrega o trio de 3 armas (longo, medio e curto) e a adaga como faca separada, no HUD, na roletagem e na mochila."
 }
