@@ -12365,7 +12365,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.73`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.74`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -15774,19 +15774,27 @@ function rollAmmoType(r,scale){
   const hid=hunterEquippedId(),phid=partnerHunterId();
   const avail=AMMO_TYPES.filter(t=>{
     const hunterAmmo=t.key==="flechaCacador"||t.key==="pedra";
-    if(hunterAmmo)return !!(hid||phid)&&
-      t.weapons.some(k=>isOwned("weapon",k)||partnerOwnsWeapon(k));
+    /* 2.74 (Mabolinho): cacador equipado, monstro dropa flecha
+       do arco e pedra do estilingue (e vida, no maybeDrop) —
+       mesmo sem ter comprado arco/estilingue ainda, guarda no
+       estoque. Sem municao comum com cacador equipado. */
+    if(hunterAmmo)return !!(hid||phid);
     if(hid)return false;
     return !(t.key==="shotgun"&&!hasShotgun())&&
       !(t.key==="miniUzi"&&!isOwned("weapon","miniUzi"));}); /* sem a arma, sem a bala dela */
+  /* 2.74: com cacador equipado flecha e pedra valem 16% cada
+     (32% de municao no drop, igual ao personagem comum);
+     so o parceiro cacador mantem 7%/8% ao lado da comum */
+  const chanceOf=t=>(hid&&(t.key==="flechaCacador"||t.key==="pedra"))?
+    0.16:t.chance;
   if(r==null){
-    const total=avail.reduce((a,t)=>a+t.chance*scale,0);
+    const total=avail.reduce((a,t)=>a+chanceOf(t)*scale,0);
     let x=Math.random()*total;
-    for(const t of avail){if(x<t.chance*scale)return t;x-=t.chance*scale;}
+    for(const t of avail){if(x<chanceOf(t)*scale)return t;x-=chanceOf(t)*scale;}
     return avail[avail.length-1];
   }
   let x=r;
-  for(const t of avail){if(x<t.chance*scale)return t;x-=t.chance*scale;}
+  for(const t of avail){if(x<chanceOf(t)*scale)return t;x-=chanceOf(t)*scale;}
   return null;
 }
 function syncReservePool(poolKey,value){
@@ -16057,6 +16065,7 @@ function buildPickupMesh(type){
   return grp;
 }
 function spawnPickup(type,alleyKey,contents){
+  if(type==="battery"&&hunterEquippedId())return null; /* 2.74: cacador nao usa bateria */
   const key=alleyKey||G.alleys[Math.floor(Math.random()*G.alleys.length)];
   if(!type){
     /* 1.38: a caixinha por tempo virou MOCHILA — 20% com
@@ -16107,7 +16116,7 @@ function collectPickup(pk){
   if(pk.type==="backpack"&&pk.contents&&pk.contents.ammo){
     /* caixa das ondas: sorteia o tipo pelas chances do Gael; se cair
        no "nenhum" (43%), vem bala de rifle para a caixa não ser vazia */
-    const t=rollAmmoType()||ammoTypeByKey("rifle");
+    const t=rollAmmoType()||ammoTypeByKey(hunterEquippedId()?"flechaCacador":"rifle"); /* 2.74: cacador nunca recebe bala comum */
     const got=grantAmmoType(t.key,t.chestQty);
     AudioSys.backpackPickup();vibrate([35,30,60]);
     if(got){
@@ -22658,6 +22667,10 @@ function spawnBattery(kind,rare){
 }
 function spawnFlashItems(kind){
   const m=G.map;m.flashPickup=null;m.batteries=[];
+  /* 2.74: cacador nao pega lanterna/bateria; se o parceiro
+     tambem e cacador (ou Arena solo), nem nasce no mapa.
+     Parceiro comum continua achando a dele. */
+  if(hunterEquippedId()&&(kind==="arena"||partnerHunterId()))return;
   if(kind==="arena"&&profile.flashlight){
     /* Arena: ja tem lanterna, so baterias espalhadas (4) */
     for(let i=0;i<4;i++)spawnBattery(kind,false);
@@ -22957,7 +22970,7 @@ function updateRareDrops(dt){
     m.rareBatteryT-=dt;
     if(m.rareBatteryT<=0){
       m.rareBatteryT=rand(50,70);
-      if((m.batteries||[]).length<4&&Math.random()<0.65)
+      if(!hunterEquippedId()&&(m.batteries||[]).length<4&&Math.random()<0.65)
         spawnBattery(m.kind,true);
     }
     return;
@@ -22973,7 +22986,8 @@ function updateRareDrops(dt){
   m.rareBatteryT-=dt;
   if(m.rareBatteryT<=0){
     m.rareBatteryT=rand(35,45);
-    if((m.batteries||[]).length<3&&Math.random()<0.45){
+    if(!(hunterEquippedId()&&partnerHunterId())&&
+       (m.batteries||[]).length<3&&Math.random()<0.45){
       const drop=spawnBattery(m.kind,true);
       if(drop)announceRareDrop("bateria",drop.mesh.position);
     }

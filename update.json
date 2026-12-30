@@ -1,7 +1,7 @@
 {
-  "version": 268,
-  "versionName": "2.73",
+  "version": 269,
+  "versionName": "2.74",
   "url": "index.html",
-  "sha256": "295534df38a27771c8877fcffd696c84e72e68f63c14cb7210ee199f180f1e5f",
-  "notes": "Cacadores nao pegam lanterna nem bateria e enxergam melhor no escuro: o mapa fica mais claro com eles."
+  "sha256": "c5cfef7154cd3621390d17bae0a2896a6fdc2cf2407ff6019367203434131eb4",
+  "notes": "Com cacador ou cacadora equipado, os monstros dropam vida, flechas do arco e pedras do estilingue. Sem municao comum, sem lanterna e sem bateria para o cacador."
 }
