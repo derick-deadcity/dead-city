@@ -1,7 +1,7 @@
 {
-  "version": 266,
-  "versionName": "2.71",
+  "version": 267,
+  "versionName": "2.72",
   "url": "index.html",
-  "sha256": "6557a787dfeb18d5290aa04a6d5e3b078e4e54e301a4db65dac802430216f44f",
-  "notes": "Cooperativo online corrigido: passar da Escola salva a Rua Nova nos dois aparelhos e o parceiro anda junto de verdade, sem fantasma. Zumbi nao escolhe alvo por sorteio: segue quem ele viu, ouviu ou levou golpe primeiro, parelho pros dois. Menu novo: logo amarela, botao Rankings com os recordes e direitos autorais da Mabo Games."
+  "sha256": "492a9c9a38f8ec03d04e78c98be19ecabce10e8f4ed0c7fdd35fa48615c14edf",
+  "notes": "Tela de abertura nova: logo da Mabo Games por 2 segundos, depois a logo amarela do Dead City por 2 segundos, e entra no menu. Toque na tela para pular."
 }
