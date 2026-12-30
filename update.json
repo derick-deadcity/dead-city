@@ -1,7 +1,7 @@
 {
-  "version": 262,
-  "versionName": "2.67",
+  "version": 263,
+  "versionName": "2.68",
   "url": "index.html",
-  "sha256": "49c669d546a12f06287604edeb221842a1b17438a6608e8000059f8f2132a601",
-  "notes": "Na Estacao de Trem agora da pra saber quantas pecas faltam tambem no cooperativo e no online: o HUD mostra pecas pegas de 6, a voz diz quantas faltam ao pegar uma peca dos dois lados e ao olhar os itens. As pecas tambem caem mais rapido: uma a cada 1 minuto, no solo e no cooperativo. Logo da Mabo Games no canto do menu: Desenvolvido por Mabo Games."
+  "sha256": "0f199b98e219da4c6272147c789fc4fbac9c5693193ad4e818eded12c7f48fde",
+  "notes": "Novos personagens jogaveis: Cacador e Cacadora, 45000 moedas cada na aba Skins da loja. Comprar nao equipa sozinho; equipar troca para a mochila propria do cacador, com armas de cacador sem arma de fogo: adaga, porrete, facao, foice, machado, lanca, arpao, estilingue, arco e flecha, rede e armadilha de urso, todas aprimoraveis. Com os dois comprados e um equipado, o outro vira o sobrevivente. Cacadores enxergam melhor no escuro sem lanterna, tem 3 skins para cada um e vozes proprias de dano, giro e chamado."
 }
