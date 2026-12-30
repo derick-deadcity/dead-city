@@ -1,7 +1,7 @@
 {
-  "version": 264,
-  "versionName": "2.69",
+  "version": 265,
+  "versionName": "2.70",
   "url": "index.html",
-  "sha256": "86e8ed21d20ae5ca8a665373a9db1bc608e258459b37df8c7378cb0ed94cf8db",
-  "notes": "Correcao urgente: mapas voltaram a aparecer (armas de cacador sem flash quebravam o desenho da tela) e imagens do Cacador e da Cacadora no mesmo estilo das outras skins, sem cidade atras."
+  "sha256": "f3d8c19e75f7be008f7e4fe6b3a66994bdef50f6b462c3c136338fd6b98dc394",
+  "notes": "Cooperativo online: passar da Escola salva a Rua Nova nos dois aparelhos, morrer nela retoma nela. Rua Nova furtiva igual a Mata: zumbi desatento ou em alerta nao bate em quem parou, lanterna apaga ao entrar no furtivo."
 }

@@ -12344,7 +12344,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.69`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.70`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -13328,7 +13328,14 @@ function updateZombies(dt){
     /* zumbi desatento não ataca quem está atrás dele em silêncio */
     const mataFailed=!!(G.map&&G.map.coop&&G.map.coop.stealth&&
       G.map.coop.stealth.failed);
-    const attacking=!(z.hunterRootT>0)&&!mataFailed&&targetDist<(z.type==="cachorro"?1.5:1.75)&&
+    /* 2.70 (Sombria): no furtivo (Mata/Rua Nova/Rua Principal)
+       zumbi desatento ou em alerta/olhando NAO bate: quem obedece
+       o "Pare!" ficava parado apanhando na Rua Nova estreita,
+       onde o guarda nasce colado no caminho. A punicao do
+       furtivo e falhar a missao, igual a Mata. */
+    const stealthNoHit=typeof isCoopStealth==="function"&&
+      isCoopStealth()&&!z.aware&&!z.brideHunt;
+    const attacking=!stealthNoHit&&!(z.hunterRootT>0)&&!mataFailed&&targetDist<(z.type==="cachorro"?1.5:1.75)&&
       Math.abs((z.y||0)-(huntSurv&&escort&&escort.y!=null?escort.y:playerY()))<1.7&&
       (huntSurv||z.aware||G.gameMode!=="mapa"||!atrasZ);
     const gritando=z.type==="gritador"&&(z.screamT>0||z.screaming>0);
@@ -23850,7 +23857,11 @@ function coopSaveCheckpoint(){
     /* 1.79 online: save por fase proprio, so o anfitriao grava
        (a fase em que a rota esta); nao mexe no checkpoint do
        cooperativo sobrevivencia */
-    if(isNetHost()&&G.map&&G.map.coop){
+    if(G.map&&G.map.coop){
+      /* 2.70 (Sombria): os DOIS gravam a fase atual do online.
+         So o anfitriao gravava: quem era convidado na Escola->
+         Rua Nova ficava com o checkpoint velho e, ao morrer/
+         retomar, voltava pra Escola. */
       profile.netCoopCheckpoint={stage:G.map.coop.stage};
       saveProfile();refreshModesUI();
     }
@@ -25584,6 +25595,9 @@ function coopEnterStage(id,keep,partner){
     n.coop.stealth={failed:false,restartT:0,graceT:2,warnAt:-9,
       alert:{local:null,remote:null}};
     if(n.rescue)n.rescue.flashOn=false; /* lanterna dele apaga aqui */
+    n.flashOn=false; /* 2.70: a do jogador tambem apaga ao entrar
+      no furtivo (vinha acesa da Escola e denunciava de longe na
+      Rua Nova); ele pode acender de novo se quiser, sabendo o risco */
     if(typeof partnerFlash!=="undefined")partnerFlash.intensity=0;
     G.zombies.slice().forEach(z=>{
       if(isMapBossType(z.type))removeZombie(z);});
@@ -25645,8 +25659,14 @@ function updateCoopGeneric(dt){
     if(c.stealth.failed){
       c.stealth.restartT-=dt;
       if(c.stealth.restartT<=0){
+        /* 2.70 (Sombria): no online quem recomeca e o
+           netRestartStage agendado no coopMataSpotted, na fase
+           ATUAL. Aqui usava o checkpoint do cooperativo
+           sobrevivencia (ex.: Escola) e jogava os dois pra
+           tras, sobrescrevendo o checkpoint online. */
+        if(typeof isNetTest==="function"&&isNetTest())return;
         const cp=coopCheckpoint();
-        if(cp)coopResumeCheckpoint(cp);
+        if(cp&&cp.stage===c.stage)coopResumeCheckpoint(cp);
         else coopEnterStage(c.stage,coopKeepFromCurrent(),
           coopPartnerFromCurrent());
       }
@@ -25675,7 +25695,7 @@ function updateCoopGeneric(dt){
       const cp=coopCheckpoint();
       if(typeof isNetHost==="function"&&isNetHost())
         netRestartStage("O tempo acabou. Voltando ao começo do shopping.");
-      else if(cp)coopResumeCheckpoint(cp);
+      else if(cp&&cp.stage===c.stage)coopResumeCheckpoint(cp);
       else coopEnterStage(c.stage,coopKeepFromCurrent(),
         coopPartnerFromCurrent());
       return;
@@ -29881,6 +29901,10 @@ function netEnterStageOnline(stage,keep){
 }
 function netSetupStage(stage){
   NET.stage=stage;NET.missionPrev=null;NET.missionDone=false;
+  /* 2.70 (Sombria): entrar na fase grava o checkpoint online
+     dela nos dois aparelhos (Escola->Rua Nova salva Rua Nova;
+     morrer nela retoma nela, nao na Escola) */
+  profile.netCoopCheckpoint={stage:stage};saveProfile();
   NET.friendlyHitsHost=0;NET.friendlyHitsGuest=0;
   const m=G.map;if(!m||!m.coop)return;
   const c=m.coop;
@@ -33356,7 +33380,7 @@ function updateMap(dt){
       z.mesh.rotation.set(0,z.faceA,0);
     }
     announceSpawn(z);
-    m.spawnT=(isAccessibleDifficulty()?rand(0.7,1.3):Math.max(2.5,5.4-m.elapsed/42)*rand(0.85,1.2)*(zt.spawn||1))*(ruaNovaDense?0.35:1);
+    m.spawnT=(isAccessibleDifficulty()?rand(0.7,1.3):Math.max(2.5,5.4-m.elapsed/42)*rand(0.85,1.2)*(zt.spawn||1)); /* 2.70: ruaNovaDense nao existia (ReferenceError) */
     updateHUD();
     }
     }
