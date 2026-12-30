@@ -1,7 +1,7 @@
 {
-  "version": 265,
-  "versionName": "2.70",
+  "version": 266,
+  "versionName": "2.71",
   "url": "index.html",
-  "sha256": "f3d8c19e75f7be008f7e4fe6b3a66994bdef50f6b462c3c136338fd6b98dc394",
-  "notes": "Cooperativo online: passar da Escola salva a Rua Nova nos dois aparelhos, morrer nela retoma nela. Rua Nova furtiva igual a Mata: zumbi desatento ou em alerta nao bate em quem parou, lanterna apaga ao entrar no furtivo."
+  "sha256": "6557a787dfeb18d5290aa04a6d5e3b078e4e54e301a4db65dac802430216f44f",
+  "notes": "Cooperativo online corrigido: passar da Escola salva a Rua Nova nos dois aparelhos e o parceiro anda junto de verdade, sem fantasma. Zumbi nao escolhe alvo por sorteio: segue quem ele viu, ouviu ou levou golpe primeiro, parelho pros dois. Menu novo: logo amarela, botao Rankings com os recordes e direitos autorais da Mabo Games."
 }
