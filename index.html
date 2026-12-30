@@ -12365,7 +12365,7 @@ function updateMenuRec(){
     `🏆 Recorde: onda ${best.wave} • ${best.score} pontos\n`:"")+
     `${profile.coins} moedas • Sobrevivente: ${profile.name||skinName(profile.skin)} (${skinName(profile.skin)} vestindo ${clothingName(profile.clothing)})\n`+
     (profile.arenaUnlocked?`Arena: recorde ${formatArenaTime(profile.arenaBest||0)}\n`:"")+
-    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.72`;
+    `Save ${saveSlots.active}: ${profile.name||"sem nome"} • Versão 2.73`;
 }
 function speedLabel(v){return v.toFixed(1).replace(".",",")+"x";}
 function updateSettingsUI(){
@@ -16115,7 +16115,7 @@ function collectPickup(pk){
       toast("Mochila: +"+got.n+" "+got.type.say+" • reserva "+got.reserve,3000);
     }
     G.lowAmmoWarned=false;
-  }else if(pk.type==="battery"){
+  }else if(pk.type==="battery"&&!hunterEquippedId()){
     const battBefore=profile.flashBattery;
     profile.flashBattery=clamp(profile.flashBattery+55,0,100);saveProfile();
     if(profile.flashlight)G.waveFlashOn=true; /* reacende sozinha */
@@ -16185,7 +16185,7 @@ function updatePickups(dt){
     pk.mesh.visible=left>4||Math.sin(G.time*9)>-0.2;
     if(left<=0){removePickup(pk);continue;}
     /* coleta por ouvido: virar pro beco e ficar olhando um instante */
-    if(pk.alley===currentAlleyKey()){
+    if(pk.alley===currentAlleyKey()&&!(pk.type==="battery"&&hunterEquippedId())){
       if(pk.contents&&pk.contents.life&&G.hp>=maxPlayerHp()){
         pk.faceT=0;
         if(!pk.warnedFull){pk.warnedFull=true;
@@ -22873,7 +22873,7 @@ function updateFlashlight(dt){
       AudioSys.dropCall(it.audio?it.audio.panner:null,"lanterna",it.baseY);
       it.callT=3.8;
     }
-    if(Math.hypot(p.x-pp.x,p.z-pp.z)<=pickupReach(1.6)&&sameFloorY(it.baseY)&&G.mode==="game"){
+    if(!hunterEquippedId()&&Math.hypot(p.x-pp.x,p.z-pp.z)<=pickupReach(1.6)&&sameFloorY(it.baseY)&&G.mode==="game"){
       const had=profile.flashlight;G.pickupAnimAt=G.time;
       profile.flashlight=true;profile.flashEquipped=true;profile.flashBattery=100;saveProfile();
       scene.remove(it.mesh);if(it.audio)it.audio.dispose();m.flashPickup=null;
@@ -22895,7 +22895,7 @@ function updateFlashlight(dt){
       AudioSys.dropCall(b.audio?b.audio.panner:null,"bateria");
       b.callT=4.4;
     }
-    if(Math.hypot(p.x-pp.x,p.z-pp.z)<=pickupReach(1.6)&&sameFloorY(b.baseY)&&G.mode==="game"){
+    if(!hunterEquippedId()&&Math.hypot(p.x-pp.x,p.z-pp.z)<=pickupReach(1.6)&&sameFloorY(b.baseY)&&G.mode==="game"){
       G.pickupAnimAt=G.time;
       scene.remove(b.mesh);if(b.audio)b.audio.dispose();
       m.batteries.splice(i,1);
@@ -36856,6 +36856,7 @@ function shopAction(act,confirmed,fromCard){
   }else if(parts[0]==="buy-partner-flashlight"){
     if(!coopPlayable())return;
     shopSel={kind:"extra",key:"lanternaLoja"};
+    if(hunterEquippedId()){shopSay("Caçador não usa lanterna.");return;}
     if(!shopCharge(200))return;
     try{AudioSys.shopBuy();AudioSys.equipWeaponSound();}catch(e){}
     const g=partnerGear(),had=g.flashlight;
@@ -42126,10 +42127,10 @@ function animate(nowMs){
   const hunterVision=!!hunterEquippedId();
   const baseAmb=(arenaLvl!=null?darkAmb+(1.05-darkAmb)*arenaLvl:
     mapDark?darkAmb:nightScene?0.3:1.05)*fabricaLuz*
-    (hunterVision&&(mapDark||nightScene)?2.6:1);
+    (hunterVision&&(mapDark||nightScene)?3.6:1);
   const baseMoon=(arenaLvl!=null?darkMoon+(2.7-darkMoon)*arenaLvl:
     mapDark?darkMoon:nightScene?0.55:2.7)*fabricaLuz*
-    (hunterVision&&(mapDark||nightScene)?1.8:1);
+    (hunterVision&&(mapDark||nightScene)?2.5:1);
   if(lightningT>0){
     lightningT-=dt;
     const f=Math.max(0,lightningT)*1.6*(Math.random()<0.6?1:0.3);
@@ -42138,10 +42139,11 @@ function animate(nowMs){
   }else{hemi.intensity=baseAmb;moonLight.intensity=baseMoon;}
   fill.intensity=(arenaLvl!=null?0.22+(2.6-0.22)*arenaLvl:
     mapDark?0.22:nightScene?0.85:2.6)*
-    (hunterVision&&(mapDark||nightScene)?2.2:1)*
+    (hunterVision&&(mapDark||nightScene)?3.2:1)*
     (fabricaLuz<1?0.6:fabricaLuz>1?1.8:1); /* luzinha da câmera não substitui a lanterna */
+  renderer.toneMappingExposure=hunterVision&&(mapDark||nightScene)?1.32:1.12;
   /* lanterna do personagem: foco à frente, enfraquece com bateria baixa */
-  if(G.mode==="game"&&
+  if(G.mode==="game"&&!hunterEquippedId()&&
      ((G.gameMode==="mapa"&&G.map&&G.map.flashOn&&
        (isTestRoom()||(profile.flashlight&&profile.flashBattery>0)))||
       (isWaveMode()&&G.waveFlashOn&&profile.flashlight&&

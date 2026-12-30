@@ -1,7 +1,7 @@
 {
-  "version": 267,
-  "versionName": "2.72",
+  "version": 268,
+  "versionName": "2.73",
   "url": "index.html",
-  "sha256": "492a9c9a38f8ec03d04e78c98be19ecabce10e8f4ed0c7fdd35fa48615c14edf",
-  "notes": "Tela de abertura nova: logo da Mabo Games por 2 segundos, depois a logo amarela do Dead City por 2 segundos, e entra no menu. Toque na tela para pular."
+  "sha256": "295534df38a27771c8877fcffd696c84e72e68f63c14cb7210ee199f180f1e5f",
+  "notes": "Cacadores nao pegam lanterna nem bateria e enxergam melhor no escuro: o mapa fica mais claro com eles."
 }
