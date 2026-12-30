@@ -1,7 +1,7 @@
 {
-  "version": 263,
-  "versionName": "2.68",
+  "version": 264,
+  "versionName": "2.69",
   "url": "index.html",
-  "sha256": "0f199b98e219da4c6272147c789fc4fbac9c5693193ad4e818eded12c7f48fde",
-  "notes": "Novos personagens jogaveis: Cacador e Cacadora, 45000 moedas cada na aba Skins da loja. Comprar nao equipa sozinho; equipar troca para a mochila propria do cacador, com armas de cacador sem arma de fogo: adaga, porrete, facao, foice, machado, lanca, arpao, estilingue, arco e flecha, rede e armadilha de urso, todas aprimoraveis. Com os dois comprados e um equipado, o outro vira o sobrevivente. Cacadores enxergam melhor no escuro sem lanterna, tem 3 skins para cada um e vozes proprias de dano, giro e chamado."
+  "sha256": "86e8ed21d20ae5ca8a665373a9db1bc608e258459b37df8c7378cb0ed94cf8db",
+  "notes": "Correcao urgente: mapas voltaram a aparecer (armas de cacador sem flash quebravam o desenho da tela) e imagens do Cacador e da Cacadora no mesmo estilo das outras skins, sem cidade atras."
 }
