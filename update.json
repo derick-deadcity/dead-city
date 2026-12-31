@@ -1,7 +1,7 @@
 {
-  "version": 276,
-  "versionName": "2.81",
+  "version": 277,
+  "versionName": "2.82",
   "url": "index.html",
-  "sha256": "04800a4b5e9d3b5a5ed8963344bd4e3aa4164fac40d1abdab31b359c0b4fe70f",
-  "notes": "Botao resetar cooperativo pro Casarao, imagens dos botoes na qualidade original, entrada leve com logo, cacadores enxergando bem no escuro e sala reabrindo com o mesmo nome."
+  "sha256": "4836ff6b06e9ab794cbb544bd2860fbab695bccf57e9ef35cc474d0c740807c8",
+  "notes": "Cooperativo online: mochila de municao e flecha coletaveis com personagem comum e cacador, botoes nitidos em alta resolucao, armas do cacador acertando de perto, visao do cacador com clarão local tipo tocha, arco com duas maos e trajetoria da flecha visivel."
 }
