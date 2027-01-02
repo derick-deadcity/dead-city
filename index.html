@@ -2803,7 +2803,7 @@ floresta:"Floresta",hospital:"Hospital",cemiterio:"Cemitério",
 mata:"Mata",praca:"Praça Abandonada",parque:"Parque",
 ruaDestruida:"Rua Destruída",posto:"Posto de Gasolina",
 estacao:"Estação de Trem",tremViagem:"Trem",porto:"Porto",
-navio:"Navio",montanha:"Montanhas Nevadas",
+navio:"Navio",montanha:"Montanhas Nevadas",docasGelo:"Docas de Gelo",cavernaGelo:"Caverna Congelada",rioGelo:"Rio Congelado",cidadeGelo:"Cidadezinha no Gelo",florestaGelo:"Floresta de Gelo",
 cidadeGrande:"Cidade Grande",shopping:"Shopping",
 escola:"Escola",ruaNova:"Rua Nova",
 estacionamento:"Estacionamento",delegacia:"Delegacia",
@@ -19275,7 +19275,7 @@ Math.hypot(a.mesh.position.x-pp.x,a.mesh.position.z-pp.z)-
 Math.hypot(b.mesh.position.x-pp.x,b.mesh.position.z-pp.z))[0];
 }
 function makeKnifeDrop(kind,rare){
-const m=G.map;if(!m)return null;
+const m=G.map;if(!m||!partyHasCommonPlayer())return null;
 if(!m.knifeDrops)m.knifeDrops=[];
 const pos=randomMapPos(kind,1.4,rare?10:7,rare?null:0);
 const mesh=buildKnifePickupMesh();mesh.position.set(pos.x,pos.y||0,pos.z);scene.add(mesh);
@@ -19285,9 +19285,14 @@ const drop={mesh:mesh,audio:audio,callT:rand(1.5,3),phase:rand(0,TAU),
 needLeave:false,rare:!!rare,floor:pos.floor||0,baseY:pos.y||0};
 m.knifeDrops.push(drop);return drop;
 }
+function partyHasCommonPlayer(){
+if(!hunterEquippedId())return true;
+if(typeof isNetTest==="function"&&isNetTest())
+return !(typeof netFriendHunterId==="function"&&netFriendHunterId());
+return false;}
 function spawnKnife(kind){
 const m=G.map;m.knifeDrops=[];m.pendingKnife=null;
-makeKnifeDrop(kind,false);
+if(partyHasCommonPlayer())makeKnifeDrop(kind,false);
 }
 function removeKnifeDrop(drop){
 const m=G.map;if(!m||!drop)return;
@@ -19539,7 +19544,7 @@ ky.callT=3.6;
 }
 const d=Math.hypot(p.x-pp.x,p.z-pp.z);
 if(ky.needLeave&&d>2.8)ky.needLeave=false;
-if(d<=pickupReach(1.6)&&sameFloorY(ky.baseY)&&!ky.needLeave&&G.mode==="game"){openKnifeSwap(ky);break;}
+if(!hunterEquippedId()&&d<=pickupReach(1.6)&&sameFloorY(ky.baseY)&&!ky.needLeave&&G.mode==="game"){openKnifeSwap(ky);break;}
 }
 if(m.hasKnife&&G.mode==="game"){
 const st=stealthTarget();
@@ -19625,7 +19630,7 @@ label.scale.set(3.1,0.78,1);label.position.y=2.2;grp.add(label);
 return grp;
 }
 function spawnBattery(kind,rare){
-const m=G.map;if(!m)return null;
+const m=G.map;if(!m||!partyHasCommonPlayer())return null;
 if(!m.batteries)m.batteries=[];
 const bp=randomMapPos(kind,1.2,rare?10:7);
 const bm=buildFlashPickupMesh("bateria");
@@ -19638,7 +19643,7 @@ m.batteries.push(drop);return drop;
 }
 function spawnFlashItems(kind){
 const m=G.map;m.flashPickup=null;m.batteries=[];
-if(hunterEquippedId()&&(kind==="arena"||partnerHunterId()))return;
+if(!partyHasCommonPlayer())return;
 if(kind==="arena"&&profile.flashlight){
 for(let i=0;i<4;i++)spawnBattery(kind,false);
 return;
@@ -20190,7 +20195,7 @@ return grp;
 const COOP_STAGE_IDS=["casarao","cidade","supermercado","fabrica",
 "mina","floresta","hospital","cemiterio","mata","praca","parque",
 "ruaDestruida","posto","estacao","tremViagem","porto","navio",
-"montanha","cidadeGrande","shopping","escola","ruaNova",
+"montanha","docasGelo","cavernaGelo","rioGelo","cidadeGelo","florestaGelo","cidadeGrande","shopping","escola","ruaNova",
 "estacionamento","delegacia","igreja","restaurante",
 "ruaPrincipal","aeroporto"];
 function partnerInitialAmmo(key){

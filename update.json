@@ -1,7 +1,7 @@
 {
-  "version": 278,
-  "versionName": "2.83",
+  "version": 279,
+  "versionName": "2.84",
   "url": "index.html",
-  "sha256": "beeeca7b469697df9eedf7420c77ef7fdefa82a0c8de2d14985f8e43eafbda0b",
-  "notes": "Cacador equipado so recebe flecha e pedra nos drops (nada de bala comum); dupla mista recebe muniçao dos dois e tudo no chao e coletavel host e convidado. Online: sala se reabre sozinha se o servidor cair, reconecta por ate 1 minuto sem voltar pro menu."
+  "sha256": "6dec98c811d7bae9f2897a9c3ca66eb58562c433f49025c1c41bb4c992b531b6",
+  "notes": "Checkpoint das fases de gelo (Docas, Caverna, Rio, Cidadezinha e Floresta de gelo) agora salva de verdade: reabrir a sala continua na fase de gelo, nao volta pro Casarao. Com cacador, nao cai lanterna, faca nem bateria no chao, e a municao que cai e so flecha e pedra (dupla mista online continua recebendo a dos dois)."
 }
