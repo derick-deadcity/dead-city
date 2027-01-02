@@ -1,7 +1,7 @@
 {
-  "version": 279,
-  "versionName": "2.84",
+  "version": 280,
+  "versionName": "2.85",
   "url": "index.html",
-  "sha256": "6dec98c811d7bae9f2897a9c3ca66eb58562c433f49025c1c41bb4c992b531b6",
-  "notes": "Checkpoint das fases de gelo (Docas, Caverna, Rio, Cidadezinha e Floresta de gelo) agora salva de verdade: reabrir a sala continua na fase de gelo, nao volta pro Casarao. Com cacador, nao cai lanterna, faca nem bateria no chao, e a municao que cai e so flecha e pedra (dupla mista online continua recebendo a dos dois)."
+  "sha256": "bc9f4c76997e091f218f4bb92ba5f689f2b61c8e65376bb8bdbd518823253c9b",
+  "notes": "Buzina do trem na Estacao: ao coletar todas as pecas, a buzina toca no trem/saida repetindo pra guiar ate sair da fase (solo, coop e online). Bolsa de flechas e bolsa de pedrinhas do estilingue com desenho novo na mochila e na loja. Tudo que cai no chao so cai se der pra coletar, e coleta pisando em cima em todos os modos e online. Armadilha de urso: joga no chao em qualquer lugar, quantidade ao mesmo tempo igual ao nivel (1/5 uma, 5/5 cinco), a mais velha some ao passar do limite. Rede prende o zumbi mirado no lugar, com a rede visivel nele. Cacador nas costas so a arma em uso, sem o trio inteiro nem arco nas costas sem usar (jogador, parceiro e sobrevivente). Slots do cacador corrigidos: faca separada (adaga ou facao), curto porrete/machado/foice, medio lanca/armadilha/rede/arpao, longo estilingue/arco; equipar troca so o mesmo slot. Cacadores com as mesmas animacoes dos sobreviventes: abaixa rapidinho pra pegar do chao e abre os bracos ao tomar dano."
 }
