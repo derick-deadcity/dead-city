@@ -1,7 +1,7 @@
 {
-  "version": 277,
-  "versionName": "2.82",
+  "version": 278,
+  "versionName": "2.83",
   "url": "index.html",
-  "sha256": "4836ff6b06e9ab794cbb544bd2860fbab695bccf57e9ef35cc474d0c740807c8",
-  "notes": "Cooperativo online: mochila de municao e flecha coletaveis com personagem comum e cacador, botoes nitidos em alta resolucao, armas do cacador acertando de perto, visao do cacador com clarão local tipo tocha, arco com duas maos e trajetoria da flecha visivel."
+  "sha256": "beeeca7b469697df9eedf7420c77ef7fdefa82a0c8de2d14985f8e43eafbda0b",
+  "notes": "Cacador equipado so recebe flecha e pedra nos drops (nada de bala comum); dupla mista recebe muniçao dos dois e tudo no chao e coletavel host e convidado. Online: sala se reabre sozinha se o servidor cair, reconecta por ate 1 minuto sem voltar pro menu."
 }

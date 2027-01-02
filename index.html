@@ -13456,7 +13456,7 @@ const friendHunter=(typeof isNetTest==="function"&&isNetTest()&&
 typeof netFriendHunterId==="function")?netFriendHunterId():null;
 const onlineParty=typeof isNetTest==="function"&&isNetTest();
 const partyHunter=!!(hid||phid||friendHunter);
-const partyCommon=!hid||(onlineParty&&!friendHunter);
+const partyCommon=onlineParty?(!hid||!friendHunter):!hid;
 const avail=AMMO_TYPES.filter(t=>{
 const hunterAmmo=t.key==="flechaCacador"||t.key==="pedra";
 if(hunterAmmo)return partyHunter;
@@ -13566,7 +13566,7 @@ type==="ammo"?{ammo:true}:{life:50});
 if(pk)lastWaveKillDropAt=performance.now();
 return pk;
 }
-if(profile.flashlight&&profile.flashBattery<75&&
+if(profile.flashlight&&!hunterEquippedId()&&profile.flashBattery<75&&
 !G.pickups.some(pk=>pk.type==="battery")&&Math.random()<0.06){
 const bp=spawnPickup("battery",z&&z.alley?z.alley:null);
 if(bp)return bp;
@@ -17632,6 +17632,19 @@ if(type==="chest")type="coinSack";
 if(type==="life"){type="backpack";contents=contents||{life:35};}
 else if(type.indexOf("ammo")===0||type==="magnumAmmo"){
 type="backpack";contents=contents||{ammoType:ammoType||"rifle"};}
+if(type==="backpack"&&contents&&contents.ammoType){
+const _ha=contents.ammoType==="flechaCacador"||contents.ammoType==="pedra";
+const _hid=hunterEquippedId();
+const _on=typeof isNetTest==="function"&&isNetTest();
+const _fh=_on&&typeof netFriendHunterId==="function"?netFriendHunterId():null;
+const _ph=typeof partnerHunterId==="function"?partnerHunterId():null;
+const _pHunter=!!(_hid||_ph||_fh);
+const _pCommon=_on?(!_hid||!_fh):!_hid;
+if(_ha&&!_pHunter){const _at=rollAmmoType();
+contents=Object.assign({},contents,{ammoType:_at?_at.key:"rifle"});ammoType=contents.ammoType;}
+else if(!_ha&&!_pCommon){
+contents=Object.assign({},contents,{ammoType:Math.random()<0.5?"flechaCacador":"pedra"});
+ammoType=contents.ammoType;}}
 if(type==="coinSack"&&!(contents&&contents.coins!=null)){
 contents=Object.assign({},contents||{},
 {coins:Math.round(rand(120,220))+60});}
@@ -22427,6 +22440,9 @@ G.mode==="game";
 b.style.display=show?"block":"none";
 }
 function netFriendHunterId(){
+if(NET.friendHunter==="cacador"||NET.friendHunter==="cacadora")
+return NET.friendHunter;
+if(NET.friendHunter===false)return null;
 const sk=NET.friendSkin;
 if(sk==="cacador"||sk==="cacadora")return sk;
 const d=sk&&CHAR_SKINS[sk];
@@ -22572,7 +22588,7 @@ NET.remote=null;NET.remoteHp=100;NET.ended=false;
 NET.guestZombies={};NET.guestDrops={};NET.entryKeep=null;
 NET.missionDone=false;NET.missionPrev=null;
 NET.repairing=false;NET.ready=false;NET.remoteCarrying=null;
-NET.restarting=false;NET.friendName="";NET.sharedCoins=0;NET.coinSeq=0;NET.coinSeen={};
+NET.restarting=false;NET.friendName="";NET.friendHunter=null;NET._connAt=0;NET.sharedCoins=0;NET.coinSeq=0;NET.coinSeen={};
 if(NET.avatarAudio){NET.avatarAudio.dispose();NET.avatarAudio=null;}
 if(NET.partnerAudio){NET.partnerAudio.dispose();NET.partnerAudio=null;}
 if(NET.stepAudio){NET.stepAudio.dispose();NET.stepAudio=null;}
@@ -25756,6 +25772,65 @@ profile.shopPayments.push(pay);
 saveProfile();updateMenuRec();
 await shopPayAndReceive(pay);
 }
+
+const NET_PEER_OPTS={debug:0,config:{iceServers:[
+{urls:"stun:stun.l.google.com:19302"},
+{urls:"stun:stun1.l.google.com:19302"},
+{urls:"stun:stun2.l.google.com:19302"}]}};
+function netGuestConnect(){
+if(NET.role!=="guest"||!NET.peer||NET.peer.destroyed||
+NET.peer.disconnected||!NET.peer.id)return false;
+const now=performance.now();
+if(NET.conn&&NET.conn.open)return true;
+if(NET.conn&&now-(NET._connAt||0)<9000)return false;
+try{if(NET.conn)NET.conn.close();}catch(e){}
+try{const conn=NET.peer.connect(netRoomId(NET.roomName),
+{reliable:true});NET.conn=conn;NET._connAt=now;
+netBindConn(conn);return true;}catch(e){return false;}}
+function netBindPeer(peer,tries){
+peer.on("open",()=>{if(NET.peer!==peer)return;
+if(NET.role==="host"){NET.connecting=false;
+if(!NET.started){netStatus("Sala "+NET.roomName+
+" aberta. Esperando...",true);
+if(SOCIAL.pendingInvite){const who=SOCIAL.pendingInvite;
+SOCIAL.pendingInvite="";socialSendInvite(who);}}}
+else netGuestConnect();});
+peer.on("connection",conn=>{
+if(NET.peer!==peer||NET.role!=="host"){
+try{conn.close();}catch(e){}return;}
+if(NET.conn&&NET.conn.open&&!NET.reconnecting){
+try{conn.close();}catch(e){}return;}
+try{if(NET.conn&&NET.conn!==conn)NET.conn.close();}catch(e){}
+NET.conn=conn;NET._connAt=performance.now();netBindConn(conn);});
+peer.on("error",err=>{if(NET.peer!==peer)return;
+const type=err&&err.type?String(err.type):"";
+if(type==="unavailable-id"&&NET.role==="host"){
+try{peer.destroy();}catch(e){}
+if(NET.peer===peer)NET.peer=null;
+if(NET.started){netStartReconnect("sala reabrindo");return;}
+const t=(tries||0)+1;NET.connecting=false;
+if(t>20){netFailLobby("A sala antiga ainda não liberou seu nome. Espera um pouquinho e toca em criar sala de novo.");return;}
+netStatus("Sua sala ainda estava fechando. Reabrindo com o mesmo nome...",true);
+if(NET.roomRetryTimer)clearTimeout(NET.roomRetryTimer);
+NET.roomRetryTimer=setTimeout(()=>{NET.roomRetryTimer=null;
+if(!NET.active&&!NET.started&&!NET.peer)netCreateRoom(t);},
+Math.min(1500+t*500,4000));return;}
+netPeerError(err,NET.role==="host");});
+peer.on("disconnected",()=>{
+if(NET.peer!==peer||peer.destroyed)return;
+try{peer.reconnect();}catch(e){}});}
+function netEnsurePeer(tries){
+if(NET.peer&&!NET.peer.destroyed){
+if(NET.peer.disconnected){try{NET.peer.reconnect();}catch(e){}}
+return true;}
+if(!window.Peer)return false;
+let peer;
+try{peer=NET.role==="host"?
+new window.Peer(netRoomId(NET.roomName),NET_PEER_OPTS):
+new window.Peer(undefined,NET_PEER_OPTS);}
+catch(e){return false;}
+NET.peer=peer;NET.roomGen=(NET.roomGen||0)+1;
+netBindPeer(peer,tries);return true;}
 async function netCreateRoom(tries){
 if(NET.peer&&!NET.peer.destroyed&&NET.role==="host"&&!NET.started&&!NET.connecting){
 netStatus("Sua sala já está aberta. Chame seu amigo na lista abaixo.",true);
@@ -25768,32 +25843,7 @@ NET.connecting=true;NET.role="host";NET.roomName=mine;
 netStatus(tries?"Reabrindo sua sala "+mine+"...":"Criando a sala "+mine+"...",true);
 const ok=await netLoadPeerJs();
 if(!ok){netFailLobby("Sem conexão. Tente de novo.");return;}
-let peer;
-try{peer=new window.Peer(netRoomId(mine),{debug:0});}
-catch(e){netFailLobby("Não consegui criar a sala. Tente de novo.");return;}
-NET.peer=peer;const _gen=NET.roomGen=(NET.roomGen||0)+1;
-peer.on("open",()=>{if(NET.peer!==peer||NET.roomGen!==_gen)return;
-NET.connecting=false;
-netStatus("Sala "+mine+" aberta. Esperando...",true);
-if(SOCIAL.pendingInvite){
-const who=SOCIAL.pendingInvite;SOCIAL.pendingInvite="";
-socialSendInvite(who);
-}
-});
-peer.on("connection",conn=>{
-if(NET.peer!==peer){try{conn.close();}catch(e){}return;}
-if(NET.conn&&NET.conn.open&&!NET.reconnecting){
-try{conn.close();}catch(e){}return;}
-NET.conn=conn;netBindConn(conn);
-});
-peer.on("error",err=>{if(NET.peer!==peer)return;
-if(err&&err.type==="unavailable-id"&&!NET.started){const t=(tries||0)+1;
-netCleanupConnection();NET.connecting=false;
-if(t>20){netFailLobby("A sala antiga ainda não liberou seu nome. Espera um pouquinho e toca em criar sala de novo.");return;}
-netStatus("Sua sala ainda estava fechando. Reabrindo com o mesmo nome...",true);
-NET.roomRetryTimer=setTimeout(()=>{NET.roomRetryTimer=null;if(!NET.active&&!NET.started&&!NET.peer)netCreateRoom(t);},Math.min(1500+t*500,4000));return;}
-netPeerError(err,true);});
-peer.on("disconnected",()=>{if(NET.peer===peer&&!peer.destroyed){try{peer.reconnect();}catch(e){}}});
+if(!netEnsurePeer(tries)){netFailLobby("Não consegui criar a sala. Tente de novo.");return;}
 }
 async function netJoinRoom(friendArg){
 if(NET.connecting||NET.active||!coopPlayable())return;
@@ -25807,21 +25857,12 @@ NET.connecting=true;NET.role="guest";NET.roomName=friend;
 netStatus("Entrando na sala de "+friend+"...",true);
 const ok=await netLoadPeerJs();
 if(!ok){netFailLobby("Sem conexão. Tente de novo.");return;}
-let peer;
-try{peer=new window.Peer(undefined,{debug:0});}
-catch(e){netFailLobby("Não consegui ligar. Tente de novo.");return;}
-NET.peer=peer;
 const timeout=setTimeout(()=>{
 if(!NET.started&&NET.role==="guest")
 netFailLobby("Não achei a sala de "+friend+". Confira o nome.");
 },22000);
 NET._joinTimeout=timeout;
-peer.on("open",()=>{
-const conn=peer.connect(netRoomId(friend),{reliable:true});
-NET.conn=conn;netBindConn(conn);
-});
-peer.on("error",err=>netPeerError(err,false));
-peer.on("disconnected",()=>{try{peer.reconnect();}catch(e){}});
+if(!netEnsurePeer()){netFailLobby("Não consegui ligar. Tente de novo.");return;}
 }
 const NET_BROKER_ERRORS=["network","socket-error","socket-closed",
 "server-error","disconnected"];
@@ -25830,9 +25871,8 @@ const type=err&&err.type?String(err.type):"";
 if(NET.started){
 NET.lastDropReason="servidor de salas ("+(type||"erro")+")";
 if(NET_BROKER_ERRORS.indexOf(type)>=0||
-(NET.reconnecting&&type==="peer-unavailable")){
-try{if(NET.peer&&NET.peer.disconnected)NET.peer.reconnect();}
-catch(e){}
+type==="peer-unavailable"){
+netStartReconnect("servidor de salas ("+(type||"erro")+")");
 return;
 }
 netStartReconnect("erro de ligação ("+(type||"erro")+")");
@@ -25852,7 +25892,7 @@ function netHelloMsg(){
 return {t:"hello",relink:!!NET.started,
 name:netUpperName(profile.name),
 gender:profile.gender==="homem"?"homem":"mulher",
-skin:equippedCharSkinId(profile.gender),
+skin:equippedCharSkinId(profile.gender),hunter:hunterEquippedId()||false,
 clothing:profile.clothing,
 hpMax:maxPlayerHp(),canPlay:coopPlayable()};
 }
@@ -25870,7 +25910,8 @@ if(!NET.started||NET.ended)return;
 NET.lastDropReason=reason||"canal fechou";
 if(NET.reconnecting)return;
 NET.reconnecting=true;
-NET.conn=null;
+try{if(NET.conn)NET.conn.close();}catch(e){}
+NET.conn=null;NET._connAt=0;
 NET.reconnectUntil=performance.now()+60000;
 toast("Reconectando...",4000);
 speakAlways("Reconectando.",3,"reconectando");
@@ -25880,16 +25921,8 @@ if(performance.now()>NET.reconnectUntil){
 netLeaveToMenu("A conexão caiu ("+
 (NET.lastDropReason||"não reconectou")+
 "). Voltando pro menu.");return;}
-try{if(NET.peer&&NET.peer.disconnected)NET.peer.reconnect();}
-catch(e){}
-if(NET.role==="guest"&&NET.peer&&
-!(NET.conn&&NET.conn.open)){
-try{
-const conn=NET.peer.connect(netRoomId(NET.roomName),
-{reliable:true});
-NET.conn=conn;netBindConn(conn);
-}catch(e){}
-}
+netEnsurePeer();
+if(NET.role==="guest")netGuestConnect();
 };
 attempt();
 NET.reconnectTimer=setInterval(attempt,3000);
@@ -25934,7 +25967,7 @@ NET.lastSeen=performance.now();NET.weakWarned=false;
 if(d.t==="hello"){
 NET.friendName=netUpperName(d.name)||NET.roomName;
 NET.friendGender=d.gender==="mulher"?"mulher":"homem";
-NET.friendSkin=validCharSkinId(d.skin,NET.friendGender);
+NET.friendSkin=validCharSkinId(d.skin,NET.friendGender);NET.friendHunter=d.hunter||false;
 NET.friendClothing=CLOTHES.indexOf(d.clothing)>=0?d.clothing:null;
 if(NET.parts)applySurvivorSkin(NET.parts,NET.friendGender,
 NET.friendSkin,NET.friendClothing);
@@ -25993,6 +26026,7 @@ yaw:+d.yaw||0,weapon:d.weapon||"pistol",hp:+d.hp||0,
 running:!!d.running,aim:!!d.aim,flash:!!d.flash,flashMaq:!!d.flashMaq};
 const fSkin=validCharSkinId(d.skin,NET.friendGender);
 const fCloth=CLOTHES.indexOf(d.clothing)>=0?d.clothing:null;
+if(d.hunter!==undefined)NET.friendHunter=d.hunter||false;
 if(fSkin!==NET.friendSkin||fCloth!==NET.friendClothing){
 NET.friendSkin=fSkin;NET.friendClothing=fCloth;
 if(NET.parts)applySurvivorSkin(NET.parts,NET.friendGender,
@@ -26004,8 +26038,8 @@ const dr=G.drops.find(x=>x._netId===d.id);
 const r=NET.remote;
 if(dr&&r){
 const p=dr.mesh.position;
-const rad=pickupReach(dr.type==="coinSack"?1.7:1.55)+1.4;
-if(Math.abs((dr.baseY||0)-(r.y||0))<2.4&&
+const rad=pickupReach(dr.type==="coinSack"?1.7:1.55)+2.6;
+if(Math.abs((dr.baseY||0)-(r.y||0))<3.2&&
 Math.hypot(p.x-r.x,p.z-r.z)<=rad)netCollectDropForGuest(dr);
 }
 return;}
@@ -26404,7 +26438,7 @@ yaw:r2(G.yaw),weapon:G.weapon,hp:G.hp,running:!!m.running,
 aim:aiming?1:0,
 flash:!!(m.flashOn&&profile.flashBattery>0),
 flashMaq:!!(m.flashOn&&profile.flashBattery>0&&maquinistaLanternOwned()),
-skin:equippedCharSkinId(profile.gender),clothing:profile.clothing};
+skin:equippedCharSkinId(profile.gender),hunter:hunterEquippedId()||false,clothing:profile.clothing};
 }
 const NET_TIMEOUT_MS=60000;
 function netCheckTimeout(){
@@ -26419,9 +26453,9 @@ return true;
 }
 return false;
 }
-if(silent>NET_TIMEOUT_MS){
-netLeaveToMenu("A conexão caiu (1 minuto sem sinal). Voltando pro menu.");
-return true;
+if(silent>12000){
+netStartReconnect("sem sinal do amigo");
+return false;
 }
 if(silent>10000&&!NET.weakWarned){
 NET.weakWarned=true;
@@ -26666,7 +26700,7 @@ pl.callT=tocou?clamp(3.2+d*0.07,3.2,5):0.9;
 }
 function netGuestAskDrop(dr){
 const now=performance.now();
-if(dr._netId==null||now-(dr._pickReqAt||0)<700)return;
+if(dr._netId==null||now-(dr._pickReqAt||0)<400)return;
 dr._pickReqAt=now;
 netSend({t:"dropPick",id:dr._netId});
 }
@@ -26796,8 +26830,8 @@ NET.noiseT=0.5;netAttractFrom(r.x,r.z,6.2);}
 if(r){
 for(let i=G.drops.length-1;i>=0;i--){
 const dr=G.drops[i],p=dr.mesh.position;
-const rad=pickupReach(dr.type==="coinSack"?1.7:1.55);
-if(Math.abs((dr.baseY||0)-(r.y||0))<1.7&&
+const rad=pickupReach(dr.type==="coinSack"?1.7:1.55)+0.8;
+if(Math.abs((dr.baseY||0)-(r.y||0))<2.6&&
 Math.hypot(p.x-r.x,p.z-r.z)<=rad){
 netCollectDropForGuest(dr);
 }
@@ -37626,7 +37660,7 @@ spawnPickup,clearPickups,collectPickup,maybeWaveKillDrop,speakWaveZombieDead,men
 profile,saveProfile,carriedWeapons,OUTFITS,PIECES,outfitStats,refreshWeaponStats,
 vestOwned,vestLevel,vestEquipped,vestDefense,shopItemInfo,shopSections,invItems,invAction,sellValue,sellConfirmInfo,executeSell,invPopupOptions,partnerInvPopupOptions,renderShopDetail,renderInvDetail,clothingLevel,clothingAttrs,clothingUpgradeCost,clothingAttrText,charAttributes,charAttrsText,OUTFITS,
 startMapGame,startCoopGame,coopGoToCity,updateCoop,coopUnlocked,precipKindNow,precipState,netGuestZombieVisual,rollAmmoType,grantAmmoType,hunterEquippedId,equipHunter,unequipHunter,netHostMission,netHostShot,netCollectDropForGuest,spawnArrowFx,arrowFx,hunterGlow,armPoseTargets,meleeTargetsFrom,placeHunterTrap,updateHunterTraps,
-NET,openCoopTest,netCreateRoom,netJoinRoom,netRoomId,netUpperName,netOnData,netSend,netEnterStageOnline,netRestartStage,netHurtRemote,coopPlayable,coopGoToStage,
+NET,openCoopTest,netCreateRoom,netJoinRoom,netRoomId,netUpperName,netOnData,netSend,netEnterStageOnline,netRestartStage,netStartReconnect,netEnsurePeer,netGuestConnect,netCheckTimeout,netClearReconnect,spawnDrop,collectDrop,maybeDrop,netFriendHunterId,netHurtRemote,coopPlayable,coopGoToStage,
 coopEnterStage,coopCheckpoint,coopMissionDone,updateZombiePerception,
 currentMapBounds,isCoopMata,mataGuardCap,spawnMataGuards,mapArt,
 isCoopMina,setupMinaMission,updateMinaMission,minaSpawnPoint,minaLockedText,
